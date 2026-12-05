@@ -30,11 +30,15 @@ Replace it with your real details before publishing.
 ## Design tokens
 
 - Colors, fonts, shadows and the type scale live in `tailwind.config.ts`.
-- **Signature accent:** Blueprint Cobalt `#2563EB`. To switch to Vermilion or Forest Ink, change
-  `colors.accent` in `tailwind.config.ts` and `--accent` in `src/app/globals.css`. Keep text
-  uses at 4.5:1 contrast on `#FAF9F6` (e.g. use `#C2410C` rather than `#E14D2A` for vermilion).
-- Fonts (via `next/font`): Plus Jakarta Sans (display), Instrument Serif (italic emphasis),
-  Inter (body), JetBrains Mono (labels), Caveat (the 4 margin annotations only).
+- **Palette (notebook):** cream ruled paper `#FFFBE6` with `#EADFB8` rules, maroon ink accent
+  `#5C1616` (buttons, logo, footer), gold `#F5C542` (highlighter, squiggles, tape, text on maroon),
+  crimson `#A3172F` (eyebrows, index numbers, margin notes), brown ink `#3B1A12` for body text,
+  and kraft `#EFE2BC` for project sheets. To change the accent, edit `colors.accent` in
+  `tailwind.config.ts` and `--accent` in `src/app/globals.css`, and keep text at 4.5:1 contrast on the paper.
+- Fonts (via `next/font`): Fraunces (headings, soft optical serif), Quicksand (body and UI),
+  Caveat (handwritten margin notes and the polaroid caption).
+- Paper details: `.tape` / `.tape-clear` strips, `CornerTape` on primary buttons, `.kraft` and
+  `.grid-mat` textured sheets, and the hand-drawn `ScribbleUnderline` / `Squiggle` strokes.
 
 ## Structure
 

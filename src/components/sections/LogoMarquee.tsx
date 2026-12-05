@@ -36,7 +36,7 @@ function Mark({ mark }: { mark: Logo["mark"] }) {
 
 function LogoItem({ logo }: { logo: Logo }) {
   return (
-    <li className="flex shrink-0 items-center px-8 text-ink opacity-60 grayscale transition-opacity duration-300 hover:opacity-100 sm:px-12">
+    <li className="flex shrink-0 items-center px-8 text-accent opacity-60 grayscale-0 transition-opacity duration-300 hover:opacity-100 sm:px-12">
       {logo.src ? (
         <Image src={logo.src} alt={logo.name} width={120} height={32} className="h-7 w-auto" />
       ) : (
@@ -45,9 +45,9 @@ function LogoItem({ logo }: { logo: Logo }) {
           <span
             className={cn(
               "whitespace-nowrap text-[22px] leading-none",
-              logo.style === "serif" && "font-serif italic",
-              logo.style === "sans" && "font-display font-bold tracking-[-0.04em]",
-              logo.style === "mono" && "font-mono text-lg font-medium uppercase tracking-tight",
+              logo.style === "serif" && "font-display font-medium",
+              logo.style === "sans" && "font-sans font-bold tracking-[-0.02em]",
+              logo.style === "mono" && "font-sans text-lg font-bold uppercase tracking-[0.06em]",
             )}
           >
             {logo.name}
@@ -61,8 +61,8 @@ function LogoItem({ logo }: { logo: Logo }) {
 /** Seamless infinite marquee (duplicated track, CSS-only, pauses on hover). */
 export function LogoMarquee() {
   return (
-    <section aria-label="Trusted by" className="relative border-y border-rule bg-paper-card/60 py-9">
-      <p className="label-mono text-center">Trusted by teams &amp; founders at</p>
+    <section aria-label="Trusted by" className="relative py-10">
+      <p className="text-center font-display text-lg font-medium text-ink-graphite">Trusted by teams &amp; founders at</p>
       <div className="group mask-fade-x mt-7 flex overflow-hidden">
         {[0, 1].map((k) => (
           <ul

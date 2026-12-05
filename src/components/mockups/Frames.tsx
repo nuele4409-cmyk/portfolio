@@ -29,7 +29,7 @@ export function PhoneFrame({
       <span aria-hidden className="absolute -left-[1.5%] top-[27%] h-[9%] w-[1.5%] rounded-l bg-[#2a2a28]" />
       <span aria-hidden className="absolute -right-[1.5%] top-[24%] h-[12%] w-[1.5%] rounded-r bg-[#2a2a28]" />
       <div
-        className="relative h-full w-full overflow-hidden rounded-[11.5%/5.3%] [container-type:inline-size]"
+        className="relative h-full w-full overflow-hidden rounded-[11.5%/5.3%] font-ui [container-type:inline-size]"
         style={{ background: bg }}
       >
         {/* status bar */}
@@ -76,7 +76,7 @@ export function BrowserFrame({
   bg?: string;
 }) {
   return (
-    <div className={cn("[container-type:inline-size]", className)}>
+    <div className={cn("font-ui [container-type:inline-size]", className)}>
     <div className="overflow-hidden rounded-[1.2cqw] border border-black/10 bg-[#F2F1EC] shadow-[0_30px_60px_-28px_rgba(20,20,19,0.4),0_12px_24px_-14px_rgba(20,20,19,0.25)]">
       <div className="flex h-[4.6cqw] items-center gap-[2cqw] border-b border-black/[0.07] px-[1.8cqw]" aria-hidden>
         <span className="flex gap-[0.8cqw]">

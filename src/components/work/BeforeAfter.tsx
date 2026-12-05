@@ -52,7 +52,7 @@ export function BeforeAfter({
         {afterLabel}
       </span>
 
-      <div className="pointer-events-none absolute inset-y-0 w-px bg-ink" style={{ left: `${pos}%` }} aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${pos}%` }} aria-hidden />
       <div
         role="slider"
         tabIndex={0}
@@ -65,7 +65,7 @@ export function BeforeAfter({
           if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5));
           if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 5));
         }}
-        className="absolute top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border border-ink bg-paper-card shadow-lift"
+        className="absolute top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border-[1.5px] border-accent bg-paper-card text-accent shadow-lift"
         style={{ left: `${pos}%` }}
       >
         <MoveHorizontal aria-hidden className="size-5" strokeWidth={1.5} />

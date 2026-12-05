@@ -10,7 +10,7 @@ type Props = {
   /** Curve direction of the hand-drawn arrow */
   arrow?: "down-left" | "down-right" | "left" | "right" | "none";
   delay?: number;
-  color?: "accent" | "ink";
+  color?: "accent" | "ink" | "crimson";
 };
 
 const paths: Record<Exclude<Props["arrow"], "none" | undefined>, { d: string; head: string; box: string }> = {
@@ -50,7 +50,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
         "pointer-events-none flex select-none",
         isHorizontal ? "items-center gap-1" : "flex-col",
         arrow === "left" && "flex-row-reverse",
-        color === "accent" ? "text-accent" : "text-ink-graphite",
+        color === "ink" ? "text-ink-graphite" : "text-crimson",
         className,
       )}
       initial="hidden"
@@ -58,7 +58,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
       viewport={{ once: true, amount: 0.6 }}
     >
       <motion.span
-        className="font-hand text-[22px] leading-none sm:text-2xl"
+        className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"
         style={{ rotate: -6 }}
         variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay, duration: 0.5, ease: EASE } } }}
       >

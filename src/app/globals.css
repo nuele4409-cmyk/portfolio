@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --paper: #faf9f6;
-  --ink: #141413;
-  --accent: #2563eb;
-  --rule: #e5e4df;
+  --paper: #fffbe6;
+  --ink: #3b1a12;
+  --accent: #5c1616;
+  --rule: #eadfb8;
+  --line-gap: 40px;
   /* Ultra-subtle fractal-noise paper grain */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -18,14 +19,20 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 6rem;
+    /* Fraunces/Quicksand ship real weights — never fake bold or italic */
+    font-synthesis: none;
   }
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-feature-settings: "ss01", "cv11";
-    background-image: radial-gradient(rgba(24, 24, 27, 0.075) 1px, transparent 1.2px);
-    background-size: 24px 24px;
-    background-position: -11px -11px;
+    /* Ruled notebook paper, edge to edge */
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line-gap) - 1px),
+      #f1e6c0 calc(var(--line-gap) - 1px),
+      #f1e6c0 var(--line-gap)
+    );
   }
 
   /* Paper grain overlay — sits above the grid, below content */
@@ -36,12 +43,12 @@
     z-index: 0;
     pointer-events: none;
     background-image: var(--grain);
-    opacity: 0.025;
+    opacity: 0.035;
   }
 
   ::selection {
-    background: rgba(254, 240, 138, 0.85);
-    color: #141413;
+    background: rgba(245, 197, 66, 0.6);
+    color: #3b1a12;
   }
 
   :focus-visible {
@@ -56,6 +63,7 @@
   h4 {
     @apply font-display text-ink;
     text-wrap: balance;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
   }
 
   p {
@@ -64,9 +72,9 @@
 }
 
 @layer components {
-  /* Monospace notebook label: 01 // FEATURED WORK */
+  /* Small notebook label: MY ROLE, AVAILABLE ON */
   .label-mono {
-    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted sm:text-xs;
+    @apply font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-ink-muted;
   }
 
   /* Elevated index card */
@@ -78,10 +86,10 @@
   .highlight-mark {
     background-image: linear-gradient(
       100deg,
-      rgba(254, 240, 138, 0) 0.6%,
-      rgba(254, 240, 138, 0.72) 2.4%,
-      rgba(254, 240, 138, 0.6) 96%,
-      rgba(254, 240, 138, 0) 99.4%
+      rgba(245, 197, 66, 0) 0.6%,
+      rgba(245, 197, 66, 0.62) 2.4%,
+      rgba(245, 197, 66, 0.5) 96%,
+      rgba(245, 197, 66, 0) 99.4%
     );
     background-size: 100% 62%;
     background-position: 0 72%;
@@ -95,21 +103,50 @@
 
   /* Ruled notebook page */
   .ruled-page {
-    background-color: #fffdf9;
+    background-color: #fffef8;
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
       transparent 39px,
-      rgba(37, 99, 235, 0.07) 39px,
-      rgba(37, 99, 235, 0.07) 40px
+      #f1e6c0 39px,
+      #f1e6c0 40px
     );
   }
 
-  /* Graph-paper mat for project visuals */
+  /* Kraft-paper sheet (project spreads, closing card) — flat color + whisper of grain */
+  .kraft,
   .grid-mat {
-    background-color: #efede5;
-    background-image: radial-gradient(rgba(24, 24, 27, 0.13) 1px, transparent 1.2px);
-    background-size: 18px 18px;
+    position: relative;
+    isolation: isolate;
+    background-color: #efe2bc;
+  }
+  .grid-mat {
+    background-color: #e9dab0;
+  }
+  .kraft::before,
+  .grid-mat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--grain);
+    opacity: 0.09;
+    pointer-events: none;
+  }
+
+  /* Translucent washi tape with torn ends */
+  .tape {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(245, 200, 80, 0.72);
+    clip-path: polygon(4% 0, 96% 6%, 100% 30%, 97% 62%, 100% 100%, 3% 94%, 0 64%, 3% 34%);
+    box-shadow: 0 1px 1px rgba(59, 26, 18, 0.06);
+  }
+  .tape-clear {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(1px);
+    box-shadow: 0 1px 2px rgba(59, 26, 18, 0.12);
   }
 }
 

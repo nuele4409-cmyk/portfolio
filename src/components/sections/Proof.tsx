@@ -3,6 +3,7 @@ import { proof, proofSection } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { Tape } from "@/components/ui/Tape";
 
 const icons = { award: Award, rocket: Rocket, graduation: GraduationCap, users: Users } as const;
 const tilts = ["hover:-rotate-1", "hover:rotate-1", "hover:rotate-[0.8deg]", "hover:-rotate-[0.8deg]"];
@@ -19,23 +20,23 @@ export function Proof() {
               <Reveal as="li" key={item.title} delay={i * 0.06} className={cn(i === 0 && "lg:col-span-2", i === 3 && "lg:col-span-2", "h-full")}>
                 <div
                   className={cn(
-                    "index-card relative flex h-full flex-col justify-between gap-10 overflow-hidden p-6 transition-transform duration-300 ease-editorial hover:-translate-y-1 sm:p-7",
+                    "index-card relative flex h-full flex-col justify-between gap-10 overflow-visible p-6 transition-transform duration-300 ease-editorial hover:-translate-y-1 sm:p-7",
                     tilts[i % tilts.length],
                   )}
                 >
                   {/* pin hole / punch detail */}
-                  <span aria-hidden className="absolute right-5 top-5 size-2.5 rounded-full border border-rule-strong bg-paper shadow-[inset_0_1px_1px_rgba(0,0,0,0.08)]" />
+                  <Tape className="-top-2 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-4deg]" />
                   <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-full border border-dashed border-accent/50 text-accent">
+                    <span className="grid size-11 place-items-center rounded-full bg-accent text-gold">
                       <Icon aria-hidden className="size-5" strokeWidth={1.5} />
                     </span>
-                    <span className="rotate-[-2deg] rounded-[4px] border border-accent/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                    <span className="font-display text-[15px] font-semibold uppercase tracking-[0.06em] text-crimson">
                       {item.stamp}
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-graphite">{item.detail}</p>
+                    <h3 className="text-2xl font-semibold sm:text-[28px]">{item.title}</h3>
+                    <p className="mt-2 text-[16px] font-medium leading-relaxed text-ink-graphite">{item.detail}</p>
                   </div>
                 </div>
               </Reveal>

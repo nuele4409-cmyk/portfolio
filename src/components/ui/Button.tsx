@@ -1,31 +1,32 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn, isExternal } from "@/lib/utils";
+import { CornerTape } from "./Tape";
 
 type Variant = "primary" | "secondary" | "ghost" | "accent";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group relative inline-flex select-none items-center justify-center gap-2 rounded-full font-display font-semibold tracking-[-0.01em] transition-[transform,background-color,box-shadow,color,border-color] duration-200 ease-editorial active:translate-y-[1px] focus-visible:outline-offset-4 disabled:opacity-50";
+  "group relative inline-flex select-none items-center justify-center gap-2.5 rounded-[14px] font-display font-semibold tracking-[-0.005em] transition-[transform,background-color,box-shadow,color,border-color] duration-200 ease-editorial active:translate-y-[2px] focus-visible:outline-offset-4 disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-ink text-paper shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_2px_0_#000,0_10px_24px_-12px_rgba(20,20,19,0.6)] hover:bg-[#262624] active:shadow-[0_1px_0_#000]",
+  primary: "bg-accent text-gold shadow-[0_3px_0_#3A0C0C] hover:bg-accent-ink active:shadow-[0_1px_0_#3A0C0C]",
   secondary:
-    "border border-ink/80 bg-paper-card text-ink shadow-[0_2px_0_#141413] hover:bg-white active:shadow-[0_1px_0_#141413]",
-  accent:
-    "bg-accent text-white shadow-[0_2px_0_#1D4ED8,0_10px_24px_-12px_rgba(37,99,235,0.6)] hover:bg-accent-ink active:shadow-[0_1px_0_#1D4ED8]",
-  ghost: "text-ink underline-offset-4 hover:underline",
+    "border-[1.5px] border-accent bg-transparent text-accent hover:bg-accent/[0.06] shadow-[0_3px_0_rgba(92,22,22,0.85)] active:shadow-[0_1px_0_rgba(92,22,22,0.85)]",
+  accent: "bg-accent text-gold shadow-[0_3px_0_#3A0C0C] hover:bg-accent-ink active:shadow-[0_1px_0_#3A0C0C]",
+  ghost: "text-accent underline-offset-4 hover:underline",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-6 text-[15px]",
-  lg: "h-14 px-7 text-base",
+  sm: "h-10 px-4 text-[15px]",
+  md: "h-12 px-6 text-[17px]",
+  lg: "h-14 px-7 text-[19px]",
 };
 
 type Props = {
   href: string;
+  /** Washi tape on two corners, like the reference's taped CTAs */
+  taped?: boolean;
   children: React.ReactNode;
   variant?: Variant;
   size?: Size;
@@ -35,7 +36,7 @@ type Props = {
   "aria-label"?: string;
 };
 
-export function ButtonLink({ href, children, variant = "primary", size = "md", icon = "arrow", className, download, ...rest }: Props) {
+export function ButtonLink({ href, children, variant = "primary", size = "md", icon = "arrow", className, download, taped, ...rest }: Props) {
   const external = isExternal(href);
   const iconNode =
     icon === "arrow" ? (
@@ -61,6 +62,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", i
         {...(download ? { download: "" } : {})}
         {...rest}
       >
+        {taped && <CornerTape />}
         {children}
         {iconNode}
       </a>
@@ -68,6 +70,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", i
   }
   return (
     <Link href={href} className={cls} {...rest}>
+      {taped && <CornerTape />}
       {children}
       {iconNode}
     </Link>
@@ -80,7 +83,7 @@ export function ArrowLink({ href, children, className }: { href: string; childre
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-display text-[15px] font-semibold text-ink",
+        "group inline-flex items-center gap-2 font-display text-[17px] font-semibold text-accent",
         className,
       )}
     >

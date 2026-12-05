@@ -16,47 +16,55 @@ const config: Config = {
     extend: {
       colors: {
         paper: {
-          DEFAULT: "#FAF9F6", // page canvas
-          card: "#FFFDF9", // elevated ivory index card
-          tint: "#F4F2EA", // hover row tint
-          deep: "#EFEDE5", // inset mats
+          DEFAULT: "#FFFBE6", // cream notebook paper
+          card: "#FFFEF8", // warm white index card / polaroid
+          tint: "#FFF3C4", // hover row tint (pale gold)
+          deep: "#F3E7C1", // inset areas
+          kraft: "#EFE2BC", // kraft-paper project sheets
         },
         ink: {
-          DEFAULT: "#141413", // primary ink
-          graphite: "#575652", // body copy
-          pencil: "#8E8D86", // metadata / captions (decorative only)
-          muted: "#6B6A64", // accessible small-label gray (AA on paper)
+          DEFAULT: "#3B1A12", // deep brown-black ink (headlines)
+          graphite: "#5A3F36", // body copy
+          pencil: "#9A8478", // decorative only
+          muted: "#7A5F55", // small labels (AA on cream)
         },
         rule: {
-          DEFAULT: "#E5E4DF", // hairlines
-          strong: "#D6D4CC",
+          DEFAULT: "#EADFB8", // ruled lines / hairlines
+          strong: "#D9C99A",
         },
         accent: {
-          DEFAULT: "#2563EB", // Blueprint Cobalt — signature accent ink
-          soft: "#DBE6FD",
-          ink: "#1D4ED8",
+          DEFAULT: "#5C1616", // maroon — buttons, links, logo
+          soft: "#F9E3A1", // pale gold
+          ink: "#451010", // pressed maroon
         },
-        highlighter: "rgba(254, 240, 138, 0.7)", // #FEF08A @ 70%
-        margin: "rgba(225, 77, 42, 0.28)", // pale-rose notebook margin line
+        crimson: "#A3172F", // red ink for small labels & annotations
+        gold: {
+          DEFAULT: "#F5C542", // gold text on maroon, underlines
+          tape: "rgba(245, 200, 80, 0.72)", // washi tape
+        },
+        highlighter: "rgba(245, 197, 66, 0.55)",
+        margin: "rgba(163, 23, 47, 0.30)", // red notebook margin line
       },
       fontFamily: {
-        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        serif: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        // "mono" is used for index numbers & labels — rendered in the serif to keep it human
+        mono: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        ui: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         hand: ["var(--font-hand)", "cursive"],
       },
       fontSize: {
-        "display-xl": ["clamp(2.6rem, 4.7vw, 4.4rem)", { lineHeight: "1.04", letterSpacing: "-0.035em" }],
-        "display-lg": ["clamp(2.25rem, 4.6vw, 3.75rem)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
-        "display-md": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.03em" }],
-        label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.14em" }],
+        "display-xl": ["clamp(2.6rem, 5vw, 4.6rem)", { lineHeight: "1.06", letterSpacing: "-0.015em" }],
+        "display-lg": ["clamp(2.25rem, 4.4vw, 3.6rem)", { lineHeight: "1.08", letterSpacing: "-0.015em" }],
+        "display-md": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.12", letterSpacing: "-0.01em" }],
+        label: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.12em" }],
       },
       boxShadow: {
         paper:
-          "0 1px 0 rgba(20,20,19,0.04), 0 1px 2px rgba(20,20,19,0.04), 0 8px 24px -12px rgba(20,20,19,0.10)",
+          "0 1px 0 rgba(59,26,18,0.05), 0 1px 2px rgba(59,26,18,0.05), 0 10px 26px -14px rgba(59,26,18,0.18)",
         lift:
-          "0 1px 0 rgba(20,20,19,0.04), 0 2px 4px rgba(20,20,19,0.04), 0 24px 48px -20px rgba(20,20,19,0.18)",
+          "0 1px 0 rgba(59,26,18,0.05), 0 2px 4px rgba(59,26,18,0.05), 0 26px 50px -22px rgba(59,26,18,0.28)",
         stack:
           "0 1px 2px rgba(20,20,19,0.05), 6px 6px 0 -1px #FFFDF9, 6px 6px 0 0 #E5E4DF, 12px 12px 0 -1px #FFFDF9, 12px 12px 0 0 #E5E4DF",
         press: "inset 0 -2px 0 rgba(0,0,0,0.25)",

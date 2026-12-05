@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
-import { SplitEyebrow } from "./SplitEyebrow";
+import { ScribbleUnderline } from "./HighlightSwipe";
 
 type Props = {
-  index: string;
+  /** kept for call-site compatibility; numbers live on project sheets instead */
+  index?: string;
   eyebrow: string;
   headline: React.ReactNode;
   sub?: string;
@@ -12,20 +13,21 @@ type Props = {
   id?: string;
 };
 
-export function SectionHeader({ index, eyebrow, headline, sub, align = "left", className, id }: Props) {
+export function SectionHeader({ eyebrow, headline, sub, align = "left", className, id }: Props) {
   return (
     <header className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <SplitEyebrow index={index} text={eyebrow} className={cn(align === "center" && "justify-center")} />
       <Reveal>
-        <h2 id={id} className="mt-5 text-display-lg font-semibold">
-          {headline}
+        <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", align === "center" && "mx-auto")}>
+          {eyebrow}
+          <ScribbleUnderline className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
         </h2>
       </Reveal>
+      <Reveal delay={0.08}>
+        <p className={cn("mt-8 max-w-xl text-lg font-bold leading-snug text-ink sm:text-xl", align === "center" && "mx-auto")}>{headline}</p>
+      </Reveal>
       {sub && (
-        <Reveal delay={0.08}>
-          <p className={cn("mt-5 max-w-xl text-lg leading-relaxed text-ink-graphite", align === "center" && "mx-auto")}>
-            {sub}
-          </p>
+        <Reveal delay={0.12}>
+          <p className={cn("mt-3 max-w-xl text-[17px] font-medium leading-relaxed text-ink-graphite", align === "center" && "mx-auto")}>{sub}</p>
         </Reveal>
       )}
     </header>
@@ -38,7 +40,7 @@ export function RuledDivider({ index, className }: { index: string; label?: stri
     <div className={cn("container", className)} aria-hidden>
       <div className="flex items-center gap-4">
         <span className="h-px flex-1 bg-rule" />
-        <span className="font-mono text-[11px] tracking-[0.14em] text-ink-pencil">p. {index}</span>
+        <span className="font-hand text-xl text-ink-pencil">p. {index}</span>
         <span className="h-px w-8 bg-rule" />
       </div>
     </div>

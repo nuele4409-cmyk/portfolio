@@ -15,10 +15,10 @@ export default function WorkPage() {
       <section className="container pb-16 pt-16 sm:pt-24">
         <SectionHeader
           index="01"
-          eyebrow="The work"
+          eyebrow="My work"
           headline={
             <>
-              Every project, <span className="font-serif font-normal italic">filed and indexed.</span>
+              Every project, filed and indexed.
             </>
           }
           sub="Mobile apps, marketing sites and design systems. Pick a tab, open a case study."

@@ -1,5 +1,5 @@
 import { principles, principlesSection } from "@/data/portfolio";
-import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
+import { ScribbleUnderline } from "@/components/ui/HighlightSwipe";
 import { Reveal } from "@/components/ui/Reveal";
 import { Annotation } from "@/components/ui/Annotation";
 import { pad } from "@/lib/utils";
@@ -23,26 +23,27 @@ export function Principles() {
 
             <div className="relative px-5 pb-10 pt-12 sm:px-10 sm:pb-14 sm:pt-16">
               <header className="pl-[60px] sm:pl-[96px]">
-                <SplitEyebrow index="05" text={principlesSection.eyebrow} />
-                <div className="relative mt-5 flex flex-wrap items-end gap-x-6">
-                  <h2 id="principles-title" className="text-display-lg font-semibold">
-                    {principlesSection.headline}
-                  </h2>
+                <h2 id="principles-title" className="relative inline-block text-display-lg font-semibold">
+                  {principlesSection.eyebrow}
+                  <ScribbleUnderline className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
+                </h2>
+                <div className="relative mt-8 flex flex-wrap items-end gap-x-6">
+                  <p className="text-lg font-bold text-ink sm:text-xl">{principlesSection.headline}</p>
                   <Annotation text={principlesSection.annotation} arrow="none" className="mb-2 rotate-[-4deg]" color="ink" delay={0.4} />
                 </div>
               </header>
 
               <ol className="mt-12">
                 {principles.map((pr, i) => (
-                  <li key={pr.title} className="group relative border-t border-[rgba(37,99,235,0.16)] last:border-b">
+                  <li key={pr.title} className="group relative border-t border-rule-strong last:border-b">
                     <span aria-hidden className="absolute inset-0 -mx-5 bg-paper-tint opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:-mx-10" />
                     <div className="relative grid grid-cols-[60px_1fr] items-baseline py-6 sm:grid-cols-[96px_1fr] sm:py-7">
-                      <span className="font-mono text-sm text-ink-pencil transition-colors duration-300 group-hover:text-accent sm:text-base">
+                      <span className="font-display text-xl font-semibold text-crimson/50 transition-colors duration-300 group-hover:text-crimson sm:text-2xl">
                         {pad(i + 1)}
                       </span>
                       <div className="md:grid md:grid-cols-[1.2fr_1fr] md:gap-10">
-                        <h3 className="text-[22px] font-semibold leading-snug tracking-tight sm:text-[28px]">{pr.title}</h3>
-                        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-graphite md:mt-1.5">{pr.body}</p>
+                        <h3 className="text-[24px] font-semibold leading-snug sm:text-[30px]">{pr.title}</h3>
+                        <p className="mt-2 max-w-md text-[16px] font-medium leading-relaxed text-ink-graphite md:mt-2">{pr.body}</p>
                       </div>
                     </div>
                   </li>

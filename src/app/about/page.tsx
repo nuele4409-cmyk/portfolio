@@ -21,13 +21,13 @@ export default function AboutPage() {
       <section className="container pb-20 pt-14 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
           <div>
-            <SplitEyebrow index="00" text="About" />
+            <SplitEyebrow text="About me" />
             <h1 className="mt-6 text-display-xl font-semibold">
               {about.headline.split(",")[0]},{" "}
-              <span className="font-serif font-normal italic tracking-[-0.02em]">{about.headline.split(",").slice(1).join(",").trim()}</span>
+              <span className="highlight-mark">{about.headline.split(",").slice(1).join(",").trim()}</span>
             </h1>
-            <p className="mt-8 max-w-2xl font-display text-2xl font-medium leading-snug tracking-tight text-ink">{about.intro}</p>
-            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-ink-graphite">
+            <p className="mt-8 max-w-2xl font-display text-2xl font-medium leading-snug text-ink">{about.intro}</p>
+            <div className="mt-6 max-w-2xl space-y-4 text-lg font-medium leading-relaxed text-ink-graphite">
               {about.story.map((s) => (
                 <p key={s}>{s}</p>
               ))}
@@ -48,8 +48,8 @@ export default function AboutPage() {
           </div>
 
           <aside className="flex flex-col gap-8">
-            <figure className="relative mx-auto w-full max-w-[360px] rotate-[1.5deg] rounded-[6px] bg-white p-3 pb-12 shadow-lift ring-1 ring-black/[0.04] transition-transform duration-500 ease-editorial hover:rotate-0 lg:mx-0">
-              <span aria-hidden className="absolute -top-3 right-8 h-7 w-24 rotate-[6deg] bg-[#E9E4D4]/80" />
+            <figure className="relative mx-auto w-full max-w-[360px] rotate-[1.5deg] rounded-[6px] bg-white p-3 pb-12 shadow-lift transition-transform duration-500 ease-editorial hover:rotate-0 lg:mx-0">
+              <span aria-hidden className="tape tape-clear -top-4 right-8 h-8 w-28 rotate-[6deg]" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-paper-deep">
                 <Image src={site.portrait.src} alt={site.portrait.alt} fill sizes="360px" className="object-cover" />
               </div>
@@ -71,11 +71,11 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="timeline-title" className="container py-16">
-        <SplitEyebrow index="01" text="Timeline" />
+        <SplitEyebrow text="Timeline" />
         <h2 id="timeline-title" className="mt-5 text-display-md font-semibold">
           Where I&apos;ve been.
         </h2>
-        <ol className="mt-10 border-t border-ink/80">
+        <ol className="mt-10 border-t-[1.5px] border-accent/70">
           {[...about.timeline, ...about.education.map((e) => ({ ...e, detail: "Education" }))].map((t, i) => (
             <Reveal
               as="li"
@@ -83,7 +83,7 @@ export default function AboutPage() {
               delay={i * 0.05}
               className="group grid gap-2 border-b border-rule py-6 transition-colors hover:bg-paper-tint sm:grid-cols-[120px_1fr_1fr] sm:gap-6 sm:px-3"
             >
-              <span className="font-mono text-sm text-accent">{t.year}</span>
+              <span className="font-display text-xl font-semibold text-crimson">{t.year}</span>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight">{t.title}</h3>
                 <p className="text-ink-muted">{t.place}</p>

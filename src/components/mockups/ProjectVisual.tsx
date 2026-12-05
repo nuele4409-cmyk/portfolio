@@ -71,39 +71,38 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
 }
 
 /**
- * Portfolio centerpiece: the device sitting on a dot-grid mat with a couple of
- * floating "spec" chips. Hover zooms the device subtly inside the clipped mat.
+ * Portfolio centerpiece: the device(s) on a kraft-paper mat.
+ * `bare` drops the mat so devices can sit directly on (and break out of) a project sheet.
  */
-export function ProjectStage({ project, className, priority = false }: { project: Project; className?: string; priority?: boolean }) {
+export function ProjectStage({
+  project,
+  className,
+  bare = false,
+}: {
+  project: Project;
+  className?: string;
+  priority?: boolean;
+  bare?: boolean;
+}) {
   const v = project.visual;
   const isPhone = v.kind === "phone";
-  void priority;
   return (
-    <div className={cn("grid-mat relative overflow-hidden rounded-[22px] border border-rule", className)}>
-      {/* soft brand glow */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-60"
-        style={{ background: `radial-gradient(60% 55% at 55% 45%, color-mix(in srgb, ${isDark(v.palette.soft) ? v.palette.brand : v.palette.soft} ${isDark(v.palette.soft) ? 22 : 80}%, transparent), transparent 70%)` }}
-      />
-      {/* corner crop marks */}
-      {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "bottom-3 left-3 border-b border-l", "bottom-3 right-3 border-b border-r"].map((c) => (
-        <span key={c} aria-hidden className={cn("absolute size-3 border-ink/30", c)} />
-      ))}
-      <span aria-hidden className="label-mono absolute left-6 top-5 text-[10px] text-ink-pencil">
-        FIG. {project.slug.toUpperCase()} — {project.year}
-      </span>
-
+    <div className={cn("relative", bare ? "overflow-visible" : "grid-mat overflow-hidden rounded-[22px]", className)}>
       <div
         className={cn(
           "relative flex h-full w-full items-center justify-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]",
-          isPhone ? "px-6 pb-0 pt-14 sm:pt-16" : "px-5 py-14 sm:px-10",
+          !bare && (isPhone ? "px-6 pt-14 sm:pt-16" : "px-5 py-12 sm:px-10"),
         )}
       >
         {isPhone ? (
-          <div className="relative w-[58%] max-w-[300px] -translate-x-[14%] translate-y-[12%] sm:w-[44%]">
+          <div
+            className={cn(
+              "relative w-[58%] max-w-[300px] -translate-x-[14%] sm:w-[44%]",
+              bare ? "w-[52%] max-w-[330px] sm:w-[48%]" : "translate-y-[12%]",
+            )}
+          >
             {/* a second phone peeking behind for depth — sized relative to the front phone */}
-            <div aria-hidden className="absolute left-[58%] top-[-7%] w-[92%] rotate-[8deg] opacity-95">
+            <div aria-hidden className="absolute left-[56%] top-[4%] w-[92%] rotate-[9deg]">
               <PhoneFrame bg={v.palette.bg} dark={isDark(v.palette.bg)}>
                 <Screen visual={v} />
               </PhoneFrame>
@@ -111,17 +110,9 @@ export function ProjectStage({ project, className, priority = false }: { project
             <Device project={project} className="relative w-full" />
           </div>
         ) : (
-          <Device project={project} className="w-full max-w-[680px]" />
+          <Device project={project} className={cn("w-full max-w-[680px]", bare && "rotate-[-1.5deg]")} />
         )}
       </div>
-
-      {/* floating metric chip */}
-      {project.metrics[0] && (
-        <div className="absolute bottom-5 left-5 rotate-[-2deg] rounded-xl border border-rule bg-paper-card/95 px-3.5 py-2.5 shadow-paper backdrop-blur transition-transform duration-500 ease-editorial group-hover:-translate-y-1 group-hover:rotate-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Result</p>
-          <p className="font-display text-base font-semibold tracking-tight text-ink">{project.metrics[0]}</p>
-        </div>
-      )}
     </div>
   );
 }

@@ -34,8 +34,8 @@ function Chapter({ n, title, children, className }: { n: number; title: string; 
   return (
     <section className={cn("grid gap-6 border-t border-rule py-14 md:grid-cols-[180px_1fr] md:gap-10 lg:py-20", className)} aria-labelledby={`ch-${n}`}>
       <div className="md:sticky md:top-28 md:self-start">
-        <p className="font-mono text-sm text-accent">{pad(n)}</p>
-        <h2 id={`ch-${n}`} className="mt-2 text-2xl font-semibold tracking-tight md:text-xl">
+        <p className="font-display text-3xl font-semibold text-crimson">{pad(n)}</p>
+        <h2 id={`ch-${n}`} className="mt-1 text-2xl font-semibold md:text-[26px]">
           {title}
         </h2>
       </div>
@@ -73,8 +73,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <div>
             <SplitEyebrow index={pad(i + 1)} text={`${p.categoryLabel} · ${p.year}`} />
-            <h1 className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.045em]">{p.title}</h1>
-            <p className="mt-5 font-serif text-[clamp(1.6rem,3vw,2.4rem)] italic leading-tight text-ink-graphite">{cs.tagline}</p>
+            <h1 className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.02em]">{p.title}</h1>
+            <p className="mt-5 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-tight text-ink-graphite">{cs.tagline}</p>
           </div>
           <p className="max-w-md text-lg leading-relaxed text-ink-graphite lg:justify-self-end">{p.summary}</p>
         </div>
@@ -130,7 +130,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cs.exploration.notes.map((n, k) => (
               <Reveal as="li" key={n.title} delay={k * 0.06} className="index-card p-6">
-                <p className="font-mono text-xs text-accent">{String.fromCharCode(65 + k)}.</p>
+                <p className="font-display text-xl font-semibold text-crimson">{String.fromCharCode(65 + k)}.</p>
                 <h3 className="mt-3 text-lg font-semibold tracking-tight">{n.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-graphite">{n.body}</p>
               </Reveal>
@@ -160,7 +160,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           <ol className="divide-y divide-rule border-y border-rule">
             {cs.decisions.map((d, k) => (
               <Reveal as="li" key={d.title} delay={k * 0.05} className="grid gap-2 py-6 sm:grid-cols-[48px_1fr_1.3fr] sm:gap-6">
-                <span className="font-mono text-sm text-ink-muted">{pad(k + 1)}</span>
+                <span className="font-display text-xl font-semibold text-crimson/70">{pad(k + 1)}</span>
                 <h3 className="text-xl font-semibold tracking-tight">{d.title}</h3>
                 <p className="text-[16px] leading-relaxed text-ink-graphite">{d.body}</p>
               </Reveal>
@@ -174,14 +174,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             {cs.results.map((r) => (
               <div key={r.label} className="flex flex-col-reverse bg-paper-card p-6 sm:p-8">
                 <dt className="mt-3 text-[15px] text-ink-graphite">{r.label}</dt>
-                <dd className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-none tracking-[-0.04em]">{r.value}</dd>
+                <dd className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-none text-accent">{r.value}</dd>
               </div>
             ))}
           </dl>
           {cs.quote && (
             <Reveal>
               <figure className="ruled-page mt-10 rounded-2xl border border-rule p-8 sm:p-10">
-                <blockquote className="font-serif text-[clamp(1.6rem,3vw,2.3rem)] italic leading-snug">&ldquo;{cs.quote.text}&rdquo;</blockquote>
+                <blockquote className="font-display text-[clamp(1.6rem,3vw,2.3rem)] font-medium leading-snug">&ldquo;{cs.quote.text}&rdquo;</blockquote>
                 <figcaption className="mt-5 text-sm text-ink-muted">
                   <span className="font-semibold text-ink">{cs.quote.author}</span> — {cs.quote.role}
                 </figcaption>
@@ -194,7 +194,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       {/* ── Next project ── */}
       <nav aria-label="Next project" className="container mt-6">
         <Link href={`/work/${next.slug}`} className="group block">
-          <div className="index-card grid items-center gap-6 overflow-hidden p-3 transition-shadow duration-300 group-hover:shadow-lift md:grid-cols-[1fr_1.1fr]">
+          <div className="kraft grid items-center gap-6 overflow-hidden rounded-[28px] p-3 shadow-paper transition-shadow duration-300 group-hover:shadow-lift md:grid-cols-[1fr_1.1fr]">
             <div className="p-5 sm:p-8">
               <p className="label-mono">Next project →</p>
               <p className="mt-4 text-display-lg font-semibold">{next.title}</p>

@@ -34,13 +34,13 @@ export function CopyEmailButton({ email, className, label = "Copy email" }: { em
       type="button"
       onClick={copy}
       className={cn(
-        "group inline-flex h-14 items-center gap-3 rounded-full border border-ink/80 bg-paper-card pl-6 pr-5 font-display text-base font-semibold text-ink shadow-[0_2px_0_#141413] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-white active:translate-y-[1px] active:shadow-[0_1px_0_#141413]",
+        "group inline-flex h-14 items-center gap-3 rounded-[14px] border-[1.5px] border-accent bg-paper-card/70 pl-6 pr-4 text-accent shadow-[0_3px_0_rgba(92,22,22,0.85)] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-paper-card active:translate-y-[2px] active:shadow-[0_1px_0_rgba(92,22,22,0.85)]",
         className,
       )}
       aria-label={`${label}: ${email}`}
     >
-      <span className="font-mono text-sm font-normal tracking-tight text-ink-graphite">{email}</span>
-      <span className="grid size-7 place-items-center rounded-full bg-paper-deep transition-colors group-hover:bg-ink group-hover:text-paper">
+      <span className="text-[16px] font-bold">{email}</span>
+      <span className="grid size-8 place-items-center rounded-full bg-accent/10 transition-colors group-hover:bg-accent group-hover:text-gold">
         {copied ? <Check aria-hidden className="size-3.5" strokeWidth={2.25} /> : <Copy aria-hidden className="size-3.5" strokeWidth={1.75} />}
       </span>
     </button>

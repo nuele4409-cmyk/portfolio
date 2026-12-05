@@ -17,12 +17,12 @@ type Props = {
  * Characters stagger in once when the eyebrow scrolls into view.
  */
 export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
-  const chars = Array.from(text.toUpperCase());
+  const chars = Array.from(text);
   return (
     <motion.p
       className={cn(
-        "flex flex-wrap items-center gap-x-2 font-mono text-[11px] tracking-[0.32em] sm:text-xs",
-        tone === "ink" ? "text-ink-muted" : "text-white/70",
+        "flex flex-wrap items-center gap-x-2 font-sans text-[13px] font-bold uppercase tracking-[0.16em]",
+        tone === "ink" ? "text-crimson" : "text-gold",
         className,
       )}
       initial="hidden"
@@ -30,9 +30,11 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
       viewport={{ once: true, amount: 0.4 }}
     >
       <span className="sr-only">{index ? `${index} — ${text}` : text}</span>
-      <span aria-hidden className="tracking-[0.12em]">
-        [{index ? <span className="text-accent"> {index} </span> : " "}//
-      </span>
+      {index && (
+        <span aria-hidden className="font-display text-[15px] normal-case tracking-normal">
+          {index} —
+        </span>
+      )}
       <motion.span
         aria-hidden
         className="inline-flex flex-wrap"
@@ -47,11 +49,10 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
               show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.4, ease: EASE } },
             }}
           >
-            {c === " " ? "  " : c}
+            {c === " " ? "\u00A0" : c}
           </motion.span>
         ))}
       </motion.span>
-      <span aria-hidden className="tracking-[0.12em]">]</span>
     </motion.p>
   );
 }

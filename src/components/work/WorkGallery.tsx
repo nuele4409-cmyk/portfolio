@@ -19,7 +19,7 @@ export function WorkGallery() {
   return (
     <LayoutGroup>
       <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-        <div className="flex gap-1 rounded-full border border-rule bg-paper-card p-1">
+        <div className="flex gap-1 rounded-[16px] border-[1.5px] border-accent/25 bg-paper-card p-1">
           {workFilters.map((f) => {
             const active = filter === f.id;
             return (
@@ -29,13 +29,13 @@ export function WorkGallery() {
                 aria-pressed={active}
                 onClick={() => setFilter(f.id)}
                 className={cn(
-                  "relative whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition-colors",
-                  active ? "text-paper" : "text-ink-graphite hover:text-ink",
+                  "relative whitespace-nowrap rounded-[12px] px-4 py-2.5 text-[15px] font-bold transition-colors",
+                  active ? "text-gold" : "text-ink-graphite hover:text-ink",
                 )}
               >
-                {active && <motion.span layoutId="filter-pill" transition={SPRING} className="absolute inset-0 rounded-full bg-ink" aria-hidden />}
+                {active && <motion.span layoutId="filter-pill" transition={SPRING} className="absolute inset-0 rounded-[12px] bg-accent" aria-hidden />}
                 <span className="relative">
-                  {f.label} <span className={cn("font-mono text-[11px]", active ? "text-paper/60" : "text-ink-muted")}>{pad(count(f.id))}</span>
+                  {f.label} <span className={cn("font-mono text-[11px]", active ? "text-gold/70" : "text-ink-muted")}>{pad(count(f.id))}</span>
                 </span>
               </button>
             );
@@ -62,10 +62,10 @@ export function WorkGallery() {
                       <p className="label-mono">
                         <span className="text-accent">{pad(projects.indexOf(p) + 1)}</span> · {p.categoryLabel} · {p.year}
                       </p>
-                      <h2 className="mt-2 text-2xl font-semibold tracking-tight">{p.title}</h2>
-                      <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-ink-graphite">{p.summary}</p>
+                      <h2 className="mt-2 text-[30px] font-semibold">{p.title}</h2>
+                      <p className="mt-1.5 max-w-md text-[16px] font-medium leading-relaxed text-ink-graphite">{p.summary}</p>
                     </div>
-                    <span className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                    <span className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-gold">
                       <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:rotate-45" strokeWidth={1.75} />
                     </span>
                   </div>

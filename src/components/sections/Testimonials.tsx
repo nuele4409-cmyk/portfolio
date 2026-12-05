@@ -35,13 +35,13 @@ export function Testimonials() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader id="testimonials-title" index="06" eyebrow={testimonialsSection.eyebrow} headline={testimonialsSection.headline} />
           <div className="flex items-center gap-3">
-            <span className="mr-2 font-mono text-sm text-ink-muted" aria-live="polite">
+            <span className="mr-2 font-display text-lg text-ink-muted" aria-live="polite">
               <span className="text-ink">{pad(index + 1)}</span> / {pad(total)}
             </span>
             <button
               type="button"
               onClick={() => go(-1)}
-              className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper-card px-5 text-sm font-semibold shadow-[0_2px_0_#141413] transition-[transform,box-shadow] duration-200 hover:bg-white active:translate-y-[1px] active:shadow-[0_1px_0_#141413]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[14px] border-[1.5px] border-accent px-5 font-display text-[16px] font-semibold text-accent shadow-[0_3px_0_rgba(92,22,22,0.85)] transition-[transform,box-shadow] duration-200 hover:bg-accent/[0.06] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(92,22,22,0.85)]"
             >
               <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" strokeWidth={1.75} />
               Prev
@@ -49,7 +49,7 @@ export function Testimonials() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper shadow-[0_2px_0_#000] transition-[transform,box-shadow] duration-200 hover:bg-[#262624] active:translate-y-[1px] active:shadow-[0_1px_0_#000]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[14px] bg-accent px-5 font-display text-[16px] font-semibold text-gold shadow-[0_3px_0_#3A0C0C] transition-[transform,box-shadow] duration-200 hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#3A0C0C]"
             >
               Next
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
@@ -60,7 +60,7 @@ export function Testimonials() {
         <div className="relative mt-14 max-w-4xl" role="region" aria-roledescription="carousel" aria-label="Testimonials">
           {/* paper stack behind the active card */}
           <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rotate-[1.2deg] rounded-[22px] border border-rule bg-paper-card" />
-          <div aria-hidden className="absolute inset-0 translate-x-6 translate-y-6 rotate-[2.4deg] rounded-[22px] border border-rule bg-paper-deep/80" />
+          <div aria-hidden className="kraft absolute inset-0 translate-x-6 translate-y-6 rotate-[2.4deg] rounded-[22px]" />
 
           <div className="relative grid">
             <AnimatePresence initial={false} custom={dir} mode="popLayout">
@@ -76,27 +76,27 @@ export function Testimonials() {
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.25}
                 onDragEnd={onDragEnd}
-                className="ruled-page relative col-start-1 row-start-1 flex min-h-[320px] cursor-grab flex-col justify-between rounded-[22px] border border-rule p-7 shadow-lift active:cursor-grabbing sm:p-10"
+                className="ruled-page relative col-start-1 row-start-1 flex min-h-[320px] cursor-grab flex-col justify-between rounded-[22px] border border-rule-strong p-7 shadow-lift active:cursor-grabbing sm:p-10"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${total}`}
               >
-                <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 rounded-t-[22px] bg-accent/80" />
+                <span aria-hidden className="tape -top-3 left-10 h-7 w-28 -rotate-[4deg]" />
                 <blockquote className="relative">
-                  <span aria-hidden className="block h-10 font-serif text-7xl leading-none text-accent/30">
+                  <span aria-hidden className="block h-10 font-display text-7xl leading-none text-gold">
                     &ldquo;
                   </span>
-                  <p className="relative font-display text-2xl font-medium leading-[1.35] tracking-[-0.02em] sm:text-[32px]">{t.quote}</p>
+                  <p className="relative font-display text-2xl font-medium leading-[1.35] sm:text-[32px]">{t.quote}</p>
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
-                  <span className="grid size-12 place-items-center rounded-full bg-ink font-mono text-sm text-paper">
+                  <span className="grid size-12 place-items-center rounded-full bg-accent font-display text-base font-semibold text-gold">
                     {t.name
                       .split(" ")
                       .map((n) => n[0])
                       .join("")}
                   </span>
                   <span>
-                    <span className="block font-display text-lg font-semibold tracking-tight">{t.name}</span>
-                    <span className="block text-sm text-ink-muted">
+                    <span className="block font-display text-xl font-semibold">{t.name}</span>
+                    <span className="block text-[15px] font-semibold text-ink-muted">
                       {t.role}, {t.company}
                     </span>
                   </span>

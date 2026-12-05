@@ -9,6 +9,9 @@ import { nav, site } from "@/data/portfolio";
 import { SPRING, EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
+import { Logo } from "@/components/ui/Logo";
+import { Squiggle } from "@/components/ui/Squiggle";
+import { CornerTape } from "@/components/ui/Tape";
 
 function useActiveHref() {
   const pathname = usePathname();
@@ -72,22 +75,16 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color] duration-300",
-          scrolled || open ? "border-rule bg-paper/85" : "border-transparent bg-paper/60",
+          "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
+          scrolled || open ? "bg-paper/90 shadow-[0_1px_0_#EADFB8] backdrop-blur-md" : "bg-transparent",
         )}
       >
-        <nav aria-label="Main" className="container flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" className="group flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-lg bg-ink font-mono text-[11px] font-medium tracking-wider text-paper transition-transform duration-300 ease-editorial group-hover:-rotate-6">
-              {site.monogram}
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[15px] font-semibold tracking-tight">{site.name}</span>
-              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">{site.discipline}</span>
-            </span>
+        <nav aria-label="Main" className="container flex h-[84px] items-center justify-between gap-6">
+          <Link href="/" className="transition-transform duration-300 ease-editorial hover:-rotate-2">
+            <Logo />
           </Link>
 
-          <ul className="hidden items-center gap-1 rounded-full border border-rule bg-paper-card/70 p-1 md:flex">
+          <ul className="hidden items-center gap-9 md:flex">
             {nav.map((item) => {
               const isActive = active === item.href;
               return (
@@ -96,14 +93,16 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative z-10 block rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                      isActive ? "text-paper" : "text-ink-graphite hover:text-ink",
+                      "block py-2 text-[16px] font-semibold transition-colors",
+                      isActive ? "text-ink" : "text-ink-graphite hover:text-ink",
                     )}
                   >
                     {item.label}
                   </Link>
                   {isActive && (
-                    <motion.span layoutId="nav-pill" transition={SPRING} className="absolute inset-0 rounded-full bg-ink" aria-hidden />
+                    <motion.span layoutId="nav-underline" transition={SPRING} className="absolute -bottom-1 left-[-10%] h-2.5 w-[120%]" aria-hidden>
+                      <Squiggle className="h-full w-full" />
+                    </motion.span>
                   )}
                 </li>
               );
@@ -115,23 +114,20 @@ export function Navbar() {
               href={site.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-11 items-center gap-2 rounded-full bg-ink px-5 font-display text-sm font-semibold text-paper shadow-[0_2px_0_#000] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-[#262624] active:translate-y-[1px] active:shadow-[0_1px_0_#000] sm:inline-flex"
+              className="relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-gold shadow-[0_3px_0_#3A0C0C] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#3A0C0C] sm:inline-flex"
             >
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-pulse-dot rounded-full bg-emerald-400" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-              </span>
+              <CornerTape />
               Book a call
             </a>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
-              className="grid size-11 place-items-center rounded-full border border-rule bg-paper-card text-ink md:hidden"
+              className="grid size-11 place-items-center rounded-full border border-rule-strong bg-paper-card text-ink md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
             >
-              {open ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
+              {open ? <X className="size-5" strokeWidth={1.75} /> : <Menu className="size-5" strokeWidth={1.75} />}
             </button>
           </div>
         </nav>
@@ -144,7 +140,7 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="ruled-page fixed inset-0 top-[72px] z-40 overflow-y-auto border-t border-rule md:hidden"
+            className="ruled-page fixed inset-0 top-[84px] z-40 overflow-y-auto md:hidden"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.18 } }}
@@ -154,7 +150,7 @@ export function Navbar() {
             <span aria-hidden className="absolute inset-y-0 left-12 w-px bg-margin" />
             <span aria-hidden className="absolute inset-y-0 left-[52px] w-px bg-margin" />
             <motion.ul
-              className="relative px-5 pt-6"
+              className="relative px-5 pt-4"
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
@@ -163,32 +159,33 @@ export function Navbar() {
                 <motion.li
                   key={item.href}
                   variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } } }}
-                  className="border-b border-rule"
                 >
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-6 py-5"
+                    className="flex h-20 items-center gap-6"
                     aria-current={active === item.href ? "page" : undefined}
                   >
-                    <span className="w-6 font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <span className={cn("font-display text-3xl font-semibold tracking-tight", active === item.href ? "text-ink" : "text-ink-graphite")}>
+                    <span className="w-6 font-display text-sm text-crimson">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="relative font-display text-[34px] font-semibold">
                       {item.label}
+                      {active === item.href && <Squiggle className="absolute -bottom-2 left-0 h-3 w-full" />}
                     </span>
                   </Link>
                 </motion.li>
               ))}
             </motion.ul>
-            <div className="relative px-5 pb-10 pt-8 pl-[68px]">
+            <div className="relative px-5 pb-10 pl-[68px] pt-6">
               <a
                 href={site.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-ink font-display text-base font-semibold text-paper shadow-[0_2px_0_#000]"
+                className="relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-gold shadow-[0_3px_0_#3A0C0C]"
               >
+                <CornerTape />
                 Book a call
               </a>
-              <p className="mt-6 font-mono text-xs text-ink-muted">{site.email}</p>
+              <p className="mt-6 text-sm font-semibold text-ink-muted">{site.email}</p>
             </div>
           </motion.div>
         )}

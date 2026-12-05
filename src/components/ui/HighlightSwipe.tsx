@@ -12,15 +12,15 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
     <span className="relative inline-block whitespace-nowrap">
       <svg
         aria-hidden
-        className="absolute -inset-x-[0.12em] bottom-[0.02em] -z-0 h-[0.62em] w-[calc(100%+0.24em)] overflow-visible"
+        className="absolute -left-[0.08em] bottom-[0.02em] -z-0 h-[0.62em] w-[calc(100%+0.16em)] overflow-visible"
         viewBox="0 0 300 40"
         preserveAspectRatio="none"
         fill="none"
       >
         <motion.path
-          d="M4 24 C 60 16, 140 30, 200 20 S 280 18, 296 22"
-          stroke="#FEF08A"
-          strokeOpacity={0.85}
+          d="M14 24 C 60 16, 140 30, 200 20 S 272 18, 286 22"
+          stroke="#F5C542"
+          strokeOpacity={0.6}
           strokeWidth={34}
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
