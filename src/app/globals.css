@@ -205,3 +205,345 @@ html.lenis body {
   animation: enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
+
+/* ───────────────────────── Notebook-cover intro ─────────────────────────
+   Shown only when the <head> boot script sets html.intro-play (first visit of the session).
+   Everything on the cover is drawn with CSS so it runs before hydration. */
+#intro {
+  display: none;
+}
+html.intro-play #intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  perspective: 200vmax;
+  perspective-origin: 50% 50%;
+  cursor: pointer;
+}
+/* failsafe: the boot script marks intro-done after 5s even if JS never hydrates */
+html.intro-done #intro:not(.is-open) {
+  display: none;
+}
+body {
+  overflow-x: clip;
+}
+html.intro-play:not(.intro-done) body {
+  overflow: hidden;
+}
+/* hold the hero's entrance until the cover opens */
+html.intro-play:not(.intro-done) .enter {
+  animation-play-state: paused;
+}
+
+.intro-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(59, 26, 18, 0.5), rgba(59, 26, 18, 0.14) 55%, rgba(59, 26, 18, 0));
+}
+.intro-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.intro-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* front: maroon book-cloth with a stitched spine */
+.intro-front {
+  color: #f5c542;
+  background:
+    linear-gradient(90deg, #340b0b 0, #4a1111 26px, rgba(0, 0, 0, 0) 27px),
+    radial-gradient(130% 100% at 48% 38%, #6e2020 0%, #5c1616 46%, #3d0d0d 100%);
+}
+.intro-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+/* stitching down the spine */
+.intro-front::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 34px;
+  border-left: 1.5px dashed rgba(245, 197, 66, 0.35);
+}
+.intro-light {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+  opacity: 0;
+}
+
+.intro-frame {
+  position: absolute;
+  inset: 26px 26px 26px 54px;
+  width: calc(100% - 80px);
+  height: calc(100% - 52px);
+  overflow: visible;
+  fill: none;
+  stroke: rgba(245, 197, 66, 0.7);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1.5s 0.05s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+/* elastic closure band + gold corner guards on the opening edge */
+.intro-band {
+  position: absolute;
+  inset: 0 auto 0 calc(100% - 64px);
+  width: 20px;
+  background: linear-gradient(90deg, #2a0909, #3b0f0f 40%, #2a0909);
+  box-shadow: -3px 0 8px rgba(0, 0, 0, 0.35), 3px 0 8px rgba(0, 0, 0, 0.25);
+}
+.intro-corner {
+  position: absolute;
+  right: 0;
+  width: 74px;
+  height: 74px;
+  background: linear-gradient(135deg, #f7d77a, #c9962a);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.intro-corner--t {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.intro-corner--b {
+  bottom: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.intro-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 56px 0 64px;
+  text-align: center;
+}
+.intro-kicker,
+.intro-sub {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 197, 66, 0.75);
+  opacity: 0;
+  animation: intro-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-kicker {
+  animation-delay: 0.2s;
+}
+.intro-sub {
+  margin-top: 18px;
+  letter-spacing: 0.16em;
+  animation-delay: 1.25s;
+}
+
+/* the name is written in: outline traces, a wipe follows the pen nib, then ink floods in */
+.intro-name {
+  position: relative;
+  width: min(640px, 86vw);
+  margin-top: 6px;
+}
+.intro-name svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  clip-path: inset(-20% 100% -20% 0);
+  animation: intro-write 1.15s 0.35s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+}
+.intro-name text {
+  font-family: var(--font-hand), cursive;
+  font-weight: 600;
+  font-size: 132px;
+  fill: #f5c542;
+  fill-opacity: 0;
+  stroke: #f5c542;
+  stroke-width: 1.4;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation:
+    intro-trace 1.4s 0.3s cubic-bezier(0.5, 0, 0.3, 1) forwards,
+    intro-ink 0.55s 1.1s ease forwards;
+}
+.intro-nib {
+  position: absolute;
+  top: 58%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: #ffe9a8;
+  box-shadow: 0 0 14px 4px rgba(245, 197, 66, 0.65);
+  opacity: 0;
+  animation: intro-nib 1.15s 0.35s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+}
+.intro-squiggle {
+  width: min(240px, 52vw);
+  height: 16px;
+  margin-top: 2px;
+}
+.intro-squiggle path {
+  stroke: #f5c542;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.7s 1.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.intro-skip-hint {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-hand), cursive;
+  font-size: 22px;
+  color: rgba(245, 197, 66, 0.55);
+  opacity: 0;
+  animation: intro-rise 0.6s 2.6s ease forwards;
+}
+
+/* ── opening ── */
+#intro.is-open {
+  pointer-events: none;
+}
+#intro.is-open .intro-cover {
+  animation: intro-open 1.3s cubic-bezier(0.62, 0.02, 0.24, 1) forwards;
+}
+#intro.is-open .intro-shade {
+  animation: intro-fade 1.3s ease forwards;
+}
+#intro.is-open .intro-light {
+  animation: intro-light 1.3s ease forwards;
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-ink {
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0.6;
+  }
+}
+@keyframes intro-write {
+  to {
+    clip-path: inset(-20% -2% -20% 0);
+  }
+}
+@keyframes intro-nib {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-open {
+  0% {
+    transform: rotateY(0deg);
+  }
+  12% {
+    transform: rotateY(3deg);
+  }
+  100% {
+    transform: rotateY(-176deg);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-light {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-frame {
+    inset: 16px 16px 16px 40px;
+    width: calc(100% - 56px);
+    height: calc(100% - 32px);
+  }
+  .intro-front {
+    background:
+      linear-gradient(90deg, #340b0b 0, #4a1111 18px, rgba(0, 0, 0, 0) 19px),
+      radial-gradient(130% 100% at 48% 38%, #6e2020 0%, #5c1616 46%, #3d0d0d 100%);
+  }
+  .intro-front::after {
+    left: 24px;
+  }
+  .intro-band {
+    left: calc(100% - 40px);
+    width: 14px;
+  }
+  .intro-corner {
+    width: 48px;
+    height: 48px;
+  }
+  .intro-center {
+    padding: 0 40px 0 44px;
+  }
+  .intro-name text {
+    font-size: 150px;
+  }
+  .intro-kicker {
+    font-size: 11px;
+  }
+  .intro-sub {
+    font-size: 11px;
+  }
+}

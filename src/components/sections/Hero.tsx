@@ -9,6 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { HighlightSwipe } from "@/components/ui/HighlightSwipe";
 import { Annotation } from "@/components/ui/Annotation";
 import { Tape } from "@/components/ui/Tape";
+import { useIntroReady } from "@/lib/intro";
 
 /** CSS-driven entrance (runs before hydration, so it never delays LCP) */
 const up = (delay: number) => ({
@@ -16,14 +17,15 @@ const up = (delay: number) => ({
 });
 
 export function Hero() {
+  const ready = useIntroReady();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 xl:grid-cols-[minmax(0,470px)_1fr] xl:gap-24">
         {/* ── Portrait, pinned to the page ── */}
         <motion.div
           className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:max-w-none"
-          initial={{ opacity: 0, y: 24, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, rotate: -1 }}
+          initial={{ opacity: 0, y: 28, rotate: -5 }}
+          animate={ready ? { opacity: 1, y: 0, rotate: -1 } : undefined}
           transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
         >
           <figure className="group relative rounded-[10px] bg-paper-card p-4 pb-20 shadow-lift transition-transform duration-500 ease-editorial hover:rotate-[1.5deg] sm:p-6 sm:pb-24">

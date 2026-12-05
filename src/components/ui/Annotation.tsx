@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useIntroReady } from "@/lib/intro";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -43,8 +45,12 @@ const paths: Record<Exclude<Props["arrow"], "none" | undefined>, { d: string; he
 export function Annotation({ text, className, arrow = "down-left", delay = 0.6, color = "accent" }: Props) {
   const p = arrow !== "none" ? paths[arrow] : null;
   const isHorizontal = arrow === "left" || arrow === "right";
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const ready = useIntroReady();
   return (
     <motion.div
+      ref={ref}
       aria-hidden
       className={cn(
         "pointer-events-none flex select-none",
@@ -54,8 +60,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
         className,
       )}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.6 }}
+      animate={inView && ready ? "show" : "hidden"}
     >
       <motion.span
         className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"

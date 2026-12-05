@@ -4,14 +4,16 @@ import { site } from "@/data/portfolio";
 import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { NotebookIntro } from "@/components/layout/NotebookIntro";
+import { introBootScript } from "@/lib/intro-boot";
 import "./globals.css";
 
 /** Warm, soft serif for headlines (SOFT axis rounds the terminals) */
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["SOFT", "WONK", "opsz"] });
 /** Rounded, friendly sans for body copy and UI */
 const body = Quicksand({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-/** Handwritten margin notes only */
-const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap", weight: ["500", "600"], preload: false });
+/** Handwriting: the intro signature and margin notes */
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap", weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -37,8 +39,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable}`}>
+    // the boot script adds intro-* classes before hydration
+    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      </head>
       <body>
+        <NotebookIntro name={site.name} kicker={`Field notes \u00b7 Vol. ${new Date().getFullYear()}`} sub={site.role} />
         <a
           href="#main"
           className="sr-only z-[100] rounded-full bg-accent px-4 py-2 text-gold focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

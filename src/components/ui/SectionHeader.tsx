@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Reveal } from "./Reveal";
+import { Reveal, WriteOn } from "./Reveal";
 import { ScribbleUnderline } from "./HighlightSwipe";
 
 type Props = {
@@ -16,12 +16,10 @@ type Props = {
 export function SectionHeader({ eyebrow, headline, sub, align = "left", className, id }: Props) {
   return (
     <header className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <Reveal>
-        <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", align === "center" && "mx-auto")}>
-          {eyebrow}
-          <ScribbleUnderline className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
-        </h2>
-      </Reveal>
+      <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", align === "center" && "mx-auto")}>
+        <WriteOn>{eyebrow}</WriteOn>
+        <ScribbleUnderline delay={0.75} className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
+      </h2>
       <Reveal delay={0.08}>
         <p className={cn("mt-8 max-w-xl text-lg font-bold leading-snug text-ink sm:text-xl", align === "center" && "mx-auto")}>{headline}</p>
       </Reveal>

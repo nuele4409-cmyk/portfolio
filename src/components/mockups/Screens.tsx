@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { VisualPalette } from "@/data/portfolio";
 
 /**
@@ -390,9 +391,13 @@ export function TokensScreen({ p }: P) {
 }
 
 /* ─────────────── Wireframes (for before/after) ─────────────── */
-export function PhoneWireframe() {
+/** `paper`: drawn straight onto a ruled sketch card (no screen background, no status-bar gap) */
+export function PhoneWireframe({ paper = false }: { paper?: boolean }) {
   return (
-    <div className="flex h-full flex-col gap-[0.8em] bg-[#FBFAF7] px-[1.2em] pt-[14%]" style={{ fontSize: "4cqw" }}>
+    <div
+      className={cn("relative flex h-full flex-col gap-[0.8em] px-[1.2em]", paper ? "bg-transparent pt-[2%]" : "bg-[#FBFAF7] pt-[14%]")}
+      style={{ fontSize: "4cqw" }}
+    >
       <div className="flex items-center justify-between">
         <span className="h-[1.2em] w-[45%] rounded border-[0.12em] border-dashed border-ink/30" />
         <span className="size-[2.2em] rounded-full border-[0.12em] border-dashed border-ink/30" />
@@ -416,9 +421,9 @@ export function PhoneWireframe() {
   );
 }
 
-export function BrowserWireframe() {
+export function BrowserWireframe({ paper = false }: { paper?: boolean }) {
   return (
-    <div className="absolute inset-0 flex flex-col gap-[1.4em] bg-[#FBFAF7] p-[3em]" style={{ fontSize: "1.45cqw" }}>
+    <div className={cn("absolute inset-0 flex flex-col gap-[1.4em] p-[3em]", paper ? "bg-transparent" : "bg-[#FBFAF7]")} style={{ fontSize: "1.45cqw" }}>
       <div className="flex items-center justify-between">
         <span className="h-[1em] w-[8em] rounded bg-ink/15" />
         <span className="flex gap-[1.2em]">

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { introPending } from "@/lib/intro";
 
 let lenis: Lenis | null = null;
 
@@ -13,6 +14,8 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -88 } });
+    // The notebook cover is still shut: hold the page still until it opens.
+    if (introPending()) lenis.stop();
     let raf = 0;
     const loop = (time: number) => {
       lenis?.raf(time);

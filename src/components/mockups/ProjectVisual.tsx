@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Project, ProjectVisual as Visual } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { BrowserFrame, PhoneFrame } from "./Frames";
+import { StageMotion } from "./StageMotion";
 import {
   BrowserWireframe,
   DashboardScreen,
@@ -70,9 +71,41 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
   );
 }
 
+/** Ruled index card with the screen's pencil wireframe: the "before" that slides out from behind. */
+function SketchCard({ project }: { project: Project }) {
+  const isPhone = project.visual.kind === "phone";
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden bg-paper-card shadow-[0_18px_36px_-18px_rgba(59,26,18,0.45),0_2px_4px_rgba(59,26,18,0.08)] [container-type:inline-size]",
+        isPhone ? "aspect-[9/19.5] rounded-[7%/3.2%]" : "aspect-[16/11] rounded-[1.6cqw]",
+      )}
+      style={{
+        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${isPhone ? 7 : 4.2}cqw - 1px), #EADFB8 calc(${isPhone ? 7 : 4.2}cqw - 1px), #EADFB8 ${isPhone ? 7 : 4.2}cqw)`,
+      }}
+    >
+      <span className={cn("absolute inset-y-0 w-px bg-margin", isPhone ? "left-[11%]" : "left-[7%]")} />
+      <p
+        className={cn("absolute font-hand font-semibold leading-none text-accent", isPhone ? "right-[7%] top-[3.5%] text-right text-[9cqw]" : "left-[10%] top-[5%] text-[4.4cqw]")}
+      >
+        {project.title} — sketch v0.1
+      </p>
+      {isPhone ? (
+        <div className="absolute inset-x-[9%] bottom-[3%] top-[10%] [container-type:inline-size]">
+          <PhoneWireframe paper />
+        </div>
+      ) : (
+        <div className="absolute inset-x-[4%] bottom-[2%] top-[11%] [container-type:inline-size]">
+          <BrowserWireframe paper />
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
- * Portfolio centerpiece: the device(s) on a kraft-paper mat.
- * `bare` drops the mat so devices can sit directly on (and break out of) a project sheet.
+ * Portfolio centerpiece: the shipped device, with its pencil sketch pulled out from behind.
+ * `bare` drops the kraft mat so the pair can sit directly on (and break out of) a project sheet.
  */
 export function ProjectStage({
   project,
@@ -90,27 +123,28 @@ export function ProjectStage({
     <div className={cn("relative", bare ? "overflow-visible" : "grid-mat overflow-hidden rounded-[22px]", className)}>
       <div
         className={cn(
-          "relative flex h-full w-full items-center justify-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]",
-          !bare && (isPhone ? "px-6 pt-14 sm:pt-16" : "px-5 py-12 sm:px-10"),
+          "relative flex h-full w-full items-center justify-center",
+          !bare && (isPhone ? "px-6 pt-14 sm:pt-16" : "px-5 pb-10 pt-16 sm:px-14 sm:pt-20"),
         )}
       >
         {isPhone ? (
-          <div
+          <StageMotion
+            kind="phone"
             className={cn(
-              "relative w-[58%] max-w-[300px] -translate-x-[14%] sm:w-[44%]",
-              bare ? "w-[52%] max-w-[330px] sm:w-[48%]" : "translate-y-[12%]",
+              "w-[50%] max-w-[290px] -translate-x-[16%] sm:w-[42%]",
+              bare ? "w-[50%] max-w-[320px] sm:w-[46%]" : "translate-y-[12%]",
             )}
-          >
-            {/* a second phone peeking behind for depth — sized relative to the front phone */}
-            <div aria-hidden className="absolute left-[56%] top-[4%] w-[92%] rotate-[9deg]">
-              <PhoneFrame bg={v.palette.bg} dark={isDark(v.palette.bg)}>
-                <Screen visual={v} />
-              </PhoneFrame>
-            </div>
-            <Device project={project} className="relative w-full" />
-          </div>
+            front={<Device project={project} className="w-full" />}
+            back={<SketchCard project={project} />}
+          />
         ) : (
-          <Device project={project} className={cn("w-full max-w-[680px]", bare && "rotate-[-1.5deg]")} />
+          <StageMotion
+            kind="browser"
+            tilt={bare}
+            className="w-full max-w-[680px]"
+            front={<Device project={project} className="w-full" />}
+            back={<SketchCard project={project} />}
+          />
         )}
       </div>
     </div>

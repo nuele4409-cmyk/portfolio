@@ -40,6 +40,17 @@ Replace it with your real details before publishing.
 - Paper details: `.tape` / `.tape-clear` strips, `CornerTape` on primary buttons, `.kraft` and
   `.grid-mat` textured sheets, and the hand-drawn `ScribbleUnderline` / `Squiggle` strokes.
 
+## Motion
+
+- **Intro (first visit per session):** `src/components/layout/NotebookIntro.tsx` + the `#intro` block in
+  `globals.css`. A maroon notebook cover presses in a gold border, writes the owner's name with a pen nib,
+  then swings open on its spine onto the page. Click or any key skips it; it never plays for
+  `prefers-reduced-motion` and is held to at most ~3.8s. Entrances wait for it via `useIntroReady()` (`src/lib/intro.ts`).
+  To disable it, remove `<NotebookIntro />` and the boot `<script>` from `src/app/layout.tsx`.
+- **Sketch → shipped mockups:** `src/components/mockups/StageMotion.tsx`. The device lands, then its pencil
+  wireframe on a ruled index card slides out from behind and gets taped down; scroll fans it, hover pulls it further.
+- **Titles write themselves on:** `WriteOn` in `src/components/ui/Reveal.tsx`, followed by the gold scribble underline.
+
 ## Structure
 
 ```

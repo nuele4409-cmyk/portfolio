@@ -2,12 +2,14 @@
 
 import { motion } from "framer-motion";
 import { EASE } from "@/lib/motion";
+import { useIntroReady } from "@/lib/intro";
 
 /**
  * Hand-drawn highlighter swipe that paints itself behind a phrase on load.
  * The phrase itself stays real, selectable text.
  */
 export function HighlightSwipe({ children, delay = 0.7 }: { children: React.ReactNode; delay?: number }) {
+  const ready = useIntroReady();
   return (
     <span className="relative inline-block whitespace-nowrap">
       <svg
@@ -24,7 +26,7 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
           strokeWidth={34}
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          animate={{ pathLength: ready ? 1 : 0 }}
           transition={{ delay, duration: 0.9, ease: EASE }}
         />
       </svg>

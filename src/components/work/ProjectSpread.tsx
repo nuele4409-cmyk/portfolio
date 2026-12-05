@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/data/portfolio";
 import { pad, cn } from "@/lib/utils";
-import { Reveal } from "@/components/ui/Reveal";
+import { Reveal, WriteOn } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { StoreBadge } from "@/components/ui/StoreBadge";
 import { Annotation } from "@/components/ui/Annotation";
@@ -25,8 +25,8 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
 
             <h3 id={`p-${p.slug}`} className="mt-8 text-[clamp(3rem,6vw,4.75rem)] font-semibold leading-[0.95]">
               <Link href={`/work/${p.slug}`} className="relative inline-block">
-                {p.title}
-                <ScribbleUnderline className="absolute -bottom-3 left-0 h-3.5 w-[90%] text-gold" />
+                <WriteOn delay={0.15}>{p.title}</WriteOn>
+                <ScribbleUnderline delay={0.9} className="absolute -bottom-3 left-0 h-3.5 w-[90%] text-gold" />
               </Link>
             </h3>
             <p className="mt-6 font-display text-2xl font-medium text-ink sm:text-[28px]">{p.categoryLabel}</p>
