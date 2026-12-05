@@ -5,11 +5,11 @@ import { INTRO_EVENT, INTRO_KEY } from "@/lib/intro";
 import { getLenis } from "./SmoothScroll";
 
 /** Minimum time the cover stays shut, so the name finishes writing itself. */
-const MIN_SHUT = 1900;
+const MIN_SHUT = 4000;
 /** Never hold a visitor longer than this, however slow the network. */
-const MAX_SHUT = 3800;
+const MAX_SHUT = 5600;
 /** Cover swing duration (keep in sync with `intro-open` in globals.css). */
-const SWING = 1300;
+const SWING = 2100;
 
 /**
  * First-visit intro: the site is a closed notebook. A gold border is pressed into the
@@ -57,7 +57,7 @@ export function NotebookIntro({
           root.classList.add("intro-done");
           window.dispatchEvent(new Event(INTRO_EVENT));
           getLenis()?.start();
-        }, SWING * 0.32),
+        }, SWING * 0.3),
       );
       timers.push(
         window.setTimeout(() => {

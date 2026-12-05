@@ -65,7 +65,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
       <motion.span
         className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"
         style={{ rotate: -6 }}
-        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay, duration: 0.5, ease: EASE } } }}
+        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay, duration: 0.8, ease: EASE } } }}
       >
         {text}
       </motion.span>
@@ -76,7 +76,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
             stroke="currentColor"
             strokeWidth={2}
             strokeLinecap="round"
-            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 0.2, duration: 0.7, ease: EASE } } }}
+            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 0.35, duration: 1.1, ease: EASE } } }}
           />
           <motion.path
             d={p.head}
@@ -84,7 +84,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 0.85, duration: 0.25 } } }}
+            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 1.4, duration: 0.4 } } }}
           />
         </svg>
       )}

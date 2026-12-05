@@ -31,7 +31,7 @@ export function useIntroReady() {
     }
     const on = () => setReady(true);
     window.addEventListener(INTRO_EVENT, on);
-    const failsafe = window.setTimeout(on, 5200);
+    const failsafe = window.setTimeout(on, 7700);
     return () => {
       window.removeEventListener(INTRO_EVENT, on);
       window.clearTimeout(failsafe);

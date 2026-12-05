@@ -26,7 +26,7 @@ export function Hero() {
           className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:max-w-none"
           initial={{ opacity: 0, y: 28, rotate: -5 }}
           animate={ready ? { opacity: 1, y: 0, rotate: -1 } : undefined}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
         >
           <figure className="group relative rounded-[10px] bg-paper-card p-4 pb-20 shadow-lift transition-transform duration-500 ease-editorial hover:rotate-[1.5deg] sm:p-6 sm:pb-24">
             <Tape clear className="-top-5 left-1/2 z-10 h-10 w-36 -translate-x-1/2 -rotate-[3deg]" />
@@ -48,7 +48,7 @@ export function Hero() {
             text={hero.annotation}
             arrow="down-left"
             color="crimson"
-            delay={1.4}
+            delay={2.4}
             className="absolute -right-24 -top-4 hidden sm:flex lg:-right-20"
           />
         </motion.div>
@@ -56,16 +56,16 @@ export function Hero() {
         {/* ── Copy ── */}
         <div className="relative">
           <h1 id="hero-title" {...up(0)} className="enter text-display-xl font-semibold">
-            {hero.lead} <HighlightSwipe delay={0.9}>{hero.highlight}</HighlightSwipe> {hero.tail}
+            {hero.lead} <HighlightSwipe delay={1.3}>{hero.highlight}</HighlightSwipe> {hero.tail}
           </h1>
 
-          <div {...up(0.15)} className="enter mt-8 max-w-[36rem] space-y-3 text-[18px] font-medium leading-[1.75] text-ink-graphite sm:text-[19px]">
+          <div {...up(0.3)} className="enter mt-8 max-w-[36rem] space-y-3 text-[18px] font-medium leading-[1.75] text-ink-graphite sm:text-[19px]">
             {hero.sub.map((s) => (
               <p key={s}>{s}</p>
             ))}
           </div>
 
-          <div {...up(0.28)} className="enter mt-10 flex flex-wrap items-center gap-4">
+          <div {...up(0.55)} className="enter mt-10 flex flex-wrap items-center gap-4">
             <ButtonLink href={hero.primaryCta.href} size="lg" icon="none">
               {hero.primaryCta.label}
             </ButtonLink>

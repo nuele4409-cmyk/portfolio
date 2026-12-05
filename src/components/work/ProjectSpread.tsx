@@ -25,8 +25,8 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
 
             <h3 id={`p-${p.slug}`} className="mt-8 text-[clamp(3rem,6vw,4.75rem)] font-semibold leading-[0.95]">
               <Link href={`/work/${p.slug}`} className="relative inline-block">
-                <WriteOn delay={0.15}>{p.title}</WriteOn>
-                <ScribbleUnderline delay={0.9} className="absolute -bottom-3 left-0 h-3.5 w-[90%] text-gold" />
+                <WriteOn delay={0.3}>{p.title}</WriteOn>
+                <ScribbleUnderline delay={1.8} className="absolute -bottom-3 left-0 h-3.5 w-[90%] text-gold" />
               </Link>
             </h3>
             <p className="mt-6 font-display text-2xl font-medium text-ink sm:text-[28px]">{p.categoryLabel}</p>
@@ -68,7 +68,7 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
               className={cn(isPhone ? "absolute inset-x-0 -top-10 bottom-0 lg:-top-32 lg:bottom-6" : "h-full")}
             />
             {p.annotation && (
-              <Annotation text={p.annotation} arrow="down-right" color="crimson" className="absolute left-4 top-0 hidden sm:flex lg:-top-20 lg:left-0" />
+              <Annotation text={p.annotation} arrow="down-right" color="crimson" delay={2.8} className="absolute left-4 top-0 hidden sm:flex lg:-top-20 lg:left-0" />
             )}
           </div>
         </div>

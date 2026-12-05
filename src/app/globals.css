@@ -202,7 +202,7 @@ html.lenis body {
   }
 }
 .enter {
-  animation: enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: enter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
 
@@ -231,9 +231,22 @@ body {
 html.intro-play:not(.intro-done) body {
   overflow: hidden;
 }
-/* hold the hero's entrance until the cover opens */
+/* Under the shut cover the hero is already "written" at full opacity (so it stays readable to
+   assistive tech and audits); as the cover swings away it settles up into place. */
+html.intro-play .enter {
+  animation-name: enter-lift;
+}
 html.intro-play:not(.intro-done) .enter {
-  animation-play-state: paused;
+  animation: none;
+  transform: translateY(18px);
+}
+@keyframes enter-lift {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: none;
+  }
 }
 
 .intro-shade {
@@ -299,7 +312,7 @@ html.intro-play:not(.intro-done) .enter {
   stroke-width: 1.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 1.5s 0.05s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: intro-draw 2.4s 0.1s cubic-bezier(0.5, 0, 0.25, 1) forwards;
 }
 
 /* elastic closure band + gold corner guards on the opening edge */
@@ -346,15 +359,15 @@ html.intro-play:not(.intro-done) .enter {
   text-transform: uppercase;
   color: rgba(245, 197, 66, 0.75);
   opacity: 0;
-  animation: intro-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: intro-rise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .intro-kicker {
-  animation-delay: 0.2s;
+  animation-delay: 0.35s;
 }
 .intro-sub {
   margin-top: 18px;
   letter-spacing: 0.16em;
-  animation-delay: 1.25s;
+  animation-delay: 2.7s;
 }
 
 /* the name is written in: outline traces, a wipe follows the pen nib, then ink floods in */
@@ -368,7 +381,7 @@ html.intro-play:not(.intro-done) .enter {
   width: 100%;
   overflow: visible;
   clip-path: inset(-20% 100% -20% 0);
-  animation: intro-write 1.15s 0.35s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  animation: intro-write 2.1s 0.6s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
 }
 .intro-name text {
   font-family: var(--font-hand), cursive;
@@ -381,8 +394,8 @@ html.intro-play:not(.intro-done) .enter {
   stroke-dasharray: 700;
   stroke-dashoffset: 700;
   animation:
-    intro-trace 1.4s 0.3s cubic-bezier(0.5, 0, 0.3, 1) forwards,
-    intro-ink 0.55s 1.1s ease forwards;
+    intro-trace 2.4s 0.55s cubic-bezier(0.45, 0, 0.35, 1) forwards,
+    intro-ink 1s 2.2s ease forwards;
 }
 .intro-nib {
   position: absolute;
@@ -395,7 +408,7 @@ html.intro-play:not(.intro-done) .enter {
   background: #ffe9a8;
   box-shadow: 0 0 14px 4px rgba(245, 197, 66, 0.65);
   opacity: 0;
-  animation: intro-nib 1.15s 0.35s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  animation: intro-nib 2.1s 0.6s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
 }
 .intro-squiggle {
   width: min(240px, 52vw);
@@ -408,7 +421,7 @@ html.intro-play:not(.intro-done) .enter {
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 0.7s 1.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: intro-draw 1.1s 2.5s cubic-bezier(0.5, 0, 0.25, 1) forwards;
 }
 .intro-skip-hint {
   position: absolute;
@@ -420,7 +433,7 @@ html.intro-play:not(.intro-done) .enter {
   font-size: 22px;
   color: rgba(245, 197, 66, 0.55);
   opacity: 0;
-  animation: intro-rise 0.6s 2.6s ease forwards;
+  animation: intro-rise 0.8s 4.6s ease forwards;
 }
 
 /* ── opening ── */
@@ -428,13 +441,13 @@ html.intro-play:not(.intro-done) .enter {
   pointer-events: none;
 }
 #intro.is-open .intro-cover {
-  animation: intro-open 1.3s cubic-bezier(0.62, 0.02, 0.24, 1) forwards;
+  animation: intro-open 2.1s cubic-bezier(0.55, 0.02, 0.28, 1) forwards;
 }
 #intro.is-open .intro-shade {
-  animation: intro-fade 1.3s ease forwards;
+  animation: intro-fade 2.1s ease forwards;
 }
 #intro.is-open .intro-light {
-  animation: intro-light 1.3s ease forwards;
+  animation: intro-light 2.1s ease forwards;
 }
 
 @keyframes intro-draw {

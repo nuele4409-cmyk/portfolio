@@ -27,7 +27,7 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: ready ? 1 : 0 }}
-          transition={{ delay, duration: 0.9, ease: EASE }}
+          transition={{ delay, duration: 1.4, ease: EASE }}
         />
       </svg>
       <span className="relative">{children}</span>
@@ -57,7 +57,7 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
           strokeLinecap="round"
           variants={{
             hidden: { pathLength: 0, opacity: 0 },
-            show: { pathLength: 1, opacity: 1, transition: { delay: delay + i * 0.45, duration: 0.6, ease: EASE } },
+            show: { pathLength: 1, opacity: 1, transition: { delay: delay + i * 0.7, duration: 1, ease: EASE } },
           }}
         />
       ))}

@@ -18,13 +18,13 @@ export function SectionHeader({ eyebrow, headline, sub, align = "left", classNam
     <header className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", align === "center" && "mx-auto")}>
         <WriteOn>{eyebrow}</WriteOn>
-        <ScribbleUnderline delay={0.75} className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
+        <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
       </h2>
-      <Reveal delay={0.08}>
+      <Reveal delay={0.5}>
         <p className={cn("mt-8 max-w-xl text-lg font-bold leading-snug text-ink sm:text-xl", align === "center" && "mx-auto")}>{headline}</p>
       </Reveal>
       {sub && (
-        <Reveal delay={0.12}>
+        <Reveal delay={0.7}>
           <p className={cn("mt-3 max-w-xl text-[17px] font-medium leading-relaxed text-ink-graphite", align === "center" && "mx-auto")}>{sub}</p>
         </Reveal>
       )}

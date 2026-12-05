@@ -58,7 +58,7 @@ export function StageMotion({
       >
         <div
           className={cn(
-            "transition-transform duration-700 ease-editorial",
+            "transition-transform duration-1000 ease-editorial",
             isPhone ? "group-hover:translate-x-[9%] group-hover:rotate-[4deg]" : "group-hover:-translate-x-[6%] group-hover:-translate-y-[8%] group-hover:-rotate-[3deg]",
           )}
         >
@@ -66,8 +66,8 @@ export function StageMotion({
             initial={isPhone ? { opacity: 0, x: "-57%", rotate: -4, scale: 0.94 } : { opacity: 0, x: "34%", y: "30%", rotate: 0, scale: 0.94 }}
             animate={go ? { opacity: 1, x: "0%", y: "0%", rotate: rest, scale: 1 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 120, damping: 13, mass: 0.9, delay: 0.5 },
-              opacity: { duration: 0.2, delay: 0.5 },
+              default: { type: "spring", stiffness: 42, damping: 11, mass: 1.2, delay: 1.0 },
+              opacity: { duration: 0.4, delay: 1.0 },
             }}
           >
             <div className="relative">
@@ -76,7 +76,7 @@ export function StageMotion({
                 className={cn("tape absolute z-10 h-[7%] w-[44%]", isPhone ? "-top-[2.5%] left-[28%]" : "-top-[5%] left-[30%] h-[12%]")}
                 initial={{ opacity: 0, scale: 1.6, y: -14, rotate: -14 }}
                 animate={go ? { opacity: 1, scale: 1, y: 0, rotate: -4 } : undefined}
-                transition={{ delay: 1.15, duration: 0.24, ease: [0.34, 1.56, 0.64, 1] }}
+                transition={{ delay: 2.3, duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
               />
             </div>
           </motion.div>
@@ -85,13 +85,13 @@ export function StageMotion({
 
       {/* ── the shipped device, in front ── */}
       <motion.div className="relative z-10" style={{ y: frontY }}>
-        <div className="transition-transform duration-700 ease-editorial group-hover:-translate-y-[2%] group-hover:-rotate-[1deg]">
+        <div className="transition-transform duration-1000 ease-editorial group-hover:-translate-y-[2%] group-hover:-rotate-[1deg]">
           <motion.div
             initial={{ opacity: 0, y: 70, rotate: isPhone ? -7 : 2 }}
             animate={go ? { opacity: 1, y: 0, rotate: tilt && !isPhone ? -1.5 : 0 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 110, damping: 16, mass: 0.9 },
-              opacity: { duration: 0.35 },
+              default: { type: "spring", stiffness: 45, damping: 13, mass: 1.2 },
+              opacity: { duration: 0.7 },
             }}
           >
             {front}

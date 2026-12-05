@@ -18,7 +18,7 @@ export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: Rev
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.55, ease: EASE, delay }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
       {...rest}
     >
       {children}
@@ -37,7 +37,7 @@ export function WriteOn({ children, className, delay = 0 }: { children: React.Re
         className="inline-block"
         initial={{ clipPath: "inset(-25% 100% -35% 0%)" }}
         animate={inView ? { clipPath: "inset(-25% -4% -35% 0%)" } : undefined}
-        transition={{ duration: 0.95, ease: [0.45, 0.05, 0.3, 1], delay }}
+        transition={{ duration: 1.6, ease: [0.4, 0.05, 0.35, 1], delay }}
       >
         {children}
       </motion.span>
