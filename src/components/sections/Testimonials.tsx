@@ -1,0 +1,111 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { testimonials, testimonialsSection } from "@/data/portfolio";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SPRING } from "@/lib/motion";
+import { pad } from "@/lib/utils";
+
+const variants = {
+  enter: (dir: number) => ({ x: dir > 0 ? 80 : -80, opacity: 0, rotate: dir > 0 ? 2 : -2 }),
+  center: { x: 0, opacity: 1, rotate: 0 },
+  exit: (dir: number) => ({ x: dir > 0 ? -80 : 80, opacity: 0, rotate: dir > 0 ? -2 : 2 }),
+};
+
+export function Testimonials() {
+  const [[index, dir], setState] = useState<[number, number]>([0, 0]);
+  const total = testimonials.length;
+  const t = testimonials[index];
+
+  const go = useCallback(
+    (d: number) => setState(([i]) => [(i + d + total) % total, d]),
+    [total],
+  );
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -60 || info.velocity.x < -400) go(1);
+    else if (info.offset.x > 60 || info.velocity.x > 400) go(-1);
+  };
+
+  return (
+    <section id="testimonials" aria-labelledby="testimonials-title" className="relative overflow-hidden py-24 sm:py-32">
+      <div className="container">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionHeader id="testimonials-title" index="06" eyebrow={testimonialsSection.eyebrow} headline={testimonialsSection.headline} />
+          <div className="flex items-center gap-3">
+            <span className="mr-2 font-mono text-sm text-ink-muted" aria-live="polite">
+              <span className="text-ink">{pad(index + 1)}</span> / {pad(total)}
+            </span>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              className="group inline-flex h-12 items-center gap-2 rounded-full border border-ink/80 bg-paper-card px-5 text-sm font-semibold shadow-[0_2px_0_#141413] transition-[transform,box-shadow] duration-200 hover:bg-white active:translate-y-[1px] active:shadow-[0_1px_0_#141413]"
+            >
+              <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" strokeWidth={1.75} />
+              Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper shadow-[0_2px_0_#000] transition-[transform,box-shadow] duration-200 hover:bg-[#262624] active:translate-y-[1px] active:shadow-[0_1px_0_#000]"
+            >
+              Next
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative mt-14 max-w-4xl" role="region" aria-roledescription="carousel" aria-label="Testimonials">
+          {/* paper stack behind the active card */}
+          <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rotate-[1.2deg] rounded-[22px] border border-rule bg-paper-card" />
+          <div aria-hidden className="absolute inset-0 translate-x-6 translate-y-6 rotate-[2.4deg] rounded-[22px] border border-rule bg-paper-deep/80" />
+
+          <div className="relative grid">
+            <AnimatePresence initial={false} custom={dir} mode="popLayout">
+              <motion.figure
+                key={index}
+                custom={dir}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={SPRING}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.25}
+                onDragEnd={onDragEnd}
+                className="ruled-page relative col-start-1 row-start-1 flex min-h-[320px] cursor-grab flex-col justify-between rounded-[22px] border border-rule p-7 shadow-lift active:cursor-grabbing sm:p-10"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${total}`}
+              >
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 rounded-t-[22px] bg-accent/80" />
+                <blockquote className="relative">
+                  <span aria-hidden className="block h-10 font-serif text-7xl leading-none text-accent/30">
+                    &ldquo;
+                  </span>
+                  <p className="relative font-display text-2xl font-medium leading-[1.35] tracking-[-0.02em] sm:text-[32px]">{t.quote}</p>
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
+                  <span className="grid size-12 place-items-center rounded-full bg-ink font-mono text-sm text-paper">
+                    {t.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
+                  </span>
+                  <span>
+                    <span className="block font-display text-lg font-semibold tracking-tight">{t.name}</span>
+                    <span className="block text-sm text-ink-muted">
+                      {t.role}, {t.company}
+                    </span>
+                  </span>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

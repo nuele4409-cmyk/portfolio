@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf9f6;
+  --ink: #141413;
+  --accent: #2563eb;
+  --rule: #e5e4df;
+  /* Ultra-subtle fractal-noise paper grain */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    background-image: radial-gradient(rgba(24, 24, 27, 0.075) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    background-position: -11px -11px;
+  }
+
+  /* Paper grain overlay — sits above the grid, below content */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.025;
+  }
+
+  ::selection {
+    background: rgba(254, 240, 138, 0.85);
+    color: #141413;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Monospace notebook label: 01 // FEATURED WORK */
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted sm:text-xs;
+  }
+
+  /* Elevated index card */
+  .index-card {
+    @apply rounded-2xl border border-rule bg-paper-card shadow-paper;
+  }
+
+  /* Hand-highlighter mark behind words */
+  .highlight-mark {
+    background-image: linear-gradient(
+      100deg,
+      rgba(254, 240, 138, 0) 0.6%,
+      rgba(254, 240, 138, 0.72) 2.4%,
+      rgba(254, 240, 138, 0.6) 96%,
+      rgba(254, 240, 138, 0) 99.4%
+    );
+    background-size: 100% 62%;
+    background-position: 0 72%;
+    background-repeat: no-repeat;
+    padding: 0 0.15em;
+    margin: 0 -0.15em;
+    border-radius: 0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Ruled notebook page */
+  .ruled-page {
+    background-color: #fffdf9;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(37, 99, 235, 0.07) 39px,
+      rgba(37, 99, 235, 0.07) 40px
+    );
+  }
+
+  /* Graph-paper mat for project visuals */
+  .grid-mat {
+    background-color: #efede5;
+    background-image: radial-gradient(rgba(24, 24, 27, 0.13) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero entrance — pure CSS so content paints before JS hydrates */
+/* Starts faintly visible (not 0) so the headline counts as painted immediately for LCP */
+@keyframes enter {
+  from {
+    opacity: 0.12;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}

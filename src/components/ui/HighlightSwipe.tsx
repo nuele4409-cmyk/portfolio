@@ -1,0 +1,64 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { EASE } from "@/lib/motion";
+
+/**
+ * Hand-drawn highlighter swipe that paints itself behind a phrase on load.
+ * The phrase itself stays real, selectable text.
+ */
+export function HighlightSwipe({ children, delay = 0.7 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <span className="relative inline-block whitespace-nowrap">
+      <svg
+        aria-hidden
+        className="absolute -inset-x-[0.12em] bottom-[0.02em] -z-0 h-[0.62em] w-[calc(100%+0.24em)] overflow-visible"
+        viewBox="0 0 300 40"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <motion.path
+          d="M4 24 C 60 16, 140 30, 200 20 S 280 18, 296 22"
+          stroke="#FEF08A"
+          strokeOpacity={0.85}
+          strokeWidth={34}
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ delay, duration: 0.9, ease: EASE }}
+        />
+      </svg>
+      <span className="relative">{children}</span>
+    </span>
+  );
+}
+
+/** Hand-drawn underline stroke used under section titles */
+export function ScribbleUnderline({ className, delay = 0.2 }: { className?: string; delay?: number }) {
+  return (
+    <motion.svg
+      aria-hidden
+      viewBox="0 0 220 14"
+      fill="none"
+      className={className}
+      preserveAspectRatio="none"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.5 }}
+    >
+      {["M3 9 C 50 3, 120 3, 217 7", "M30 12 C 80 8, 150 8, 200 11"].map((d, i) => (
+        <motion.path
+          key={d}
+          d={d}
+          stroke="currentColor"
+          strokeWidth={2.6}
+          strokeLinecap="round"
+          variants={{
+            hidden: { pathLength: 0, opacity: 0 },
+            show: { pathLength: 1, opacity: 1, transition: { delay: delay + i * 0.45, duration: 0.6, ease: EASE } },
+          }}
+        />
+      ))}
+    </motion.svg>
+  );
+}
