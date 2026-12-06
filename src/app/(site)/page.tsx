@@ -3,7 +3,6 @@ import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { Proof } from "@/components/sections/Proof";
 import { Services } from "@/components/sections/Services";
-import { Principles } from "@/components/sections/Principles";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { RuledDivider } from "@/components/ui/SectionHeader";
@@ -22,7 +21,6 @@ export default async function HomePage() {
       <Services />
       <RuledDivider index="04" label="Testimonials" />
       <Testimonials />
-      <Principles />
       <ClosingCTA />
     </>
   );

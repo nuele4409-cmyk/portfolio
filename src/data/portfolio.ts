@@ -728,14 +728,6 @@ export const testimonialsSection = {
 export const testimonials = [
   {
     quote:
-      "I told Big NIFS! 𓃵 what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
-    name: "Mr Idowu Akangbe",
-    avatar: "man" as const,
-    role: "CEO",
-    company: "Gat Noble Ventures Limited",
-  },
-  {
-    quote:
       "He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
     name: "Mr Olamide",
     avatar: "man" as const,
@@ -749,6 +741,14 @@ export const testimonials = [
     avatar: "man" as const,
     role: "",
     company: "Afolag Golden Profile",
+  },
+  {
+    quote:
+      "I told Big NIFS! 𓃵 what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
+    name: "Mr Idowu Akangbe",
+    avatar: "man" as const,
+    role: "CEO",
+    company: "Gat Noble Ventures Limited",
   },
   {
     quote:
@@ -792,6 +792,19 @@ export const about = {
     "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for the Nigeria Association of Computing Students (NACOS) in the South West and acting PRO for NACOS OAU. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   ],
   timeline: [
+    // newest first, by start date
+    {
+      year: "2026",
+      title: "Public Relations Officer",
+      place: "Nigeria Association of Computing Students (NACOS), South West · since Nov",
+      detail: "I handle communications for computing students' chapters across the South West zone.",
+    },
+    {
+      year: "2026",
+      title: "Honourable Member",
+      place: "Great Ife Students' Union · since Nov",
+      detail: "I speak for the students I represent and help shape decisions in the Union.",
+    },
     {
       year: "2026",
       title: "Founder & CEO",
@@ -805,22 +818,10 @@ export const about = {
       detail: "I run a 37-person creative and editorial team, weekly bulletins and the faculty's online channels.",
     },
     {
-      year: "Now",
-      title: "Public Relations Officer",
-      place: "Nigeria Association of Computing Students (NACOS), South West",
-      detail: "I handle communications for computing students' chapters across the South West zone.",
-    },
-    {
-      year: "Now",
-      title: "Honourable Member",
-      place: "Great Ife Students' Union",
-      detail: "I speak for the students I represent and help shape decisions in the Union.",
-    },
-    {
-      year: "Now",
-      title: "Class Representative",
-      place: "Information Systems, OAU",
-      detail: "The link between my classmates and the department: timetables, updates and getting problems sorted.",
+      year: "2026",
+      title: "Full-Stack Developer & Academy Lead",
+      place: "UTME & Post-UTME Prep Portal",
+      detail: "Built a Supabase-backed CBT exam platform and led an 8-person team serving 9,000+ students.",
     },
     {
       year: "2025",
@@ -829,10 +830,10 @@ export const about = {
       detail: "Grew a campus media channel to 13,400+ followers, then started building the INSIDE! app on top of it.",
     },
     {
-      year: "2026",
-      title: "Full-Stack Developer & Academy Lead",
-      place: "UTME & Post-UTME Prep Portal",
-      detail: "Built a Supabase-backed CBT exam platform and led an 8-person team serving 9,000+ students.",
+      year: "2025",
+      title: "Social Media & Digital Brand Manager",
+      place: "Kayikunmi (BBNaija Season 10), Hertz Foundation & brands",
+      detail: "Ran Kayikunmi's social media through BBNaija Season 10, from the voting campaigns to growing the fanbase after the show. Also managed accounts for the Hertz Foundation's celebrity roster, music artists, blogs and a PR agency.",
     },
     {
       year: "2025",
@@ -841,10 +842,10 @@ export const about = {
       detail: "Ran the online campaigns and audience growth for one of Ogun State's biggest cultural festivals.",
     },
     {
-      year: "2025",
-      title: "Social Media & Digital Brand Manager",
-      place: "Kayikunmi (BBNaija Season 10), Hertz Foundation & brands",
-      detail: "Ran Kayikunmi's social media through BBNaija Season 10, from the voting campaigns to growing the fanbase after the show. Also managed accounts for the Hertz Foundation's celebrity roster, music artists, blogs and a PR agency.",
+      year: "2024",
+      title: "Class Representative",
+      place: "Information Systems, OAU · since Nov 2024",
+      detail: "The link between my classmates and the department: timetables, updates and getting problems sorted.",
     },
   ],
   education: [
