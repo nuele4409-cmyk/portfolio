@@ -537,7 +537,7 @@ export const projects: Project[] = [
 export const proofSection = {
   eyebrow: "Beyond the code",
   headline: "A few things I'm proud of.",
-  sub: "My company, the team I lead, my studies and my brand work.",
+  sub: "My company, my student leadership, my studies and my brand work.",
 };
 
 /**
@@ -567,8 +567,8 @@ export const proof: ProofItem[] = [
   {
     kind: "ticket",
     stamp: "Leadership",
-    figure: "37",
-    title: "people on my NACOS team",
+    figure: "4",
+    title: "student leadership roles",
     detail: "NACOS is the Nigeria Association of Computing Students. I'm acting PRO for its OAU chapter and PRO for the South West zone. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   },
   {
@@ -815,7 +815,7 @@ export const about = {
       year: "2026",
       title: "Acting Public Relations Officer",
       place: "Nigeria Association of Computing Students (NACOS), OAU · now",
-      detail: "I run a 37-person creative and editorial team, weekly bulletins and the faculty's online channels.",
+      detail: "I run the creative and editorial team, weekly bulletins and the faculty's online channels.",
     },
     {
       year: "2026",
