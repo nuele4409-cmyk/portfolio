@@ -214,6 +214,14 @@ end $$;
 revoke all on function public.analytics_summary(integer, text) from public, anon;
 grant execute on function public.analytics_summary(integer, text) to authenticated;
 
+-- ─────────────────────────── Table permissions ───────────────────────────
+-- New Supabase projects no longer expose new tables automatically. Row-level security
+-- above still decides which rows each role may see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.projects, public.settings to anon, authenticated;
+grant insert, update, delete on public.projects, public.settings to authenticated;
+grant select, delete on public.page_views to authenticated;
+
 -- ───────────────────────────────── Admin access ─────────────────────────────────
 -- Put the email you'll log in with here (lowercase), then run this line:
 -- insert into public.admins (email) values ('you@example.com') on conflict do nothing;
