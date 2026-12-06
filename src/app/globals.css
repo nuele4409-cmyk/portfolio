@@ -230,11 +230,6 @@ html.lenis body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  /* the client strip keeps drifting, just slower, so the names still pass by on these phones */
-  .marquee-track {
-    animation-duration: 70s !important;
-    animation-iteration-count: infinite !important;
-  }
 }
 
 /* Hero entrance — pure CSS so content paints before JS hydrates */

@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { logos, type Logo } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -58,18 +61,66 @@ function LogoItem({ logo }: { logo: Logo }) {
   );
 }
 
-/** Seamless infinite marquee (duplicated track, CSS-only, pauses on mouse hover; taps never pause it). */
+/**
+ * Seamless infinite marquee: two identical rows slide left together and wrap.
+ * Driven frame by frame (not a CSS animation) so it runs on every phone: some mobile
+ * browsers freeze CSS animations inside the fade-out edge mask, or stop them entirely
+ * when the phone asks for less motion. It slows down in that case, pauses on mouse
+ * hover (never on a tap) and stops while it's off screen.
+ */
 export function LogoMarquee() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const rows = [...el.querySelectorAll<HTMLElement>("ul")];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seconds = calm ? 70 : 38; // time for one full row to pass
+    let x = 0;
+    let last = 0;
+    let raf = 0;
+    let hovering = false;
+    const tick = (now: number) => {
+      const w = rows[0].offsetWidth;
+      if (last && !hovering && w) {
+        x -= (w / seconds) * (Math.min(now - last, 64) / 1000);
+        if (-x >= w) x += w;
+        for (const r of rows) r.style.transform = `translateX(${x}px)`;
+      }
+      last = now;
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()));
+    io.observe(el);
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const enter = () => (hovering = mouse);
+    const leave = () => (hovering = false);
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      stop();
+      io.disconnect();
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   return (
     <section aria-label="Clients" className="relative py-10">
       <p className="text-center font-display text-lg font-medium text-ink-graphite">Brands and teams I&apos;ve worked with</p>
-      <div className="group mask-fade-x mt-7 flex overflow-hidden">
+      <div ref={box} className="mask-fade-x mt-7 flex overflow-hidden">
         {[0, 1].map((k) => (
-          <ul
-            key={k}
-            aria-hidden={k === 1 || undefined}
-            className="marquee-track flex min-w-full shrink-0 animate-marquee items-center justify-around [@media(hover:hover)]:group-hover:[animation-play-state:paused]"
-          >
+          <ul key={k} aria-hidden={k === 1 || undefined} className="flex min-w-full shrink-0 items-center justify-around">
             {logos.map((l) => (
               <LogoItem key={l.name} logo={l} />
             ))}
