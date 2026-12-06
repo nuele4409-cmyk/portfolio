@@ -183,7 +183,7 @@ begin
       select coalesce(jsonb_agg(jsonb_build_object('day', d::date, 'visitors', coalesce(x.visitors, 0), 'views', coalesce(x.views, 0)) order by d), '[]')
       from generate_series((since at time zone p_tz)::date, (now() at time zone p_tz)::date, interval '1 day') d
       left join (
-        select (created_at at time zone p_tz)::date day, count(distinct visitor) visitors, count(*) views
+        select (created_at at time zone p_tz)::date as day, count(distinct visitor) as visitors, count(*) as views
         from v group by 1
       ) x on x.day = d::date
     ),
