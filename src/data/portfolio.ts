@@ -465,7 +465,7 @@ export const proof: ProofItem[] = [
     stamp: "Leadership",
     figure: "37",
     title: "people on my NACOS team",
-    detail: "NACOS is the National Association of Computing Students. I'm acting PRO for its OAU chapter and PRO for the South West zone. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
+    detail: "NACOS is the Nigeria Association of Computing Students. I'm acting PRO for its OAU chapter and PRO for the South West zone. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   },
   {
     kind: "card",
@@ -685,7 +685,7 @@ export const about = {
   story: [
     "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
     "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
-    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for the National Association of Computing Students (NACOS) in the South West and acting PRO for NACOS OAU. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
+    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for the Nigeria Association of Computing Students (NACOS) in the South West and acting PRO for NACOS OAU. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   ],
   timeline: [
     {
@@ -697,13 +697,13 @@ export const about = {
     {
       year: "2026",
       title: "Acting Public Relations Officer",
-      place: "National Association of Computing Students (NACOS), OAU · now",
+      place: "Nigeria Association of Computing Students (NACOS), OAU · now",
       detail: "I run a 37-person creative and editorial team, weekly bulletins and the faculty's online channels.",
     },
     {
       year: "Now",
       title: "Public Relations Officer",
-      place: "National Association of Computing Students (NACOS), South West",
+      place: "Nigeria Association of Computing Students (NACOS), South West",
       detail: "I handle communications for computing students' chapters across the South West zone.",
     },
     {
@@ -733,18 +733,18 @@ export const about = {
     {
       year: "2025",
       title: "Digital Growth & Social Media Manager",
-      place: "OTA FEST, Ogun State · to 2026",
+      place: "OTA FEST, Ogun State",
       detail: "Ran the online campaigns and audience growth for one of Ogun State's biggest cultural festivals.",
     },
     {
       year: "2025",
       title: "Social Media & Digital Brand Manager",
-      place: "Kayikunmi, public figures & brands · to 2026",
+      place: "Kayikunmi, public figures & brands",
       detail: "Handled content and online presence for Kayikunmi, reality TV personalities, music artists, blogs and a PR agency.",
     },
   ],
   education: [
-    { year: "Now", title: "B.Sc. Information Systems (Part 3)", place: "Obafemi Awolowo University, Ile-Ife" },
+    { year: "Now", title: "B.Sc. Information Systems (300 level)", place: "Obafemi Awolowo University, Ile-Ife" },
     { year: "2029", title: "B.Sc. Computer Science (expected)", place: "University of the People, online" },
   ],
   /** handwritten quick facts on the first notebook spread */
