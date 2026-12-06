@@ -7,7 +7,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { BookCallButton, hasBooking } from "@/components/ui/BookCallButton";
 import { cn } from "@/lib/utils";
-import { Tape } from "@/components/ui/Tape";
 import { Squiggle } from "@/components/ui/Squiggle";
 
 /** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss. */
@@ -26,6 +25,53 @@ function HandTick({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Red rubber stamp on the corner of the featured card, cut from the same stock as the board's
+ * "Admit one" ticket and ringed like the Nexus Core seal: ticket-paper disc, double crimson ring,
+ * dashed inner ring, worn ink. The paper disc keeps the red readable where it crosses the dark cloth.
+ */
+function RubberStamp({ text }: { text: string }) {
+  const lines = text.toUpperCase().split(/\s+/).slice(0, 3);
+  const y0 = 60 - ((lines.length - 1) * 15) / 2;
+  return (
+    <span className="absolute -top-10 right-1 z-10 block size-[112px] -rotate-[8deg] sm:right-2 lg:-right-5">
+      <span className="sr-only">{text}</span>
+      <svg aria-hidden viewBox="0 0 120 120" className="size-full drop-shadow-[0_4px_6px_rgba(0,0,0,0.22)]">
+        <defs>
+          {/* worn ink: speckles of noise knocked out of the red, not the paper */}
+          <filter id="stamp-wear" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="noise" />
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.4" result="wear" />
+            <feComposite in="SourceGraphic" in2="wear" operator="in" />
+          </filter>
+        </defs>
+        <circle cx="60" cy="60" r="57" fill="#F6F8FC" />
+        <g filter="url(#stamp-wear)" fill="none" stroke="#B8322A">
+          <circle cx="60" cy="60" r="53" strokeWidth="3" />
+          <circle cx="60" cy="60" r="47.5" strokeWidth="1.2" />
+          <circle cx="60" cy="60" r="41" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.7" />
+          <text
+            x="60"
+            textAnchor="middle"
+            fill="#B8322A"
+            stroke="none"
+            fontSize="15.5"
+            fontWeight="700"
+            letterSpacing="1.6"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            {lines.map((l, i) => (
+              <tspan key={l + i} x="60" y={y0 + i * 15 + 5}>
+                {l}
+              </tspan>
+            ))}
+          </text>
+        </g>
+      </svg>
+    </span>
+  );
+}
+
 export async function Services() {
   const [{ email, whatsapp }, pricing] = await Promise.all([getContact(), getPricing()]);
   const priced = Object.values(pricing).some(Boolean);
@@ -35,7 +81,7 @@ export async function Services() {
         <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={priced ? servicesSection.subPriced : servicesSection.sub} />
         {hasBooking && (
           <Reveal delay={0.8} className="mt-8">
-            <BookCallButton taped />
+            <BookCallButton sketched note="right" />
           </Reveal>
         )}
 
@@ -55,17 +101,7 @@ export async function Services() {
                   style={{ backgroundColor: cloth.bg }}
                   aria-labelledby={`svc-${s.index}`}
                 >
-                  {s.badge && (
-                    <span className="absolute -top-5 right-6 z-10 rotate-[4deg] bg-[#FFEB8A] px-4 pb-2.5 pt-3 font-hand text-[21px] font-semibold leading-[1.05] text-ink shadow-[0_8px_14px_-8px_rgba(0,0,0,0.55)] sm:right-7">
-                      <Tape className="-top-2.5 left-1/2 h-4 w-12 -translate-x-1/2 -rotate-[6deg] opacity-90" />
-                      {s.badge.split(" & ").map((line, j, arr) => (
-                        <span key={line} className="block">
-                          {line}
-                          {j < arr.length - 1 && " &"}
-                        </span>
-                      ))}
-                    </span>
-                  )}
+                  {s.badge && <RubberStamp text={s.badge} />}
 
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="relative font-display text-[30px] font-semibold leading-none text-[#FBFAF6]">
@@ -116,7 +152,7 @@ export async function Services() {
                   </ul>
 
                   <div className="mt-auto pt-10">
-                    <ButtonLink href={mailHref(email, s.name)} variant={s.featured ? "gold" : "light"} className="w-full" taped={s.featured}>
+                    <ButtonLink href={mailHref(email, s.name)} variant={s.featured ? "gold" : "light"} className="w-full" sketched={s.featured ? "light" : false}>
                       {s.cta}
                     </ButtonLink>
                   </div>
@@ -135,9 +171,9 @@ export async function Services() {
             <div className="ml-5 flex shrink-0 flex-wrap items-center gap-3 sm:ml-6 md:ml-0 md:flex-col md:items-stretch lg:flex-row lg:items-center">
               {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
               {hasBooking ? (
-                <BookCallButton taped />
+                <BookCallButton sketched />
               ) : (
-                <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped>
+                <ButtonLink href={mailHref(email)} variant="primary" size="lg" sketched>
                   {servicesSection.helper.cta}
                 </ButtonLink>
               )}

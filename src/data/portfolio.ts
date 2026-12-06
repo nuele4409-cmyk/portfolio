@@ -576,9 +576,9 @@ export const projects: Project[] = [
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
 
 export const proofSection = {
-  eyebrow: "Beyond the code",
+  eyebrow: "Margin notes",
   headline: "A few things I'm proud of.",
-  sub: "My company, my student leadership, my studies and my brand work.",
+  sub: "The things that don't fit in a repo: my company, my student leadership, my studies and my brand work.",
 };
 
 /**
@@ -745,26 +745,21 @@ export const toolkit = [
 
 export const principlesSection = {
   eyebrow: "How I work",
-  headline: "Five things I try to stick to.",
+  headline: "Three things I try to stick to.",
+  /** title of the index card the rules are written on */
+  card: "House rules",
   annotation: "taped above my desk",
 };
 
+/** The original five, merged into three: each pair kept its own words. */
 export const principles = [
   {
-    title: "Ship early, learn from real users.",
-    body: "Working software in people's hands teaches you more than months of planning in private.",
+    title: "Ship early, learn from real users, think about distribution.",
+    body: "Working software in people's hands teaches you more than months of planning in private. Good code only matters once it reaches the people it was built for.",
   },
   {
-    title: "Keep it simple.",
-    body: "In code and in interfaces, cutting the noise makes things faster and easier to use.",
-  },
-  {
-    title: "Build for real phones and real networks.",
-    body: "Apps should stay quick on mid-range phones and patchy mobile data.",
-  },
-  {
-    title: "Think about distribution early.",
-    body: "Good code only matters once it reaches the people it was built for.",
+    title: "Keep it simple, and build for real phones and real networks.",
+    body: "In code and in interfaces, cutting the noise makes things faster and easier to use. Apps should stay quick on mid-range phones and patchy mobile data.",
   },
   {
     title: "Be straight with people.",

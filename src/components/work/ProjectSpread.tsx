@@ -49,7 +49,7 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
             </dl>
 
             <div className="mt-9">
-              <ButtonLink href={`/work/${p.slug}`} size="lg" icon="none" taped>
+              <ButtonLink href={`/work/${p.slug}`} size="lg" icon="none" sketched>
                 View case study
               </ButtonLink>
             </div>

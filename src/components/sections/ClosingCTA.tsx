@@ -26,22 +26,22 @@ export async function ClosingCTA() {
             <Reveal delay={0.08}>
               <p className="mx-auto mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-graphite">{closing.sub}</p>
             </Reveal>
-            <Reveal delay={0.16} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Reveal delay={0.16} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
               {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
               {hasBooking ? (
-                <BookCallButton taped />
+                <BookCallButton sketched note="above" />
               ) : (
-                <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
+                <ButtonLink href={mailHref(email)} size="lg" sketched icon="none">
                   {closing.primaryCta}
                 </ButtonLink>
               )}
               {whatsapp && (
-                <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
+                <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" className="whitespace-nowrap" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
                   Chat on WhatsApp
                 </ButtonLink>
               )}
               {hasBooking && (
-                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="px-2">
+                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="whitespace-nowrap px-2">
                   {closing.primaryCta}
                 </ButtonLink>
               )}

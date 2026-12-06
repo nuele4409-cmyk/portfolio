@@ -34,7 +34,7 @@ export default async function HomePage() {
       <Hero portrait={media.portrait} resumeUrl={media.resumeUrl} />
       <LogoMarquee />
       <FeaturedProjects />
-      <RuledDivider index="02" label="Proof" />
+      <RuledDivider index="02" label="Margin notes" />
       <Proof />
       <RuledDivider index="03" label="Services" />
       <Services />

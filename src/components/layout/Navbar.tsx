@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
 import { Logo } from "@/components/ui/Logo";
 import { Squiggle } from "@/components/ui/Squiggle";
-import { CornerTape } from "@/components/ui/Tape";
+import { SketchOutline } from "@/components/ui/SketchOutline";
 import { useContact } from "./ContactContext";
 import { mailHref } from "@/lib/contact";
 
@@ -160,12 +160,12 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 sm:gap-5 md:gap-2">
             <a
               href={mailHref(email)}
-              className="relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] sm:inline-flex"
+              className="group relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] sm:inline-flex"
             >
-              <CornerTape />
+              <SketchOutline seed="nav-lets-talk" />
               Let&apos;s talk
             </a>
             <button
@@ -227,9 +227,9 @@ export function Navbar() {
             <div className="relative px-5 pb-10 pl-[68px] pt-6">
               <a
                 href={mailHref(email)}
-                className="relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-paper-card shadow-[0_3px_0_#14275E]"
+                className="group relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-paper-card shadow-[0_3px_0_#14275E]"
               >
-                <CornerTape />
+                <SketchOutline seed="menu-lets-talk" />
                 Let&apos;s talk
               </a>
               {email && <p className="mt-6 text-sm font-semibold text-ink-muted">{email}</p>}

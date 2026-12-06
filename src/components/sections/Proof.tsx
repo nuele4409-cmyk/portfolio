@@ -40,7 +40,7 @@ const LAYOUT: Record<ProofItem["kind"], { rotate: number; className: string }> =
 
 export function Proof() {
   return (
-    <section aria-labelledby="proof-title" className="relative py-20 sm:py-24">
+    <section id="margin-notes" aria-labelledby="margin-notes-title" className="relative py-20 sm:py-24">
       <div className="container">
         {/* drop-shadow on a wrapper: clip-path would cut off a box-shadow */}
         <div className="-mx-2 [filter:drop-shadow(0_26px_28px_rgba(27,35,51,0.32))] sm:mx-0">
@@ -49,7 +49,7 @@ export function Proof() {
             style={{ backgroundColor: BOARD, clipPath: TORN }}
           >
             <SectionHeader
-              id="proof-title"
+              id="margin-notes-title"
               tone="light"
               eyebrow={proofSection.eyebrow}
               headline={proofSection.headline}

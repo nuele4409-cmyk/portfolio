@@ -79,7 +79,7 @@ export default async function AboutPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
+                  <ButtonLink href={mailHref(email)} size="lg" sketched icon="none">
                     Let&apos;s talk
                   </ButtonLink>
                   {whatsapp && (

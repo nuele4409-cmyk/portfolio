@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn, isExternal } from "@/lib/utils";
-import { CornerTape } from "./Tape";
+import { SketchOutline } from "./SketchOutline";
 
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "gold" | "light";
 type Size = "md" | "lg" | "sm";
@@ -29,8 +29,8 @@ const sizes: Record<Size, string> = {
 
 type Props = {
   href: string;
-  /** Washi tape on two corners, like the reference's taped CTAs */
-  taped?: boolean;
+  /** Hand-drawn pencil outline around the button ("light" on dark cloth) */
+  sketched?: boolean | "light";
   children: React.ReactNode;
   variant?: Variant;
   size?: Size;
@@ -40,7 +40,7 @@ type Props = {
   "aria-label"?: string;
 };
 
-export function ButtonLink({ href, children, variant = "primary", size = "md", icon = "arrow", className, download, taped, ...rest }: Props) {
+export function ButtonLink({ href, children, variant = "primary", size = "md", icon = "arrow", className, download, sketched, ...rest }: Props) {
   const external = isExternal(href);
   const iconNode =
     icon === "arrow" ? (
@@ -56,6 +56,8 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", i
     );
 
   const cls = cn(base, variants[variant], sizes[size], className);
+  // same seed every render: the button's words (or its link)
+  const outline = sketched ? <SketchOutline seed={typeof children === "string" ? children : href} tone={sketched === "light" ? "light" : "ink"} /> : null;
 
   if (external || download) {
     return (
@@ -66,7 +68,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", i
         {...(download ? { download: "" } : {})}
         {...rest}
       >
-        {taped && <CornerTape />}
+        {outline}
         {children}
         {iconNode}
       </a>
@@ -74,7 +76,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", i
   }
   return (
     <Link href={href} className={cls} {...rest}>
-      {taped && <CornerTape />}
+      {outline}
       {children}
       {iconNode}
     </Link>
