@@ -465,7 +465,7 @@ export const proof: ProofItem[] = [
     stamp: "Leadership",
     figure: "37",
     title: "people on my NACOS team",
-    detail: "As acting PRO for NACOS OAU, I run the creative and editorial team, weekly bulletins and the faculty's online channels.",
+    detail: "I'm acting PRO for NACOS OAU and PRO for NACOS South West. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   },
   {
     kind: "card",
@@ -685,7 +685,7 @@ export const about = {
   story: [
     "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
     "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
-    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People.",
+    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for NACOS South West, acting PRO for NACOS OAU, an Honourable Member of the Great Ife Students' Union and my class rep.",
   ],
   timeline: [
     {
@@ -699,6 +699,24 @@ export const about = {
       title: "Acting Public Relations Officer",
       place: "NACOS OAU · now",
       detail: "I run a 37-person creative and editorial team, weekly bulletins and the faculty's online channels.",
+    },
+    {
+      year: "Now",
+      title: "Public Relations Officer",
+      place: "NACOS South West",
+      detail: "I handle communications for computing students' chapters across the South West zone.",
+    },
+    {
+      year: "Now",
+      title: "Honourable Member",
+      place: "Great Ife Students' Union",
+      detail: "I speak for the students I represent and help shape decisions in the Union.",
+    },
+    {
+      year: "Now",
+      title: "Class Representative",
+      place: "Information Systems, OAU",
+      detail: "The link between my classmates and the department: timetables, updates and getting problems sorted.",
     },
     {
       year: "2025",

@@ -14,6 +14,10 @@ type Kind = "phone" | "browser";
  *
  * Layers (outer → inner) so the three motions never fight over one transform:
  *   scroll (motion values) → hover (CSS group-hover) → entrance (one-shot spring)
+ *
+ * Phones run the calm version, where Framer lands every movement instantly. There the hover
+ * layer carries a light CSS slide instead (see "stage" in globals.css), which the phone's GPU
+ * runs smoothly even while the page is scrolling.
  */
 export function StageMotion({
   kind,
@@ -55,7 +59,7 @@ export function StageMotion({
   const rest = isPhone ? 10 : -7;
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} data-go={go ? "true" : "false"} className={cn("stage relative", isPhone ? "stage-phone" : "stage-browser", className)}>
       {/* ── the sketch, behind ── */}
       <motion.div
         aria-hidden
@@ -64,8 +68,11 @@ export function StageMotion({
       >
         <div
           className={cn(
-            "transition-transform duration-1000 ease-editorial",
-            isPhone ? "group-hover:translate-x-[9%] group-hover:rotate-[4deg]" : "group-hover:-translate-x-[6%] group-hover:-translate-y-[8%] group-hover:-rotate-[3deg]",
+            "stage-back transition-transform duration-1000 ease-editorial",
+            // mouse only: on touch screens a tap counts as hover and would leave the sketch shoved aside
+            isPhone
+              ? "[@media(hover:hover)]:group-hover:translate-x-[9%] [@media(hover:hover)]:group-hover:rotate-[4deg]"
+              : "[@media(hover:hover)]:group-hover:-translate-x-[6%] [@media(hover:hover)]:group-hover:-translate-y-[8%] [@media(hover:hover)]:group-hover:-rotate-[3deg]",
           )}
         >
           <motion.div
@@ -91,7 +98,7 @@ export function StageMotion({
 
       {/* ── the shipped device, in front ── */}
       <motion.div className="relative z-10" style={{ y: frontY }}>
-        <div className="transition-transform duration-1000 ease-editorial group-hover:-translate-y-[2%] group-hover:-rotate-[1deg]">
+        <div className="stage-front transition-transform duration-1000 ease-editorial [@media(hover:hover)]:group-hover:-translate-y-[2%] [@media(hover:hover)]:group-hover:-rotate-[1deg]">
           <motion.div
             initial={{ opacity: 0, y: 70, rotate: isPhone ? -7 : 2 }}
             animate={go ? { opacity: 1, y: 0, rotate: tilt && !isPhone ? -1.5 : 0 } : undefined}

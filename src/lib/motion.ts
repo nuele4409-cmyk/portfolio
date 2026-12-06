@@ -23,4 +23,9 @@ export const stagger = (staggerChildren = 0.08, delayChildren = 0): Variants => 
   show: { transition: { staggerChildren, delayChildren } },
 });
 
-export const VIEWPORT = { once: true, amount: 0.25 } as const;
+/**
+ * Reveal as soon as the top of a block is 15% up from the bottom of the screen.
+ * (A fraction-visible threshold never fires for blocks several screens tall, like the
+ * About timeline on a phone, which then stayed invisible.)
+ */
+export const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -15% 0px" } as const;

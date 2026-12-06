@@ -741,6 +741,24 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
   .seal-spin {
     animation: none;
   }
+  /* Project mockups: the phone/browser rises into place, then the sketch slides out from
+     behind it. GPU-only transforms, timed to the fades Framer still runs (front now, sketch at 1s). */
+  .stage .stage-front {
+    transform: translate3d(0, 32px, 0);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stage.stage-phone .stage-back {
+    transform: translate3d(-42%, 3%, 0) rotate(-8deg);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+  }
+  .stage.stage-browser .stage-back {
+    transform: translate3d(26%, 24%, 0) rotate(5deg);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+  }
+  .stage[data-go="true"] .stage-front,
+  .stage[data-go="true"] .stage-back {
+    transform: none;
+  }
 }
 @keyframes enter-fade {
   from {
