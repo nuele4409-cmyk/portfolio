@@ -25,8 +25,49 @@ async function rest<T>(path: string): Promise<T | null> {
   }
 }
 
+/**
+ * Wording fixed after the starter projects were copied into the database. Where a project
+ * still has the old words, the fixed ones (from src/data/portfolio.ts) are shown instead, and
+ * the admin editor opens with them so the next save stores them. Anything already edited in
+ * the admin no longer matches, so your own words always win.
+ */
+const CORRECTIONS: { slug: string; path: string[]; was: string }[] = [
+  {
+    slug: "inside",
+    path: ["summary"],
+    was: "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace and QR event tickets.",
+  },
+  {
+    slug: "inside",
+    path: ["caseStudy", "quote", "text"],
+    was: "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+  },
+  {
+    slug: "utme-prepgrid",
+    path: ["caseStudy", "quote", "text"],
+    was: "Thousands of students logged in at once and the CBT site never crashed. The kids got used to the timer before their real exam.",
+  },
+];
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const at = (o: any, path: string[]) => path.reduce((v, k) => v?.[k], o);
+
+function corrected<T extends { slug: string }>(p: T): T {
+  let out = p;
+  for (const c of CORRECTIONS) {
+    if (c.slug !== p.slug || at(out, c.path) !== c.was) continue;
+    const fixed = at(starterProjects.find((s) => s.slug === c.slug), c.path);
+    if (typeof fixed !== "string") continue;
+    out = structuredClone(out);
+    const parent = at(out, c.path.slice(0, -1));
+    parent[c.path[c.path.length - 1]] = fixed;
+  }
+  return out;
+}
+
 /** Fill gaps so a half-finished project from the admin can never crash a page. */
 export function normalizeProject(p: Partial<Project> & { slug: string }): Project {
+  p = corrected(p);
   const cs: Partial<Project["caseStudy"]> = p.caseStudy ?? {};
   const v: Partial<Project["visual"]> = p.visual ?? {};
   return {

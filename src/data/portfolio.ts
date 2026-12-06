@@ -196,7 +196,7 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace and QR event tickets.",
+      "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards.",
     metrics: ["80+ beta testers", "13.4k+ community"],
     role: "Founder & lead engineer (mobile & AI)",
     platforms: [{ kind: "web", label: "insideoau.app (beta)", href: "https://insideoau.app" }],
