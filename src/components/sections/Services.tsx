@@ -37,8 +37,8 @@ export async function Services() {
           {services.map((s, i) => {
             const cloth = CLOTH[i % CLOTH.length];
             const price = pricing[s.index];
-            // the big figure: naira first; dollars only when that's the one price set
-            const headline = price ? (price.ngn ? naira(price.ngn) : dollars(price.usd!)) : null;
+            // the big figure: dollars first; naira only when that's the one price set
+            const headline = price ? (price.usd ? dollars(price.usd) : naira(price.ngn!)) : null;
             return (
               <Reveal as="li" key={s.name} delay={i * 0.12} className="h-full">
                 <article
@@ -85,7 +85,7 @@ export async function Services() {
                       <span className="mt-2.5 block text-[14px] font-bold leading-relaxed text-[#F1F4FA]/80">
                         {price.ngn && price.usd && (
                           <>
-                            From {dollars(price.usd)} for clients outside Nigeria
+                            From {naira(price.ngn)} for clients in Nigeria
                             <br />
                           </>
                         )}

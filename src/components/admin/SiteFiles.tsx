@@ -175,7 +175,7 @@ export function SiteFiles() {
 
       <Card
         title="Starting prices"
-        desc="Shown on each service card as “From …”. Naira is the big figure; dollars show underneath for clients outside Nigeria. Leave both empty on a card to show “Custom quote” instead."
+        desc="Shown on each service card as “From …”. Dollars are the big figure; naira shows underneath for clients in Nigeria. Leave both empty on a card to show “Custom quote” instead."
       >
         <Toggle label="Show prices on the site" checked={showPrices} onChange={setShowPrices} />
         <div className={showPrices ? "mt-5 space-y-5" : "mt-5 space-y-5 opacity-50"}>
@@ -190,18 +190,18 @@ export function SiteFiles() {
                 </p>
                 <div className="mt-2 grid gap-4 sm:grid-cols-2">
                   <TextInput
-                    label="Naira (₦)"
-                    inputMode="numeric"
-                    hint={ngn ? `Shows as “From ${naira(ngn)}”` : "Empty: no naira price"}
-                    value={v.ngn}
-                    onChange={(n) => setPrices({ ...prices, [x.index]: { ...v, ngn: n } })}
-                  />
-                  <TextInput
-                    label="Dollars ($), for clients abroad"
+                    label="Dollars ($)"
                     inputMode="numeric"
                     hint={usd ? `Shows as “From ${dollars(usd)}”` : "Empty: no dollar price"}
                     value={v.usd}
                     onChange={(n) => setPrices({ ...prices, [x.index]: { ...v, usd: n } })}
+                  />
+                  <TextInput
+                    label="Naira (₦), for clients in Nigeria"
+                    inputMode="numeric"
+                    hint={ngn ? `Shows as “From ${naira(ngn)}”` : "Empty: no naira price"}
+                    value={v.ngn}
+                    onChange={(n) => setPrices({ ...prices, [x.index]: { ...v, ngn: n } })}
                   />
                 </div>
               </div>

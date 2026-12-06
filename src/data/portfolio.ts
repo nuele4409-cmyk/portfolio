@@ -601,8 +601,8 @@ export const servicesSection = {
 };
 
 /**
- * Starting prices are whole amounts: `ngn` in naira for clients in Nigeria, `usd` in dollars for
- * clients abroad. They're only the built-in defaults: the admin (Photos & files → Starting prices)
+ * Starting prices are whole amounts: `usd` in dollars (the headline figure) and `ngn` in naira
+ * for clients in Nigeria. They're only the built-in defaults: the admin (Photos & files → Starting prices)
  * overrides them. Leave both out to show the timeline in their place and "Custom quote" in the corner.
  */
 export const services: {
