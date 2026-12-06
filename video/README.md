@@ -25,6 +25,8 @@ npm run preview          # Remotion Studio
 npm run stills           # the five check frames → out/stills/
 npm run render           # 16:9 MP4 + cover.png
 npm run render:vertical  # 9:16 MP4
+npm run music            # regenerate the original background track → public/audio/music.mp3
+npm run remix            # swap a new soundtrack into the rendered MP4s (about a minute, no video re-render)
 ```
 
 `npm run capture` options: `SITE=https://…` to capture another deploy, `ONLY=desktop|mobile` to redo one
@@ -46,11 +48,12 @@ viewport, `CLIPS=only` to re-record just the two scroll clips.
 - **`src/`** holds the Remotion composition. `Tour.tsx` lists the 13 scenes, `timeline.json` their
   lengths, and `scenes/*.tsx` builds each one. Both cuts use the same scene components with a `format`
   prop: 16:9 shows the desktop site in a browser window, 9:16 shows the mobile site in a phone.
-- **Audio:** sound effects are cued per scene. `public/audio/music.mp3` and
-  `public/audio/voiceover.mp3` are optional. If music is there it fades in over 1 s, dips under busy
+- **Audio:** sound effects are cued per scene. `public/audio/music.mp3` is an original lo-fi track
+  (90 BPM, C major) synthesised by `scripts/make-music.mjs`: no samples, so no copyright claims on X.
+  Drop your own `music.mp3` over it (and optionally `public/audio/voiceover.mp3`), then `npm run remix`. If music is there it fades in over 1 s, dips under busy
   sound-effect moments and fades out over the end card. If a voiceover is there it plays from the start
   and the music sits lower under it. `scripts/render.mjs` then normalises the mix to −14 LUFS with true
-  peaks under −1 dBTP (two-pass loudnorm, video stream copied untouched).
+  peaks under −1 dBTP (two-pass loudnorm).
 - **Fonts:** Fraunces, Quicksand and Caveat are copied from the site's build, and `glyph.woff2` (𓃵) from
   `public/fonts`.
 
