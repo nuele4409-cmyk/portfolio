@@ -11,11 +11,14 @@ export function PhoneFrame({
   className,
   bg = "#fff",
   dark = false,
+  bare = false,
 }: {
   children: React.ReactNode;
   className?: string;
   bg?: string;
   dark?: boolean;
+  /** For a real screenshot: it brings its own status bar, so the drawn one (and the island and home bar) step aside */
+  bare?: boolean;
 }) {
   return (
     <div
@@ -33,6 +36,7 @@ export function PhoneFrame({
         style={{ background: bg }}
       >
         {/* status bar */}
+        {!bare && (
         <div
           className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[8%] pt-[4.2%] font-sans text-[3.6cqw] font-semibold"
           style={{ color: dark ? "#f5f5f2" : "#141413" }}
@@ -50,15 +54,18 @@ export function PhoneFrame({
             </span>
           </span>
         </div>
+        )}
         {/* dynamic island */}
-        <div aria-hidden className="absolute left-1/2 top-[1.6%] z-20 h-[3.4%] w-[31%] -translate-x-1/2 rounded-full bg-black" />
+        {!bare && <div aria-hidden className="absolute left-1/2 top-[1.6%] z-20 h-[3.4%] w-[31%] -translate-x-1/2 rounded-full bg-black" />}
         <div className="h-full w-full">{children}</div>
         {/* home indicator */}
+        {!bare && (
         <div
           aria-hidden
           className="absolute bottom-[1.2%] left-1/2 z-20 h-[0.55%] w-[36%] -translate-x-1/2 rounded-full"
           style={{ background: dark ? "#f5f5f2" : "#141413" }}
         />
+        )}
       </div>
     </div>
   );

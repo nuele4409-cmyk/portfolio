@@ -75,7 +75,7 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
   const v = project.visual;
   if (v.kind === "phone") {
     return (
-      <PhoneFrame className={className} bg={wireframe ? "#FBFAF7" : v.palette.bg} dark={!wireframe && isDark(v.palette.bg)}>
+      <PhoneFrame className={className} bg={wireframe ? "#FBFAF7" : v.palette.bg} dark={!wireframe && isDark(v.palette.bg)} bare={!wireframe && Boolean(v.image)}>
         {wireframe ? <PhoneWireframe /> : <Screen visual={v} />}
       </PhoneFrame>
     );

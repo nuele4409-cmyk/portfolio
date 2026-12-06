@@ -58,6 +58,8 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "campus-media-network", path: ["platforms", "0", "href"], was: "https://campus-media-network.vercel.app" },
   { slug: "payproof", path: ["visual", "image"], was: null },
   { slug: "payproof", path: ["caseStudy", "gallery"], was: null },
+  { slug: "squared", path: ["visual", "image"], was: null },
+  { slug: "squared", path: ["caseStudy", "gallery"], was: null },
   { slug: "oscess", path: ["caseStudy", "results", "1", "value"], was: "Live" },
   { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
 ];

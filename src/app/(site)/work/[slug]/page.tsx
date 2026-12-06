@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
 import { StoreBadge } from "@/components/ui/StoreBadge";
 import { Device, ProjectStage } from "@/components/mockups/ProjectVisual";
+import { PhoneFrame } from "@/components/mockups/Frames";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 
@@ -115,7 +116,7 @@ export default async function CaseStudyPage({
   const isPhone = p.visual.kind === "phone";
   const deviceCls = isPhone ? "w-[230px] sm:w-[260px]" : "w-full max-w-[760px]";
   const gallery = cs.gallery ?? [];
-  // chapters are numbered in order; "In pictures" only exists when photos were uploaded
+  // chapters are numbered in order; "The screens" only exists when screenshots were added
   let ch = 0;
   const num = () => ++ch;
 
@@ -185,6 +186,61 @@ export default async function CaseStudyPage({
       </div>
 
       <div className="container mt-16">
+        {/* The screens (optional): shown before the story, so people see the product first */}
+        {gallery.length > 0 && (
+          <Chapter n={num()} title="The screens">
+            {isPhone ? (
+              <>
+                <ul className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0">
+                  {gallery.map((g, k) => (
+                    <Reveal as="li" key={g.src} delay={(k % 3) * 0.06} className="w-[64vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+                      <PhoneFrame bare>
+                        <Image src={g.src} alt={g.caption || `${p.title}, screen ${k + 1}`} fill sizes="(min-width: 640px) 28vw, 64vw" className="object-cover object-top" />
+                      </PhoneFrame>
+                      {g.caption && <p className="mt-3 text-center font-hand text-[20px] leading-6 text-ink">{g.caption}</p>}
+                    </Reveal>
+                  ))}
+                </ul>
+                {gallery.length > 1 && <p className="label-mono mt-2 text-center sm:hidden">Swipe for more screens</p>}
+              </>
+            ) : (
+            <ul className="grid items-start gap-8 sm:grid-cols-2">
+              {gallery.map((g, k) => (
+                <Reveal
+                  as="li"
+                  key={g.src}
+                  delay={(k % 4) * 0.05}
+                  className=""
+                >
+                  <figure
+                    className="relative bg-white p-2.5 pb-3 shadow-[0_14px_24px_-14px_rgba(27,35,51,0.45)]"
+                    style={{ rotate: `${[-1.2, 0.9, -0.6, 1.3][k % 4]}deg` }}
+                  >
+                    <span
+                      aria-hidden
+                      className="tape absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-[3deg]"
+                    />
+                    <Image
+                      src={g.src}
+                      alt={g.caption || `${p.title}, image ${k + 1}`}
+                      width={1200}
+                      height={900}
+                      sizes="(min-width: 640px) 45vw, 92vw"
+                      className="h-auto w-full bg-paper-deep"
+                    />
+                    {g.caption && (
+                      <figcaption className="mt-2 px-1 font-hand text-[20px] leading-6 text-ink">
+                        {g.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </Reveal>
+              ))}
+            </ul>
+            )}
+          </Chapter>
+        )}
+
         {/* 01 Problem */}
         {cs.problem.length > 0 && (
           <Chapter n={num()} title="The problem">
@@ -261,44 +317,6 @@ export default async function CaseStudyPage({
         </Chapter>
         )}
 
-        {/* In pictures (optional) */}
-        {gallery.length > 0 && (
-          <Chapter n={num()} title="In pictures">
-            <ul className="columns-1 gap-6 sm:columns-2 [&>li]:mb-8">
-              {gallery.map((g, k) => (
-                <Reveal
-                  as="li"
-                  key={g.src}
-                  delay={(k % 4) * 0.05}
-                  className="break-inside-avoid"
-                >
-                  <figure
-                    className="relative bg-white p-2.5 pb-3 shadow-[0_14px_24px_-14px_rgba(27,35,51,0.45)]"
-                    style={{ rotate: `${[-1.2, 0.9, -0.6, 1.3][k % 4]}deg` }}
-                  >
-                    <span
-                      aria-hidden
-                      className="tape absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-[3deg]"
-                    />
-                    <Image
-                      src={g.src}
-                      alt={g.caption || `${p.title}, image ${k + 1}`}
-                      width={1200}
-                      height={900}
-                      sizes="(min-width: 640px) 45vw, 92vw"
-                      className="h-auto w-full bg-paper-deep"
-                    />
-                    {g.caption && (
-                      <figcaption className="mt-2 px-1 font-hand text-[20px] leading-6 text-ink">
-                        {g.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                </Reveal>
-              ))}
-            </ul>
-          </Chapter>
-        )}
 
         {/* Decisions */}
         {cs.decisions.length > 0 && (

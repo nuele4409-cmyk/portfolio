@@ -309,7 +309,8 @@ export const projects: Project[] = [
     visual: {
       kind: "browser",
       screen: "ledger",
-      palette: { bg: "#0A0A0A", surface: "#141414", brand: "#FFFFFF", ink: "#F2F2F2", soft: "#2A2A2A" },
+      palette: { bg: "#1A1714", surface: "#23201C", brand: "#9D8CFF", ink: "#F2EEE6", soft: "#2E2A25" },
+      image: "/images/work/squared.jpg",
     },
     caseStudy: {
       tagline: "Friendly IOUs, recorded onchain.",
@@ -335,6 +336,10 @@ export const projects: Project[] = [
       results: [
         { value: "2 wks", label: "From idea to a working app" },
         { value: "Live", label: "On Monad Testnet, submitted on time" },
+      ],
+      gallery: [
+        { src: "/images/work/squared-dashboard.jpg", caption: "who owes who, at a glance" },
+        { src: "/images/work/squared-add-debt.jpg", caption: "logging a debt: one transaction" },
       ],
     },
   },
