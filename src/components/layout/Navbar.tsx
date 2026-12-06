@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/data/portfolio";
@@ -47,12 +47,19 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   // Tucks away while you read downwards, drops back in as soon as you scroll up.
   const [tucked, setTucked] = useState(false);
+  // Past the top, the header carries its own sheet of paper so links stay legible over cards.
+  const [overContent, setOverContent] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     let last = window.scrollY;
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--line-gap")) || 40;
     const onScroll = () => {
       const y = window.scrollY;
+      setOverContent(y > 140);
+      // keep the header's ruled lines in register with the page's
+      headerRef.current?.style.setProperty("--rule-y", `${-(y % gap)}px`);
       const delta = y - last;
       if (y < 140) setTucked(false);
       else if (Math.abs(delta) > 6) setTucked(delta > 0);
@@ -82,10 +89,11 @@ export function Navbar() {
   return (
     <>
       <motion.header
+        ref={headerRef}
         className={cn(
           // Transparent: the notebook's ruled lines run straight through behind it.
           "sticky top-0 z-50 transition-colors duration-300",
-          open ? "bg-paper" : "bg-transparent",
+          open ? "bg-paper" : overContent ? "header-paper" : "bg-transparent",
         )}
         initial={false}
         animate={{ y: tucked && !open ? "-110%" : "0%" }}

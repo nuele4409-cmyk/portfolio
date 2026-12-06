@@ -651,3 +651,17 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
     opacity: 1;
   }
 }
+
+/* Header once it drops back in over content: a sheet of the same ruled paper,
+   lines kept in register with the page (Navbar sets --rule-y on scroll) */
+.header-paper {
+  background-color: rgb(255 251 230 / 0.94);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line-gap) - 1px),
+    #f1e6c0 calc(var(--line-gap) - 1px),
+    #f1e6c0 var(--line-gap)
+  );
+  background-position: 0 var(--rule-y, 0);
+}
