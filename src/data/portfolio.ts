@@ -359,7 +359,8 @@ export const projects: Project[] = [
     visual: {
       kind: "browser",
       screen: "support",
-      palette: { bg: "#FAFAFA", surface: "#FFFFFF", brand: "#111111", ink: "#111111", soft: "#E9E9E9" },
+      palette: { bg: "#F8F6F1", surface: "#FFFFFF", brand: "#0F5C55", ink: "#13212B", soft: "#DDF3EE" },
+      image: "/images/work/oscess.jpg",
     },
     caseStudy: {
       tagline: "Crisis and peer support for university students, made easy to find.",
@@ -372,7 +373,7 @@ export const projects: Project[] = [
       ],
       exploration: {
         intro:
-          "I designed a clean, distraction-free Next.js site focused on getting people to the right help quickly. Urgent contacts, peer support rooms and step-by-step guidance are all within two taps on a phone.",
+          "I designed a clean, distraction-free Next.js site focused on getting people to the right help quickly. An anonymous chat with a volunteer listener, emergency numbers you can tap to call, and short wellness guides are all within two taps on a phone.",
         notes: [
           { title: "Speed calms people down", body: "Fast pages and obvious buttons matter most when someone is stressed." },
           { title: "Easy to grow", body: "Keeping the Next.js layouts modular made adding new kinds of support simple." },
@@ -385,6 +386,12 @@ export const projects: Project[] = [
       results: [
         { value: "2 taps", label: "To reach urgent help on a phone" },
         { value: "Prototype", label: "Live at oscess.vercel.app" },
+      ],
+      gallery: [
+        { src: "/images/work/oscess-support.jpg", caption: "three ways to get support" },
+        { src: "/images/work/oscess-chat.jpg", caption: "anonymous chat, no sign-up" },
+        { src: "/images/work/oscess-get-help.jpg", caption: "tap a number to call" },
+        { src: "/images/work/oscess-resources.jpg", caption: "short, gentle guides" },
       ],
     },
   },

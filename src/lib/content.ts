@@ -60,6 +60,13 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "payproof", path: ["caseStudy", "gallery"], was: null },
   { slug: "squared", path: ["visual", "image"], was: null },
   { slug: "squared", path: ["caseStudy", "gallery"], was: null },
+  { slug: "oscess", path: ["visual", "image"], was: null },
+  { slug: "oscess", path: ["caseStudy", "gallery"], was: null },
+  {
+    slug: "oscess",
+    path: ["caseStudy", "exploration", "intro"],
+    was: "I designed a clean, distraction-free Next.js site focused on getting people to the right help quickly. Urgent contacts, peer support rooms and step-by-step guidance are all within two taps on a phone.",
+  },
   { slug: "oscess", path: ["caseStudy", "results", "1", "value"], was: "Live" },
   { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
 ];
