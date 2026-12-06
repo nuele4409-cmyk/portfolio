@@ -1,6 +1,6 @@
 import { closing, site } from "@/data/portfolio";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
-import { Reveal } from "@/components/ui/Reveal";
+import { DropIn, Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Annotation } from "@/components/ui/Annotation";
@@ -12,12 +12,12 @@ export function ClosingCTA() {
         <div className="kraft relative rounded-[28px] px-6 py-16 text-center shadow-paper sm:px-12 sm:py-24">
           <div className="relative">
             <SplitEyebrow text={closing.eyebrow} className="justify-center" />
-            <Reveal>
+            <DropIn>
               <h2 id="closing-title" className="mx-auto mt-6 max-w-4xl text-display-xl font-semibold">
                 {closing.lead} {closing.emphasis}{" "}
                 <span className="highlight-mark">{closing.tail}</span>
               </h2>
-            </Reveal>
+            </DropIn>
             <Reveal delay={0.08}>
               <p className="mx-auto mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-graphite">{closing.sub}</p>
             </Reveal>

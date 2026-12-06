@@ -46,10 +46,20 @@ export function Navbar() {
   const active = useActiveHref();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Tucks away while you read downwards, drops back in as soon as you scroll up.
+  const [tucked, setTucked] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const delta = y - last;
+      if (y < 140) setTucked(false);
+      else if (Math.abs(delta) > 6) setTucked(delta > 0);
+      if (Math.abs(delta) > 6 || y < 140) last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -73,11 +83,15 @@ export function Navbar() {
 
   return (
     <>
-      <header
+      <motion.header
         className={cn(
           "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
           scrolled || open ? "bg-paper/90 shadow-[0_1px_0_#EADFB8] backdrop-blur-md" : "bg-transparent",
         )}
+        initial={false}
+        animate={{ y: tucked && !open ? "-110%" : "0%" }}
+        transition={tucked && !open ? { duration: 0.45, ease: EASE } : { type: "spring", stiffness: 260, damping: 17, mass: 0.9 }}
+        onFocusCapture={() => setTucked(false)}
       >
         <nav aria-label="Main" className="container flex h-[84px] items-center justify-between gap-6">
           <Link href="/" className="transition-transform duration-300 ease-editorial hover:-rotate-2">
@@ -131,7 +145,7 @@ export function Navbar() {
             </button>
           </div>
         </nav>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {open && (

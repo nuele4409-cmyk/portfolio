@@ -44,3 +44,27 @@ export function WriteOn({ children, className, delay = 0 }: { children: React.Re
     </span>
   );
 }
+
+/**
+ * Section titles drop onto the page from above and settle with a small bounce,
+ * as if a card was set down on the notebook.
+ */
+export function DropIn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        initial={{ opacity: 0, y: -48, rotate: -2.5 }}
+        animate={inView ? { opacity: 1, y: 0, rotate: 0 } : undefined}
+        transition={{
+          default: { type: "spring", stiffness: 110, damping: 10, mass: 1, delay },
+          opacity: { duration: 0.35, delay },
+        }}
+        style={{ transformOrigin: "20% 100%" }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}

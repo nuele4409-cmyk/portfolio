@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Reveal, WriteOn } from "./Reveal";
+import { DropIn, Reveal, WriteOn } from "./Reveal";
 import { ScribbleUnderline } from "./HighlightSwipe";
 
 type Props = {
@@ -19,10 +19,12 @@ export function SectionHeader({ eyebrow, headline, sub, align = "left", classNam
   const light = tone === "light";
   return (
     <header className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", light && "text-[#FFF8E6]", align === "center" && "mx-auto")}>
-        <WriteOn>{eyebrow}</WriteOn>
-        <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
-      </h2>
+      <DropIn>
+        <h2 id={id} className={cn("relative inline-block text-display-lg font-semibold", light && "text-[#FFF8E6]", align === "center" && "mx-auto")}>
+          <WriteOn>{eyebrow}</WriteOn>
+          <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-[min(100%,260px)] text-gold" />
+        </h2>
+      </DropIn>
       <Reveal delay={0.5}>
         <p className={cn("mt-8 max-w-xl text-lg font-bold leading-snug sm:text-xl", light ? "text-[#FFF8E6]" : "text-ink", align === "center" && "mx-auto")}>{headline}</p>
       </Reveal>

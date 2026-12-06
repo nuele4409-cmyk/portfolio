@@ -710,6 +710,13 @@ export const about = {
     { year: "2020", title: "UI Engineer", place: "Northwind", detail: "Front-end for logistics dashboards." },
   ],
   education: [{ year: "2020", title: "B.Sc. Computer Science, First Class", place: "University of Lagos" }],
+  /** handwritten quick facts on the first notebook spread */
+  facts: [
+    { label: "Based in", value: "Lagos, working worldwide" },
+    { label: "Doing this for", value: "6 years" },
+    { label: "Best at", value: "designs that ship as real code" },
+    { label: "Off the clock", value: "film photos & long walks" },
+  ],
   now: [
     "Designing a calmer banking app for freelancers",
     "Writing about motion design for mobile",

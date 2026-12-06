@@ -1,6 +1,6 @@
 import { principles, principlesSection } from "@/data/portfolio";
 import { ScribbleUnderline } from "@/components/ui/HighlightSwipe";
-import { Reveal } from "@/components/ui/Reveal";
+import { DropIn, Reveal, WriteOn } from "@/components/ui/Reveal";
 import { Annotation } from "@/components/ui/Annotation";
 import { pad } from "@/lib/utils";
 
@@ -23,10 +23,12 @@ export function Principles() {
 
             <div className="relative px-5 pb-10 pt-12 sm:px-10 sm:pb-14 sm:pt-16">
               <header className="pl-[60px] sm:pl-[96px]">
-                <h2 id="principles-title" className="relative inline-block text-display-lg font-semibold">
-                  {principlesSection.eyebrow}
-                  <ScribbleUnderline className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
-                </h2>
+                <DropIn>
+                  <h2 id="principles-title" className="relative inline-block text-display-lg font-semibold">
+                    <WriteOn>{principlesSection.eyebrow}</WriteOn>
+                    <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
+                  </h2>
+                </DropIn>
                 <div className="relative mt-8 flex flex-wrap items-end gap-x-6">
                   <p className="text-lg font-bold text-ink sm:text-xl">{principlesSection.headline}</p>
                   <Annotation text={principlesSection.annotation} arrow="none" className="mb-2 rotate-[-4deg]" color="ink" delay={0.4} />
