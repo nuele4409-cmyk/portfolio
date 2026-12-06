@@ -6,7 +6,7 @@ import { ProjectSpread } from "@/components/work/ProjectSpread";
 
 export async function FeaturedProjects() {
   const projects = await getProjects();
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const featured = projects.filter((p) => p.featured).slice(0, 4);
   return (
     <section id="work" aria-labelledby="work-title" className="relative py-24 sm:py-32">
       <div className="container">

@@ -309,9 +309,11 @@ function Sticky({ item }: { item: ProofItem }) {
         <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
           {item.stamp}
         </span>
-        <p className="mt-1 font-hand text-[68px] font-semibold leading-[0.9] text-accent">
-          {item.figure}
-        </p>
+        {item.figure && (
+          <p className="mt-1 font-hand text-[68px] font-semibold leading-[0.9] text-accent">
+            {item.figure}
+          </p>
+        )}
         <h3 className="font-hand text-[30px] font-semibold leading-tight text-ink">
           {item.title}
         </h3>

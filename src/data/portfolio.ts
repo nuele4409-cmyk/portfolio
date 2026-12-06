@@ -152,7 +152,7 @@ export const hero = {
 
 /* ────────────────────────────── 02 Logos ────────────────────────────── */
 /**
- * Companies and organisations I've worked with, shown as typographic wordmarks.
+ * Outside brands and teams I've worked with (not my own company or products), shown as typographic wordmarks.
  * To use real logos: add `src: "/logos/name.svg"` (monochrome SVG works best).
  */
 export type Logo = {
@@ -163,12 +163,11 @@ export type Logo = {
 };
 
 export const logos: Logo[] = [
-  { name: "Nexus Core Innovations", mark: "ring", style: "sans" },
   { name: "Gat Noble Ventures", mark: "square", style: "serif" },
   { name: "Afolag Golden Profile", mark: "circle", style: "serif" },
   { name: "Tamkan Nigeria", mark: "triangle", style: "sans" },
   { name: "OTA FEST", mark: "bars", style: "mono" },
-  { name: "Inside OAU!", mark: "slash", style: "sans" },
+  { name: "Kayikunmi", mark: "slash", style: "sans" },
   { name: "NACOS OAU", mark: "square", style: "mono" },
   { name: "Crème de la Style", mark: "circle", style: "serif" },
 ];
@@ -178,7 +177,7 @@ export const logos: Logo[] = [
 export const workSection = {
   eyebrow: "Selected work",
   headline: "Things I've built.",
-  sub: "Apps and platforms that real people use, plus a hackathon build I'm proud of.",
+  sub: "Two products of my own, a hackathon build and a live client site.",
 };
 
 export const workFilters: { id: "all" | ProjectCategory; label: string }[] = [
@@ -388,7 +387,7 @@ export const projects: Project[] = [
     category: "web",
     categoryLabel: "Event platform",
     year: "2026",
-    featured: false,
+    featured: true,
     summary:
       "A big campus fashion show needed contestant sign-ups, paid fan voting and ticket sales without anyone checking transfer screenshots by hand. I built the official site, with every payment running through Paystack.",
     metrics: ["No manual payment checks", "Live vote counts"],
@@ -432,9 +431,9 @@ export const projects: Project[] = [
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
 
 export const proofSection = {
-  eyebrow: "Beyond client work",
+  eyebrow: "Beyond the code",
   headline: "A few things I'm proud of.",
-  sub: "My company, my community and my studies.",
+  sub: "My company, the team I lead, my studies and my brand work.",
 };
 
 /**
@@ -463,10 +462,10 @@ export const proof: ProofItem[] = [
   },
   {
     kind: "ticket",
-    stamp: "Edtech",
-    figure: "9,000+",
-    title: "students served",
-    detail: "Across the UTME and Post-UTME practice portals I built.",
+    stamp: "Leadership",
+    figure: "37",
+    title: "people on my NACOS team",
+    detail: "As acting PRO for NACOS OAU, I run the creative and editorial team, weekly bulletins and the faculty's online channels.",
   },
   {
     kind: "card",
@@ -477,10 +476,9 @@ export const proof: ProofItem[] = [
   },
   {
     kind: "sticky",
-    stamp: "Community",
-    figure: "13.4k+",
-    title: "people follow Inside OAU!",
-    detail: "I'm also acting PRO for NACOS OAU, running a 37-person media team.",
+    stamp: "Before the code",
+    title: "I ran the online campaigns for OTA FEST",
+    detail: "Plus Kayikunmi, music artists and brands. It's why I plan how people will find a product from day one.",
   },
 ];
 
@@ -514,7 +512,7 @@ export const services: {
     name: "Web apps, AI & MVPs",
     badge: "Most asked for",
     featured: true,
-    cadence: "Fixed price per milestone",
+    cadence: "Typical timeline",
     timeline: "2–5 weeks",
     summary: "For founders and businesses who need a working web platform, AI feature or first version launched quickly.",
     deliverables: [
@@ -529,7 +527,7 @@ export const services: {
     index: "02",
     name: "Mobile apps for iOS & Android",
     featured: false,
-    cadence: "Fixed price per milestone",
+    cadence: "Typical timeline",
     timeline: "4–8 weeks",
     summary: "One app for both stores, built for people on real phones and patchy data.",
     deliverables: [
@@ -544,7 +542,7 @@ export const services: {
     index: "03",
     name: "Business, event & shop websites",
     featured: false,
-    cadence: "Fixed price",
+    cadence: "Typical timeline",
     timeline: "1–3 weeks",
     summary: "For companies and event organisers who want a site that takes payments, bookings or votes on its own.",
     deliverables: [

@@ -62,7 +62,7 @@ function LogoItem({ logo }: { logo: Logo }) {
 export function LogoMarquee() {
   return (
     <section aria-label="Clients" className="relative py-10">
-      <p className="text-center font-display text-lg font-medium text-ink-graphite">I&apos;ve worked with teams at</p>
+      <p className="text-center font-display text-lg font-medium text-ink-graphite">Brands and teams I&apos;ve worked with</p>
       <div className="group mask-fade-x mt-7 flex overflow-hidden">
         {[0, 1].map((k) => (
           <ul

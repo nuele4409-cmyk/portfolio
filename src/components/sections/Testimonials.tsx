@@ -58,7 +58,7 @@ export function Testimonials() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             id="testimonials-title"
-            index="06"
+            index="04"
             eyebrow={testimonialsSection.eyebrow}
             headline={testimonialsSection.headline}
           />
