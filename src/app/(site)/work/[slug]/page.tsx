@@ -8,7 +8,7 @@ import { pad, cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
 import { StoreBadge } from "@/components/ui/StoreBadge";
-import { Device, ProjectStage } from "@/components/mockups/ProjectVisual";
+import { Device, ProjectStage, isDarkHex } from "@/components/mockups/ProjectVisual";
 import { PhoneFrame } from "@/components/mockups/Frames";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
@@ -162,6 +162,7 @@ export default async function CaseStudyPage({
         <ProjectStage
           project={p}
           priority
+          whole={Boolean(p.visual.image)}
           className="h-[460px] sm:h-[600px] lg:h-[720px]"
         />
       </div>
@@ -197,7 +198,7 @@ export default async function CaseStudyPage({
                 <ul className={`-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:gap-8 sm:overflow-visible sm:px-0 ${PHONE_COLS[gallery.length] ?? "sm:grid-cols-3"}`}>
                   {gallery.map((g, k) => (
                     <Reveal as="li" key={g.src} delay={(k % 4) * 0.06} className="w-[64vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
-                      <PhoneFrame bare>
+                      <PhoneFrame bare bg={p.visual.palette.bg} dark={isDarkHex(p.visual.palette.bg)}>
                         <Image src={g.src} alt={g.caption || `${p.title}, screen ${k + 1}`} fill sizes={gallery.length === 4 ? "(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 64vw" : "(min-width: 640px) 28vw, 64vw"} className="object-cover object-top" />
                       </PhoneFrame>
                       {g.caption && <p className="mt-3 text-center font-hand text-[20px] leading-6 text-ink">{g.caption}</p>}

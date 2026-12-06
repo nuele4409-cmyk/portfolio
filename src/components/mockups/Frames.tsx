@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
  * so the UI scales perfectly with the frame at any breakpoint.
  */
 
+/*
+ * iPhone 17 Pro Max, to scale: a 440 × 956 pt screen inside a 78 × 163.4 mm aluminium body.
+ * Bezel, corner radii, Dynamic Island and buttons are all taken from those numbers, as
+ * percentages of the width, so the frame stays true at any size.
+ */
+const METAL = "linear-gradient(135deg,#4a5366 0%,#2c3342 22%,#3d4558 50%,#262c38 78%,#454e61 100%)";
+
 export function PhoneFrame({
   children,
   className,
@@ -17,55 +24,76 @@ export function PhoneFrame({
   className?: string;
   bg?: string;
   dark?: boolean;
-  /** For a real screenshot: it brings its own status bar, so the drawn one (and the island and home bar) step aside */
+  /**
+   * For a real screenshot taken without its status bar. The frame draws a clean iOS status bar
+   * (9:41, full signal and battery) and the screenshot sits directly under it, at its own shape,
+   * so nothing is cropped or stretched.
+   */
   bare?: boolean;
 }) {
+  const ink = dark ? "#f5f5f2" : "#141413";
   return (
     <div
       className={cn(
-        "relative aspect-[9/19.5] rounded-[14%/6.5%] bg-[#1b1b1a] p-[3.2%] shadow-[0_0_0_1px_rgba(0,0,0,0.5),0_1px_0_1px_rgba(255,255,255,0.08)_inset,0_30px_60px_-24px_rgba(20,20,19,0.45),0_12px_24px_-12px_rgba(20,20,19,0.3)]",
+        "relative rounded-[14.5%/6.75%] p-[0.9%] shadow-[0_30px_60px_-24px_rgba(20,20,19,0.45),0_12px_24px_-12px_rgba(20,20,19,0.3)]",
         className,
       )}
+      style={{ background: METAL }}
     >
-      {/* side buttons */}
-      <span aria-hidden className="absolute -left-[1.5%] top-[18%] h-[6%] w-[1.5%] rounded-l bg-[#2a2a28]" />
-      <span aria-hidden className="absolute -left-[1.5%] top-[27%] h-[9%] w-[1.5%] rounded-l bg-[#2a2a28]" />
-      <span aria-hidden className="absolute -right-[1.5%] top-[24%] h-[12%] w-[1.5%] rounded-r bg-[#2a2a28]" />
-      <div
-        className="relative h-full w-full overflow-hidden rounded-[11.5%/5.3%] font-ui [container-type:inline-size]"
-        style={{ background: bg }}
-      >
-        {/* status bar */}
-        {!bare && (
-        <div
-          className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[8%] pt-[4.2%] font-sans text-[3.6cqw] font-semibold"
-          style={{ color: dark ? "#f5f5f2" : "#141413" }}
+      {/* left: Action button, volume up, volume down. right: side button, Camera Control */}
+      {[
+        ["left", "17.5%", "3.6%"],
+        ["left", "24.5%", "7%"],
+        ["left", "33.2%", "7%"],
+        ["right", "26.5%", "10.5%"],
+      ].map(([side, top, h]) => (
+        <span
+          key={side + top}
           aria-hidden
-        >
-          <span>9:41</span>
-          <span className="flex items-center gap-[1.5cqw]">
-            <span className="flex items-end gap-[0.6cqw]">
-              {[35, 55, 75, 100].map((h) => (
-                <span key={h} className="w-[0.9cqw] rounded-[0.3cqw] bg-current" style={{ height: `${h * 0.028}cqw` }} />
-              ))}
-            </span>
-            <span className="h-[2.8cqw] w-[5.6cqw] rounded-[0.8cqw] border-[0.35cqw] border-current p-[0.35cqw]">
-              <span className="block h-full w-3/4 rounded-[0.3cqw] bg-current" />
-            </span>
-          </span>
-        </div>
-        )}
-        {/* dynamic island */}
-        {!bare && <div aria-hidden className="absolute left-1/2 top-[1.6%] z-20 h-[3.4%] w-[31%] -translate-x-1/2 rounded-full bg-black" />}
-        <div className="h-full w-full">{children}</div>
-        {/* home indicator */}
-        {!bare && (
-        <div
-          aria-hidden
-          className="absolute bottom-[1.2%] left-1/2 z-20 h-[0.55%] w-[36%] -translate-x-1/2 rounded-full"
-          style={{ background: dark ? "#f5f5f2" : "#141413" }}
+          className={cn("absolute w-[1.3%]", side === "left" ? "-left-[1.1%] rounded-l-[2px]" : "-right-[1.1%] rounded-r-[2px]")}
+          style={{ top, height: h, background: METAL }}
         />
-        )}
+      ))}
+      <span aria-hidden className="absolute -right-[0.6%] top-[55%] h-[6.5%] w-[0.8%] rounded-r-[2px] bg-[#151922]" />
+
+      {/* black glass border around the display */}
+      <div className="rounded-[13.6%/6.3%] bg-black p-[2.35%] shadow-[0_0_0_1px_rgba(255,255,255,0.06)_inset]">
+        <div
+          className="relative aspect-[440/956] w-full overflow-hidden rounded-[12.5%/5.75%] font-ui [container-type:inline-size]"
+          style={{ background: bg }}
+        >
+          {/* status bar: time centred in the left ear, signal, Wi-Fi and battery in the right */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 z-20 flex h-[6.2%] items-center font-sans text-[3.9cqw] font-semibold tracking-[-0.01em]"
+            style={{ color: ink }}
+          >
+            <span className="flex w-[35.7%] justify-center pl-[3%]">9:41</span>
+            <span className="ml-auto flex w-[35.7%] items-center justify-center gap-[1.4cqw] pr-[3%]">
+              <span className="flex items-end gap-[0.55cqw]">
+                {[38, 56, 76, 100].map((h) => (
+                  <span key={h} className="w-[0.95cqw] rounded-[0.3cqw] bg-current" style={{ height: `${h * 0.026}cqw` }} />
+                ))}
+              </span>
+              <svg viewBox="0 0 16 12" className="h-[2.55cqw] w-auto fill-current">
+                <path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Z" />
+                <path d="M8 5.6c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9L4.4 7A5.2 5.2 0 0 1 8 5.6Z" />
+                <path d="M8 9c.5 0 .9.2 1.2.5L8 11.6 6.8 9.5c.3-.3.7-.5 1.2-.5Z" />
+              </svg>
+              <span className="flex items-center gap-[0.3cqw]">
+                <span className="h-[2.75cqw] w-[6cqw] rounded-[0.9cqw] border-[0.3cqw] border-current p-[0.35cqw] opacity-90">
+                  <span className="block h-full w-full rounded-[0.45cqw] bg-current" />
+                </span>
+                <span className="h-[1cqw] w-[0.4cqw] rounded-r-full bg-current opacity-50" />
+              </span>
+            </span>
+          </div>
+          {/* Dynamic Island: 126 × 37 pt, 11 pt from the top */}
+          <div aria-hidden className="absolute left-1/2 top-[1.15%] z-20 h-[3.87%] w-[28.6%] -translate-x-1/2 rounded-full bg-black" />
+          {bare ? <div className="absolute inset-x-0 bottom-0 top-[5.96%]">{children}</div> : <div className="h-full w-full">{children}</div>}
+          {/* home indicator */}
+          <div aria-hidden className="absolute bottom-[0.85%] left-1/2 z-20 h-[0.52%] w-[32%] -translate-x-1/2 rounded-full" style={{ background: ink }} />
+        </div>
       </div>
     </div>
   );

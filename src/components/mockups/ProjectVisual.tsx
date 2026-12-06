@@ -52,7 +52,7 @@ function Screen({ visual }: { visual: Visual }) {
   }
 }
 
-const isDark = (hex: string) => {
+export const isDarkHex = (hex: string) => {
   const h = hex.replace("#", "");
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
   return 0.299 * r + 0.587 * g + 0.114 * b < 128;
@@ -75,7 +75,7 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
   const v = project.visual;
   if (v.kind === "phone") {
     return (
-      <PhoneFrame className={className} bg={wireframe ? "#FBFAF7" : v.palette.bg} dark={!wireframe && isDark(v.palette.bg)} bare={!wireframe && Boolean(v.image)}>
+      <PhoneFrame className={className} bg={wireframe ? "#FBFAF7" : v.palette.bg} dark={!wireframe && isDarkHex(v.palette.bg)} bare={!wireframe && Boolean(v.image)}>
         {wireframe ? <PhoneWireframe /> : <Screen visual={v} />}
       </PhoneFrame>
     );
@@ -134,20 +134,24 @@ export function ProjectStage({
   project,
   className,
   bare = false,
+  whole = false,
 }: {
   project: Project;
   className?: string;
   priority?: boolean;
   bare?: boolean;
+  /** show the whole phone, top to bottom, instead of letting it rise out of the mat's bottom edge */
+  whole?: boolean;
 }) {
   const v = project.visual;
   const isPhone = v.kind === "phone";
+  const full = whole && isPhone && !bare;
   return (
     <div className={cn("relative", bare ? "overflow-visible" : "grid-mat overflow-hidden rounded-[22px]", className)}>
       <div
         className={cn(
           "relative flex h-full w-full items-center justify-center",
-          !bare && (isPhone ? "px-6 pt-14 sm:pt-16" : "px-5 pb-10 pt-16 sm:px-14 sm:pt-20"),
+          !bare && (full ? "px-6 py-8 sm:py-10" : isPhone ? "px-6 pt-14 sm:pt-16" : "px-5 pb-10 pt-16 sm:px-14 sm:pt-20"),
         )}
       >
         {isPhone ? (
@@ -155,7 +159,7 @@ export function ProjectStage({
             kind="phone"
             className={cn(
               "w-[50%] max-w-[290px] -translate-x-[16%] sm:w-[42%]",
-              bare ? "w-[50%] max-w-[320px] sm:w-[46%]" : "translate-y-[12%]",
+              bare ? "w-[50%] max-w-[320px] sm:w-[46%]" : full ? "aspect-[78/163.4] h-full w-auto max-w-none sm:w-auto" : "translate-y-[12%]",
             )}
             front={<Device project={project} className="w-full" />}
             back={<SketchCard project={project} />}
