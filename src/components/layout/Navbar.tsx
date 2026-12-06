@@ -45,7 +45,6 @@ function useActiveHref() {
 export function Navbar() {
   const active = useActiveHref();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   // Tucks away while you read downwards, drops back in as soon as you scroll up.
   const [tucked, setTucked] = useState(false);
   const pathname = usePathname();
@@ -54,7 +53,6 @@ export function Navbar() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 8);
       const delta = y - last;
       if (y < 140) setTucked(false);
       else if (Math.abs(delta) > 6) setTucked(delta > 0);
@@ -85,8 +83,9 @@ export function Navbar() {
     <>
       <motion.header
         className={cn(
-          "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
-          scrolled || open ? "bg-paper/90 shadow-[0_1px_0_#EADFB8] backdrop-blur-md" : "bg-transparent",
+          // Transparent: the notebook's ruled lines run straight through behind it.
+          "sticky top-0 z-50 transition-colors duration-300",
+          open ? "bg-paper" : "bg-transparent",
         )}
         initial={false}
         animate={{ y: tucked && !open ? "-110%" : "0%" }}

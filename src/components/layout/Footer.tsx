@@ -1,56 +1,87 @@
 import Link from "next/link";
+import { Scissors } from "lucide-react";
 import { nav, site } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { Squiggle } from "@/components/ui/Squiggle";
 
+/**
+ * The last page of the notebook: no slab of colour, just ink on the same ruled paper as
+ * the rest of the site. Name and role, the page links, a scribbled "let's connect" pointing
+ * at the socials, and a tear-off line above the small print.
+ */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative z-10 bg-accent text-paper">
-      <div className="container grid gap-10 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
-        <div>
-          <p className="font-display text-3xl font-semibold text-gold">{site.name}</p>
-          <p className="mt-2 text-[17px] font-semibold text-paper/80">{site.role}</p>
-          <p className="mt-6 font-hand text-2xl text-paper/70">{site.location}</p>
+    <footer className="relative z-10 pb-10 pt-6 sm:pt-10">
+      <div className="container">
+        <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
+          {/* signature */}
+          <div>
+            <p className="font-display text-[24px] font-semibold leading-tight text-accent">{site.name}</p>
+            <p className="relative mt-1 inline-block font-hand text-[26px] font-semibold leading-none text-crimson">
+              {site.role}
+              <Squiggle className="absolute -bottom-2.5 left-0 h-2.5 w-full" />
+            </p>
+          </div>
+
+          {/* page links */}
+          <nav aria-label="Footer">
+            <ul className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-9">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="group relative inline-block text-[16px] font-bold text-accent">
+                    {n.label}
+                    <Squiggle className="absolute -bottom-2 left-[-8%] h-2 w-[116%] origin-left scale-x-0 transition-transform duration-500 ease-editorial group-hover:scale-x-100" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* socials, with a scribbled note pointing at them */}
+          <div className="relative">
+            <p aria-hidden className="pointer-events-none absolute -top-[74px] right-[46%] hidden whitespace-nowrap font-hand text-[22px] font-semibold text-crimson lg:block">
+              <span className="inline-block -rotate-[8deg]">Let&apos;s connect</span>
+              <svg viewBox="0 0 70 50" fill="none" className="absolute -right-[66px] top-4 h-[46px] w-[64px] text-crimson">
+                <path d="M4 8 C 30 2, 54 12, 60 40" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M51 33 L 60 41 L 65 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </p>
+            <ul aria-label="Social links" className="-mx-3 flex items-center gap-2">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="grid size-11 place-items-center rounded-full text-ink transition-[color,transform] duration-300 ease-editorial hover:-translate-y-0.5 hover:-rotate-6 hover:text-accent"
+                  >
+                    <BrandIcon name={s.icon} className="size-6" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div>
-          <p className="font-display text-lg font-semibold text-gold">Pages</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[16px] font-semibold">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link className="text-paper/80 transition-colors hover:text-gold" href={n.href}>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+
+        {/* tear-off line */}
+        <div aria-hidden className="relative mt-14 flex items-center gap-3 text-ink-pencil">
+          <Scissors className="size-4 -scale-x-100" strokeWidth={1.75} />
+          <span className="h-0 flex-1 border-t-2 border-dashed border-ink-pencil/50" />
         </div>
-        <div>
-          <p className="font-display text-lg font-semibold text-gold">Say hello</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="grid size-11 place-items-center rounded-full border border-paper/25 text-paper/85 transition-[color,border-color,transform] duration-200 ease-editorial hover:-translate-y-0.5 hover:border-gold hover:text-gold"
-                >
-                  <BrandIcon name={s.icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={`mailto:${site.email}`} className="mt-5 inline-block text-[16px] font-semibold text-paper/85 underline-offset-4 hover:text-gold hover:underline">
-            {site.email}
-          </a>
+
+        <div className="mt-5 flex flex-col gap-2 text-[14px] font-semibold text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {site.name}. All rights reserved.
+          </p>
+          <p>
+            Designed &amp; built by hand ·{" "}
+            <a href={`mailto:${site.email}`} className="text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">
+              {site.email}
+            </a>
+          </p>
         </div>
-      </div>
-      <div className="container flex flex-col gap-2 border-t border-paper/15 py-6 text-[15px] font-medium text-paper/70 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} {site.name}. All rights reserved.
-        </p>
-        <p>Designed &amp; built by hand.</p>
       </div>
     </footer>
   );
