@@ -46,8 +46,9 @@ export function WriteOn({ children, className, delay = 0 }: { children: React.Re
 }
 
 /**
- * Section titles drop onto the page from above and settle with a small bounce,
- * as if a card was set down on the notebook.
+ * Section titles drop onto the page from above and settle with one small bounce,
+ * as if a card was set down on the notebook. A timed keyframe drop rather than a spring:
+ * a spring's long sub-pixel tail makes freshly written text shimmer on phones.
  */
 export function DropIn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -55,13 +56,12 @@ export function DropIn({ children, className, delay = 0 }: { children: React.Rea
   return (
     <div ref={ref} className={className}>
       <motion.div
-        initial={{ opacity: 0, y: -48, rotate: -2.5 }}
-        animate={inView ? { opacity: 1, y: 0, rotate: 0 } : undefined}
+        initial={{ opacity: 0, y: -44 }}
+        animate={inView ? { opacity: 1, y: [-44, 5, 0] } : undefined}
         transition={{
-          default: { type: "spring", stiffness: 110, damping: 10, mass: 1, delay },
-          opacity: { duration: 0.35, delay },
+          y: { duration: 0.85, times: [0, 0.62, 1], ease: ["easeIn", "easeOut"], delay },
+          opacity: { duration: 0.3, delay },
         }}
-        style={{ transformOrigin: "20% 100%" }}
       >
         {children}
       </motion.div>

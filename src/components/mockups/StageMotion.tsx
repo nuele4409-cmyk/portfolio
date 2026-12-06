@@ -72,7 +72,7 @@ export function StageMotion({
             initial={isPhone ? { opacity: 0, x: "-57%", rotate: -4, scale: 0.94 } : { opacity: 0, x: "34%", y: "30%", rotate: 0, scale: 0.94 }}
             animate={go ? { opacity: 1, x: "0%", y: "0%", rotate: rest, scale: 1 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 42, damping: 11, mass: 1.2, delay: 1.0 },
+              default: { type: "spring", stiffness: 42, damping: 13, mass: 1.2, delay: 1.0, restDelta: 0.05 },
               opacity: { duration: 0.4, delay: 1.0 },
             }}
           >
@@ -96,7 +96,7 @@ export function StageMotion({
             initial={{ opacity: 0, y: 70, rotate: isPhone ? -7 : 2 }}
             animate={go ? { opacity: 1, y: 0, rotate: tilt && !isPhone ? -1.5 : 0 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 45, damping: 13, mass: 1.2 },
+              default: { type: "spring", stiffness: 45, damping: 15, mass: 1.2, restDelta: 0.05 },
               opacity: { duration: 0.7 },
             }}
           >

@@ -82,9 +82,10 @@ export function Proof() {
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{
                       type: "spring",
-                      stiffness: 60,
-                      damping: 12,
-                      mass: 1.1,
+                      stiffness: 70,
+                      damping: 16,
+                      mass: 1,
+                      restDelta: 0.05,
                       delay: i * 0.28,
                     }}
                   >

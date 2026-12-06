@@ -123,7 +123,7 @@ export function Testimonials() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={SPRING}
+                transition={{ ...SPRING, restDelta: 0.05, opacity: { duration: 0.3 } }}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.25}

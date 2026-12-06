@@ -64,7 +64,13 @@ export function Toolkit() {
                         )}
                         variants={{
                           hidden: { opacity: 0, scale: 1.45, rotate: tilt * 3, y: -10 },
-                          show: { opacity: 1, scale: 1, rotate: tilt, y: 0, transition: { type: "spring", stiffness: 260, damping: 15 } },
+                          show: {
+                            opacity: 1,
+                            scale: [1.45, 0.95, 1],
+                            rotate: [tilt * 3, tilt, tilt],
+                            y: 0,
+                            transition: { duration: 0.5, times: [0, 0.65, 1], ease: ["easeIn", "easeOut"] },
+                          },
                         }}
                         whileHover={{ rotate: 0, y: -4, scale: 1.06, boxShadow: "0 10px 14px -6px rgba(59,26,18,0.4)" }}
                       >
