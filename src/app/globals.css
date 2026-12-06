@@ -8,6 +8,10 @@
   --accent: #5c1616;
   --rule: #eadfb8;
   --line-gap: 40px;
+  /* Warm brown fleck for kraft paper (black noise greys the paper out) */
+  --grain-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.08 0 0 0 1.2 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Light speckle grain for dark cloth surfaces */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Ultra-subtle fractal-noise paper grain */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -118,10 +122,10 @@
   .grid-mat {
     position: relative;
     isolation: isolate;
-    background-color: #efe2bc;
+    background-color: #f2e8bd;
   }
   .grid-mat {
-    background-color: #e9dab0;
+    background-color: #eee1b0;
   }
   .kraft::before,
   .grid-mat::before {
@@ -130,8 +134,11 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-image: var(--grain);
-    opacity: 0.09;
+    /* construction-paper fleck: light and dark specks together */
+    background-image: var(--grain-light), var(--grain-warm), var(--grain-warm);
+    background-size: 150px 150px, 190px 190px, 120px 120px;
+    background-position: 0 0, 0 0, 37px 61px;
+    opacity: 0.62;
     pointer-events: none;
   }
 
@@ -142,6 +149,33 @@
     background: rgba(245, 200, 80, 0.72);
     clip-path: polygon(4% 0, 96% 6%, 100% 30%, 97% 62%, 100% 100%, 3% 94%, 0 64%, 3% 34%);
     box-shadow: 0 1px 1px rgba(59, 26, 18, 0.06);
+  }
+  /* Cloth-bound notebook cover: deep colour, woven grain, stitched edge */
+  .cloth {
+    position: relative;
+    isolation: isolate;
+    color: #fff8e6;
+    background-image: radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%),
+      radial-gradient(140% 100% at 50% 110%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 60%);
+  }
+  .cloth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--grain-light), var(--grain);
+    background-size: 180px 180px, 220px 220px;
+    opacity: 0.42;
+  }
+  .cloth::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1.5px dashed rgba(245, 197, 66, 0.3);
+    border-radius: 14px;
+    pointer-events: none;
   }
   .tape-clear {
     background: rgba(255, 255, 255, 0.62);

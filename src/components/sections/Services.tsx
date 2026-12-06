@@ -1,9 +1,26 @@
-import { Check } from "lucide-react";
 import { services, servicesSection, site } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { Tape } from "@/components/ui/Tape";
+import { Squiggle } from "@/components/ui/Squiggle";
+
+/** Each offer is a different cloth-bound notebook: maroon, ink-slate, moss. */
+const CLOTH = [
+  { bg: "#5C1616", tilt: "lg:-rotate-[0.6deg]" },
+  { bg: "#39414F", tilt: "lg:rotate-[0.4deg]" },
+  { bg: "#434A34", tilt: "lg:-rotate-[0.3deg]" },
+];
+
+/** A quick pen tick, not an icon-font checkmark */
+function HandTick({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 16" fill="none" className={className}>
+      <path d="M2 9.5c1.6.6 3 2.2 4.3 4.3C9 8.4 12.8 4.4 18 2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function Services() {
   return (
@@ -11,52 +28,72 @@ export function Services() {
       <div className="container">
         <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={servicesSection.sub} />
 
-        <ol className="mt-14 grid gap-5 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal as="li" key={s.name} delay={i * 0.07} className="h-full">
-              <article
-                className={cn(
-                  "relative flex h-full flex-col rounded-[22px] border p-7 transition-[transform,box-shadow] duration-300 ease-editorial hover:-translate-y-1 hover:shadow-lift sm:p-8",
-                  s.featured ? "border-[1.5px] border-accent bg-paper-card shadow-lift" : "border-rule-strong bg-paper-card shadow-paper",
-                )}
-                aria-labelledby={`svc-${s.index}`}
-              >
-                {s.badge && (
-                  <span className="absolute -top-4 left-7 rotate-[-2deg] bg-gold-tape px-4 py-1.5 text-[13px] font-bold text-ink [clip-path:polygon(2%_0,98%_4%,100%_50%,97%_100%,1%_96%,0_50%)]">
-                    {s.badge}
-                  </span>
-                )}
-                <div className="flex items-baseline justify-between">
-                  <span className="font-display text-2xl font-semibold text-crimson">{s.index}</span>
-                  <span className="label-mono">{s.timeline}</span>
-                </div>
-                <h3 id={`svc-${s.index}`} className="mt-5 text-[28px] font-semibold leading-tight">
-                  {s.name}
-                </h3>
-                <p className="mt-3 text-[16px] font-medium leading-relaxed text-ink-graphite">{s.summary}</p>
+        <ol className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7">
+          {services.map((s, i) => {
+            const cloth = CLOTH[i % CLOTH.length];
+            return (
+              <Reveal as="li" key={s.name} delay={i * 0.12} className="h-full">
+                <article
+                  className={cn(
+                    "cloth flex h-full flex-col rounded-[22px] p-8 shadow-[0_22px_40px_-22px_rgba(59,26,18,0.65),0_2px_0_rgba(59,26,18,0.15)] transition-transform duration-500 ease-editorial hover:-translate-y-1.5 sm:p-9",
+                    cloth.tilt,
+                  )}
+                  style={{ backgroundColor: cloth.bg }}
+                  aria-labelledby={`svc-${s.index}`}
+                >
+                  {s.badge && (
+                    <span className="absolute -top-5 right-6 z-10 rotate-[4deg] bg-[#FCE89A] px-4 pb-2.5 pt-3 font-hand text-[21px] font-semibold leading-[1.05] text-ink shadow-[0_8px_14px_-8px_rgba(0,0,0,0.55)] sm:right-7">
+                      <Tape className="-top-2.5 left-1/2 h-4 w-12 -translate-x-1/2 -rotate-[6deg] opacity-90" />
+                      {s.badge.split(" & ").map((line, j, arr) => (
+                        <span key={line} className="block">
+                          {line}
+                          {j < arr.length - 1 && " &"}
+                        </span>
+                      ))}
+                    </span>
+                  )}
 
-                <p className="mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-y border-dashed border-rule-strong py-5">
-                  <span className="whitespace-nowrap font-display text-[36px] font-semibold leading-none text-accent">{s.price}</span>
-                  <span className="whitespace-nowrap text-sm font-semibold text-ink-muted">/ {s.cadence}</span>
-                </p>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="relative font-display text-[30px] font-semibold leading-none text-[#FFF8E6]">
+                      {s.index}
+                      <Squiggle className="absolute -bottom-2 -left-1 h-2.5 w-[140%]" />
+                    </span>
+                    {!s.badge && <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#FFF3D1]/75">{s.timeline}</span>}
+                  </div>
 
-                <ul className="mt-6 flex flex-col gap-3 text-[16px] font-medium">
-                  {s.deliverables.map((d) => (
-                    <li key={d} className="flex gap-3 text-ink-graphite">
-                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={2} />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
+                  <h3 id={`svc-${s.index}`} className="mt-8 text-[30px] font-semibold leading-[1.08] text-[#FFF8E6] sm:text-[32px]">
+                    {s.name}
+                  </h3>
+                  <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#FFF3D1]/85">{s.summary}</p>
 
-                <div className="mt-auto pt-9">
-                  <ButtonLink href={site.calendarUrl} variant={s.featured ? "primary" : "secondary"} className="w-full" taped={s.featured}>
-                    {s.cta}
-                  </ButtonLink>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                  <span aria-hidden className="mt-7 block h-px w-24 bg-[#FFF3D1]/30" />
+
+                  <p className="mt-7">
+                    <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.price}</span>
+                    <span className="mt-2.5 block text-[14px] font-bold text-[#FFF3D1]/80">
+                      {s.cadence}
+                      {s.badge && <> · {s.timeline}</>}
+                    </span>
+                  </p>
+
+                  <ul className="mt-8 flex flex-col gap-3.5 text-[16px] font-medium">
+                    {s.deliverables.map((d) => (
+                      <li key={d} className="flex gap-3 text-[#FFF8E6]">
+                        <HandTick className="mt-1 h-4 w-5 shrink-0 text-gold" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-10">
+                    <ButtonLink href={site.calendarUrl} variant={s.featured ? "gold" : "light"} className="w-full" taped={s.featured}>
+                      {s.cta}
+                    </ButtonLink>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </ol>
 
         <Reveal className="mt-8">
