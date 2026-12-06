@@ -25,6 +25,7 @@ const SCREENS: { value: ProjectVisual["screen"]; label: string }[] = [
   { value: "ledger", label: "Wallet / ledger (browser)" },
   { value: "voting", label: "Voting & tickets (browser)" },
   { value: "support", label: "Help & support site (browser)" },
+  { value: "sketch", label: "Pencil sketch (until there's a screenshot)" },
 ];
 const PLATFORM_KINDS: { value: Platform["kind"]; label: string }[] = [
   { value: "appstore", label: "App Store" },

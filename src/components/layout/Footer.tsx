@@ -3,6 +3,7 @@ import { Scissors } from "lucide-react";
 import { nav, site } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Squiggle } from "@/components/ui/Squiggle";
+import { waHref } from "@/lib/contact";
 import type { Contact } from "@/lib/content";
 
 /**
@@ -83,6 +84,14 @@ export function Footer({ contact }: { contact: Contact }) {
                 {" · "}
                 <a href={`mailto:${contact.email}`} className="text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">
                   {contact.email}
+                </a>
+              </>
+            )}
+            {contact.whatsapp && (
+              <>
+                {" · "}
+                <a href={waHref(contact.whatsapp)} className="text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">
+                  WhatsApp
                 </a>
               </>
             )}

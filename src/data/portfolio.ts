@@ -47,7 +47,7 @@ export type ProjectVisual = {
   /** Which coded mockup to render */
   kind: "phone" | "browser" | "system";
   /** Which screen design to render inside the frame */
-  screen: "finance" | "fitness" | "landing" | "editorial" | "tokens" | "dashboard" | "campus" | "exam" | "ledger" | "voting" | "support";
+  screen: "finance" | "fitness" | "landing" | "editorial" | "tokens" | "dashboard" | "campus" | "exam" | "ledger" | "voting" | "support" | "sketch";
   palette: VisualPalette;
   /**
    * Optional: drop a real screenshot in /public/images/work and set it here.
@@ -169,6 +169,7 @@ export const logos: Logo[] = [
   { name: "Tamkan Nigeria", mark: "triangle", style: "sans" },
   { name: "OTA FEST", mark: "bars", style: "mono" },
   { name: "Kayikunmi", mark: "slash", style: "sans" },
+  { name: "Hertz Foundation", mark: "ring", style: "serif" },
   { name: "NACOS OAU", mark: "square", style: "mono" },
   { name: "Crème de la Style", mark: "circle", style: "serif" },
 ];
@@ -427,6 +428,123 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "payproof",
+    title: "PayProof",
+    category: "web",
+    categoryLabel: "Fintech web app",
+    year: "2026",
+    featured: false,
+    summary:
+      "Sellers who take orders on WhatsApp get cheated with fake payment screenshots. I built PayProof, which checks every transfer with Monnify and holds the money until the buyer confirms delivery.",
+    metrics: ["Payments checked with Monnify", "Paid out after delivery"],
+    role: "Full-stack developer",
+    platforms: [{ kind: "web", label: "Code on GitHub", href: "https://github.com/nuele4409-cmyk/payproof" }],
+    annotation: "no more fake receipts",
+    visual: {
+      kind: "browser",
+      screen: "sketch",
+      palette: { bg: "#FFFFFF", surface: "#F4F6F8", brand: "#0F5132", ink: "#111111", soft: "#E3EFE8" },
+    },
+    caseStudy: {
+      tagline: "Escrow for WhatsApp sellers: payments checked with the bank, not with screenshots.",
+      timeline: "2026",
+      team: "",
+      tools: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL (Neon)", "Upstash Redis", "Monnify"],
+      problem: [
+        "Lots of sellers run their shop on WhatsApp and get paid by bank transfer. The buyer sends a screenshot as proof, and a fake screenshot is an easy way to steal from them.",
+        "Checking every transfer by hand is slow, and buyers have to trust the seller to deliver once they've paid.",
+      ],
+      exploration: {
+        intro:
+          "I kept the way these shops already work: the seller shares a link on WhatsApp and the buyer pays by transfer. PayProof just takes the guessing out of it.",
+        notes: [
+          { title: "No sign-up to buy", body: "Buyers check out with a name and phone number. An account is only for tracking an order afterwards." },
+          { title: "An account number per seller", body: "Monnify gives every seller their own reserved account, so each payment lands with the right shop." },
+          { title: "Help on every order", body: "An AI assistant panel sits on each order to answer questions about it." },
+        ],
+      },
+      decisions: [
+        { title: "Ask the bank, not the buyer", body: "When Monnify reports a payment, PayProof checks it against Monnify's API before the order moves on." },
+        { title: "Pay the seller after delivery", body: "The money only goes to the seller once the buyer confirms the item arrived." },
+        { title: "One timeline for both sides", body: "Buyer and seller follow the same order stages, from payment to shipping to payout, and suspicious orders get flagged." },
+      ],
+      results: [
+        { value: "0", label: "Screenshots needed to prove a payment" },
+        { value: "6", label: "Order stages, from payment to payout" },
+      ],
+    },
+  },
+  {
+    slug: "sheyisusu-fashion-hub",
+    title: "Sheyisusu Fashion Hub",
+    category: "web",
+    categoryLabel: "E-commerce site",
+    year: "2026",
+    featured: false,
+    summary:
+      "A full online store for a fashion brand: shop, product pages, cart, OPay checkout, flash sales and customer accounts, with a back office for orders, products, customers and promotions.",
+    metrics: ["OPay checkout", "Full admin back office"],
+    role: "Full-stack developer",
+    platforms: [{ kind: "web", label: "Live site", href: "https://sheyisusu-fashion-hub.vercel.app" }],
+    annotation: "a whole shop, end to end",
+    visual: {
+      kind: "browser",
+      screen: "sketch",
+      palette: { bg: "#FFFFFF", surface: "#F5F3FF", brand: "#6D28D9", ink: "#111111", soft: "#EDE9FE" },
+      image: "/images/work/sheyisusu-fashion-hub.jpg",
+    },
+    caseStudy: {
+      tagline: "A complete fashion store, from the shop window to the back office.",
+      timeline: "",
+      team: "",
+      tools: ["Next.js 16", "Tailwind CSS", "Supabase", "PostgreSQL", "OPay"],
+      problem: [],
+      exploration: { intro: "", notes: [] },
+      decisions: [
+        { title: "Shop like you browse", body: "Men, women and kids sections, product pages, a cart and customer accounts." },
+        { title: "Pay with OPay", body: "Customers pay inside the store with OPay." },
+        { title: "Sales that sell", body: "Discounts show on every product, and flash sales get their own page." },
+        { title: "A back office the owner can run", body: "Orders, products, categories, customers, promotions and site content are all managed from one dashboard." },
+      ],
+      results: [{ value: "Live", label: "At sheyisusu-fashion-hub.vercel.app" }],
+    },
+  },
+  {
+    slug: "campus-media-network",
+    title: "Campus Media Network",
+    category: "web",
+    categoryLabel: "Media platform",
+    year: "2026",
+    featured: false,
+    summary:
+      "A platform for student journalists and influencers across Nigerian universities, with a creator studio, a feed you can filter by school, and ways to earn through Paystack.",
+    metrics: ["Subscriptions, tips & badges", "Feed by university"],
+    role: "Full-stack developer",
+    platforms: [],
+    annotation: "student press, nationwide",
+    visual: {
+      kind: "browser",
+      screen: "sketch",
+      palette: { bg: "#FFFFFF", surface: "#F4F4F5", brand: "#1F3A8A", ink: "#111111", soft: "#DCE5F7" },
+    },
+    caseStudy: {
+      tagline: "A home for student journalists and influencers across Nigerian universities.",
+      timeline: "",
+      team: "Solo",
+      tools: ["Paystack"],
+      problem: [],
+      exploration: { intro: "", notes: [] },
+      decisions: [
+        { title: "A studio for creators", body: "Write articles, save drafts and schedule posts to go out later." },
+        { title: "Ways to earn", body: "Readers can subscribe for ₦1,500 a month and send tips, and creators can get a verified badge for ₦2,500 a month, all through Paystack." },
+        { title: "Your campus first", body: "The live feed can be filtered by university." },
+        { title: "Money out", body: "Creators get a wallet and can withdraw to their bank account." },
+        { title: "Run from one dashboard", body: "Admins review creator applications and keep an eye on everything happening on the platform." },
+      ],
+      results: [],
+    },
+  },
 ];
 
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
@@ -479,7 +597,7 @@ export const proof: ProofItem[] = [
     kind: "sticky",
     stamp: "Before the code",
     title: "I ran the online campaigns for OTA FEST",
-    detail: "Plus Kayikunmi, music artists and brands. It's why I plan how people will find a product from day one.",
+    detail: "Plus BBNaija Season 10 housemate Kayikunmi, the Hertz Foundation's celebrity roster and other brands. It's why I plan how people will find a product from day one.",
   },
 ];
 
@@ -740,8 +858,8 @@ export const about = {
     {
       year: "2025",
       title: "Social Media & Digital Brand Manager",
-      place: "Kayikunmi, public figures & brands",
-      detail: "Handled content and online presence for Kayikunmi, reality TV personalities, music artists, blogs and a PR agency.",
+      place: "Kayikunmi (BBNaija Season 10), Hertz Foundation & brands",
+      detail: "Ran Kayikunmi's social media through BBNaija Season 10, from the voting campaigns to growing the fanbase after the show. Also managed accounts for the Hertz Foundation's celebrity roster, music artists, blogs and a PR agency.",
     },
   ],
   education: [

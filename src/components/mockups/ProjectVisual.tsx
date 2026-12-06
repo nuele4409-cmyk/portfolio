@@ -47,6 +47,8 @@ function Screen({ visual }: { visual: Visual }) {
       return <VotingScreen p={p} />;
     case "support":
       return <SupportScreen p={p} />;
+    case "sketch":
+      return visual.kind === "phone" ? <PhoneWireframe /> : <BrowserWireframe />;
   }
 }
 
@@ -78,12 +80,13 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
       </PhoneFrame>
     );
   }
-  // show the project's real address when it has one
+  // show the project's real address when it has one (a code link isn't the product's address)
   const live = project.platforms.find((x) => x.kind === "web")?.href;
-  let url = `${project.slug.replace(/-.*/, "")}.${v.kind === "system" ? "design" : "com"}`;
+  let url = "";
   try {
     if (live) url = new URL(live).host.replace(/^www\./, "");
   } catch {}
+  if (url === "github.com") url = "";
   return (
     <BrowserFrame className={className} url={url} bg={wireframe ? "#FBFAF7" : v.palette.bg}>
       {wireframe ? <BrowserWireframe /> : <Screen visual={v} />}

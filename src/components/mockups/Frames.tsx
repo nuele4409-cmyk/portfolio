@@ -85,7 +85,7 @@ export function BrowserFrame({
           ))}
         </span>
         <span className="mx-auto flex h-[2.6cqw] w-[38%] items-center justify-center rounded-[0.7cqw] bg-white/80 font-mono text-[1.2cqw] text-ink-muted">
-          {url}
+          {url || "\u00a0"}
         </span>
         <span className="w-[4.4cqw]" />
       </div>

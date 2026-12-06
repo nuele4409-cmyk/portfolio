@@ -35,6 +35,8 @@ export async function generateMetadata({
 }
 
 /** Notebook chapter: number in the left gutter, content on the page */
+const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
+
 function Chapter({
   n,
   title,
@@ -101,6 +103,15 @@ export default async function CaseStudyPage({
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
   const cs = p.caseStudy;
+  const specs = [
+    ["Role", p.role],
+    ["Timeline", cs.timeline],
+    ["Team", cs.team],
+    ["Tools", cs.tools.join(", ")],
+  ].filter(([, v]) => v);
+  // a pencil sketch compared with itself says nothing, so the slider waits for a screenshot
+  const showCompare = Boolean(p.visual.image) || p.visual.screen !== "sketch";
+  const showExploration = Boolean(cs.exploration.intro) || cs.exploration.notes.length > 0 || showCompare;
   const isPhone = p.visual.kind === "phone";
   const deviceCls = isPhone ? "w-[230px] sm:w-[260px]" : "w-full max-w-[760px]";
   const gallery = cs.gallery ?? [];
@@ -153,23 +164,9 @@ export default async function CaseStudyPage({
 
       {/* ── Spec table ── */}
       <div className="container mt-10">
-        <dl className="grid overflow-hidden rounded-2xl border border-rule bg-paper-card sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Role", p.role],
-            ["Timeline", cs.timeline],
-            ["Team", cs.team],
-            ["Tools", cs.tools.join(", ")],
-          ].map(([k, v], idx) => (
-            <div
-              key={k}
-              className={cn(
-                "border-rule p-6",
-                idx > 0 && "border-t sm:border-t-0",
-                idx % 2 === 1 && "sm:border-l",
-                idx > 1 && "sm:border-t lg:border-t-0",
-                idx === 2 && "lg:border-l",
-              )}
-            >
+        <dl className={cn("grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2", LG_COLS[specs.length])}>
+          {specs.map(([k, v], idx) => (
+            <div key={k} className={cn("bg-paper-card p-6", specs.length % 2 === 1 && idx === specs.length - 1 && "sm:col-span-2 lg:col-span-1")}>
               <dt className="label-mono">{k}</dt>
               <dd className="mt-2 font-display text-[17px] font-semibold leading-snug tracking-tight">
                 {v}
@@ -209,13 +206,17 @@ export default async function CaseStudyPage({
         )}
 
         {/* 02 Exploration */}
+        {showExploration && (
         <Chapter n={num()} title="Working it out">
-          <Reveal>
-            <p className="max-w-2xl text-lg leading-relaxed text-ink-graphite">
-              {cs.exploration.intro}
-            </p>
-          </Reveal>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {cs.exploration.intro && (
+            <Reveal className="mb-8">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink-graphite">
+                {cs.exploration.intro}
+              </p>
+            </Reveal>
+          )}
+          {cs.exploration.notes.length > 0 && (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cs.exploration.notes.map((n, k) => (
               <Reveal
                 as="li"
@@ -235,7 +236,9 @@ export default async function CaseStudyPage({
               </Reveal>
             ))}
           </ul>
-          <Reveal className="mt-10">
+          )}
+          {showCompare && (
+          <Reveal className={cs.exploration.intro || cs.exploration.notes.length ? "mt-10" : ""}>
             <div className="rounded-[24px] border border-rule bg-paper-card p-2 shadow-paper">
               <BeforeAfter
                 before={
@@ -254,7 +257,9 @@ export default async function CaseStudyPage({
               Drag to compare · wireframe → shipped
             </p>
           </Reveal>
+          )}
         </Chapter>
+        )}
 
         {/* In pictures (optional) */}
         {gallery.length > 0 && (

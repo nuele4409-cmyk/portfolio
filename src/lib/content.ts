@@ -1,5 +1,6 @@
 import { projects as starterProjects, site, type Project } from "@/data/portfolio";
 import { SUPABASE_KEY, SUPABASE_URL, cmsEnabled } from "@/lib/supabase/config";
+import { waNumber } from "@/lib/contact";
 
 /** Every cached read is tagged with this; /api/revalidate expires it when the admin saves. */
 export const CONTENT_TAG = "content";
@@ -135,9 +136,9 @@ export async function getMedia(): Promise<SiteMedia> {
 
 export type SocialKey = "linkedin" | "x" | "github" | "instagram";
 export const SOCIAL_LABELS: Record<SocialKey, string> = { linkedin: "LinkedIn", x: "X", github: "GitHub", instagram: "Instagram" };
-export type Contact = { email: string; socials: { key: SocialKey; label: string; href: string }[] };
+export type Contact = { email: string; /** wa.me-ready digits, or "" */ whatsapp: string; socials: { key: SocialKey; label: string; href: string }[] };
 /** Stored shape of settings.contact, as edited in the admin. */
-export type ContactSetting = { email?: string } & Partial<Record<SocialKey, string>>;
+export type ContactSetting = { email?: string; whatsapp?: string } & Partial<Record<SocialKey, string>>;
 
 /** Email + social links, as set in the admin (falls back to the ones in portfolio.ts). Empty links are left out. */
 export async function getContact(): Promise<Contact> {
@@ -147,6 +148,7 @@ export async function getContact(): Promise<Contact> {
   const fromSite = Object.fromEntries(site.socials.map((s) => [s.icon, s.href])) as Partial<Record<SocialKey, string>>;
   return {
     email: (v.email || site.email || "").trim(),
+    whatsapp: waNumber(v.whatsapp),
     socials: keys
       .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key]?.trim() || fromSite[key] || "").trim() }))
       .filter((s) => /^https?:\/\//.test(s.href)),

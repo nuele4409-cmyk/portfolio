@@ -12,7 +12,8 @@ import { Toolkit } from "@/components/sections/Toolkit";
 import { Principles } from "@/components/sections/Principles";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { getContact, getMedia } from "@/lib/content";
-import { mailHref } from "@/lib/contact";
+import { mailHref, waHref } from "@/lib/contact";
+import { MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 const [lead, ...rest] = about.headline.split(",");
 
 export default async function AboutPage() {
-  const [media, { email }] = await Promise.all([getMedia(), getContact()]);
+  const [media, { email, whatsapp }] = await Promise.all([getMedia(), getContact()]);
   return (
     <>
       {/* ── Spread 1: who I am ── */}
@@ -84,6 +85,11 @@ export default async function AboutPage() {
                   <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
                     Let&apos;s talk
                   </ButtonLink>
+                  {whatsapp && (
+                    <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
+                      WhatsApp
+                    </ButtonLink>
+                  )}
                   {media.resumeUrl && (
                     <ButtonLink
                       href={media.resumeUrl}

@@ -14,12 +14,28 @@ type Row = { id: string; slug: string; position: number; published: boolean; upd
 /** The demo projects the site launched with; the swap below removes them. */
 const SAMPLE_SLUGS = ["tally", "halcyon", "granite", "orbit", "fieldwork-journal", "northwind-ops"];
 const HOME_LIMIT = 4;
+/** Built-in projects the owner chose "Skip" for (or deleted after adding), so they aren't offered again. */
+const SKIPPED_KEY = "je-skipped-projects";
+const readSkipped = (): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem(SKIPPED_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+};
 
 export function ProjectList() {
   const { sb } = useAdmin();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [skipped, setSkipped] = useState<string[]>([]);
+  useEffect(() => setSkipped(readSkipped()), []);
+  const skip = (slugs: string[]) => {
+    const next = [...new Set([...readSkipped(), ...slugs])];
+    localStorage.setItem(SKIPPED_KEY, JSON.stringify(next));
+    setSkipped(next);
+  };
 
   const load = useCallback(async () => {
     const { data, error } = await sb.from("projects").select("id,slug,position,published,updated_at,data").order("position").order("created_at");
@@ -99,7 +115,17 @@ export function ProjectList() {
       if (failed?.error) throw failed.error;
     });
   };
-  const needsSwap = Boolean(rows?.length) && (rows!.some((r) => SAMPLE_SLUGS.includes(r.slug)) || starter.some((p) => !rows!.some((r) => r.slug === p.slug)));
+  const needsSwap = Boolean(rows?.length) && rows!.some((r) => SAMPLE_SLUGS.includes(r.slug));
+
+  /** Built-in projects added to the site's content after the database was filled. */
+  const fresh = needsSwap || !rows?.length ? [] : starter.filter((p) => !rows.some((r) => r.slug === p.slug) && !skipped.includes(p.slug));
+  const addFresh = () =>
+    run(async () => {
+      const end = Math.max(-1, ...(rows ?? []).map((r) => r.position)) + 1;
+      const { error } = await sb.from("projects").insert(fresh.map((p, k) => ({ slug: p.slug, position: end + k, published: true, data: p })));
+      if (error) throw error;
+      skip(fresh.map((p) => p.slug)); // if one is deleted later, don't offer it back
+    });
 
   const featuredCount = rows?.filter((r) => r.published && r.data.featured).length ?? 0;
 
@@ -128,6 +154,24 @@ export function ProjectList() {
           <Btn className="mt-4" busy={busy} onClick={swapInReal}>
             Swap in my real projects
           </Btn>
+        </div>
+      )}
+      {fresh.length > 0 && (
+        <div className="rounded-[20px] border-[1.5px] border-gold bg-paper-tint p-5">
+          <p className="font-display text-[20px] font-semibold">
+            {fresh.length === 1 ? "A new project is ready" : `${fresh.length} new projects are ready`}
+          </p>
+          <p className="mt-1 max-w-xl text-[14px] font-medium text-ink-muted">
+            {fresh.map((p) => p.title).join(", ")}. One tap adds {fresh.length === 1 ? "it" : "them"} to the end of your list, shown on /work (not starred for the home page). You can edit, reorder or hide {fresh.length === 1 ? "it" : "them"} after.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Btn busy={busy} onClick={addFresh}>
+              Add {fresh.length === 1 ? "it" : "them"}
+            </Btn>
+            <button type="button" className="h-11 rounded-full px-4 text-[15px] font-bold text-ink-muted hover:text-ink" onClick={() => skip(fresh.map((p) => p.slug))}>
+              Skip
+            </button>
+          </div>
         </div>
       )}
       {featuredCount > HOME_LIMIT && (

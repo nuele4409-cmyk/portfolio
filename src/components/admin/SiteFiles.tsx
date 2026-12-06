@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/data/portfolio";
+import { waHref, waNumber } from "@/lib/contact";
 import { SOCIAL_LABELS, type ContactSetting, type SiteMedia, type SocialKey } from "@/lib/content";
 import { NO_TRACK_KEY } from "@/components/analytics/VisitTracker";
 import { useAdmin } from "./AdminShell";
@@ -55,7 +56,9 @@ export function SiteFiles() {
   const saveContact = async () => {
     const email = (contact.email ?? "").trim().toLowerCase();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setContactStatus("That email doesn't look right.");
-    const next: ContactSetting = { email };
+    const wa = (contact.whatsapp ?? "").trim();
+    if (wa && !waNumber(wa)) return setContactStatus("That WhatsApp number doesn't look right. Try 0803 123 4567 or +234 803 123 4567.");
+    const next: ContactSetting = { email, whatsapp: wa };
     for (const k of Object.keys(SOCIAL_LABELS) as SocialKey[]) {
       const raw = (contact[k] ?? "").trim();
       next[k] = raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw;
@@ -92,10 +95,24 @@ export function SiteFiles() {
         </div>
       </Card>
 
-      <Card title="Contact & socials" desc="Every “Let's talk” button opens an email to this address. Social links show in the footer; leave one empty to hide it.">
+      <Card title="Contact & socials" desc="Every “Let's talk” button opens an email to this address, and a WhatsApp number adds a chat button. Social links show in the footer; leave one empty to hide it.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <TextInput label="Email for clients" value={contact.email ?? ""} onChange={(email) => setContact({ ...contact, email })} />
+          </div>
+          <div className="sm:col-span-2">
+            <TextInput
+              label="WhatsApp number"
+              inputMode="tel"
+              hint="Shown publicly as a “Chat on WhatsApp” button. Leave empty to hide it. E.g. 0803 123 4567."
+              value={contact.whatsapp ?? ""}
+              onChange={(whatsapp) => setContact({ ...contact, whatsapp })}
+            />
+            {waNumber(contact.whatsapp) && (
+              <a href={waHref(waNumber(contact.whatsapp))} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[13px] font-bold text-accent underline">
+                Test the link
+              </a>
+            )}
           </div>
           {(Object.keys(SOCIAL_LABELS) as SocialKey[]).map((k) => (
             <TextInput key={k} label={SOCIAL_LABELS[k]} hint="Full link, e.g. https://…" value={contact[k] ?? ""} onChange={(v) => setContact({ ...contact, [k]: v })} />

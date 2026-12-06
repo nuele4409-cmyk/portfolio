@@ -1,6 +1,7 @@
 import { closing } from "@/data/portfolio";
 import { getContact } from "@/lib/content";
-import { mailHref } from "@/lib/contact";
+import { mailHref, waHref } from "@/lib/contact";
+import { MessageCircle } from "lucide-react";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
 import { DropIn, Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -8,7 +9,7 @@ import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Annotation } from "@/components/ui/Annotation";
 
 export async function ClosingCTA() {
-  const { email } = await getContact();
+  const { email, whatsapp } = await getContact();
   return (
     <section aria-labelledby="closing-title" className="relative py-24 sm:py-32">
       <div className="container">
@@ -28,6 +29,11 @@ export async function ClosingCTA() {
               <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
                 {closing.primaryCta}
               </ButtonLink>
+              {whatsapp && (
+                <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
+                  Chat on WhatsApp
+                </ButtonLink>
+              )}
               {email && <CopyEmailButton email={email} />}
             </Reveal>
             <Annotation
