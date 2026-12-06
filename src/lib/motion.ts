@@ -1,5 +1,12 @@
 import type { Transition, Variants } from "framer-motion";
 
+/**
+ * Phones (and small screens) get the calm version: things fade in where they belong instead of
+ * flying, dropping, tilting or bouncing. Keep in sync with the matching @media block in globals.css.
+ */
+export const CALM_QUERY = "(hover: none) and (pointer: coarse), (max-width: 767px)";
+export const isCalm = () => typeof window !== "undefined" && window.matchMedia(CALM_QUERY).matches;
+
 /** Editorial ease — quick out, soft landing */
 export const EASE = [0.22, 1, 0.36, 1] as const;
 

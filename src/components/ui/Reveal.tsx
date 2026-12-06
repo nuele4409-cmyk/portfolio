@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, type HTMLMotionProps } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { animate, motion, useInView, useMotionTemplate, useMotionValue, type HTMLMotionProps } from "framer-motion";
 import { EASE, VIEWPORT } from "@/lib/motion";
 
 type RevealProps = HTMLMotionProps<"div"> & {
@@ -26,19 +26,27 @@ export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: Rev
   );
 }
 
-/** Text that writes itself on, left to right, like ink following a pen. */
+/**
+ * Text that writes itself on, left to right, like ink following a pen.
+ *
+ * The wipe is driven frame by frame from a plain motion value rather than handed to the browser
+ * as a clip-path animation: a hardware-run clip-path hands the text back to normal rendering
+ * when it ends, and on phones that re-draw shows as a twitch the instant the word is complete.
+ */
 export function WriteOn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   // Observe an unclipped wrapper: a fully clipped element never reports as intersecting.
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.8 });
+  const right = useMotionValue(100);
+  const clipPath = useMotionTemplate`inset(-25% ${right}% -35% 0%)`;
+  useEffect(() => {
+    if (!inView) return;
+    const run = animate(right, -4, { duration: 1.6, ease: [0.4, 0.05, 0.35, 1], delay });
+    return () => run.stop();
+  }, [inView, delay, right]);
   return (
     <span ref={ref} className={className ?? "inline-block"}>
-      <motion.span
-        className="inline-block"
-        initial={{ clipPath: "inset(-25% 100% -35% 0%)" }}
-        animate={inView ? { clipPath: "inset(-25% -4% -35% 0%)" } : undefined}
-        transition={{ duration: 1.6, ease: [0.4, 0.05, 0.35, 1], delay }}
-      >
+      <motion.span className="inline-block" style={{ clipPath }}>
         {children}
       </motion.span>
     </span>

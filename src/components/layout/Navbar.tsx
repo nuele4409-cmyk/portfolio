@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/data/portfolio";
-import { EASE } from "@/lib/motion";
+import { EASE, isCalm } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
 import { Logo } from "@/components/ui/Logo";
@@ -64,7 +64,8 @@ export function Navbar() {
     let lastY = window.scrollY;
     let turn = lastY; // where the current scroll direction began
     let dir = 0;
-    const set = (v: boolean) => setTucked(v); // React skips same-value updates
+    // Phones: the header just stays at the top (calm version).
+    const set = (v: boolean) => setTucked(isCalm() ? false : v); // React skips same-value updates
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.min(Math.max(window.scrollY, 0), max); // ignore overscroll bounce

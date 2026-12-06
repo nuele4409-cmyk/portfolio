@@ -696,3 +696,28 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
     background: transparent;
   }
 }
+
+/* ───────────── Calm version on phones (keep in sync with CALM_QUERY in lib/motion.ts) ─────────────
+   Nothing slides, lifts, tilts or spins: content fades in where it belongs. The cover intro,
+   the handwriting wipe and the drawn strokes stay. */
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+  .enter {
+    animation-name: enter-fade;
+  }
+  html.intro-play .enter,
+  html.intro-play:not(.intro-done) .enter {
+    animation: none;
+    transform: none;
+  }
+  .seal-spin {
+    animation: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 1;
+  }
+}
