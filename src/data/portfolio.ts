@@ -348,7 +348,7 @@ export const projects: Project[] = [
       "When students are in crisis, the help they need is usually buried on old university pages. I built OSCESS, a simple site that gets students to urgent contacts, peer support and guidance quickly.",
     metrics: ["Help in two taps", "Built in 3 weeks"],
     role: "Lead front-end & full-stack developer",
-    platforms: [{ kind: "web", label: "Live site", href: "https://oscess.vercel.app" }],
+    platforms: [{ kind: "web", label: "Live prototype", href: "https://oscess.vercel.app" }],
     annotation: "student support hub",
     visual: {
       kind: "browser",
@@ -378,7 +378,7 @@ export const projects: Project[] = [
       ],
       results: [
         { value: "2 taps", label: "To reach urgent help on a phone" },
-        { value: "Live", label: "At oscess.vercel.app" },
+        { value: "Prototype", label: "Live at oscess.vercel.app" },
       ],
     },
   },
@@ -626,26 +626,26 @@ export const testimonials = [
   {
     quote:
       "I told Big NIFS! 𓃵 what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
-    name: "Gat Noble Ventures Limited",
+    name: "Mr Idowu Akangbe",
     avatar: "man" as const,
-    role: "Client",
-    company: "",
+    role: "CEO",
+    company: "Gat Noble Ventures Limited",
   },
   {
     quote:
       "He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
-    name: "Tamkan Nigeria Limited",
+    name: "Mr Olamide",
     avatar: "man" as const,
-    role: "Client",
-    company: "",
+    role: "",
+    company: "Tamkan Nigeria Limited",
   },
   {
     quote:
       "Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
-    name: "Afolag Golden Profile",
+    name: "Mr Joel",
     avatar: "man" as const,
-    role: "Client",
-    company: "",
+    role: "",
+    company: "Afolag Golden Profile",
   },
   {
     quote:

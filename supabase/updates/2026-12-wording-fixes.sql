@@ -1,6 +1,7 @@
 -- Optional: the site already shows these fixes (src/lib/content.ts). This stores them in
 -- the database too. Puts the INSIDE! and UTME PrepGrid quotes back to the exact words people
--- said, adds creator rewards to the INSIDE! summary and drops "SWEP 200" from OSCESS. Only changes text that still has the
+-- said, adds creator rewards to the INSIDE! summary and drops "SWEP 200" from OSCESS
+-- and marks it as a live prototype. Only changes text that still has the
 -- old words, so anything you edited in the dashboard is left alone. Safe to re-run.
 begin;
 
@@ -26,5 +27,15 @@ update public.projects
 set data = jsonb_set(data, '{caseStudy,team}', to_jsonb('Lead developer on a team project'::text))
 where slug = 'oscess'
   and data #>> '{caseStudy,team}' = 'Lead developer on a SWEP 200 team project';
+
+update public.projects
+set data = jsonb_set(jsonb_set(jsonb_set(data,
+  '{platforms,0,label}', '"Live prototype"'),
+  '{caseStudy,results,1,value}', '"Prototype"'),
+  '{caseStudy,results,1,label}', '"Live at oscess.vercel.app"')
+where slug = 'oscess'
+  and data #>> '{platforms,0,label}' = 'Live site'
+  and data #>> '{caseStudy,results,1,value}' = 'Live'
+  and data #>> '{caseStudy,results,1,label}' = 'At oscess.vercel.app';
 
 commit;

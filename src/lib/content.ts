@@ -52,6 +52,9 @@ const CORRECTIONS: { slug: string; path: string[]; was: string }[] = [
     path: ["caseStudy", "team"],
     was: "Lead developer on a SWEP 200 team project",
   },
+  { slug: "oscess", path: ["platforms", "0", "label"], was: "Live site" },
+  { slug: "oscess", path: ["caseStudy", "results", "1", "value"], was: "Live" },
+  { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
