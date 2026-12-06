@@ -624,11 +624,27 @@ export const testimonialsSection = {
 export const testimonials = [
   {
     quote:
-      "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
-    name: "Fola Adam",
+      "I explained what we needed once, and he handled everything from start to finish. I never had to chase him for updates.",
+    name: "Gat Noble Ventures Limited",
     avatar: "man" as const,
-    role: "CTO",
-    company: "Nexus Core Innovations Limited",
+    role: "Client",
+    company: "",
+  },
+  {
+    quote:
+      "He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
+    name: "Tamkan Nigeria Limited",
+    avatar: "man" as const,
+    role: "Client",
+    company: "",
+  },
+  {
+    quote:
+      "Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
+    name: "Afolag Golden Profile",
+    avatar: "man" as const,
+    role: "Client",
+    company: "",
   },
   {
     quote:
@@ -640,11 +656,11 @@ export const testimonials = [
   },
   {
     quote:
-      "I explained what we needed once, and he handled everything from start to finish. I never had to chase him for updates.",
-    name: "Client partner",
-    avatar: "woman" as const,
-    role: "",
-    company: "Gat Noble Ventures Limited",
+      "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+    name: "Fola Adam",
+    avatar: "man" as const,
+    role: "CTO",
+    company: "Nexus Core Innovations Limited",
   },
 ];
 

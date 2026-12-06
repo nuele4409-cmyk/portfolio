@@ -58,7 +58,7 @@ function LogoItem({ logo }: { logo: Logo }) {
   );
 }
 
-/** Seamless infinite marquee (duplicated track, CSS-only, pauses on hover). */
+/** Seamless infinite marquee (duplicated track, CSS-only, pauses on mouse hover; taps never pause it). */
 export function LogoMarquee() {
   return (
     <section aria-label="Clients" className="relative py-10">
@@ -68,7 +68,7 @@ export function LogoMarquee() {
           <ul
             key={k}
             aria-hidden={k === 1 || undefined}
-            className="flex min-w-full shrink-0 animate-marquee items-center justify-around group-hover:[animation-play-state:paused]"
+            className="marquee-track flex min-w-full shrink-0 animate-marquee items-center justify-around [@media(hover:hover)]:group-hover:[animation-play-state:paused]"
           >
             {logos.map((l) => (
               <LogoItem key={l.name} logo={l} />
