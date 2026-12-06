@@ -209,7 +209,7 @@ export default async function CaseStudyPage({
         )}
 
         {/* 02 Exploration */}
-        <Chapter n={num()} title="Design exploration">
+        <Chapter n={num()} title="Working it out">
           <Reveal>
             <p className="max-w-2xl text-lg leading-relaxed text-ink-graphite">
               {cs.exploration.intro}
@@ -297,7 +297,7 @@ export default async function CaseStudyPage({
 
         {/* Decisions */}
         {cs.decisions.length > 0 && (
-          <Chapter n={num()} title="Key craft decisions">
+          <Chapter n={num()} title="Decisions that mattered">
             <ol className="divide-y divide-rule border-y border-rule">
               {cs.decisions.map((d, k) => (
                 <Reveal
@@ -323,7 +323,7 @@ export default async function CaseStudyPage({
 
         {/* 04 Results */}
         {(cs.results.length > 0 || cs.quote) && (
-          <Chapter n={num()} title="Measurable results">
+          <Chapter n={num()} title="What changed">
             {cs.results.length > 0 && (
               <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-rule bg-rule lg:grid-cols-4">
                 {cs.results.map((r) => (

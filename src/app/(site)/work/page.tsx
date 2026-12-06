@@ -6,7 +6,7 @@ import { getProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected mobile apps, websites and design systems — designed, built and shipped.",
+  description: "Mobile apps, websites and design systems I've designed and built.",
   alternates: { canonical: "/work" },
 };
 
@@ -20,10 +20,10 @@ export default async function WorkPage() {
           eyebrow="My work"
           headline={
             <>
-              Every project, filed and indexed.
+              Everything I've worked on.
             </>
           }
-          sub="Mobile apps, marketing sites and design systems. Pick a tab, open a case study."
+          sub="Filter by type, or open any project to read how it came together."
         />
         <div className="mt-12">
           <WorkGallery projects={projects} />

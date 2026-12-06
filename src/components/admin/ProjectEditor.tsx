@@ -287,7 +287,7 @@ export function ProjectEditor({ id }: { id: string }) {
             />
           </Card>
 
-          <Card title="02 · Design exploration" desc="An intro, then lettered notes (A, B, C…). The wireframe ↔ shipped slider is added automatically.">
+          <Card title="02 · Working it out" desc="An intro, then lettered notes (A, B, C…). The wireframe ↔ shipped slider is added automatically.">
             <TextArea label="Intro" value={cs.exploration.intro} onChange={(v) => setCs("exploration", { ...cs.exploration, intro: v })} />
             <div className="mt-4">
               <ListEditor
@@ -304,11 +304,11 @@ export function ProjectEditor({ id }: { id: string }) {
             <GalleryEditor items={cs.gallery ?? []} onChange={(v) => setCs("gallery", v)} folder={folder} />
           </Card>
 
-          <Card title="Key craft decisions">
+          <Card title="Decisions that mattered">
             <ListEditor items={cs.decisions} onChange={(v) => setCs("decisions", v)} make={() => ({ title: "", body: "" })} addLabel="Add a decision" empty="No decisions yet: this chapter is hidden until you add one." render={(n, setN) => <TitleBody value={n} onChange={setN} />} />
           </Card>
 
-          <Card title="Measurable results">
+          <Card title="What changed">
             <ListEditor
               items={cs.results}
               onChange={(v) => setCs("results", v)}

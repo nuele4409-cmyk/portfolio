@@ -61,8 +61,8 @@ function LogoItem({ logo }: { logo: Logo }) {
 /** Seamless infinite marquee (duplicated track, CSS-only, pauses on hover). */
 export function LogoMarquee() {
   return (
-    <section aria-label="Trusted by" className="relative py-10">
-      <p className="text-center font-display text-lg font-medium text-ink-graphite">Trusted by teams &amp; founders at</p>
+    <section aria-label="Clients" className="relative py-10">
+      <p className="text-center font-display text-lg font-medium text-ink-graphite">I&apos;ve worked with teams at</p>
       <div className="group mask-fade-x mt-7 flex overflow-hidden">
         {[0, 1].map((k) => (
           <ul

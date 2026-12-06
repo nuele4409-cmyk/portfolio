@@ -114,7 +114,7 @@ export const site = {
     height: 1200,
   },
   description:
-    "Product designer and engineer who designs and ships mobile apps, marketing sites and design systems for founders and product teams.",
+    "Product designer and engineer. I design and build mobile apps, websites and design systems for founders and small product teams.",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle", icon: "linkedin" },
     { label: "X", href: "https://x.com/your-handle", icon: "x" },
@@ -135,21 +135,21 @@ export const nav = [
 
 export const hero = {
   // Headline renders as: lead + [highlight, drawn with an animated swipe] + tail
-  lead: "I design and build digital products that",
-  highlight: "look sharp",
-  tail: "and work effortlessly.",
+  lead: "I design apps and websites,",
+  highlight: "then I build them",
+  tail: "too.",
   sub: [
-    "Product designer and engineer with 6 years of experience taking ideas from first sketch to shipped code.",
-    "I help founders and product teams ship mobile apps, websites and design systems that people actually enjoy using.",
+    "I'm a product designer who also writes the code. For six years I've been taking products from rough sketches to the app store.",
+    "Most of my clients are founders and small teams who want one person to handle both the design and the build.",
   ],
   primaryCta: { label: "View my work", href: "/#work" },
   secondaryCta: { label: "Download resume", href: "/resume.pdf" },
   // Handwritten margin note pointing at the portrait — keep it under 5 words
   annotation: "that's me, hi!",
   stats: [
-    { value: "6 yrs", label: "Designing & shipping" },
-    { value: "30+", label: "Products launched" },
-    { value: "1.2M", label: "Users reached" },
+    { value: "6 yrs", label: "Designing & building" },
+    { value: "30+", label: "Products shipped" },
+    { value: "1.2M", label: "People using them" },
   ],
 };
 
@@ -179,9 +179,9 @@ export const logos: Logo[] = [
 /* ────────────────────────────── 03 Projects ────────────────────────────── */
 
 export const workSection = {
-  eyebrow: "Featured projects",
-  headline: "A few things I've designed, built and shipped.",
-  sub: "Each one started with a messy problem and ended in someone's pocket or browser.",
+  eyebrow: "Selected work",
+  headline: "Things I've designed and built.",
+  sub: "Apps, websites and design systems. Most of them are still in use today.",
 };
 
 export const workFilters: { id: "all" | ProjectCategory; label: string }[] = [
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "Small-business owners were losing hours to paper invoices. I designed and built an app that sends one in under 30 seconds.",
+      "Small shop owners were spending hours on paper invoices. I designed and built an app that lets them send one in under 30 seconds.",
     metrics: ["3× faster invoicing", "48k+ downloads"],
     role: "Lead product designer & React Native engineer",
     platforms: [
@@ -214,27 +214,27 @@ export const projects: Project[] = [
       palette: { bg: "#F3F1EA", surface: "#FFFFFF", brand: "#1F3D2B", ink: "#14201A", soft: "#D9E7DC" },
     },
     caseStudy: {
-      tagline: "Invoicing that fits between two customers.",
+      tagline: "Invoicing for people with a shop to run.",
       timeline: "14 weeks · 2025–2026",
       team: "1 designer (me), 2 engineers, 1 PM",
       tools: ["Figma", "React Native", "Expo", "TypeScript", "Reanimated", "Supabase"],
       problem: [
-        "Tally's users run salons, repair shops and catering businesses. They invoiced on paper or in WhatsApp, then forgot to follow up.",
-        "Existing tools were built for accountants, not for someone holding a phone in one hand and a customer's card in the other.",
+        "Tally's users run salons, repair shops and catering businesses. Most of them wrote invoices on paper or sent them over WhatsApp, and then forgot to chase payment.",
+        "The apps already out there were made for accountants. Nobody had designed one for someone standing at a counter with a customer waiting.",
       ],
       exploration: {
         intro:
-          "I spent the first two weeks shadowing six owners. Every flow was then sketched on paper and tested as a clickable prototype before a line of code.",
+          "For the first two weeks I sat in with six business owners while they worked. After that I sketched every flow on paper and tested it as a clickable prototype before writing any code.",
         notes: [
-          { title: "One-thumb flows", body: "Every primary action sits in the bottom 40% of the screen, reachable without shifting grip." },
-          { title: "Smart defaults", body: "Line items, tax and due dates prefill from the last invoice to the same customer." },
-          { title: "Offline first", body: "Invoices queue locally and sync when signal returns, which matters in markets with patchy data." },
+          { title: "One-thumb use", body: "Every main action sits in the bottom 40% of the screen, where your thumb already is." },
+          { title: "Less typing", body: "Items, tax and due date are copied from the last invoice you sent that customer." },
+          { title: "Works without signal", body: "Invoices save on the phone and go out once the connection comes back. A lot of our users have patchy data." },
         ],
       },
       decisions: [
-        { title: "Kill the form", body: "I replaced a 14-field form with a conversational builder. Completion went from 61% to 94%." },
-        { title: "Show money, not data", body: "The home screen leads with “what you're owed this week” instead of charts nobody asked for." },
-        { title: "Motion as feedback", body: "A tactile send animation confirms success, which cut duplicate sends by 80%." },
+        { title: "Dropping the long form", body: "The first version had a 14-field form. I replaced it with a builder that asks one thing at a time, and completion went from 61% to 94%." },
+        { title: "Money first", body: "The home screen opens on how much you're owed this week. We left out the charts because nobody asked for them." },
+        { title: "A clear “sent”", body: "A short animation confirms when an invoice has gone out. Duplicate sends dropped by 80%." },
       ],
       results: [
         { value: "3×", label: "Faster to send an invoice" },
@@ -243,7 +243,7 @@ export const projects: Project[] = [
         { value: "−32%", label: "Late payments" },
       ],
       quote: {
-        text: "Jordan didn't just design screens. They rebuilt how our users think about getting paid.",
+        text: "Jordan spent time in our customers' shops before designing anything, and you can feel it in the app.",
         author: "Ama K.",
         role: "Co-founder, Tally",
       },
@@ -257,7 +257,7 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "A climate-fintech startup with a strong product and a weak first impression. I rebuilt the story and the site in five weeks.",
+      "Halcyon had a good product and a website that undersold it. I rewrote the story and rebuilt the site in five weeks.",
     metrics: ["+62% demo requests", "98 Lighthouse"],
     role: "Brand, web design & Next.js build",
     platforms: [{ kind: "web", label: "Live site", href: "https://example.com" }],
@@ -267,26 +267,26 @@ export const projects: Project[] = [
       palette: { bg: "#0F1B17", surface: "#16261F", brand: "#C7F284", ink: "#EEF3EC", soft: "#2A3D34" },
     },
     caseStudy: {
-      tagline: "Making carbon accounting feel calm.",
+      tagline: "Carbon accounting, explained plainly.",
       timeline: "5 weeks · 2026",
       team: "1 designer-engineer (me), founder, copywriter",
       tools: ["Figma", "Next.js", "Tailwind CSS", "Framer Motion", "Sanity"],
       problem: [
-        "Halcyon's old site explained features. Buyers wanted to know whether they could trust the numbers.",
-        "Sales calls were spent re-explaining the product the website should already have explained.",
+        "The old site listed features. Buyers mostly wanted to know if they could trust the numbers.",
+        "Sales calls kept starting with the basics, because the website wasn't covering them.",
       ],
       exploration: {
-        intro: "I mapped the five objections sales heard most, then built the page as a sequence of answers.",
+        intro: "I asked the sales team for the five objections they heard most, then built the page to answer them one by one.",
         notes: [
-          { title: "Narrative wireframes", body: "Copy-first wireframes made sure the story worked before any styling." },
-          { title: "Three visual routes", body: "Calm-editorial won over “climate-green” and “fintech-dark” in five buyer interviews." },
-          { title: "Proof in the hero", body: "A live audit-trail animation replaced the stock globe illustration." },
+          { title: "Words first", body: "I wrote the copy straight into the wireframes, so we knew the story worked before anything was styled." },
+          { title: "Three directions", body: "In five buyer interviews, a calm editorial look beat the “climate green” and dark fintech options." },
+          { title: "Show the real thing", body: "The stock globe illustration went. A small animation of the actual audit trail took its place." },
         ],
       },
       decisions: [
-        { title: "One page, one job", body: "Every section ends in the same demo CTA. Nav was cut from 9 items to 4." },
-        { title: "Motion with a purpose", body: "Animations explain the data flow. Nothing moves just to look busy." },
-        { title: "Editable by marketing", body: "Every section is a Sanity block, so the team ships pages without me." },
+        { title: "One goal", body: "Every section ends with the same “book a demo” button. The menu went from 9 links to 4." },
+        { title: "Animation that explains", body: "The animations show how data moves through the product. Nothing moves just for decoration." },
+        { title: "Marketing can edit it", body: "Each section is a Sanity block, so the team can put up new pages without me." },
       ],
       results: [
         { value: "+62%", label: "Demo requests in 60 days" },
@@ -304,7 +304,7 @@ export const projects: Project[] = [
     year: "2025",
     featured: true,
     summary:
-      "Four product squads, four versions of every button. I built a shared system in Figma and React that every team now ships with.",
+      "Four product teams had built four versions of every button. I made one shared system in Figma and React, and all four teams use it now.",
     metrics: ["120+ components", "−40% UI build time"],
     role: "Design systems lead",
     platforms: [{ kind: "figma", label: "Figma library", href: "https://figma.com" }],
@@ -314,26 +314,26 @@ export const projects: Project[] = [
       palette: { bg: "#FFFFFF", surface: "#F6F5F1", brand: "#2563EB", ink: "#141413", soft: "#DBE6FD" },
     },
     caseStudy: {
-      tagline: "One source of truth from Figma to production.",
+      tagline: "One set of components, from Figma to code.",
       timeline: "6 months · 2025",
       team: "2 designers, 3 engineers, squad champions",
       tools: ["Figma Variables", "Storybook", "React", "TypeScript", "Style Dictionary", "Radix UI"],
       problem: [
-        "An audit found 47 button styles, 23 grays and no shared spacing scale across four products.",
-        "Every new feature started from scratch, and accessibility bugs kept coming back.",
+        "An audit found 47 button styles, 23 shades of grey and no shared spacing scale across four products.",
+        "Every new feature started from zero, and the same accessibility bugs kept coming back.",
       ],
       exploration: {
-        intro: "I ran the audit as a workshop so every squad saw the mess for themselves. That made adoption a shared goal.",
+        intro: "I ran the audit as a workshop so each team could see the mess for themselves. After that, nobody needed convincing.",
         notes: [
-          { title: "Tokens first", body: "Color, type, space and motion tokens were defined before a single component." },
-          { title: "Pilot squad", body: "Rebuilt checkout with the alpha system to pressure-test it in real conditions." },
-          { title: "Docs as product", body: "Every component ships with do/don't examples and copy-paste code." },
+          { title: "Tokens first", body: "We agreed on colour, type, spacing and motion tokens before building any components." },
+          { title: "A real test", body: "One team rebuilt checkout with the early version, which showed us what broke in real use." },
+          { title: "Docs people read", body: "Each component comes with do and don't examples, plus code you can copy." },
         ],
       },
       decisions: [
-        { title: "Composable over configurable", body: "Small primitives that compose beat mega-components with 30 props." },
-        { title: "Accessibility baked in", body: "Focus, contrast and keyboard behavior live in the primitives, not in reviews." },
-        { title: "Versioned like code", body: "Figma and npm releases share a changelog, so nothing drifts." },
+        { title: "Small pieces", body: "We built small parts that fit together, instead of huge components with 30 settings." },
+        { title: "Accessible by default", body: "Focus states, contrast and keyboard support are built into the components, so nobody has to catch them in review." },
+        { title: "One changelog", body: "Figma and npm releases share a changelog, so design and code stay in step." },
       ],
       results: [
         { value: "120+", label: "Components in production" },
@@ -350,7 +350,7 @@ export const projects: Project[] = [
     categoryLabel: "Mobile app",
     year: "2025",
     featured: false,
-    summary: "A strength-training companion that plans sessions around your week, not the other way round.",
+    summary: "A strength-training app that fits your workouts around your week.",
     metrics: ["71% week-4 retention"],
     role: "Product designer",
     platforms: [{ kind: "appstore", label: "App Store", href: "https://apps.apple.com" }],
@@ -360,23 +360,23 @@ export const projects: Project[] = [
       palette: { bg: "#111111", surface: "#1C1C1C", brand: "#FF6A3D", ink: "#F5F5F2", soft: "#2B2B2B" },
     },
     caseStudy: {
-      tagline: "Training plans that bend instead of break.",
+      tagline: "A training plan that copes with busy weeks.",
       timeline: "10 weeks · 2025",
       team: "2 designers, 3 engineers",
       tools: ["Figma", "Protopie", "SwiftUI handoff"],
       problem: [
-        "Users quit fitness apps the first week life gets busy, because the plan makes them feel behind.",
+        "People quit fitness apps the first week life gets busy. Miss a few sessions and the plan makes you feel behind.",
       ],
       exploration: {
-        intro: "We prototyped three adaptive scheduling models and tested them over a real two-week period.",
+        intro: "We built three ways of rescheduling missed sessions and tested them with real users for two weeks.",
         notes: [
-          { title: "Diary study", body: "Twelve participants logged every skipped session and why." },
-          { title: "Adaptive calendar", body: "Missed sessions reflow instead of turning red." },
+          { title: "Diary study", body: "Twelve people logged every session they skipped, and why." },
+          { title: "A calendar that moves", body: "Missed sessions shift to another day instead of turning red." },
         ],
       },
       decisions: [
-        { title: "No guilt states", body: "We removed streak-breaking language entirely." },
-        { title: "Glanceable sets", body: "Large-type set counter readable from a bench, mid-rep." },
+        { title: "No guilt", body: "We took out all the “you broke your streak” messages." },
+        { title: "Big numbers", body: "The set counter is big enough to read from a bench, mid-rep." },
       ],
       results: [
         { value: "71%", label: "Week-4 retention" },
@@ -391,7 +391,7 @@ export const projects: Project[] = [
     categoryLabel: "Editorial website",
     year: "2024",
     featured: false,
-    summary: "A reading-first publication for an architecture studio, built to make long essays a pleasure.",
+    summary: "An online journal for an architecture studio, designed so people actually finish the long essays.",
     metrics: ["4m 40s avg. read time"],
     role: "Design & front-end",
     platforms: [{ kind: "web", label: "Live site", href: "https://example.com" }],
@@ -401,21 +401,21 @@ export const projects: Project[] = [
       palette: { bg: "#F4EFE6", surface: "#FFFFFF", brand: "#9A3412", ink: "#1C1917", soft: "#E7DFD1" },
     },
     caseStudy: {
-      tagline: "Typography doing the heavy lifting.",
+      tagline: "Long essays, made easy to read.",
       timeline: "6 weeks · 2024",
       team: "Solo, with the studio's editor",
       tools: ["Figma", "Astro", "MDX"],
-      problem: ["Essays lived as PDFs nobody finished. The studio wanted them read, shared and cited."],
+      problem: ["The studio's essays were PDFs that nobody finished. They wanted them read, shared and quoted."],
       exploration: {
-        intro: "Started from the reading experience: measure, rhythm and footnotes before any layout.",
+        intro: "I started with the reading itself (line length, spacing, footnotes) before thinking about layout.",
         notes: [
-          { title: "Sidenotes", body: "Footnotes moved into the margin so reading never breaks." },
-          { title: "Image essays", body: "Full-bleed plates alternate with text at a steady rhythm." },
+          { title: "Sidenotes", body: "Footnotes sit in the margin, so you don't lose your place." },
+          { title: "Pictures and text", body: "Full-width images and text take turns at a steady pace." },
         ],
       },
       decisions: [
-        { title: "68-character measure", body: "Set on every breakpoint for comfortable long-form reading." },
-        { title: "No popups", body: "The newsletter ask lives at the end of the essay, where it's earned." },
+        { title: "68-character lines", body: "Lines stay around 68 characters on every screen size, which is easy on the eyes." },
+        { title: "No popups", body: "The newsletter sign-up comes at the end of the essay, after people have read it." },
       ],
       results: [
         { value: "4:40", label: "Average read time" },
@@ -430,7 +430,7 @@ export const projects: Project[] = [
     categoryLabel: "Product UI kit",
     year: "2024",
     featured: false,
-    summary: "A dense-but-calm dashboard kit for a logistics platform, used by 300 dispatchers daily.",
+    summary: "A dashboard kit for a logistics platform. 300 dispatchers use it every day.",
     metrics: ["−22% task time"],
     role: "Product designer",
     platforms: [{ kind: "figma", label: "Figma library", href: "https://figma.com" }],
@@ -440,21 +440,21 @@ export const projects: Project[] = [
       palette: { bg: "#F7F7F5", surface: "#FFFFFF", brand: "#0D6B63", ink: "#111827", soft: "#D5EEEA" },
     },
     caseStudy: {
-      tagline: "Calm interfaces for high-pressure work.",
+      tagline: "Dashboards for a stressful job.",
       timeline: "4 months · 2024",
       team: "2 designers, 6 engineers",
       tools: ["Figma", "React", "AG Grid"],
-      problem: ["Dispatchers juggled six tabs and missed late shipments hidden in dense tables."],
+      problem: ["Dispatchers had six tabs open at once and kept missing late shipments buried in long tables."],
       exploration: {
-        intro: "Sat with dispatchers during peak hours to see where attention actually went.",
+        intro: "I sat with dispatchers during their busiest hours to see what they actually looked at.",
         notes: [
-          { title: "Exception-first", body: "Only rows that need action get visual weight." },
-          { title: "Keyboard everything", body: "Every action has a shortcut; mouse is optional." },
+          { title: "Problems first", body: "Only rows that need action stand out. Everything else stays quiet." },
+          { title: "Keyboard shortcuts", body: "Every action has a shortcut, so the mouse is optional." },
         ],
       },
       decisions: [
-        { title: "Quiet color", body: "Color is reserved for status, so problems stand out instantly." },
-        { title: "Density modes", body: "Comfortable and compact modes share one token set." },
+        { title: "Colour means status", body: "Colour is only used for status, so problems are easy to spot." },
+        { title: "Two densities", body: "There's a roomy view and a compact one, both built from the same tokens." },
       ],
       results: [
         { value: "−22%", label: "Average task time" },
@@ -467,9 +467,9 @@ export const projects: Project[] = [
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
 
 export const proofSection = {
-  eyebrow: "Proof beyond the pixels",
-  headline: "The receipts, pinned to the board.",
-  sub: "The work off-screen that shapes the work on it.",
+  eyebrow: "Outside client work",
+  headline: "A few things I'm proud of.",
+  sub: "Awards, teaching and side projects.",
 };
 
 /**
@@ -501,7 +501,7 @@ export const proof: ProofItem[] = [
     stamp: "Shipped",
     figure: "30+",
     title: "products launched",
-    detail: "From pre-seed MVPs to apps with a million users.",
+    detail: "From first versions for new startups to apps with a million users.",
   },
   {
     kind: "card",
@@ -522,11 +522,11 @@ export const proof: ProofItem[] = [
 /* ────────────────────────────── 05 Services ────────────────────────────── */
 
 export const servicesSection = {
-  eyebrow: "Choose how we work",
-  headline: "Three ways to bring me into your product.",
-  sub: "Clear scope, clear pricing, no surprises. Every engagement starts with a free 30-minute call.",
+  eyebrow: "Working together",
+  headline: "Three ways to work with me.",
+  sub: "Each one has a set price and a clear scope. We always start with a free 30-minute call.",
   helper: {
-    text: "Not sure which fits your project? Tell me what you're building and I'll recommend the smartest path forward.",
+    text: "Not sure which one you need? Tell me what you're building and I'll point you to the right one.",
     cta: "Book a call with me",
   },
 };
@@ -534,82 +534,82 @@ export const servicesSection = {
 export const services = [
   {
     index: "01",
-    name: "Focused product build",
-    badge: "Best for MVPs & redesigns",
+    name: "Product build",
+    badge: "Good for first versions & redesigns",
     featured: true,
     price: "From $8,000",
     cadence: "fixed project",
     timeline: "4–8 weeks",
-    summary: "A mobile or web product designed and built end-to-end, ready for real users.",
+    summary: "I design and build your mobile or web app, from the first sketch to launch day.",
     deliverables: [
-      "Discovery workshop & product map",
-      "UX flows and high-fidelity UI",
-      "Production React Native or Next.js build",
-      "Store / deploy launch support",
-      "30 days of post-launch fixes",
+      "A kickoff workshop to plan the product",
+      "User flows and final screen designs",
+      "Built in React Native or Next.js",
+      "Help getting it live or into the app stores",
+      "30 days of fixes after launch",
     ],
-    cta: "Start a product build",
+    cta: "Talk about your app",
   },
   {
     index: "02",
-    name: "High-converting website",
+    name: "Marketing website",
     badge: undefined,
     featured: false,
     price: "From $4,500",
     cadence: "fixed project",
     timeline: "3–5 weeks",
-    summary: "A fast, editorial marketing site that tells your story and turns visitors into calls.",
+    summary: "A fast website that explains what you do and gets people to book a call.",
     deliverables: [
-      "Messaging & page structure",
+      "Page structure and copy",
       "Custom visual design",
-      "Next.js build with CMS",
-      "SEO, analytics & 95+ Lighthouse",
+      "Built in Next.js, with a CMS you can edit",
+      "SEO, analytics and fast load times",
     ],
-    cta: "Plan a website",
+    cta: "Talk about your site",
   },
   {
     index: "03",
-    name: "Embedded product partner",
+    name: "Ongoing design & dev",
     badge: undefined,
     featured: false,
     price: "$6,000",
     cadence: "per month",
     timeline: "Month-to-month",
-    summary: "A senior designer-engineer inside your team for ongoing product work.",
+    summary: "I join your team part-time and work on your product week to week.",
     deliverables: [
-      "~20 hrs/week of design & code",
-      "Design system ownership",
-      "Async updates + weekly sync",
+      "About 20 hours a week of design and code",
+      "I look after your design system",
+      "Written updates and a weekly call",
       "Pause or cancel anytime",
     ],
-    cta: "Discuss a retainer",
+    cta: "Ask about availability",
   },
 ];
 
 /* ────────────────────────────── 06 Toolkit ────────────────────────────── */
 
 export const toolkitSection = {
-  eyebrow: "What I build with",
-  headline: "The tools in my pencil case.",
+  eyebrow: "Tools",
+  headline: "What I use every day.",
 };
 
 export const toolkit = [
   {
     index: "01",
     title: "Design & craft",
-    note: "Where ideas get their shape.",
+    note: "For working ideas out.",
     tools: ["Figma", "Figma Variables", "Prototyping", "Design systems", "Framer", "User research"],
   },
   {
     index: "02",
     title: "Mobile & front-end",
-    note: "Where designs become real.",
+    note: "For building the thing.",
     tools: ["React Native", "Expo", "Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
   },
   {
     index: "03",
     title: "Motion & polish",
-    note: "Where products start to feel good.",
+    note: "For the finishing touches.",
     tools: ["Framer Motion", "Reanimated", "Rive", "Micro-interactions", "Lottie"],
   },
 ];
@@ -618,65 +618,65 @@ export const toolkit = [
 
 export const principlesSection = {
   eyebrow: "How I work",
-  headline: "Five rules I don't break.",
+  headline: "Five things I try to stick to.",
   annotation: "taped above my desk",
 };
 
 export const principles = [
   {
-    title: "The user comes first.",
-    body: "Every decision starts with the person holding the phone, not the org chart.",
+    title: "Start with the person using it.",
+    body: "Before I design anything, I want to know who will use it and what they're trying to get done.",
   },
   {
-    title: "Craft lives in the details people feel before they notice.",
-    body: "Spacing, timing and copy are where trust is quietly earned or lost.",
+    title: "Sweat the small stuff.",
+    body: "Spacing, timing and wording are a big part of whether people trust a product, even if they never notice them.",
   },
   {
-    title: "“It works” is not the finish line.",
-    body: "Shipped means fast, accessible, tested on a cheap phone and pleasant to use.",
+    title: "Working isn't the same as done.",
+    body: "Done means fast, accessible, tested on a cheap phone and nice to use.",
   },
   {
-    title: "Design and build systems for the next person.",
-    body: "Clean files, named layers and documented components, so the team moves faster after I leave.",
+    title: "Leave things tidy.",
+    body: "Clean files, named layers and documented components, so the team isn't stuck after I leave.",
   },
   {
-    title: "Fast doesn't mean careless.",
-    body: "Small, frequent releases with a high bar beat big launches with crossed fingers.",
+    title: "Ship small and often.",
+    body: "Small, regular releases are easier to get right than one big launch.",
   },
 ];
 
 /* ────────────────────────────── 08 Testimonials ────────────────────────────── */
 
 export const testimonialsSection = {
-  eyebrow: "What people say",
-  headline: "Kind words from people I've shipped with.",
+  eyebrow: "Kind words",
+  headline: "What people I've worked with say.",
 };
 
 export const testimonials = [
   {
     quote:
-      "Jordan took a messy brief and turned it into the cleanest product we've ever shipped. Our users noticed on day one.",
+      "We gave Jordan a messy brief and got back the best product we've shipped. Our customers noticed straight away.",
     name: "Ama Kusi",
     role: "Co-founder",
     company: "Tally",
   },
   {
     quote:
-      "Rare to find someone who sweats the kerning and the database schema. Demo requests jumped the week we launched.",
+      "Jordan cares about the kerning and the database schema, which is rare. Demo requests went up the week we launched.",
     name: "Daniel Reyes",
     role: "CEO",
     company: "Halcyon",
   },
   {
     quote:
-      "Granite changed how four teams work. Jordan made adoption feel like everyone's idea, which is the real magic.",
+      "Four teams use Granite every day now. Jordan got everyone involved early, so nobody felt it was forced on them.",
     name: "Priya Natarajan",
     role: "VP Product",
     company: "Granite Labs",
   },
   {
     quote:
-      "Clear communicator, fast, and calm under pressure. Every handoff came with docs our engineers actually read.",
+      "Easy to work with, quick, and calm when things got stressful. The handoff docs were good enough that our engineers actually read them.",
     name: "Tomás Okafor",
     role: "Engineering Manager",
     company: "Northwind",
@@ -686,24 +686,24 @@ export const testimonials = [
 /* ────────────────────────────── 09 Closing ────────────────────────────── */
 
 export const closing = {
-  eyebrow: "Let's talk",
-  lead: "Building something",
-  emphasis: "worth talking about?",
+  eyebrow: "Get in touch",
+  lead: "Got a project",
+  emphasis: "in mind?",
   tail: "Let's talk.",
-  sub: "I take on a small number of projects each quarter so every one gets my full attention.",
-  primaryCta: "Discuss your project",
+  sub: "I only take on a few projects at a time, so each one gets proper attention.",
+  primaryCta: "Tell me about it",
 };
 
 /* ────────────────────────────── About page ────────────────────────────── */
 
 export const about = {
-  headline: "Designer by training, engineer by obsession.",
+  headline: "Trained as a designer, taught myself to code.",
   intro:
-    "I'm Jordan, a product designer who writes production code. I care about the whole journey, from the first sketch to the last pixel on a real device.",
+    "I'm Jordan. I design products and write the code for them too, so what you see in Figma is what ends up on your phone.",
   story: [
-    "I started designing posters for my university's tech club and quickly got frustrated that my designs looked different once someone else built them. So I learned to build them myself.",
-    "Six years later, I've worked with early-stage founders, scaling startups and product teams, usually as the person who connects design and engineering.",
-    "Today I split my time between client work, a small open-source UI kit, and mentoring designers who want to learn to ship.",
+    "It started with posters for my university's tech club. Whenever someone else built my designs, they came out looking different, so in the end I learned to build them myself.",
+    "That was six years ago. Since then I've worked with first-time founders, growing startups and bigger product teams, usually as the person between design and engineering.",
+    "These days I split my time between client work, a small open-source UI kit, and mentoring designers who want to learn to code.",
   ],
   timeline: [
     { year: "2026", title: "Independent designer-engineer", place: "Self-employed", detail: "Products for founders in fintech, climate and health." },
@@ -716,7 +716,7 @@ export const about = {
   facts: [
     { label: "Based in", value: "Lagos, working worldwide" },
     { label: "Doing this for", value: "6 years" },
-    { label: "Best at", value: "designs that ship as real code" },
+    { label: "Best at", value: "turning designs into working apps" },
     { label: "Off the clock", value: "film photos & long walks" },
   ],
   now: [
