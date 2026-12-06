@@ -44,8 +44,6 @@ export const TESTIMONIALS: Record<TestimonialId, TestimonialSettings> = {
  *   Put them in `appStoreUrl` / `playStoreUrl` on the project (or in the admin's project editor).
  *   The store badges appear on their own when a link is set.
  *
- * TODO(Nifemi): Campus Media Network's stack. Only Paystack is listed; add the framework, database etc.
- *
  * Later, when you have time: screenshots for Sheyisusu Fashion Hub and Campus Media Network
  *   (2–4 each), and one or two more for Squared, PayProof and INSIDE!. Upload them in the admin.
  *   Optional: a timeline ("how long it took") for those two case studies.

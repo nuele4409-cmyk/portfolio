@@ -551,7 +551,7 @@ export const projects: Project[] = [
       tagline: "A home for student journalists and influencers across Nigerian universities.",
       timeline: "", // TODO(Nifemi): optional, how long it took
       team: "Solo",
-      tools: ["Paystack"], // TODO(Nifemi): the rest of the stack (see src/config/site.ts)
+      tools: ["JavaScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Supabase Auth", "Supabase Edge Functions", "Paystack", "Vercel"],
       problem: [
         "Campus blogs are scattered. Every university has its own blogs and student journalists, each on a different site or social page, so readers have to chase stories across many places.",
         "The students writing those stories put real work in, but have few ways to get paid for it.",

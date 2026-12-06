@@ -33,7 +33,7 @@ async function rest<T>(path: string): Promise<T | null> {
  * the admin no longer matches, so your own words always win.
  */
 /** `was: null` means "still empty", for a picture added after the project was saved. */
-const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
+const CORRECTIONS: { slug: string; path: string[]; was: string | string[] | null }[] = [
   {
     slug: "inside",
     path: ["summary"],
@@ -99,6 +99,7 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "campus-media-network", path: ["caseStudy", "problem"], was: null },
   { slug: "campus-media-network", path: ["caseStudy", "exploration", "intro"], was: null },
   { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
+  { slug: "campus-media-network", path: ["caseStudy", "tools"], was: ["Paystack"] },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -110,7 +111,7 @@ function corrected<T extends { slug: string }>(p: T): T {
     if (c.slug !== p.slug) continue;
     const now = at(out, c.path);
     const isEmpty = now == null || now === "" || (Array.isArray(now) && now.length === 0);
-    if (c.was === null ? !isEmpty : now !== c.was) continue;
+    if (c.was === null ? !isEmpty : JSON.stringify(now) !== JSON.stringify(c.was)) continue;
     const fixed = at(starterProjects.find((s) => s.slug === c.slug), c.path);
     if (fixed === undefined) continue;
     out = structuredClone(out);
