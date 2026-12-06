@@ -99,7 +99,7 @@ export async function getContact(): Promise<Contact> {
   return {
     email: (v.email || site.email || "").trim(),
     socials: keys
-      .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key] ?? fromSite[key] ?? "").trim() }))
+      .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key]?.trim() || fromSite[key] || "").trim() }))
       .filter((s) => /^https?:\/\//.test(s.href)),
   };
 }

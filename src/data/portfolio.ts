@@ -117,7 +117,8 @@ export const site = {
   },
   description:
     "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web, mobile and AI engineer in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
-  socials: [] as { label: string; href: string; icon: "linkedin" | "x" | "github" | "instagram" }[],
+  // Built-in defaults: a link saved in the admin replaces these; a blank admin field falls back to them.
+  socials: [{ label: "GitHub", href: "https://github.com/nuele4409-cmyk", icon: "github" }] as { label: string; href: string; icon: "linkedin" | "x" | "github" | "instagram" }[],
 };
 
 export const nav = [
