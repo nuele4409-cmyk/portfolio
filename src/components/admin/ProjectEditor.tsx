@@ -28,7 +28,7 @@ const PLATFORM_KINDS: { value: Platform["kind"]; label: string }[] = [
   { value: "figma", label: "Figma" },
 ];
 
-const blank = (): Project => normalizeProject({ slug: "", title: "", category: "mobile", categoryLabel: "Mobile app", featured: false, visual: { kind: "phone", screen: "finance", palette: { bg: "#FFFFFF", surface: "#F6F1E6", brand: "#5C1616", ink: "#1E1E1E", soft: "#F9E3A1" } } as ProjectVisual });
+const blank = (): Project => normalizeProject({ slug: "", title: "", category: "mobile", categoryLabel: "Mobile app", featured: false, visual: { kind: "phone", screen: "finance", palette: { bg: "#FFFFFF", surface: "#F6F1E6", brand: "#1F3A8A", ink: "#1E1E1E", soft: "#DCE5F7" } } as ProjectVisual });
 
 export function ProjectEditor({ id }: { id: string }) {
   const { sb } = useAdmin();

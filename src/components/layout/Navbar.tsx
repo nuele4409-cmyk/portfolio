@@ -159,7 +159,7 @@ export function Navbar() {
               href={site.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-gold shadow-[0_3px_0_#3A0C0C] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#3A0C0C] sm:inline-flex"
+              className="relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] sm:inline-flex"
             >
               <CornerTape />
               Book a call
@@ -225,7 +225,7 @@ export function Navbar() {
                 href={site.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-gold shadow-[0_3px_0_#3A0C0C]"
+                className="relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-paper-card shadow-[0_3px_0_#14275E]"
               >
                 <CornerTape />
                 Book a call

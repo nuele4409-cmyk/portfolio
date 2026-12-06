@@ -16,34 +16,34 @@ const config: Config = {
     extend: {
       colors: {
         paper: {
-          DEFAULT: "#FFFBE6", // cream notebook paper
-          card: "#FFFEF8", // warm white index card / polaroid
-          tint: "#FFF3C4", // hover row tint (pale gold)
-          deep: "#F3E7C1", // inset areas
-          kraft: "#EFE2BC", // kraft-paper project sheets
+          DEFAULT: "#F9F8F4", // off-white exercise-book paper
+          card: "#FFFEFC", // white index card / polaroid
+          tint: "#FFF4C2", // hover row tint (pale highlighter)
+          deep: "#EEF0F4", // inset areas
+          kraft: "#E7EBF2", // cool card-stock project sheets
         },
         ink: {
-          DEFAULT: "#3B1A12", // deep brown-black ink (headlines)
-          graphite: "#5A3F36", // body copy
-          pencil: "#9A8478", // decorative only
-          muted: "#7A5F55", // small labels (AA on cream)
+          DEFAULT: "#1B2333", // blue-black ink (headlines)
+          graphite: "#3A4356", // body copy
+          pencil: "#8C93A1", // decorative only
+          muted: "#5B6475", // small labels (AA on paper)
         },
         rule: {
-          DEFAULT: "#EADFB8", // ruled lines / hairlines
-          strong: "#D9C99A",
+          DEFAULT: "#DCE4F0", // pale-blue ruled lines / hairlines
+          strong: "#C3CFE2",
         },
         accent: {
-          DEFAULT: "#5C1616", // maroon — buttons, links, logo
-          soft: "#F9E3A1", // pale gold
-          ink: "#451010", // pressed maroon
+          DEFAULT: "#1F3A8A", // fountain-pen blue — buttons, links, logo
+          soft: "#DCE5F7", // pale blue wash
+          ink: "#14275E", // pressed blue
         },
-        crimson: "#A3172F", // red ink for small labels & annotations
+        crimson: "#B8322A", // red margin pen for small labels & annotations
         gold: {
-          DEFAULT: "#F5C542", // gold text on maroon, underlines
-          tape: "rgba(245, 200, 80, 0.72)", // washi tape
+          DEFAULT: "#FFD233", // highlighter yellow: scribbles, underlines, text on dark
+          tape: "rgba(255, 214, 64, 0.72)", // washi tape
         },
-        highlighter: "rgba(245, 197, 66, 0.55)",
-        margin: "rgba(163, 23, 47, 0.30)", // red notebook margin line
+        highlighter: "rgba(255, 210, 51, 0.55)",
+        margin: "rgba(184, 50, 42, 0.30)", // red notebook margin line
       },
       fontFamily: {
         display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
@@ -62,9 +62,9 @@ const config: Config = {
       },
       boxShadow: {
         paper:
-          "0 1px 0 rgba(59,26,18,0.05), 0 1px 2px rgba(59,26,18,0.05), 0 10px 26px -14px rgba(59,26,18,0.18)",
+          "0 1px 0 rgba(27,35,51,0.05), 0 1px 2px rgba(27,35,51,0.05), 0 10px 26px -14px rgba(27,35,51,0.18)",
         lift:
-          "0 1px 0 rgba(59,26,18,0.05), 0 2px 4px rgba(59,26,18,0.05), 0 26px 50px -22px rgba(59,26,18,0.28)",
+          "0 1px 0 rgba(27,35,51,0.05), 0 2px 4px rgba(27,35,51,0.05), 0 26px 50px -22px rgba(27,35,51,0.28)",
         stack:
           "0 1px 2px rgba(20,20,19,0.05), 6px 6px 0 -1px #FFFDF9, 6px 6px 0 0 #E5E4DF, 12px 12px 0 -1px #FFFDF9, 12px 12px 0 0 #E5E4DF",
         press: "inset 0 -2px 0 rgba(0,0,0,0.25)",

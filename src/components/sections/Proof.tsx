@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tape } from "@/components/ui/Tape";
 import { cn } from "@/lib/utils";
 
-const BOARD = "#2F2420";
+const BOARD = "#1A2132";
 
 /** Deterministic torn-paper edge for the board (top and bottom). */
 function tornEdge(points = 72, depth = 13) {
@@ -43,7 +43,7 @@ export function Proof() {
     <section aria-labelledby="proof-title" className="relative py-20 sm:py-24">
       <div className="container">
         {/* drop-shadow on a wrapper: clip-path would cut off a box-shadow */}
-        <div className="-mx-2 [filter:drop-shadow(0_26px_28px_rgba(59,26,18,0.32))] sm:mx-0">
+        <div className="-mx-2 [filter:drop-shadow(0_26px_28px_rgba(27,35,51,0.32))] sm:mx-0">
           <div
             className="cloth relative px-6 pb-20 pt-20 after:hidden sm:px-12 lg:px-16 lg:pb-24 lg:pt-24"
             style={{ backgroundColor: BOARD, clipPath: TORN }}
@@ -136,7 +136,7 @@ function Seal({ item }: { item: ProofItem }) {
         />
         <span
           aria-hidden
-          className="absolute -bottom-10 right-[24%] h-24 w-11 -rotate-[16deg] bg-[#7A2020] [clip-path:polygon(0_0,100%_0,100%_100%,50%_84%,0_100%)]"
+          className="absolute -bottom-10 right-[24%] h-24 w-11 -rotate-[16deg] bg-[#2A4BA8] [clip-path:polygon(0_0,100%_0,100%_100%,50%_84%,0_100%)]"
         />
         <svg
           viewBox="0 0 240 240"
@@ -146,8 +146,8 @@ function Seal({ item }: { item: ProofItem }) {
           <defs>
             <radialGradient id="seal-foil" cx="35%" cy="30%" r="80%">
               <stop offset="0" stopColor="#FFE9A3" />
-              <stop offset="0.45" stopColor="#F5C542" />
-              <stop offset="1" stopColor="#C8922A" />
+              <stop offset="0.45" stopColor="#FFD233" />
+              <stop offset="1" stopColor="#E0B31A" />
             </radialGradient>
             <path
               id="seal-rim"
@@ -157,7 +157,7 @@ function Seal({ item }: { item: ProofItem }) {
           <polygon
             points={star}
             fill="url(#seal-foil)"
-            stroke="#B9852A"
+            stroke="#D6A90F"
             strokeWidth="1"
           />
           <circle
@@ -165,14 +165,14 @@ function Seal({ item }: { item: ProofItem }) {
             cy="120"
             r="94"
             fill="none"
-            stroke="#5C1616"
+            stroke="#1F3A8A"
             strokeOpacity="0.35"
             strokeWidth="1.5"
             strokeDasharray="3 4"
           />
           <g className="seal-spin" style={{ transformOrigin: "120px 120px", animationPlayState: visible ? "running" : "paused" }}>
             <text
-              fill="#5C1616"
+              fill="#1F3A8A"
               fontSize="12.5"
               fontWeight="700"
               letterSpacing="2.6"
@@ -184,13 +184,13 @@ function Seal({ item }: { item: ProofItem }) {
               <textPath href="#seal-rim">{rim}</textPath>
             </text>
           </g>
-          <circle cx="120" cy="120" r="62" fill="#5C1616" />
+          <circle cx="120" cy="120" r="62" fill="#1F3A8A" />
           <circle
             cx="120"
             cy="120"
             r="56"
             fill="none"
-            stroke="#F5C542"
+            stroke="#FFD233"
             strokeOpacity="0.55"
             strokeWidth="1"
           />
@@ -204,7 +204,7 @@ function Seal({ item }: { item: ProofItem }) {
           </h3>
         </div>
       </div>
-      <p className="mt-14 max-w-[230px] text-[15px] font-semibold leading-relaxed text-[#FFF3D1]/85">
+      <p className="mt-14 max-w-[230px] text-[15px] font-semibold leading-relaxed text-[#F1F4FA]/85">
         {item.detail}
       </p>
     </div>
@@ -214,8 +214,8 @@ function Seal({ item }: { item: ProofItem }) {
 /* ── Ticket stub: gold stub, perforation, big figure ── */
 function Ticket({ item }: { item: ProofItem }) {
   return (
-    <div className="relative flex overflow-hidden rounded-[10px] bg-[#FFF6DB] text-ink shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]">
-      <div className="flex w-[22%] shrink-0 items-center justify-center border-r-2 border-dashed border-[#2F2420]/25 bg-gold py-6">
+    <div className="relative flex overflow-hidden rounded-[10px] bg-[#F6F8FC] text-ink shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]">
+      <div className="flex w-[22%] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1A2132]/25 bg-gold py-6">
         <span className="rotate-180 text-[11px] font-bold uppercase tracking-[0.32em] text-accent-ink [writing-mode:vertical-rl]">
           Admit one
         </span>
@@ -260,10 +260,10 @@ function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
   return (
     <div
       ref={ref}
-      className="relative overflow-hidden rounded-[6px] bg-[#FFFEF8] px-5 pb-[68px] pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]"
+      className="relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-5 pb-[68px] pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]"
       style={{
         backgroundImage:
-          "repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #E4D7AE 29px, #E4D7AE 30px)",
+          "repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #D3DBE8 29px, #D3DBE8 30px)",
         backgroundPosition: "0 46px",
         backgroundRepeat: "repeat-x",
         backgroundSize: "100% calc(100% - 46px)",
@@ -305,7 +305,7 @@ function Sticky({ item }: { item: ProofItem }) {
   return (
     <div className="relative [filter:drop-shadow(0_12px_12px_rgba(0,0,0,0.45))]">
       <Tape className="-top-2.5 left-1/2 z-10 h-5 w-16 -translate-x-1/2 -rotate-[5deg]" />
-      <div className="relative bg-[#FCE89A] px-6 pb-8 pt-6 [clip-path:polygon(0_0,100%_0,100%_calc(100%-26px),calc(100%-26px)_100%,0_100%)]">
+      <div className="relative bg-[#FFEB8A] px-6 pb-8 pt-6 [clip-path:polygon(0_0,100%_0,100%_calc(100%-26px),calc(100%-26px)_100%,0_100%)]">
         <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
           {item.stamp}
         </span>
@@ -321,7 +321,7 @@ function Sticky({ item }: { item: ProofItem }) {
         {/* the curled corner */}
         <span
           aria-hidden
-          className="absolute bottom-0 right-0 size-[26px] bg-gradient-to-br from-[#E9CF6E] to-[#F7DF86] shadow-[-2px_-2px_4px_rgba(0,0,0,0.12)]"
+          className="absolute bottom-0 right-0 size-[26px] bg-gradient-to-br from-[#F5DC6A] to-[#F7DF86] shadow-[-2px_-2px_4px_rgba(0,0,0,0.12)]"
         />
       </div>
     </div>

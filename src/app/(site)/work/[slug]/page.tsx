@@ -268,7 +268,7 @@ export default async function CaseStudyPage({
                   className="break-inside-avoid"
                 >
                   <figure
-                    className="relative bg-white p-2.5 pb-3 shadow-[0_14px_24px_-14px_rgba(59,26,18,0.45)]"
+                    className="relative bg-white p-2.5 pb-3 shadow-[0_14px_24px_-14px_rgba(27,35,51,0.45)]"
                     style={{ rotate: `${[-1.2, 0.9, -0.6, 1.3][k % 4]}deg` }}
                   >
                     <span

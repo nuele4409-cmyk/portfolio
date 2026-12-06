@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBE6",
+  themeColor: "#F9F8F4",
   colorScheme: "light",
 };
 

@@ -69,7 +69,7 @@ export default async function AboutPage() {
                     </dl>
                   </div>
                   {/* taped photo */}
-                  <figure className="relative mx-auto w-[200px] shrink-0 rotate-[3deg] bg-white p-2.5 pb-10 shadow-[0_14px_22px_-12px_rgba(59,26,18,0.5)] transition-transform duration-500 ease-editorial hover:rotate-0 sm:mx-0 sm:w-[210px]">
+                  <figure className="relative mx-auto w-[200px] shrink-0 rotate-[3deg] bg-white p-2.5 pb-10 shadow-[0_14px_22px_-12px_rgba(27,35,51,0.5)] transition-transform duration-500 ease-editorial hover:rotate-0 sm:mx-0 sm:w-[210px]">
                     <Tape clear className="-top-3 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-[4deg]" />
                     <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
                       <Image src={media.portrait.src} alt={media.portrait.alt} fill sizes="210px" className="object-cover" />
@@ -162,7 +162,7 @@ export default async function AboutPage() {
                   </ul>
                 </div>
 
-                <div className="relative w-fit max-w-[280px] rotate-[-3deg] bg-[#FCE89A] px-5 pb-5 pt-6 shadow-[0_12px_18px_-10px_rgba(59,26,18,0.5)]">
+                <div className="relative w-fit max-w-[280px] rotate-[-3deg] bg-[#FFEB8A] px-5 pb-5 pt-6 shadow-[0_12px_18px_-10px_rgba(27,35,51,0.5)]">
                   <Tape className="-top-3 left-1/2 h-5 w-14 -translate-x-1/2 rotate-[4deg]" />
                   <p className="font-hand text-[24px] font-semibold leading-7 text-ink">Say hi, I read every email:</p>
                   <a href={`mailto:${site.email}`} className="mt-2 block break-all text-[15px] font-bold text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">

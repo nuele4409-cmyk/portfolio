@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 import { Tape } from "@/components/ui/Tape";
 import { Squiggle } from "@/components/ui/Squiggle";
 
-/** Each offer is a different cloth-bound notebook: maroon, ink-slate, moss. */
+/** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss. */
 const CLOTH = [
-  { bg: "#5C1616", tilt: "lg:-rotate-[0.6deg]" },
+  { bg: "#1F3A8A", tilt: "lg:-rotate-[0.6deg]" },
   { bg: "#39414F", tilt: "lg:rotate-[0.4deg]" },
   { bg: "#434A34", tilt: "lg:-rotate-[0.3deg]" },
 ];
@@ -35,14 +35,14 @@ export function Services() {
               <Reveal as="li" key={s.name} delay={i * 0.12} className="h-full">
                 <article
                   className={cn(
-                    "cloth flex h-full flex-col rounded-[22px] p-8 shadow-[0_22px_40px_-22px_rgba(59,26,18,0.65),0_2px_0_rgba(59,26,18,0.15)] transition-transform duration-500 ease-editorial hover:-translate-y-1.5 sm:p-9",
+                    "cloth flex h-full flex-col rounded-[22px] p-8 shadow-[0_22px_40px_-22px_rgba(27,35,51,0.65),0_2px_0_rgba(27,35,51,0.15)] transition-transform duration-500 ease-editorial hover:-translate-y-1.5 sm:p-9",
                     cloth.tilt,
                   )}
                   style={{ backgroundColor: cloth.bg }}
                   aria-labelledby={`svc-${s.index}`}
                 >
                   {s.badge && (
-                    <span className="absolute -top-5 right-6 z-10 rotate-[4deg] bg-[#FCE89A] px-4 pb-2.5 pt-3 font-hand text-[21px] font-semibold leading-[1.05] text-ink shadow-[0_8px_14px_-8px_rgba(0,0,0,0.55)] sm:right-7">
+                    <span className="absolute -top-5 right-6 z-10 rotate-[4deg] bg-[#FFEB8A] px-4 pb-2.5 pt-3 font-hand text-[21px] font-semibold leading-[1.05] text-ink shadow-[0_8px_14px_-8px_rgba(0,0,0,0.55)] sm:right-7">
                       <Tape className="-top-2.5 left-1/2 h-4 w-12 -translate-x-1/2 -rotate-[6deg] opacity-90" />
                       {s.badge.split(" & ").map((line, j, arr) => (
                         <span key={line} className="block">
@@ -54,23 +54,23 @@ export function Services() {
                   )}
 
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="relative font-display text-[30px] font-semibold leading-none text-[#FFF8E6]">
+                    <span className="relative font-display text-[30px] font-semibold leading-none text-[#FBFAF6]">
                       {s.index}
                       <Squiggle className="absolute -bottom-2 -left-1 h-2.5 w-[140%]" />
                     </span>
-                    {!s.badge && <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#FFF3D1]/75">{s.timeline}</span>}
+                    {!s.badge && <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#F1F4FA]/75">{s.timeline}</span>}
                   </div>
 
-                  <h3 id={`svc-${s.index}`} className="mt-8 text-[30px] font-semibold leading-[1.08] text-[#FFF8E6] sm:text-[32px]">
+                  <h3 id={`svc-${s.index}`} className="mt-8 text-[30px] font-semibold leading-[1.08] text-[#FBFAF6] sm:text-[32px]">
                     {s.name}
                   </h3>
-                  <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#FFF3D1]/85">{s.summary}</p>
+                  <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#F1F4FA]/85">{s.summary}</p>
 
-                  <span aria-hidden className="mt-7 block h-px w-24 bg-[#FFF3D1]/30" />
+                  <span aria-hidden className="mt-7 block h-px w-24 bg-[#F1F4FA]/30" />
 
                   <p className="mt-7">
                     <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.price}</span>
-                    <span className="mt-2.5 block text-[14px] font-bold text-[#FFF3D1]/80">
+                    <span className="mt-2.5 block text-[14px] font-bold text-[#F1F4FA]/80">
                       {s.cadence}
                       {s.badge && <> · {s.timeline}</>}
                     </span>
@@ -78,7 +78,7 @@ export function Services() {
 
                   <ul className="mt-8 flex flex-col gap-3.5 text-[16px] font-medium">
                     {s.deliverables.map((d) => (
-                      <li key={d} className="flex gap-3 text-[#FFF8E6]">
+                      <li key={d} className="flex gap-3 text-[#FBFAF6]">
                         <HandTick className="mt-1 h-4 w-5 shrink-0 text-gold" />
                         {d}
                       </li>

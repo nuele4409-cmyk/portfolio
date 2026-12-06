@@ -57,7 +57,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="relative z-10 min-h-screen">
         <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 px-4 sm:px-6">
-            <Link href="/admin" className="shrink-0 rounded-[6px] bg-accent px-3 py-1.5 font-display text-[15px] font-semibold text-gold">
+            <Link href="/admin" className="shrink-0 rounded-[6px] bg-accent px-3 py-1.5 font-display text-[15px] font-semibold text-paper-card">
               {site.name}
             </Link>
             <nav aria-label="Admin" className="no-scrollbar flex flex-1 gap-1 overflow-x-auto">

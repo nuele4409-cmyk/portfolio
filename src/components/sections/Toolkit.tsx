@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 const STICKERS = [
   "bg-accent text-gold",
   "bg-gold text-accent-ink",
-  "bg-[#39414F] text-[#FFF8E6]",
-  "bg-[#FFF6DB] text-accent",
-  "bg-[#434A34] text-[#FFF8E6]",
-  "bg-crimson text-[#FFF8E6]",
+  "bg-[#39414F] text-[#FBFAF6]",
+  "bg-[#F6F8FC] text-accent",
+  "bg-[#434A34] text-[#FBFAF6]",
+  "bg-crimson text-[#FBFAF6]",
 ];
 /** small, deterministic tilts so the sheet looks hand-stuck */
 const TILT = [-3, 2, -1.5, 3.5, -2.5, 1, 2.5, -3.5];
@@ -59,7 +59,7 @@ export function Toolkit() {
                       <motion.li
                         key={t}
                         className={cn(
-                          "relative cursor-default select-none rounded-full border-[3px] border-white px-4 py-2 text-[15px] font-bold shadow-[0_3px_6px_-1px_rgba(59,26,18,0.3)]",
+                          "relative cursor-default select-none rounded-full border-[3px] border-white px-4 py-2 text-[15px] font-bold shadow-[0_3px_6px_-1px_rgba(27,35,51,0.3)]",
                           STICKERS[k % STICKERS.length],
                         )}
                         variants={{
@@ -72,7 +72,7 @@ export function Toolkit() {
                             transition: { duration: 0.5, times: [0, 0.65, 1], ease: ["easeIn", "easeOut"] },
                           },
                         }}
-                        whileHover={{ rotate: 0, y: -4, scale: 1.06, boxShadow: "0 10px 14px -6px rgba(59,26,18,0.4)" }}
+                        whileHover={{ rotate: 0, y: -4, scale: 1.06, boxShadow: "0 10px 14px -6px rgba(27,35,51,0.4)" }}
                       >
                         {t}
                       </motion.li>

@@ -21,7 +21,7 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
       >
         <motion.path
           d="M14 24 C 60 16, 140 30, 200 20 S 272 18, 286 22"
-          stroke="#F5C542"
+          stroke="#FFD233"
           strokeOpacity={0.6}
           strokeWidth={34}
           strokeLinecap="round"

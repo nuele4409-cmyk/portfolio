@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --paper: #fffbe6;
-  --ink: #3b1a12;
-  --accent: #5c1616;
-  --rule: #eadfb8;
+  --paper: #f9f8f4;
+  --ink: #1b2333;
+  --accent: #1f3a8a;
+  --rule: #dce4f0;
   --line-gap: 40px;
   /* Warm brown fleck for kraft paper (black noise greys the paper out) */
-  --grain-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.08 0 0 0 1.2 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0 0.38 0 0 0 1.2 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Light speckle grain for dark cloth surfaces */
   --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Ultra-subtle fractal-noise paper grain */
@@ -34,8 +34,8 @@
       to bottom,
       transparent 0,
       transparent calc(var(--line-gap) - 1px),
-      #f1e6c0 calc(var(--line-gap) - 1px),
-      #f1e6c0 var(--line-gap)
+      #dce4f0 calc(var(--line-gap) - 1px),
+      #dce4f0 var(--line-gap)
     );
   }
 
@@ -51,8 +51,8 @@
   }
 
   ::selection {
-    background: rgba(245, 197, 66, 0.6);
-    color: #3b1a12;
+    background: rgba(255, 210, 51, 0.6);
+    color: #1b2333;
   }
 
   :focus-visible {
@@ -90,10 +90,10 @@
   .highlight-mark {
     background-image: linear-gradient(
       100deg,
-      rgba(245, 197, 66, 0) 0.6%,
-      rgba(245, 197, 66, 0.62) 2.4%,
-      rgba(245, 197, 66, 0.5) 96%,
-      rgba(245, 197, 66, 0) 99.4%
+      rgba(255, 210, 51, 0) 0.6%,
+      rgba(255, 210, 51, 0.62) 2.4%,
+      rgba(255, 210, 51, 0.5) 96%,
+      rgba(255, 210, 51, 0) 99.4%
     );
     background-size: 100% 62%;
     background-position: 0 72%;
@@ -107,13 +107,13 @@
 
   /* Ruled notebook page */
   .ruled-page {
-    background-color: #fffef8;
+    background-color: #fffefc;
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
       transparent 39px,
-      #f1e6c0 39px,
-      #f1e6c0 40px
+      #dce4f0 39px,
+      #dce4f0 40px
     );
   }
 
@@ -122,10 +122,10 @@
   .grid-mat {
     position: relative;
     isolation: isolate;
-    background-color: #f2e8bd;
+    background-color: #e9edf3;
   }
   .grid-mat {
-    background-color: #eee1b0;
+    background-color: #e1e7f0;
   }
   .kraft::before,
   .grid-mat::before {
@@ -146,15 +146,15 @@
   .tape {
     position: absolute;
     pointer-events: none;
-    background: rgba(245, 200, 80, 0.72);
+    background: rgba(255, 214, 64, 0.72);
     clip-path: polygon(4% 0, 96% 6%, 100% 30%, 97% 62%, 100% 100%, 3% 94%, 0 64%, 3% 34%);
-    box-shadow: 0 1px 1px rgba(59, 26, 18, 0.06);
+    box-shadow: 0 1px 1px rgba(27, 35, 51, 0.06);
   }
   /* Cloth-bound notebook cover: deep colour, woven grain, stitched edge */
   .cloth {
     position: relative;
     isolation: isolate;
-    color: #fff8e6;
+    color: #fbfaf6;
     background-image: radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%),
       radial-gradient(140% 100% at 50% 110%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 60%);
   }
@@ -173,14 +173,14 @@
     content: "";
     position: absolute;
     inset: 9px;
-    border: 1.5px dashed rgba(245, 197, 66, 0.3);
+    border: 1.5px dashed rgba(255, 210, 51, 0.3);
     border-radius: 14px;
     pointer-events: none;
   }
   .tape-clear {
     background: rgba(255, 255, 255, 0.62);
     backdrop-filter: blur(1px);
-    box-shadow: 0 1px 2px rgba(59, 26, 18, 0.12);
+    box-shadow: 0 1px 2px rgba(27, 35, 51, 0.12);
   }
 }
 
@@ -291,7 +291,7 @@ html.intro-play:not(.intro-done) .enter {
 .intro-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(59, 26, 18, 0.5), rgba(59, 26, 18, 0.14) 55%, rgba(59, 26, 18, 0));
+  background: linear-gradient(90deg, rgba(27, 35, 51, 0.5), rgba(27, 35, 51, 0.14) 55%, rgba(27, 35, 51, 0));
 }
 .intro-cover {
   position: absolute;
@@ -308,12 +308,12 @@ html.intro-play:not(.intro-done) .enter {
   -webkit-backface-visibility: hidden;
 }
 
-/* front: maroon book-cloth with a stitched spine */
+/* front: blue book-cloth with a stitched spine */
 .intro-front {
-  color: #f5c542;
+  color: #ffd233;
   background:
-    linear-gradient(90deg, #340b0b 0, #4a1111 26px, rgba(0, 0, 0, 0) 27px),
-    radial-gradient(130% 100% at 48% 38%, #6e2020 0%, #5c1616 46%, #3d0d0d 100%);
+    linear-gradient(90deg, #102050 0, #16296a 26px, rgba(0, 0, 0, 0) 27px),
+    radial-gradient(130% 100% at 48% 38%, #2a4ba8 0%, #1f3a8a 46%, #13255c 100%);
 }
 .intro-front::before {
   content: "";
@@ -329,7 +329,7 @@ html.intro-play:not(.intro-done) .enter {
   content: "";
   position: absolute;
   inset: 0 auto 0 34px;
-  border-left: 1.5px dashed rgba(245, 197, 66, 0.35);
+  border-left: 1.5px dashed rgba(255, 210, 51, 0.35);
 }
 .intro-light {
   position: absolute;
@@ -347,7 +347,7 @@ html.intro-play:not(.intro-done) .enter {
   height: calc(100% - 52px);
   overflow: visible;
   fill: none;
-  stroke: rgba(245, 197, 66, 0.7);
+  stroke: rgba(255, 210, 51, 0.7);
   stroke-width: 1.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -359,7 +359,7 @@ html.intro-play:not(.intro-done) .enter {
   position: absolute;
   inset: 0 auto 0 calc(100% - 64px);
   width: 20px;
-  background: linear-gradient(90deg, #2a0909, #3b0f0f 40%, #2a0909);
+  background: linear-gradient(90deg, #0d1a42, #152a66 40%, #0d1a42);
   box-shadow: -3px 0 8px rgba(0, 0, 0, 0.35), 3px 0 8px rgba(0, 0, 0, 0.25);
 }
 .intro-corner {
@@ -367,7 +367,7 @@ html.intro-play:not(.intro-done) .enter {
   right: 0;
   width: 74px;
   height: 74px;
-  background: linear-gradient(135deg, #f7d77a, #c9962a);
+  background: linear-gradient(135deg, #ffe37a, #d6a90f);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
 .intro-corner--t {
@@ -396,7 +396,7 @@ html.intro-play:not(.intro-done) .enter {
   font-size: 13px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(245, 197, 66, 0.75);
+  color: rgba(255, 210, 51, 0.75);
   opacity: 0;
   animation: intro-rise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -426,9 +426,9 @@ html.intro-play:not(.intro-done) .enter {
   font-family: var(--font-hand), cursive;
   font-weight: 600;
   font-size: 132px;
-  fill: #f5c542;
+  fill: #ffd233;
   fill-opacity: 0;
-  stroke: #f5c542;
+  stroke: #ffd233;
   stroke-width: 1.4;
   stroke-dasharray: 700;
   stroke-dashoffset: 700;
@@ -444,8 +444,8 @@ html.intro-play:not(.intro-done) .enter {
   height: 10px;
   margin: -5px 0 0 -5px;
   border-radius: 999px;
-  background: #ffe9a8;
-  box-shadow: 0 0 14px 4px rgba(245, 197, 66, 0.65);
+  background: #fff0a8;
+  box-shadow: 0 0 14px 4px rgba(255, 210, 51, 0.65);
   opacity: 0;
   animation: intro-nib 2.1s 0.6s cubic-bezier(0.4, 0.05, 0.35, 1) forwards;
 }
@@ -455,7 +455,7 @@ html.intro-play:not(.intro-done) .enter {
   margin-top: 2px;
 }
 .intro-squiggle path {
-  stroke: #f5c542;
+  stroke: #ffd233;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 1;
@@ -470,7 +470,7 @@ html.intro-play:not(.intro-done) .enter {
   text-align: center;
   font-family: var(--font-hand), cursive;
   font-size: 22px;
-  color: rgba(245, 197, 66, 0.55);
+  color: rgba(255, 210, 51, 0.55);
   opacity: 0;
   animation: intro-rise 0.8s 4.6s ease forwards;
 }
@@ -588,8 +588,8 @@ html.intro-reduce #intro.is-open {
   }
   .intro-front {
     background:
-      linear-gradient(90deg, #340b0b 0, #4a1111 18px, rgba(0, 0, 0, 0) 19px),
-      radial-gradient(130% 100% at 48% 38%, #6e2020 0%, #5c1616 46%, #3d0d0d 100%);
+      linear-gradient(90deg, #102050 0, #16296a 18px, rgba(0, 0, 0, 0) 19px),
+      radial-gradient(130% 100% at 48% 38%, #2a4ba8 0%, #1f3a8a 46%, #13255c 100%);
   }
   .intro-front::after {
     left: 24px;
@@ -657,7 +657,7 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
   55% {
-    box-shadow: -30px 10px 40px rgba(59, 26, 18, 0.25);
+    box-shadow: -30px 10px 40px rgba(27, 35, 51, 0.25);
   }
   to {
     transform: none;
@@ -676,7 +676,7 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
 /* Header once it drops back in over content: a sheet of the same ruled paper,
    lines kept in register with the page (Navbar sets --rule-y on scroll) */
 .header-paper {
-  background-color: rgb(255 251 230 / 0.94);
+  background-color: rgb(249 248 244 / 0.94);
 }
 @media (hover: hover) and (pointer: fine) {
   .header-paper {
@@ -684,8 +684,8 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
       to bottom,
       transparent 0,
       transparent calc(var(--line-gap) - 1px),
-      #f1e6c0 calc(var(--line-gap) - 1px),
-      #f1e6c0 var(--line-gap)
+      #dce4f0 calc(var(--line-gap) - 1px),
+      #dce4f0 var(--line-gap)
     );
     background-position: 0 var(--rule-y, 0);
   }
@@ -694,7 +694,7 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
    (no ruled lines: on touch screens they can't be kept in step with the page). */
 @media (max-width: 767px) {
   .header-paper {
-    background-color: #fffbe6;
+    background-color: #f9f8f4;
     background-image: none;
   }
   .header-paper::after {
@@ -705,9 +705,9 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
     top: calc(100% - 1px);
     height: 10px;
     pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10' preserveAspectRatio='none'%3E%3Cpath fill='%23FFFBE6' d='M0 0H360V4.5L353.7 4.8L346.3 7.5L339.9 3.4L333.7 7.4L327.8 2.8L322.1 5.4L315.1 4.7L311.6 4.0L307.3 8.5L300.1 5.2L294.1 3.9L291.5 2.4L286.4 3.7L279.8 7.5L272.4 5.1L268.2 7.3L261.9 3.3L258.1 6.8L250.7 4.6L245.5 3.2L238.2 3.5L231.6 3.9L228.6 2.8L223.7 8.8L220.6 4.6L216.8 3.2L210.0 2.4L207.0 3.8L204.2 4.2L200.7 3.6L195.0 2.9L190.5 7.5L184.1 5.3L178.2 6.3L172.3 8.5L167.9 4.3L164.1 6.1L160.5 4.0L157.2 8.5L152.9 4.9L146.1 7.6L140.9 4.4L134.0 4.3L130.8 5.0L127.8 3.3L125.1 6.6L121.2 7.6L115.5 4.9L109.7 5.3L103.0 5.2L97.5 6.8L90.6 6.0L84.8 2.5L81.5 7.2L78.4 8.7L72.3 8.0L66.9 3.8L60.4 4.2L55.0 4.3L49.1 3.9L46.3 5.8L40.6 4.7L34.0 4.1L30.8 4.1L28.1 8.6L22.7 8.5L19.1 3.0L14.4 3.7L9.8 2.4L7.0 4.6L4.1 4.8L0 4.5Z'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10' preserveAspectRatio='none'%3E%3Cpath fill='%23F9F8F4' d='M0 0H360V4.5L353.7 4.8L346.3 7.5L339.9 3.4L333.7 7.4L327.8 2.8L322.1 5.4L315.1 4.7L311.6 4.0L307.3 8.5L300.1 5.2L294.1 3.9L291.5 2.4L286.4 3.7L279.8 7.5L272.4 5.1L268.2 7.3L261.9 3.3L258.1 6.8L250.7 4.6L245.5 3.2L238.2 3.5L231.6 3.9L228.6 2.8L223.7 8.8L220.6 4.6L216.8 3.2L210.0 2.4L207.0 3.8L204.2 4.2L200.7 3.6L195.0 2.9L190.5 7.5L184.1 5.3L178.2 6.3L172.3 8.5L167.9 4.3L164.1 6.1L160.5 4.0L157.2 8.5L152.9 4.9L146.1 7.6L140.9 4.4L134.0 4.3L130.8 5.0L127.8 3.3L125.1 6.6L121.2 7.6L115.5 4.9L109.7 5.3L103.0 5.2L97.5 6.8L90.6 6.0L84.8 2.5L81.5 7.2L78.4 8.7L72.3 8.0L66.9 3.8L60.4 4.2L55.0 4.3L49.1 3.9L46.3 5.8L40.6 4.7L34.0 4.1L30.8 4.1L28.1 8.6L22.7 8.5L19.1 3.0L14.4 3.7L9.8 2.4L7.0 4.6L4.1 4.8L0 4.5Z'/%3E%3C/svg%3E")
       repeat-x 0 0 / 360px 10px;
-    filter: drop-shadow(0 3px 2px rgba(59, 26, 18, 0.14));
+    filter: drop-shadow(0 3px 2px rgba(27, 35, 51, 0.14));
     animation: strip-in 0.3s ease both;
   }
 }

@@ -35,7 +35,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               transition={SPRING}
               className="flex items-center gap-3 rounded-xl border border-rule-strong bg-paper-card px-4 py-3 text-[15px] font-bold text-ink shadow-lift"
             >
-              <span className="grid size-6 place-items-center rounded-full bg-accent text-gold">
+              <span className="grid size-6 place-items-center rounded-full bg-accent text-paper-card">
                 <Check aria-hidden className="size-3.5" strokeWidth={2.5} />
               </span>
               {message}

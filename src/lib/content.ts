@@ -44,7 +44,7 @@ export function normalizeProject(p: Partial<Project> & { slug: string }): Projec
     visual: {
       kind: v.kind ?? "browser",
       screen: v.screen ?? "landing",
-      palette: { bg: "#FFFFFF", surface: "#F4F4F4", brand: "#5C1616", ink: "#1A1A1A", soft: "#F9E3A1", ...(v.palette ?? {}) },
+      palette: { bg: "#FFFFFF", surface: "#F4F4F4", brand: "#1F3A8A", ink: "#1A1A1A", soft: "#DCE5F7", ...(v.palette ?? {}) },
       image: v.image || undefined,
     },
     caseStudy: {

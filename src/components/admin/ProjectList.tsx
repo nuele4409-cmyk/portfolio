@@ -81,7 +81,7 @@ export function ProjectList() {
             The order here is the order on the site. Starred projects (up to 3) appear on the home page; the rest live on /work.
           </p>
         </div>
-        <Link href="/admin/projects/new" className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold text-gold shadow-[0_2px_0_#3A0C0C] hover:bg-accent-ink">
+        <Link href="/admin/projects/new" className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold text-paper-card shadow-[0_2px_0_#14275E] hover:bg-accent-ink">
           <Plus className="size-4" aria-hidden /> New project
         </Link>
       </div>
@@ -119,7 +119,7 @@ export function ProjectList() {
               className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-bold transition", r.data.featured ? "border-gold bg-gold/25 text-ink" : "border-rule-strong text-ink-muted hover:bg-paper-tint")}
               aria-pressed={r.data.featured}
             >
-              <Star className={cn("size-4", r.data.featured && "fill-gold text-[#B8902A]")} aria-hidden />
+              <Star className={cn("size-4", r.data.featured && "fill-gold text-[#D6A90F]")} aria-hidden />
               {r.data.featured ? "On home page" : "Star for home"}
             </button>
             <Toggle label={r.published ? "Live" : "Hidden"} checked={r.published} onChange={(v) => setPublished(r, v)} />

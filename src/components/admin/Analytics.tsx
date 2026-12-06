@@ -88,7 +88,7 @@ export function AnalyticsDashboard() {
                 type="button"
                 aria-pressed={days === r.days}
                 onClick={() => setDays(r.days)}
-                className={cn("rounded-full px-3.5 py-1.5 text-[13px] font-bold transition", days === r.days ? "bg-accent text-gold" : "text-ink-graphite hover:bg-paper-tint")}
+                className={cn("rounded-full px-3.5 py-1.5 text-[13px] font-bold transition", days === r.days ? "bg-accent text-paper-card" : "text-ink-graphite hover:bg-paper-tint")}
               >
                 {r.label}
               </button>

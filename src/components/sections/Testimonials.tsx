@@ -72,7 +72,7 @@ export function Testimonials() {
             <button
               type="button"
               onClick={() => go(-1)}
-              className="group inline-flex h-12 items-center gap-2 rounded-[14px] border-[1.5px] border-accent px-5 font-display text-[16px] font-semibold text-accent shadow-[0_3px_0_rgba(92,22,22,0.85)] transition-[transform,box-shadow] duration-200 hover:bg-accent/[0.06] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(92,22,22,0.85)]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[14px] border-[1.5px] border-accent px-5 font-display text-[16px] font-semibold text-accent shadow-[0_3px_0_rgba(31,58,138,0.85)] transition-[transform,box-shadow] duration-200 hover:bg-accent/[0.06] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(31,58,138,0.85)]"
             >
               <ArrowLeft
                 aria-hidden
@@ -84,7 +84,7 @@ export function Testimonials() {
             <button
               type="button"
               onClick={() => go(1)}
-              className="group inline-flex h-12 items-center gap-2 rounded-[14px] bg-accent px-5 font-display text-[16px] font-semibold text-gold shadow-[0_3px_0_#3A0C0C] transition-[transform,box-shadow] duration-200 hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#3A0C0C]"
+              className="group inline-flex h-12 items-center gap-2 rounded-[14px] bg-accent px-5 font-display text-[16px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow] duration-200 hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E]"
             >
               Next
               <ArrowRight
@@ -150,7 +150,7 @@ export function Testimonials() {
                   </p>
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
-                  <span className="grid size-12 place-items-center rounded-full bg-accent font-display text-base font-semibold text-gold">
+                  <span className="grid size-12 place-items-center rounded-full bg-accent font-display text-base font-semibold text-paper-card">
                     {t.name
                       .split(" ")
                       .map((n) => n[0])

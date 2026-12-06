@@ -95,8 +95,8 @@ export function Btn({ variant = "primary", className, children, busy, ...rest }:
       disabled={rest.disabled || busy}
       className={cn(
         "inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-bold transition disabled:cursor-not-allowed disabled:opacity-55",
-        variant === "primary" && "bg-accent text-gold shadow-[0_2px_0_#3A0C0C] hover:bg-accent-ink",
-        variant === "gold" && "bg-gold text-accent-ink shadow-[0_2px_0_#B8902A] hover:brightness-95",
+        variant === "primary" && "bg-accent text-paper-card shadow-[0_2px_0_#14275E] hover:bg-accent-ink",
+        variant === "gold" && "bg-gold text-accent-ink shadow-[0_2px_0_#D6A90F] hover:brightness-95",
         variant === "ghost" && "border border-rule-strong bg-white text-ink hover:border-accent/40 hover:bg-paper-tint",
         variant === "danger" && "border border-crimson/30 bg-white text-crimson hover:bg-crimson hover:text-white",
         className,

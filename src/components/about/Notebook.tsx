@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export const LINE = 32;
 
 /**
- * An open, spiral-bound notebook: maroon cloth cover, two ruled pages, rings down the gutter.
+ * An open, spiral-bound notebook: blue cloth cover, two ruled pages, rings down the gutter.
  * On small screens the pages stack and the rings move to the top edge (a top-bound notepad).
  */
 export function Spread({
@@ -28,10 +28,10 @@ export function Spread({
     <article
       aria-labelledby={labelledBy}
       className={cn(
-        "cloth relative rounded-[26px] p-2.5 shadow-[0_40px_60px_-34px_rgba(59,26,18,0.7),0_4px_0_rgba(59,26,18,0.25)] after:hidden sm:p-3.5",
+        "cloth relative rounded-[26px] p-2.5 shadow-[0_40px_60px_-34px_rgba(27,35,51,0.7),0_4px_0_rgba(27,35,51,0.25)] after:hidden sm:p-3.5",
         className,
       )}
-      style={{ backgroundColor: "#5C1616" }}
+      style={{ backgroundColor: "#1F3A8A" }}
     >
       {/* rings across the top on mobile */}
       <Rings className="absolute inset-x-8 -top-3 z-20 flex justify-between lg:hidden" vertical={false} />
@@ -55,13 +55,13 @@ function Page({ side, number, turn, children }: { side: "left" | "right"; number
   return (
     <div
       className={cn(
-        "relative min-w-0 bg-[#FFFEF8]",
+        "relative min-w-0 bg-[#FFFEFC]",
         left ? "rounded-t-[18px] lg:rounded-l-[18px] lg:rounded-tr-none" : "rounded-b-[18px] lg:rounded-r-[18px] lg:rounded-bl-none",
-        !left && "border-t border-[#E4D7AE] lg:border-t-0",
+        !left && "border-t border-[#D3DBE8] lg:border-t-0",
         turn && "page-turn",
       )}
       style={{
-        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${LINE - 1}px, #EADFB8 ${LINE - 1}px, #EADFB8 ${LINE}px)`,
+        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${LINE - 1}px, #DCE4F0 ${LINE - 1}px, #DCE4F0 ${LINE}px)`,
         backgroundPosition: "0 64px",
         backgroundSize: "100% calc(100% - 64px)",
         backgroundRepeat: "no-repeat",
@@ -72,7 +72,7 @@ function Page({ side, number, turn, children }: { side: "left" | "right"; number
         aria-hidden
         className={cn(
           "pointer-events-none absolute inset-y-0 hidden w-14 lg:block",
-          left ? "right-0 bg-gradient-to-l from-[rgba(59,26,18,0.13)] to-transparent" : "left-0 bg-gradient-to-r from-[rgba(59,26,18,0.13)] to-transparent",
+          left ? "right-0 bg-gradient-to-l from-[rgba(27,35,51,0.13)] to-transparent" : "left-0 bg-gradient-to-r from-[rgba(27,35,51,0.13)] to-transparent",
         )}
       />
       {/* red margin line */}
@@ -95,7 +95,7 @@ function Rings({ className, vertical }: { className?: string; vertical: boolean 
         <span
           key={i}
           className={cn(
-            "block rounded-full border-[3px] border-[#9A9184] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_2px_3px_rgba(0,0,0,0.35)]",
+            "block rounded-full border-[3px] border-[#8E95A3] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_2px_3px_rgba(0,0,0,0.35)]",
             vertical ? "h-[14px] w-[50px]" : "h-[30px] w-[13px]",
           )}
           style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.35), rgba(0,0,0,0.12))" }}

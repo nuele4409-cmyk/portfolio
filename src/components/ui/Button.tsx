@@ -10,15 +10,15 @@ const base =
   "group relative inline-flex select-none items-center justify-center gap-2.5 rounded-[14px] font-display font-semibold tracking-[-0.005em] transition-[transform,background-color,box-shadow,color,border-color] duration-200 ease-editorial active:translate-y-[2px] focus-visible:outline-offset-4 disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-gold shadow-[0_3px_0_#3A0C0C] hover:bg-accent-ink active:shadow-[0_1px_0_#3A0C0C]",
+  primary: "bg-accent text-paper-card shadow-[0_3px_0_#14275E] hover:bg-accent-ink active:shadow-[0_1px_0_#14275E]",
   secondary:
-    "border-[1.5px] border-accent bg-transparent text-accent hover:bg-accent/[0.06] shadow-[0_3px_0_rgba(92,22,22,0.85)] active:shadow-[0_1px_0_rgba(92,22,22,0.85)]",
-  accent: "bg-accent text-gold shadow-[0_3px_0_#3A0C0C] hover:bg-accent-ink active:shadow-[0_1px_0_#3A0C0C]",
+    "border-[1.5px] border-accent bg-transparent text-accent hover:bg-accent/[0.06] shadow-[0_3px_0_rgba(31,58,138,0.85)] active:shadow-[0_1px_0_rgba(31,58,138,0.85)]",
+  accent: "bg-accent text-paper-card shadow-[0_3px_0_#14275E] hover:bg-accent-ink active:shadow-[0_1px_0_#14275E]",
   ghost: "text-accent underline-offset-4 hover:underline",
   /** for dark cloth surfaces */
   gold: "bg-gold text-accent-ink shadow-[0_3px_0_rgba(0,0,0,0.45)] hover:bg-[#F8D267] active:shadow-[0_1px_0_rgba(0,0,0,0.45)]",
   light:
-    "border-[1.5px] border-[#FFF3D1]/70 bg-transparent text-[#FFF8E6] shadow-[0_3px_0_rgba(0,0,0,0.35)] hover:border-gold hover:text-gold active:shadow-[0_1px_0_rgba(0,0,0,0.35)]",
+    "border-[1.5px] border-[#F1F4FA]/70 bg-transparent text-[#FBFAF6] shadow-[0_3px_0_rgba(0,0,0,0.35)] hover:border-gold hover:text-gold active:shadow-[0_1px_0_rgba(0,0,0,0.35)]",
 };
 
 const sizes: Record<Size, string> = {

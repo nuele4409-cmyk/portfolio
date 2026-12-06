@@ -58,10 +58,11 @@ Until the database is connected the site shows the built-in content from `portfo
 ## Design tokens
 
 - Colors, fonts, shadows and the type scale live in `tailwind.config.ts`.
-- **Palette (notebook):** cream ruled paper `#FFFBE6` with `#EADFB8` rules, maroon ink accent
-  `#5C1616` (buttons, logo, footer), gold `#F5C542` (highlighter, squiggles, tape, text on maroon),
-  crimson `#A3172F` (eyebrows, index numbers, margin notes), brown ink `#3B1A12` for body text,
-  and kraft `#EFE2BC` for project sheets. To change the accent, edit `colors.accent` in
+- **Palette (fountain-pen notebook):** off-white exercise-book paper `#F9F8F4` with pale-blue rules
+  `#DCE4F0`, fountain-pen blue accent `#1F3A8A` (buttons, logo, links; white text on it), highlighter
+  yellow `#FFD233` (scribbles, underlines, tape, text on dark surfaces), red margin pen `#B8322A`
+  (eyebrows, index numbers, margin notes), blue-black ink `#1B2333` for headings and `#3A4356` for body
+  text, and cool card stock `#E7EBF2` for project sheets. To change the accent, edit `colors.accent` in
   `tailwind.config.ts` and `--accent` in `src/app/globals.css`, and keep text at 4.5:1 contrast on the paper.
 - Fonts (via `next/font`): Fraunces (headings, soft optical serif), Quicksand (body and UI),
   Caveat (handwritten margin notes and the polaroid caption).
@@ -71,7 +72,7 @@ Until the database is connected the site shows the built-in content from `portfo
 ## Motion
 
 - **Intro (every full page load; a quicker, already-lettered version after the first in a session, and a still fade for reduced motion):** `src/components/layout/NotebookIntro.tsx` + the `#intro` block in
-  `globals.css`. A maroon notebook cover presses in a gold border, writes the owner's name with a pen nib,
+  `globals.css`. A blue cloth notebook cover presses in a yellow border, writes the owner's name with a pen nib,
   then swings open on its spine onto the page. Tap, click or any key skips it; with
   `prefers-reduced-motion` the still cover fades instead of swinging. It stays shut at most ~5.6s. Entrances wait for it via `useIntroReady()` (`src/lib/intro.ts`).
   To disable it, remove `<NotebookIntro />` and the boot `<script>` from `src/app/layout.tsx`.

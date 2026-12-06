@@ -11,7 +11,7 @@ export function StoreBadge({ platform }: { platform: Platform }) {
       href={platform.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-[52px] items-center gap-2.5 rounded-[12px] border-[1.5px] border-ink bg-white px-4 text-ink shadow-[0_2px_0_#3B1A12] transition-[transform,box-shadow] duration-200 ease-editorial hover:-translate-y-0.5 hover:shadow-[0_4px_0_#3B1A12]"
+      className="group inline-flex h-[52px] items-center gap-2.5 rounded-[12px] border-[1.5px] border-ink bg-white px-4 text-ink shadow-[0_2px_0_#1B2333] transition-[transform,box-shadow] duration-200 ease-editorial hover:-translate-y-0.5 hover:shadow-[0_4px_0_#1B2333]"
     >
       {platform.kind === "appstore" || platform.kind === "playstore" ? (
         <BrandIcon name={platform.kind} />

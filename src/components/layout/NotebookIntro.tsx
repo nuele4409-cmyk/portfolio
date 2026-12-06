@@ -17,7 +17,7 @@ const FADE_MS = 600;
 
 /**
  * First-visit intro: the site is a closed notebook. A gold border is pressed into the
- * maroon cover, the owner's name is written in, then the cover swings open on its spine
+ * blue cloth cover, the owner's name is written in, then the cover swings open on its spine
  * and you land on the first ruled page. Plays on every full load (quicker after the
  * first one in a session); click, tap or any key skips.
  *
