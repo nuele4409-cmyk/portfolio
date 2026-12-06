@@ -748,7 +748,6 @@ export const principlesSection = {
   headline: "Three things I try to stick to.",
   /** title of the index card the rules are written on */
   card: "House rules",
-  annotation: "taped above my desk",
 };
 
 /** The original five, merged into three: each pair kept its own words. */

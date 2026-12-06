@@ -1,7 +1,6 @@
 import { principles, principlesSection } from "@/data/portfolio";
 import { ScribbleUnderline } from "@/components/ui/HighlightSwipe";
 import { DropIn, Reveal, WriteOn } from "@/components/ui/Reveal";
-import { Annotation } from "@/components/ui/Annotation";
 import { HandCheck } from "@/components/ui/HandCheck";
 
 /** "How I work": the rules written on one index card, each one ticked off in pencil. */
@@ -16,10 +15,7 @@ export function Principles() {
               <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
             </h2>
           </DropIn>
-          <div className="relative mt-8 flex flex-wrap items-end gap-x-6">
-            <p className="text-lg font-bold text-ink sm:text-xl">{principlesSection.headline}</p>
-            <Annotation text={principlesSection.annotation} arrow="none" className="mb-2 rotate-[-4deg]" color="ink" delay={0.4} />
-          </div>
+          <p className="mt-8 text-lg font-bold text-ink sm:text-xl">{principlesSection.headline}</p>
         </header>
 
         <Reveal className="w-full max-w-[640px]">
