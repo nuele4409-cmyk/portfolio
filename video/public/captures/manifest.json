@@ -1,0 +1,1760 @@
+{
+  "site": "https://portfolio-ur1n.vercel.app",
+  "capturedAt": "2026-12-06T17:40:43.897Z",
+  "desktop": {
+    "homeFull": {
+      "file": "captures/desktop-home-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000
+    },
+    "homeTop": {
+      "file": "captures/desktop-home-top.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "logo": {
+      "file": "captures/desktop-logo.png",
+      "x": 110,
+      "y": 9,
+      "w": 164,
+      "h": 66,
+      "box": {
+        "x": 120,
+        "y": 19.25,
+        "w": 143.59375,
+        "h": 45.5
+      }
+    },
+    "hero": {
+      "plate": {
+        "file": "captures/desktop-hero-plate.jpg",
+        "x": 0,
+        "y": 84,
+        "w": 1440,
+        "h": 871
+      },
+      "full": {
+        "file": "captures/desktop-hero.jpg",
+        "x": 0,
+        "y": 84,
+        "w": 1440,
+        "h": 871
+      },
+      "headline": {
+        "file": "captures/desktop-hero-headline.png",
+        "x": 670,
+        "y": 132,
+        "w": 666,
+        "h": 338,
+        "box": {
+          "x": 686,
+          "y": 148,
+          "w": 634,
+          "h": 305.25
+        },
+        "at": {
+          "x": 670,
+          "y": 48,
+          "w": 666,
+          "h": 338
+        }
+      },
+      "polaroid": {
+        "file": "captures/desktop-hero-polaroid.png",
+        "x": 74,
+        "y": 127,
+        "w": 562,
+        "h": 737,
+        "box": {
+          "x": 114.38557434082031,
+          "y": 167.447998046875,
+          "w": 481.22882080078125,
+          "h": 655.60400390625
+        },
+        "at": {
+          "x": 74,
+          "y": 43,
+          "w": 562,
+          "h": 737
+        }
+      },
+      "proof": {
+        "x": 662,
+        "y": 705.5,
+        "w": 658,
+        "h": 51
+      },
+      "primary": {
+        "x": 686,
+        "y": 619.5,
+        "w": 184.2,
+        "h": 56
+      },
+      "text": {
+        "headline": "I build web and mobile apps, then I add the AI too.",
+        "proof": [
+          "9,000+ students on my CBT platform",
+          "13.4k+ community",
+          "Registered company RC 9980742"
+        ]
+      }
+    },
+    "brands": {
+      "title": "Brands and teams I've worked with",
+      "row": {
+        "file": "captures/desktop-brands-row.png",
+        "x": 0,
+        "y": 1042,
+        "w": 1440,
+        "h": 45,
+        "box": {
+          "x": -52.89558792114258,
+          "y": 1050.5,
+          "w": 2266.78125,
+          "h": 28
+        }
+      },
+      "names": [
+        "Gat Noble Ventures",
+        "Afolag Golden Profile",
+        "Tamkan Nigeria",
+        "OTA FEST",
+        "Kayikunmi",
+        "Hertz Foundation",
+        "NACOS OAU",
+        "Crème de la Style"
+      ]
+    },
+    "work": [
+      {
+        "slug": "payproof",
+        "title": "PayProof",
+        "category": "Fintech web app",
+        "status": "Status: Code on GitHub",
+        "summary": "Sellers who take orders on WhatsApp get cheated with fake payment screenshots. I built PayProof, which checks every transfer with Monnify and holds the money until the buyer confirms delivery.",
+        "metrics": [
+          "Payments checked with Monnify",
+          "Paid out after delivery"
+        ],
+        "annotation": "no more fake receipts",
+        "kind": "browser",
+        "info": {
+          "file": "captures/desktop-work-payproof-info.png",
+          "x": 120,
+          "y": 1488,
+          "w": 600,
+          "h": 798
+        },
+        "button": {
+          "x": 56,
+          "y": 605.2,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 56,
+          "y": 268.2,
+          "w": 137.8,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 53.6,
+            "y": 454.2,
+            "w": 253.5,
+            "h": 24
+          },
+          {
+            "x": 322.4,
+            "y": 454.2,
+            "w": 179.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/desktop-work-payproof-front.png",
+          "x": 690,
+          "y": 1668,
+          "w": 620,
+          "h": 438,
+          "box": {
+            "x": 720,
+            "y": 1698.65625,
+            "w": 560,
+            "h": 376.5
+          }
+        },
+        "back": {
+          "file": "captures/desktop-work-payproof-back.png",
+          "x": 667,
+          "y": 1600,
+          "w": 375,
+          "h": 277,
+          "box": {
+            "x": 697.609375,
+            "y": 1630.890625,
+            "w": 313.59375,
+            "h": 215.59375
+          }
+        }
+      },
+      {
+        "slug": "inside",
+        "title": "INSIDE!",
+        "category": "Mobile app",
+        "status": "Status: Public beta",
+        "summary": "University students run campus life across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app for every university, with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards. Its flagship campus is Obafemi Awolowo University.",
+        "metrics": [
+          "80+ beta testers",
+          "13.4k+ community"
+        ],
+        "annotation": "campus life, one app",
+        "kind": "phone",
+        "info": {
+          "file": "captures/desktop-work-inside-info.png",
+          "x": 720,
+          "y": 2437,
+          "w": 600,
+          "h": 858
+        },
+        "button": {
+          "x": 56,
+          "y": 664.7,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 56,
+          "y": 268.2,
+          "w": 109.9,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 53.6,
+            "y": 513.7,
+            "w": 131.8,
+            "h": 24
+          },
+          {
+            "x": 200.7,
+            "y": 513.7,
+            "w": 141.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/desktop-work-inside-front.png",
+          "x": 207,
+          "y": 2470,
+          "w": 337,
+          "h": 640,
+          "box": {
+            "x": 237.83999633789062,
+            "y": 2500.359375,
+            "w": 275.9999694824219,
+            "h": 578.953125
+          }
+        },
+        "back": {
+          "file": "captures/desktop-work-inside-back.png",
+          "x": 356,
+          "y": 2487,
+          "w": 321,
+          "h": 623,
+          "box": {
+            "x": 386.8712463378906,
+            "y": 2517.71875,
+            "w": 259.4374694824219,
+            "h": 562.109375
+          }
+        }
+      },
+      {
+        "slug": "utme-prepgrid",
+        "title": "UTME PrepGrid",
+        "category": "Mobile & web app",
+        "status": "Status: Store release coming",
+        "summary": "Students preparing for JAMB needed realistic CBT practice that still works when their data doesn't. I built a web CBT portal used by over 9,000 students, then UTME PrepGrid, an offline-first Flutter app with a full JAMB simulator.",
+        "metrics": [
+          "9,000+ students",
+          "Works offline"
+        ],
+        "annotation": "9,000+ students prepped",
+        "kind": "phone",
+        "info": {
+          "file": "captures/desktop-work-utme-prepgrid-info.png",
+          "x": 120,
+          "y": 3446,
+          "w": 600,
+          "h": 820
+        },
+        "button": {
+          "x": 56,
+          "y": 707.1,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 56,
+          "y": 340.4,
+          "w": 173.6,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 53.6,
+            "y": 556.1,
+            "w": 128.4,
+            "h": 24
+          },
+          {
+            "x": 197.2,
+            "y": 556.1,
+            "w": 108.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/desktop-work-utme-prepgrid-front.png",
+          "x": 807,
+          "y": 3460,
+          "w": 337,
+          "h": 640,
+          "box": {
+            "x": 837.8399658203125,
+            "y": 3490.265625,
+            "w": 276,
+            "h": 578.953125
+          }
+        },
+        "back": {
+          "file": "captures/desktop-work-utme-prepgrid-back.png",
+          "x": 956,
+          "y": 3477,
+          "w": 321,
+          "h": 623,
+          "box": {
+            "x": 986.8712158203125,
+            "y": 3507.625,
+            "w": 259.4375,
+            "h": 562.109375
+          }
+        }
+      },
+      {
+        "slug": "oscess",
+        "title": "OSCESS",
+        "category": "Web platform",
+        "status": "Status: Live prototype",
+        "summary": "When students are in crisis, the help they need is usually buried on old university pages. I built OSCESS, a simple site that gets students to urgent contacts, peer support and guidance quickly.",
+        "metrics": [
+          "Help in two taps",
+          "Built in 3 days"
+        ],
+        "annotation": "student support hub",
+        "kind": "browser",
+        "info": {
+          "file": "captures/desktop-work-oscess-info.png",
+          "x": 720,
+          "y": 4321,
+          "w": 600,
+          "h": 798
+        },
+        "button": {
+          "x": 56,
+          "y": 605.2,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 56,
+          "y": 268.2,
+          "w": 132.7,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 53.6,
+            "y": 454.2,
+            "w": 130.7,
+            "h": 24
+          },
+          {
+            "x": 199.5,
+            "y": 454.2,
+            "w": 111.6,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/desktop-work-oscess-front.png",
+          "x": 90,
+          "y": 4501,
+          "w": 620,
+          "h": 438,
+          "box": {
+            "x": 120,
+            "y": 4531.65625,
+            "w": 560,
+            "h": 376.5
+          }
+        },
+        "back": {
+          "file": "captures/desktop-work-oscess-back.png",
+          "x": 67,
+          "y": 4433,
+          "w": 375,
+          "h": 277,
+          "box": {
+            "x": 97.609375,
+            "y": 4463.890625,
+            "w": 313.59375,
+            "h": 215.59375
+          }
+        }
+      }
+    ],
+    "workStrip": {
+      "file": "captures/desktop-home-work-strip.jpg",
+      "x": 0,
+      "y": 1228,
+      "w": 1440,
+      "h": 1498,
+      "button": {
+        "x": 176,
+        "y": 865.1999999999998,
+        "w": 198.2,
+        "h": 56
+      }
+    },
+    "notes": {
+      "board": {
+        "file": "captures/desktop-notes-board.png",
+        "x": 80,
+        "y": 5470,
+        "w": 1280,
+        "h": 1045
+      },
+      "pieces": [
+        {
+          "file": "captures/desktop-notes-seal.png",
+          "x": 129,
+          "y": 5797,
+          "w": 354,
+          "h": 445,
+          "box": {
+            "x": 169.48162841796875,
+            "y": 5837.958648681641,
+            "w": 273.0367431640625,
+            "h": 363.7702331542969
+          },
+          "at": {
+            "x": 49,
+            "y": 327,
+            "w": 354,
+            "h": 445
+          },
+          "label": "NEXUS CORE INNOVATIONS LIMITED · RC 9980742 · NEXUS CORE INNOVATIONS LIMITED · RC 9980742 · FOUNDER Nexus Core My registered software company. We build our own products and take on client work."
+        },
+        {
+          "file": "captures/desktop-notes-ticket.png",
+          "x": 408,
+          "y": 5857,
+          "w": 348,
+          "h": 549,
+          "box": {
+            "x": 448.2607727050781,
+            "y": 5897.864288330078,
+            "w": 267.4784851074219,
+            "h": 467.1463928222656
+          },
+          "at": {
+            "x": 328,
+            "y": 387,
+            "w": 348,
+            "h": 549
+          },
+          "label": "ADMIT ONE LEADERSHIP 4 student leadership roles NACOS is the Nigeria Association of Computing Students. I'm acting PRO for its OAU chapter and PRO for the South West zone. I'm also an Honourable Member of the Great Ife Students' Union and my class rep. No. 000030"
+        },
+        {
+          "file": "captures/desktop-notes-card.png",
+          "x": 688,
+          "y": 5810,
+          "w": 340,
+          "h": 444,
+          "box": {
+            "x": 728.4390869140625,
+            "y": 5850.783447265625,
+            "w": 259.121826171875,
+            "h": 362.30810546875
+          },
+          "at": {
+            "x": 608,
+            "y": 340,
+            "w": 340,
+            "h": 444
+          },
+          "label": "EDUCATION B.Sc. Information Systems, OAU Alongside a B.Sc. in Computer Science at University of the People, due 2029. TWO DEGREES IN PROGRESS"
+        },
+        {
+          "file": "captures/desktop-notes-sticky.png",
+          "x": 961,
+          "y": 5871,
+          "w": 346,
+          "h": 418,
+          "box": {
+            "x": 1001.1361694335938,
+            "y": 5911.816955566406,
+            "w": 265.72772216796875,
+            "h": 336.2410888671875
+          },
+          "at": {
+            "x": 881,
+            "y": 401,
+            "w": 346,
+            "h": 418
+          },
+          "label": "BEFORE THE CODE I ran the online campaigns for OTA FEST Plus BBNaija Season 10 housemate Kayikunmi, the Hertz Foundation's celebrity roster and other brands. It's why I plan how people will find a product from day one."
+        }
+      ],
+      "headline": "Margin notes",
+      "sub": "A few things I'm proud of."
+    },
+    "services": {
+      "header": {
+        "file": "captures/desktop-services-header.png",
+        "x": 108,
+        "y": 6694,
+        "w": 792,
+        "h": 215,
+        "box": {
+          "x": 120,
+          "y": 6706.9375,
+          "w": 768,
+          "h": 189.4375
+        }
+      },
+      "cards": [
+        {
+          "file": "captures/desktop-services-card-1.png",
+          "x": 79,
+          "y": 7010,
+          "w": 463,
+          "h": 929,
+          "box": {
+            "x": 115.5463638305664,
+            "y": 7046.401779174805,
+            "w": 390.23541259765625,
+            "h": 856.5401611328125
+          },
+          "name": "Web apps, AI & MVPs",
+          "lines": [
+            "From",
+            "$1,500",
+            "From ₦1M for clients in Nigeria\nTypical timeline: 2–5 weeks"
+          ],
+          "price": {
+            "x": 76.1,
+            "y": 379.9,
+            "w": 309.7,
+            "h": 43.2,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$1,500"
+          },
+          "naira": {
+            "x": 76.7,
+            "y": 432.9,
+            "w": 206.7,
+            "h": 20.2,
+            "text": "From ₦1M for clients in Nigeria"
+          },
+          "stamp": {
+            "file": "captures/desktop-services-stamp.png",
+            "x": 391,
+            "y": 6993,
+            "w": 140,
+            "h": 140,
+            "box": {
+              "x": 397.27874755859375,
+              "y": 6999.033550262451,
+              "w": 127.48870849609375,
+              "h": 127.48866271972656
+            },
+            "at": {
+              "x": 312,
+              "y": -17,
+              "w": 140,
+              "h": 140
+            },
+            "text": "Most asked for"
+          },
+          "nostamp": {
+            "file": "captures/desktop-services-card-1-nostamp.png",
+            "x": 79,
+            "y": 7010,
+            "w": 463,
+            "h": 929,
+            "box": {
+              "x": 115.5463638305664,
+              "y": 7046.401779174805,
+              "w": 390.23541259765625,
+              "h": 856.5401611328125
+            }
+          }
+        },
+        {
+          "file": "captures/desktop-services-card-2.png",
+          "x": 490,
+          "y": 7011,
+          "w": 460,
+          "h": 928,
+          "box": {
+            "x": 526.356689453125,
+            "y": 7047.054313659668,
+            "w": 387.27099609375,
+            "h": 855.235107421875
+          },
+          "name": "Mobile apps for iOS & Android",
+          "lines": [
+            "From",
+            "$2,500",
+            "From ₦1.5M for clients in Nigeria\nTypical timeline: 4–8 weeks"
+          ],
+          "price": {
+            "x": 75.8,
+            "y": 353.4,
+            "w": 309.6,
+            "h": 42.2,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$2,500"
+          },
+          "naira": {
+            "x": 75.6,
+            "y": 405.4,
+            "w": 218.2,
+            "h": 19.5,
+            "text": "From ₦1.5M for clients in Nigeria"
+          }
+        },
+        {
+          "file": "captures/desktop-services-card-3.png",
+          "x": 900,
+          "y": 7011,
+          "w": 459,
+          "h": 927,
+          "box": {
+            "x": 936.4268188476562,
+            "y": 7047.38249206543,
+            "w": 385.80267333984375,
+            "h": 854.5787353515625
+          },
+          "name": "Business, event & shop websites",
+          "lines": [
+            "From",
+            "$500",
+            "From ₦350k for clients in Nigeria\nTypical timeline: 1–3 weeks"
+          ],
+          "price": {
+            "x": 74.2,
+            "y": 379.7,
+            "w": 309.5,
+            "h": 41.6,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$500"
+          },
+          "naira": {
+            "x": 74.5,
+            "y": 432.1,
+            "w": 221.9,
+            "h": 19.2,
+            "text": "From ₦350k for clients in Nigeria"
+          }
+        }
+      ]
+    },
+    "closing": {
+      "plate": {
+        "file": "captures/desktop-closing-plate.jpg",
+        "x": 0,
+        "y": 9223,
+        "w": 1440,
+        "h": 853
+      },
+      "full": {
+        "file": "captures/desktop-closing.jpg",
+        "x": 0,
+        "y": 9223,
+        "w": 1440,
+        "h": 853
+      },
+      "note": {
+        "x": 171.6,
+        "y": 491.9,
+        "w": 91.9,
+        "h": 82
+      },
+      "noteImg": {
+        "file": "captures/desktop-closing-note.png",
+        "x": 161,
+        "y": 9705,
+        "w": 113,
+        "h": 103,
+        "box": {
+          "x": 171.625,
+          "y": 9715.28125,
+          "w": 91.9375,
+          "h": 82
+        }
+      },
+      "book": {
+        "x": 217.6,
+        "y": 571.9,
+        "w": 293.3,
+        "h": 56
+      },
+      "headline": "Got an app or website in mind? Let's talk."
+    },
+    "testimonials": [
+      {
+        "file": "captures/desktop-testimonial-1.png",
+        "x": 90,
+        "y": 8574,
+        "w": 956,
+        "h": 463,
+        "box": {
+          "x": 120,
+          "y": 8604.15625,
+          "w": 896,
+          "h": 402.25
+        },
+        "quote": "“ He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
+        "caption": "Mr Olamide Ayoola Director, Tamkan Nigeria Limited Client"
+      },
+      {
+        "file": "captures/desktop-testimonial-2.png",
+        "x": 90,
+        "y": 8574,
+        "w": 956,
+        "h": 420,
+        "box": {
+          "x": 120,
+          "y": 8604.15625,
+          "w": 896,
+          "h": 359.0625
+        },
+        "quote": "“ Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
+        "caption": "Mr Pelumi Joel Director, Afolag Golden Profile Client"
+      },
+      {
+        "file": "captures/desktop-testimonial-3.png",
+        "x": 90,
+        "y": 8574,
+        "w": 956,
+        "h": 420,
+        "box": {
+          "x": 120,
+          "y": 8604.15625,
+          "w": 896,
+          "h": 359.0625
+        },
+        "quote": "“ I told Nifemi what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
+        "caption": "Mr Idowu Afolabi CEO, Gat Noble Ventures Limited Client"
+      },
+      {
+        "file": "captures/desktop-testimonial-4.png",
+        "x": 90,
+        "y": 8574,
+        "w": 956,
+        "h": 463,
+        "box": {
+          "x": 120,
+          "y": 8604.15625,
+          "w": 896,
+          "h": 402.25
+        },
+        "quote": "“ Working with Nifemi made pushing campus campaigns way easier. He actually understands how students think online and builds tools people use immediately.",
+        "caption": "Zikkish (Oluwagbami M. Isaac) Chief Marketing Partner, Inside OAU! My team"
+      },
+      {
+        "file": "captures/desktop-testimonial-5.png",
+        "x": 90,
+        "y": 8574,
+        "w": 956,
+        "h": 420,
+        "box": {
+          "x": 120,
+          "y": 8604.15625,
+          "w": 896,
+          "h": 359.0625
+        },
+        "quote": "“ Nifemi doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
+        "caption": "Fola Adam CTO, Nexus Core Innovations Limited My team"
+      }
+    ],
+    "workFull": {
+      "file": "captures/desktop-work-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4386
+    },
+    "payproofFull": {
+      "file": "captures/desktop-payproof-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6075
+    },
+    "aboutFull": {
+      "file": "captures/desktop-about-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6501
+    },
+    "rules": {
+      "card": {
+        "file": "captures/desktop-rules-card.png",
+        "x": 637,
+        "y": 4668,
+        "w": 726,
+        "h": 643,
+        "box": {
+          "x": 677.1063842773438,
+          "y": 4708.195526123047,
+          "w": 645.7871704101562,
+          "h": 562.6715087890625
+        }
+      },
+      "header": {
+        "file": "captures/desktop-rules-header.png",
+        "x": 108,
+        "y": 4699,
+        "w": 520,
+        "h": 147,
+        "box": {
+          "x": 120,
+          "y": 4711.53125,
+          "w": 496,
+          "h": 122.1875
+        }
+      },
+      "checks": [
+        {
+          "x": 76.9,
+          "y": 120.2,
+          "w": 34.4,
+          "h": 34.4,
+          "d": "M8.5 16.5 C 10.5 17.5, 12.5 20, 14 23 C 17.5 15, 22.5 9, 31 3.5"
+        },
+        {
+          "x": 78.9,
+          "y": 312.1,
+          "w": 34.4,
+          "h": 34.4,
+          "d": "M8 17.5 C 10.4 18.2, 12.3 20.6, 13.6 23.6 C 17 15.6, 23 8.6, 30.5 4.2"
+        },
+        {
+          "x": 80.9,
+          "y": 504.1,
+          "w": 34.4,
+          "h": 34.4,
+          "d": "M9 16 C 11.2 17.4, 12.8 19.6, 14.2 22.8 C 18.2 14.4, 22.8 9.4, 31.2 4"
+        }
+      ],
+      "title": "House rules",
+      "items": [
+        "Ship early, learn from real users, think about distribution.",
+        "Keep it simple, and build for real phones and real networks.",
+        "Be straight with people."
+      ]
+    },
+    "scrollClip": {
+      "file": "captures/desktop-scroll-hero-to-work.mp4",
+      "duration": 8.266667,
+      "w": 1440,
+      "h": 900
+    }
+  },
+  "mobile": {
+    "homeFull": {
+      "file": "captures/mobile-home-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 8000
+    },
+    "homeTop": {
+      "file": "captures/mobile-home-top.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 812
+    },
+    "logo": {
+      "file": "captures/mobile-logo.png",
+      "x": 10,
+      "y": 9,
+      "w": 164,
+      "h": 66,
+      "box": {
+        "x": 20,
+        "y": 19.25,
+        "w": 143.59375,
+        "h": 45.5
+      }
+    },
+    "hero": {
+      "plate": {
+        "file": "captures/mobile-hero-plate.jpg",
+        "x": 0,
+        "y": 84,
+        "w": 375,
+        "h": 1403
+      },
+      "full": {
+        "file": "captures/mobile-hero.jpg",
+        "x": 0,
+        "y": 84,
+        "w": 375,
+        "h": 1403
+      },
+      "headline": {
+        "file": "captures/mobile-hero-headline.png",
+        "x": 4,
+        "y": 108,
+        "w": 367,
+        "h": 209,
+        "box": {
+          "x": 20,
+          "y": 124,
+          "w": 335,
+          "h": 176.3125
+        },
+        "at": {
+          "x": 4,
+          "y": 24,
+          "w": 367,
+          "h": 209
+        }
+      },
+      "polaroid": {
+        "file": "captures/mobile-hero-polaroid.png",
+        "x": 0,
+        "y": 888,
+        "w": 375,
+        "h": 562,
+        "box": {
+          "x": 15.882745742797852,
+          "y": 928.9253540039062,
+          "w": 343.2344970703125,
+          "h": 480.52423095703125
+        },
+        "at": {
+          "x": 0,
+          "y": 804,
+          "w": 375,
+          "h": 562
+        }
+      },
+      "proof": {
+        "x": -4,
+        "y": 710.3,
+        "w": 359,
+        "h": 79.5
+      },
+      "primary": {
+        "x": 20,
+        "y": 552.3,
+        "w": 184.2,
+        "h": 56
+      },
+      "text": {
+        "headline": "I build web and mobile apps, then I add the AI too.",
+        "proof": [
+          "9,000+ students on my CBT platform",
+          "13.4k+ community",
+          "Registered company RC 9980742"
+        ]
+      }
+    },
+    "brands": {
+      "title": "Brands and teams I've worked with",
+      "row": {
+        "file": "captures/mobile-brands-row.png",
+        "x": 0,
+        "y": 1574,
+        "w": 375,
+        "h": 45,
+        "box": {
+          "x": -51.225914001464844,
+          "y": 1582.5625,
+          "w": 2010.78125,
+          "h": 28
+        }
+      },
+      "names": [
+        "Gat Noble Ventures",
+        "Afolag Golden Profile",
+        "Tamkan Nigeria",
+        "OTA FEST",
+        "Kayikunmi",
+        "Hertz Foundation",
+        "NACOS OAU",
+        "Crème de la Style"
+      ]
+    },
+    "work": [
+      {
+        "slug": "payproof",
+        "title": "PayProof",
+        "category": "Fintech web app",
+        "status": "Status: Code on GitHub",
+        "summary": "Sellers who take orders on WhatsApp get cheated with fake payment screenshots. I built PayProof, which checks every transfer with Monnify and holds the money until the buyer confirms delivery.",
+        "metrics": [
+          "Payments checked with Monnify",
+          "Paid out after delivery"
+        ],
+        "annotation": "no more fake receipts",
+        "kind": "browser",
+        "info": {
+          "file": "captures/mobile-work-payproof-info.png",
+          "x": 20,
+          "y": 2196,
+          "w": 335,
+          "h": 871
+        },
+        "button": {
+          "x": 28,
+          "y": 671.8,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 28,
+          "y": 213.6,
+          "w": 137.8,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 25.6,
+            "y": 488.8,
+            "w": 253.5,
+            "h": 24
+          },
+          {
+            "x": 25.6,
+            "y": 520.8,
+            "w": 179.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/mobile-work-payproof-front.png",
+          "x": 10,
+          "y": 1967,
+          "w": 355,
+          "h": 260,
+          "box": {
+            "x": 40,
+            "y": 1997.4375,
+            "w": 295,
+            "h": 198.6875
+          }
+        },
+        "back": {
+          "file": "captures/mobile-work-payproof-back.png",
+          "x": 0,
+          "y": 1931,
+          "w": 224,
+          "h": 175,
+          "box": {
+            "x": 28.203125,
+            "y": 1961.6875,
+            "w": 165.1875,
+            "h": 113.5625
+          }
+        }
+      },
+      {
+        "slug": "inside",
+        "title": "INSIDE!",
+        "category": "Mobile app",
+        "status": "Status: Public beta",
+        "summary": "University students run campus life across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app for every university, with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards. Its flagship campus is Obafemi Awolowo University.",
+        "metrics": [
+          "80+ beta testers",
+          "13.4k+ community"
+        ],
+        "annotation": "campus life, one app",
+        "kind": "phone",
+        "info": {
+          "file": "captures/mobile-work-inside-info.png",
+          "x": 20,
+          "y": 3566,
+          "w": 335,
+          "h": 988
+        },
+        "button": {
+          "x": 28,
+          "y": 788.1,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 28,
+          "y": 213.6,
+          "w": 109.9,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 25.6,
+            "y": 578.1,
+            "w": 131.8,
+            "h": 24
+          },
+          {
+            "x": 25.6,
+            "y": 610.1,
+            "w": 141.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/mobile-work-inside-front.png",
+          "x": 46,
+          "y": 3110,
+          "w": 229,
+          "h": 413,
+          "box": {
+            "x": 76.94999694824219,
+            "y": 3140.78125,
+            "w": 167.5,
+            "h": 351.359375
+          }
+        },
+        "back": {
+          "file": "captures/mobile-work-inside-back.png",
+          "x": 123,
+          "y": 3121,
+          "w": 212,
+          "h": 387,
+          "box": {
+            "x": 153.9968719482422,
+            "y": 3151.3125,
+            "w": 150.75001525878906,
+            "h": 326.625
+          }
+        }
+      },
+      {
+        "slug": "utme-prepgrid",
+        "title": "UTME PrepGrid",
+        "category": "Mobile & web app",
+        "status": "Status: Store release coming",
+        "summary": "Students preparing for JAMB needed realistic CBT practice that still works when their data doesn't. I built a web CBT portal used by over 9,000 students, then UTME PrepGrid, an offline-first Flutter app with a full JAMB simulator.",
+        "metrics": [
+          "9,000+ students",
+          "Works offline"
+        ],
+        "annotation": "9,000+ students prepped",
+        "kind": "phone",
+        "info": {
+          "file": "captures/mobile-work-utme-prepgrid-info.png",
+          "x": 20,
+          "y": 5053,
+          "w": 335,
+          "h": 797
+        },
+        "button": {
+          "x": 28,
+          "y": 712.4,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 28,
+          "y": 259.2,
+          "w": 173.6,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 25.6,
+            "y": 534.4,
+            "w": 128.4,
+            "h": 24
+          },
+          {
+            "x": 169.2,
+            "y": 534.4,
+            "w": 108.8,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/mobile-work-utme-prepgrid-front.png",
+          "x": 46,
+          "y": 4597,
+          "w": 229,
+          "h": 412,
+          "box": {
+            "x": 76.94999694824219,
+            "y": 4627.375,
+            "w": 167.5,
+            "h": 351.359375
+          }
+        },
+        "back": {
+          "file": "captures/mobile-work-utme-prepgrid-back.png",
+          "x": 123,
+          "y": 4607,
+          "w": 212,
+          "h": 388,
+          "box": {
+            "x": 153.9968719482422,
+            "y": 4637.90625,
+            "w": 150.75001525878906,
+            "h": 326.625
+          }
+        }
+      },
+      {
+        "slug": "oscess",
+        "title": "OSCESS",
+        "category": "Web platform",
+        "status": "Status: Live prototype",
+        "summary": "When students are in crisis, the help they need is usually buried on old university pages. I built OSCESS, a simple site that gets students to urgent contacts, peer support and guidance quickly.",
+        "metrics": [
+          "Help in two taps",
+          "Built in 3 days"
+        ],
+        "annotation": "student support hub",
+        "kind": "browser",
+        "info": {
+          "file": "captures/mobile-work-oscess-info.png",
+          "x": 20,
+          "y": 6120,
+          "w": 335,
+          "h": 836
+        },
+        "button": {
+          "x": 28,
+          "y": 637.1,
+          "w": 198.2,
+          "h": 56
+        },
+        "chip": {
+          "x": 28,
+          "y": 213.6,
+          "w": 132.7,
+          "h": 27
+        },
+        "metricRects": [
+          {
+            "x": 25.6,
+            "y": 459.1,
+            "w": 130.7,
+            "h": 24
+          },
+          {
+            "x": 171.5,
+            "y": 459.1,
+            "w": 111.6,
+            "h": 24
+          }
+        ],
+        "front": {
+          "file": "captures/mobile-work-oscess-front.png",
+          "x": 10,
+          "y": 5891,
+          "w": 355,
+          "h": 260,
+          "box": {
+            "x": 40,
+            "y": 5921.5,
+            "w": 295,
+            "h": 198.6875
+          }
+        },
+        "back": {
+          "file": "captures/mobile-work-oscess-back.png",
+          "x": 0,
+          "y": 5855,
+          "w": 224,
+          "h": 175,
+          "box": {
+            "x": 28.203125,
+            "y": 5885.75,
+            "w": 165.1875,
+            "h": 113.5625
+          }
+        }
+      }
+    ],
+    "workStrip": {
+      "file": "captures/mobile-home-work-strip.jpg",
+      "x": 0,
+      "y": 1765,
+      "w": 375,
+      "h": 1802,
+      "button": {
+        "x": 48,
+        "y": 1102.8000000000002,
+        "w": 198.2,
+        "h": 56
+      }
+    },
+    "notes": {
+      "board": {
+        "file": "captures/mobile-notes-board.png",
+        "x": 0,
+        "y": 7259,
+        "w": 375,
+        "h": 2041
+      },
+      "pieces": [
+        {
+          "file": "captures/mobile-notes-seal.png",
+          "x": 0,
+          "y": 7561,
+          "w": 375,
+          "h": 490,
+          "box": {
+            "x": 21.358680725097656,
+            "y": 7601.9375,
+            "w": 332.28265380859375,
+            "h": 408.1875
+          },
+          "at": {
+            "x": 0,
+            "y": 302,
+            "w": 375,
+            "h": 490
+          },
+          "label": "NEXUS CORE INNOVATIONS LIMITED · RC 9980742 · NEXUS CORE INNOVATIONS LIMITED · RC 9980742 · FOUNDER Nexus Core My registered software company. We build our own products and take on client work."
+        },
+        {
+          "file": "captures/mobile-notes-ticket.png",
+          "x": 0,
+          "y": 8006,
+          "w": 375,
+          "h": 467,
+          "box": {
+            "x": 27.997249603271484,
+            "y": 8046.18505859375,
+            "w": 319.0054931640625,
+            "h": 386.1923828125
+          },
+          "at": {
+            "x": 0,
+            "y": 747,
+            "w": 375,
+            "h": 467
+          },
+          "label": "ADMIT ONE LEADERSHIP 4 student leadership roles NACOS is the Nigeria Association of Computing Students. I'm acting PRO for its OAU chapter and PRO for the South West zone. I'm also an Honourable Member of the Great Ife Students' Union and my class rep. No. 000030"
+        },
+        {
+          "file": "captures/mobile-notes-card.png",
+          "x": 0,
+          "y": 8434,
+          "w": 375,
+          "h": 416,
+          "box": {
+            "x": 30.620044708251953,
+            "y": 8474.3916015625,
+            "w": 313.7598876953125,
+            "h": 334.779296875
+          },
+          "at": {
+            "x": 0,
+            "y": 1175,
+            "w": 375,
+            "h": 416
+          },
+          "label": "EDUCATION B.Sc. Information Systems, OAU Alongside a B.Sc. in Computer Science at University of the People, due 2029. TWO DEGREES IN PROGRESS"
+        },
+        {
+          "file": "captures/mobile-notes-sticky.png",
+          "x": 0,
+          "y": 8808,
+          "w": 375,
+          "h": 402,
+          "box": {
+            "x": 27.375762939453125,
+            "y": 8848.68408203125,
+            "w": 320.24847412109375,
+            "h": 320.9443359375
+          },
+          "at": {
+            "x": 0,
+            "y": 1549,
+            "w": 375,
+            "h": 402
+          },
+          "label": "BEFORE THE CODE I ran the online campaigns for OTA FEST Plus BBNaija Season 10 housemate Kayikunmi, the Hertz Foundation's celebrity roster and other brands. It's why I plan how people will find a product from day one."
+        }
+      ],
+      "headline": "Margin notes",
+      "sub": "A few things I'm proud of."
+    },
+    "services": {
+      "header": {
+        "file": "captures/mobile-services-header.png",
+        "x": 8,
+        "y": 9431,
+        "w": 359,
+        "h": 243,
+        "box": {
+          "x": 20,
+          "y": 9443.53125,
+          "w": 335,
+          "h": 218.125
+        }
+      },
+      "cards": [
+        {
+          "file": "captures/mobile-services-card-1.png",
+          "x": 0,
+          "y": 9769,
+          "w": 375,
+          "h": 939,
+          "box": {
+            "x": 20,
+            "y": 9805.65625,
+            "w": 335,
+            "h": 866.28125
+          },
+          "name": "Web apps, AI & MVPs",
+          "lines": [
+            "From",
+            "$1,500",
+            "From ₦1M for clients in Nigeria\nTypical timeline: 2–5 weeks"
+          ],
+          "price": {
+            "x": 52,
+            "y": 397.4,
+            "w": 271,
+            "h": 40,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$1,500"
+          },
+          "naira": {
+            "x": 52,
+            "y": 449.4,
+            "w": 206.5,
+            "h": 18,
+            "text": "From ₦1M for clients in Nigeria"
+          },
+          "stamp": {
+            "file": "captures/mobile-services-stamp.png",
+            "x": 225,
+            "y": 9752,
+            "w": 140,
+            "h": 139,
+            "box": {
+              "x": 231.7512969970703,
+              "y": 9758.407592773438,
+              "w": 126.49742126464844,
+              "h": 126.497314453125
+            },
+            "at": {
+              "x": 225,
+              "y": -17,
+              "w": 140,
+              "h": 139
+            },
+            "text": "Most asked for"
+          },
+          "nostamp": {
+            "file": "captures/mobile-services-card-1-nostamp.png",
+            "x": 0,
+            "y": 9769,
+            "w": 375,
+            "h": 939,
+            "box": {
+              "x": 20,
+              "y": 9805.65625,
+              "w": 335,
+              "h": 866.28125
+            }
+          }
+        },
+        {
+          "file": "captures/mobile-services-card-2.png",
+          "x": 0,
+          "y": 10659,
+          "w": 375,
+          "h": 938,
+          "box": {
+            "x": 20,
+            "y": 10695.9375,
+            "w": 335,
+            "h": 864.28125
+          },
+          "name": "Mobile apps for iOS & Android",
+          "lines": [
+            "From",
+            "$2,500",
+            "From ₦1.5M for clients in Nigeria\nTypical timeline: 4–8 weeks"
+          ],
+          "price": {
+            "x": 52,
+            "y": 371.7,
+            "w": 271,
+            "h": 40,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$2,500"
+          },
+          "naira": {
+            "x": 52,
+            "y": 423.7,
+            "w": 218.1,
+            "h": 18,
+            "text": "From ₦1.5M for clients in Nigeria"
+          }
+        },
+        {
+          "file": "captures/mobile-services-card-3.png",
+          "x": 0,
+          "y": 11548,
+          "w": 375,
+          "h": 939,
+          "box": {
+            "x": 20,
+            "y": 11584.21875,
+            "w": 335,
+            "h": 866.28125
+          },
+          "name": "Business, event & shop websites",
+          "lines": [
+            "From",
+            "$500",
+            "From ₦350k for clients in Nigeria\nTypical timeline: 1–3 weeks"
+          ],
+          "price": {
+            "x": 52,
+            "y": 397,
+            "w": 271,
+            "h": 40,
+            "fontSize": 40,
+            "color": "rgb(255, 210, 51)",
+            "fontWeight": "600",
+            "text": "$500"
+          },
+          "naira": {
+            "x": 52,
+            "y": 449,
+            "w": 221.8,
+            "h": 18,
+            "text": "From ₦350k for clients in Nigeria"
+          }
+        }
+      ]
+    },
+    "closing": {
+      "plate": {
+        "file": "captures/mobile-closing-plate.jpg",
+        "x": 0,
+        "y": 14089,
+        "w": 375,
+        "h": 1024
+      },
+      "full": {
+        "file": "captures/mobile-closing.jpg",
+        "x": 0,
+        "y": 14089,
+        "w": 375,
+        "h": 1024
+      },
+      "note": null,
+      "noteImg": null,
+      "book": {
+        "x": 63.7,
+        "y": 619.3,
+        "w": 247.7,
+        "h": 48
+      },
+      "headline": "Got an app or website in mind? Let's talk."
+    },
+    "testimonials": [
+      {
+        "file": "captures/mobile-testimonial-1.png",
+        "x": 0,
+        "y": 13327,
+        "w": 375,
+        "h": 608,
+        "box": {
+          "x": 20,
+          "y": 13357.125,
+          "w": 335,
+          "h": 547.515625
+        },
+        "quote": "“ He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
+        "caption": "Mr Olamide Ayoola Director, Tamkan Nigeria Limited Client"
+      },
+      {
+        "file": "captures/mobile-testimonial-2.png",
+        "x": 0,
+        "y": 13327,
+        "w": 375,
+        "h": 511,
+        "box": {
+          "x": 20,
+          "y": 13357.125,
+          "w": 335,
+          "h": 450.34375
+        },
+        "quote": "“ Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
+        "caption": "Mr Pelumi Joel Director, Afolag Golden Profile Client"
+      },
+      {
+        "file": "captures/mobile-testimonial-3.png",
+        "x": 0,
+        "y": 13327,
+        "w": 375,
+        "h": 511,
+        "box": {
+          "x": 20,
+          "y": 13357.125,
+          "w": 335,
+          "h": 450.34375
+        },
+        "quote": "“ I told Nifemi what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
+        "caption": "Mr Idowu Afolabi CEO, Gat Noble Ventures Limited Client"
+      },
+      {
+        "file": "captures/mobile-testimonial-4.png",
+        "x": 0,
+        "y": 13327,
+        "w": 375,
+        "h": 594,
+        "box": {
+          "x": 20,
+          "y": 13357.125,
+          "w": 335,
+          "h": 533.234375
+        },
+        "quote": "“ Working with Nifemi made pushing campus campaigns way easier. He actually understands how students think online and builds tools people use immediately.",
+        "caption": "Zikkish (Oluwagbami M. Isaac) Chief Marketing Partner, Inside OAU! My team"
+      },
+      {
+        "file": "captures/mobile-testimonial-5.png",
+        "x": 0,
+        "y": 13327,
+        "w": 375,
+        "h": 560,
+        "box": {
+          "x": 20,
+          "y": 13357.125,
+          "w": 335,
+          "h": 499.734375
+        },
+        "quote": "“ Nifemi doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
+        "caption": "Fola Adam CTO, Nexus Core Innovations Limited My team"
+      }
+    ],
+    "workFull": {
+      "file": "captures/mobile-work-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 7403
+    },
+    "payproofFull": {
+      "file": "captures/mobile-payproof-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 8000
+    },
+    "aboutFull": {
+      "file": "captures/mobile-about-full.jpg",
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 8000
+    },
+    "rules": {
+      "card": {
+        "file": "captures/mobile-rules-card.png",
+        "x": 0,
+        "y": 9545,
+        "w": 375,
+        "h": 957,
+        "box": {
+          "x": 20,
+          "y": 9585.875,
+          "w": 335,
+          "h": 876
+        }
+      },
+      "header": {
+        "file": "captures/mobile-rules-header.png",
+        "x": 8,
+        "y": 9427,
+        "w": 359,
+        "h": 123,
+        "box": {
+          "x": 20,
+          "y": 9439,
+          "w": 335,
+          "h": 98.875
+        }
+      },
+      "checks": [
+        {
+          "x": 44,
+          "y": 114.9,
+          "w": 34,
+          "h": 34,
+          "d": "M8.5 16.5 C 10.5 17.5, 12.5 20, 14 23 C 17.5 15, 22.5 9, 31 3.5"
+        },
+        {
+          "x": 44,
+          "y": 434.9,
+          "w": 34,
+          "h": 34,
+          "d": "M8 17.5 C 10.4 18.2, 12.3 20.6, 13.6 23.6 C 17 15.6, 23 8.6, 30.5 4.2"
+        },
+        {
+          "x": 44,
+          "y": 754.9,
+          "w": 34,
+          "h": 34,
+          "d": "M9 16 C 11.2 17.4, 12.8 19.6, 14.2 22.8 C 18.2 14.4, 22.8 9.4, 31.2 4"
+        }
+      ],
+      "title": "House rules",
+      "items": [
+        "Ship early, learn from real users, think about distribution.",
+        "Keep it simple, and build for real phones and real networks.",
+        "Be straight with people."
+      ]
+    },
+    "scrollClip": {
+      "file": "captures/mobile-scroll-home.mp4",
+      "duration": 11,
+      "w": 375,
+      "h": 812
+    }
+  },
+  "missing": []
+}

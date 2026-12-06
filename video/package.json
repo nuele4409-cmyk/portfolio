@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-tour-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motion walkthrough of bignifs.vercel.app for X. Separate from the site build.",
+  "type": "module",
+  "scripts": {
+    "capture": "node capture/capture.mjs",
+    "sfx": "node scripts/make-sfx.mjs",
+    "preview": "node scripts/scan-assets.mjs && remotion studio src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "render": "node scripts/render.mjs 16x9",
+    "render:vertical": "node scripts/render.mjs 9x16",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

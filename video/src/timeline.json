@@ -1,0 +1,19 @@
+{
+  "hook": 150,
+  "hero": 210,
+  "brands": 120,
+  "project": 196,
+  "projects": 4,
+  "case": 240,
+  "workpage": 120,
+  "notes": 270,
+  "pricing": 372,
+  "book": 180,
+  "testimonialSlot": 46,
+  "testimonials": 5,
+  "rules": 180,
+  "mobile": 156,
+  "end": 210,
+  "transition": 12,
+  "coverFrame": 112
+}

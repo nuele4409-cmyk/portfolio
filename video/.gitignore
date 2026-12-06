@@ -1,0 +1,7 @@
+node_modules
+out/raw-*.mp4
+out/*.wav
+.remotion
+out/*.log
+out/stills/*frame-*
+.capture-tmp

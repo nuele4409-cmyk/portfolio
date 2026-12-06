@@ -112,7 +112,7 @@ export const site = {
   // Email and social links are set in the admin (Photos & files → Contact & socials).
   // These are only used until then.
   email: "",
-  url: "https://portfolio-ur1n.vercel.app", // ← your production domain (used for OG + sitemap)
+  url: "https://bignifs.vercel.app", // ← your production domain (used for OG + sitemap)
   resumeUrl: "", // ← upload a PDF in the admin to show the "Download résumé" button
   availability: { open: true, label: "Open for web, mobile & AI projects" },
   portrait: {
