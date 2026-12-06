@@ -1,6 +1,7 @@
 import { services, servicesSection } from "@/data/portfolio";
 import { getContact } from "@/lib/content";
-import { mailHref } from "@/lib/contact";
+import { mailHref, waHref } from "@/lib/contact";
+import { MessageCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -25,7 +26,7 @@ function HandTick({ className }: { className?: string }) {
 }
 
 export async function Services() {
-  const { email } = await getContact();
+  const { email, whatsapp } = await getContact();
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
       <div className="container">
@@ -108,9 +109,21 @@ export async function Services() {
             <p className="max-w-2xl pl-5 font-display text-xl font-medium leading-snug sm:pl-6 sm:text-[26px]">
               {servicesSection.helper.text}
             </p>
-            <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped className="ml-5 shrink-0 sm:ml-6 md:ml-0">
-              {servicesSection.helper.cta}
-            </ButtonLink>
+            <div className="ml-5 flex shrink-0 flex-wrap gap-3 sm:ml-6 md:ml-0 md:flex-col md:items-stretch lg:flex-row lg:items-center">
+              <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped>
+                {servicesSection.helper.cta}
+              </ButtonLink>
+              {whatsapp && (
+                <ButtonLink
+                  href={waHref(whatsapp, "Hi! I saw your portfolio. Here's a quick summary of what I'm building:")}
+                  variant="secondary"
+                  size="lg"
+                  icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}
+                >
+                  WhatsApp me
+                </ButtonLink>
+              )}
+            </div>
           </div>
         </Reveal>
       </div>
