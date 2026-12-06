@@ -817,7 +817,7 @@ export const testimonials: {
     tag: "Client",
     quote:
       "I told Nifemi what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
-    name: "Mr Idowu Akangbe",
+    name: "Mr Idowu Afolabi",
     avatar: "man" as const,
     role: "CEO",
     company: "Gat Noble Ventures Limited",
