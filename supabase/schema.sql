@@ -95,7 +95,7 @@ create policy "media: admin list" on storage.objects for select to authenticated
 create table if not exists public.page_views (
   id          bigint generated always as identity primary key,
   created_at  timestamptz not null default now(),
-  visitor     text not null,      -- sha256(ip | user agent | salt-of-the-day): anonymous, changes daily
+  visitor     text not null,      -- sha256(browser's random id, or ip | user agent, + salt of the Nigeria day): anonymous, changes daily
   session     text,
   path        text not null,
   referrer    text,
@@ -109,6 +109,7 @@ create table if not exists public.page_views (
   duration    integer             -- seconds the page was actually visible
 );
 create index if not exists page_views_created_at on public.page_views (created_at desc);
+create index if not exists page_views_visitor on public.page_views (visitor, created_at);
 alter table public.page_views enable row level security;
 drop policy if exists "admin reads views" on public.page_views;
 create policy "admin reads views" on public.page_views for select to authenticated using (public.is_admin());
@@ -122,20 +123,27 @@ create table if not exists private.salts (
 
 create or replace function public.track_view(
   p_ip text, p_ua text, p_path text, p_referrer text, p_source text,
-  p_country text, p_region text, p_city text, p_device text, p_browser text, p_os text, p_session text
+  p_country text, p_region text, p_city text, p_device text, p_browser text, p_os text, p_session text,
+  p_vid text default null
 ) returns bigint
 language plpgsql security definer set search_path = public, private, extensions as $$
 declare
+  today date := (now() at time zone 'Africa/Lagos')::date;   -- the site's day, not UTC's
   s bytea;
+  who bytea;
   new_id bigint;
 begin
   if p_path is null or left(p_path, 1) <> '/' then return null; end if;
-  insert into private.salts (day) values (current_date) on conflict do nothing;
-  select salt into s from private.salts where day = current_date;
-  delete from private.salts where day < current_date - 1;      -- yesterday's salt is gone: ids can't be linked across days
+  insert into private.salts (day) values (today) on conflict do nothing;
+  select salt into s from private.salts where day = today;
+  delete from private.salts where day < today - 1;      -- yesterday's salt is gone: ids can't be linked across days
+  who := case
+    when p_vid ~ '^[A-Za-z0-9-]{8,64}$' then convert_to('v|' || p_vid, 'UTF8')
+    else convert_to(coalesce(p_ip, '') || '|' || coalesce(p_ua, ''), 'UTF8')
+  end;
   insert into public.page_views (visitor, session, path, referrer, source, country, region, city, device, browser, os)
   values (
-    encode(extensions.digest(convert_to(coalesce(p_ip, '') || '|' || coalesce(p_ua, ''), 'UTF8') || s, 'sha256'), 'hex'),
+    encode(extensions.digest(who || s, 'sha256'), 'hex'),
     left(p_session, 40), left(p_path, 200), left(p_referrer, 400), left(lower(p_source), 80),
     upper(left(p_country, 2)), left(p_region, 10), left(p_city, 80), left(p_device, 20), left(p_browser, 30), left(p_os, 20)
   )
@@ -150,9 +158,9 @@ language sql security definer set search_path = public as $$
    where id = p_id and created_at > now() - interval '3 hours';
 $$;
 
-revoke all on function public.track_view(text,text,text,text,text,text,text,text,text,text,text,text) from public;
+revoke all on function public.track_view(text,text,text,text,text,text,text,text,text,text,text,text,text) from public;
 revoke all on function public.track_leave(bigint, integer) from public;
-grant execute on function public.track_view(text,text,text,text,text,text,text,text,text,text,text,text) to anon, authenticated;
+grant execute on function public.track_view(text,text,text,text,text,text,text,text,text,text,text,text,text) to anon, authenticated;
 grant execute on function public.track_leave(bigint, integer) to anon, authenticated;
 
 -- Everything the dashboard shows, in one call (admins only).
@@ -205,9 +213,24 @@ begin
         select coalesce(browser, 'Other') label, count(distinct visitor) visitors from v group by 1 order by 2 desc limit 8) t),
     'systems', (select coalesce(jsonb_agg(t), '[]') from (
         select coalesce(os, 'Other') label, count(distinct visitor) visitors from v group by 1 order by 2 desc limit 8) t),
-    'recent', (select coalesce(jsonb_agg(t), '[]') from (
-        select created_at, path, country, city, device, browser, os, source, duration
-        from public.page_views order by created_at desc limit 30) t)
+    -- one row per person per day: where they arrived, what they read, how long they stayed
+    'recent', (select coalesce(jsonb_agg(t order by t.created_at desc), '[]') from (
+        select max(created_at) created_at,
+               (array_agg(path order by created_at))[1] path,
+               count(*) views,
+               coalesce(jsonb_agg(distinct path), '[]') pages,
+               (array_agg(country order by created_at))[1] country,
+               (array_agg(city order by created_at))[1] city,
+               (array_agg(device order by created_at))[1] device,
+               (array_agg(browser order by created_at))[1] browser,
+               (array_agg(os order by created_at))[1] os,
+               (array_agg(source order by created_at) filter (where source is not null))[1] source,
+               nullif(sum(coalesce(duration, 0)), 0) duration
+        from public.page_views
+        where created_at > now() - interval '7 days'
+        group by visitor, (created_at at time zone p_tz)::date
+        order by max(created_at) desc
+        limit 30) t)
   ) into result;
   return result;
 end $$;

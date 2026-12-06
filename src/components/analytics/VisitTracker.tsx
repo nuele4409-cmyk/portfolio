@@ -20,6 +20,24 @@ function sessionId() {
   }
 }
 
+/**
+ * A random id for this browser, kept in localStorage, so one person counts once a day even when
+ * their phone hops between Wi-Fi and mobile data (a new IP each time). The server only stores it
+ * hashed with a salt that's deleted daily, so it can't follow anyone from one day to the next.
+ */
+function visitorId() {
+  try {
+    let v = localStorage.getItem("je-vid");
+    if (!v || !/^[A-Za-z0-9-]{8,64}$/.test(v)) {
+      v = crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("je-vid", v);
+    }
+    return v;
+  } catch {
+    return null; // storage blocked: the server falls back to IP + browser
+  }
+}
+
 /** Records each page view and how long it was actually looked at (visible time only). */
 export function VisitTracker() {
   const pathname = usePathname();
@@ -37,6 +55,7 @@ export function VisitTracker() {
       r: firstView.current ? document.referrer : "",
       u: params.get("utm_source") ?? params.get("ref") ?? "",
       s: sessionId(),
+      v: visitorId(),
       w: window.innerWidth,
     };
     firstView.current = false;

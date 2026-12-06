@@ -5,17 +5,22 @@ import { BOT_RE, readUA } from "@/lib/analytics/ua";
 /**
  * Visit counter. The browser sends the page; the server adds where it came from (Vercel's
  * geo headers), what it ran on (user agent) and passes it to the database, which turns
- * IP + browser into a one-day anonymous visitor id. No cookies, no IP stored.
+ * the browser's random id (or IP + browser, if it has none) into a one-day anonymous visitor id.
+ * No cookies, no IP stored.
  */
 const clip = (v: unknown, n = 300) => (typeof v === "string" && v ? v.slice(0, n) : null);
 
-async function rpc(fn: string, args: Record<string, unknown>) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+async function call(fn: string, args: Record<string, unknown>) {
+  return fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
     body: JSON.stringify(args),
     cache: "no-store",
   });
+}
+
+async function rpc(fn: string, args: Record<string, unknown>) {
+  const res = await call(fn, args);
   return res.ok ? res.json() : null;
 }
 
@@ -57,7 +62,7 @@ export async function POST(req: NextRequest) {
     } catch {}
   }
 
-  const id = await rpc("track_view", {
+  const args = {
     p_ip: ip,
     p_ua: ua.slice(0, 400),
     p_path: path,
@@ -70,7 +75,16 @@ export async function POST(req: NextRequest) {
     p_browser: browser,
     p_os: os,
     p_session: clip(body.s, 40),
-  }).catch(() => null);
+  };
+  const vid = typeof body.v === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.v) ? body.v : null;
+  const id = await (async () => {
+    // newer database: one visitor per browser per day (supabase/updates/2026-12-unique-visitors.sql)
+    const res = await call("track_view", { ...args, p_vid: vid });
+    if (res.ok) return res.json();
+    // that update not run yet: record the view the old way rather than lose it
+    if (res.status === 404 || res.status === 400) return rpc("track_view", args);
+    return null;
+  })().catch(() => null);
 
   return NextResponse.json({ id });
 }

@@ -24,7 +24,8 @@ type Summary = {
   devices: { label: string; visitors: number }[];
   browsers: { label: string; visitors: number }[];
   systems: { label: string; visitors: number }[];
-  recent: (Row & { created_at: string })[];
+  /** one row per visitor per day (after the unique-visitors update); one per page view before it */
+  recent: (Row & { created_at: string; views?: number; pages?: string[] })[];
 };
 
 const RANGES = [
@@ -263,15 +264,17 @@ function Breakdown({ title, rows, unit = "visitors", className, empty }: { title
 }
 
 function Recent({ rows }: { rows: Summary["recent"] }) {
+  const perVisitor = rows.some((r) => typeof r.views === "number");
   return (
     <section className="rounded-[20px] border border-rule bg-paper-card p-5 shadow-paper md:col-span-2 xl:col-span-3">
-      <h2 className="mb-3 font-display text-[18px] font-semibold">Latest visits</h2>
+      <h2 className="mb-3 font-display text-[18px] font-semibold">{perVisitor ? "Latest visitors" : "Latest visits"}</h2>
+      {perVisitor && <p className="-mt-2 mb-3 text-[13px] font-medium text-ink-muted">One row per person per day, with the pages they opened.</p>}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-[14px]">
           <thead>
             <tr className="border-b border-rule text-[12px] font-bold uppercase tracking-[0.08em] text-ink-muted">
               <th className="py-2 pr-3 font-bold">When</th>
-              <th className="py-2 pr-3 font-bold">Page</th>
+              <th className="py-2 pr-3 font-bold">{perVisitor ? "Pages" : "Page"}</th>
               <th className="py-2 pr-3 font-bold">From</th>
               <th className="py-2 pr-3 font-bold">Device</th>
               <th className="py-2 pr-3 font-bold">Source</th>
@@ -282,7 +285,14 @@ function Recent({ rows }: { rows: Summary["recent"] }) {
             {rows.map((r, i) => (
               <tr key={i} className="border-b border-rule/70 font-medium text-ink-graphite">
                 <td className="whitespace-nowrap py-2 pr-3">{ago(r.created_at)}</td>
-                <td className="max-w-[220px] truncate py-2 pr-3 font-semibold text-ink">{r.path}</td>
+                <td className="max-w-[260px] truncate py-2 pr-3 font-semibold text-ink" title={r.pages?.join("\n")}>
+                  {r.path}
+                  {(r.views ?? 1) > 1 && (
+                    <span className="ml-1.5 font-medium text-ink-muted">
+                      +{(r.views ?? 1) - 1} more {(r.views ?? 1) - 1 === 1 ? "view" : "views"}
+                    </span>
+                  )}
+                </td>
                 <td className="whitespace-nowrap py-2 pr-3">
                   {flag(r.country as string)} {[r.city, countryName(r.country as string)].filter(Boolean).join(", ")}
                 </td>
