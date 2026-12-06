@@ -449,7 +449,7 @@ export const projects: Project[] = [
     caseStudy: {
       tagline: "Escrow for WhatsApp sellers: payments checked with the bank, not with screenshots.",
       timeline: "2026",
-      team: "",
+      team: "Solo",
       tools: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL (Neon)", "Upstash Redis", "Monnify"],
       problem: [
         "Lots of sellers run their shop on WhatsApp and get paid by bank transfer. The buyer sends a screenshot as proof, and a fake screenshot is an easy way to steal from them.",
@@ -497,7 +497,7 @@ export const projects: Project[] = [
     caseStudy: {
       tagline: "A complete fashion store, from the shop window to the back office.",
       timeline: "",
-      team: "",
+      team: "Solo",
       tools: ["Next.js 16", "Tailwind CSS", "Supabase", "PostgreSQL", "OPay"],
       problem: [],
       exploration: { intro: "", notes: [] },
@@ -521,12 +521,13 @@ export const projects: Project[] = [
       "A platform for student journalists and influencers across Nigerian universities, with a creator studio, a feed you can filter by school, and ways to earn through Paystack.",
     metrics: ["Subscriptions, tips & badges", "Feed by university"],
     role: "Full-stack developer",
-    platforms: [],
+    platforms: [{ kind: "web", label: "Live site", href: "https://campus-media-network.vercel.app" }],
     annotation: "student press, nationwide",
     visual: {
       kind: "browser",
       screen: "sketch",
-      palette: { bg: "#FFFFFF", surface: "#F4F4F5", brand: "#1F3A8A", ink: "#111111", soft: "#DCE5F7" },
+      palette: { bg: "#0B0B12", surface: "#15151F", brand: "#8B7CF6", ink: "#F4F4F5", soft: "#1F1F2B" },
+      image: "/images/work/campus-media-network.jpg",
     },
     caseStudy: {
       tagline: "A home for student journalists and influencers across Nigerian universities.",
@@ -542,7 +543,7 @@ export const projects: Project[] = [
         { title: "Money out", body: "Creators get a wallet and can withdraw to their bank account." },
         { title: "Run from one dashboard", body: "Admins review creator applications and keep an eye on everything happening on the platform." },
       ],
-      results: [],
+      results: [{ value: "Live", label: "With stories from OAU, UI and other campuses" }],
     },
   },
 ];
