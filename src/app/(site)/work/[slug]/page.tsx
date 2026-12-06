@@ -36,6 +36,9 @@ export async function generateMetadata({
 }
 
 /** Notebook chapter: number in the left gutter, content on the page */
+/** Phone screens per row: 2 and 4 sit evenly; everything else uses three. */
+const PHONE_COLS: Record<number, string> = { 1: "sm:grid-cols-2", 2: "sm:grid-cols-2", 4: "sm:grid-cols-2 lg:grid-cols-4" };
+
 const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 function Chapter({
@@ -191,11 +194,11 @@ export default async function CaseStudyPage({
           <Chapter n={num()} title="The screens">
             {isPhone ? (
               <>
-                <ul className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0">
+                <ul className={`-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:gap-8 sm:overflow-visible sm:px-0 ${PHONE_COLS[gallery.length] ?? "sm:grid-cols-3"}`}>
                   {gallery.map((g, k) => (
-                    <Reveal as="li" key={g.src} delay={(k % 3) * 0.06} className="w-[64vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+                    <Reveal as="li" key={g.src} delay={(k % 4) * 0.06} className="w-[64vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
                       <PhoneFrame bare>
-                        <Image src={g.src} alt={g.caption || `${p.title}, screen ${k + 1}`} fill sizes="(min-width: 640px) 28vw, 64vw" className="object-cover object-top" />
+                        <Image src={g.src} alt={g.caption || `${p.title}, screen ${k + 1}`} fill sizes={gallery.length === 4 ? "(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 64vw" : "(min-width: 640px) 28vw, 64vw"} className="object-cover object-top" />
                       </PhoneFrame>
                       {g.caption && <p className="mt-3 text-center font-hand text-[20px] leading-6 text-ink">{g.caption}</p>}
                     </Reveal>

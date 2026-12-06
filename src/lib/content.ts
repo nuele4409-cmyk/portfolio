@@ -62,6 +62,8 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "squared", path: ["caseStudy", "gallery"], was: null },
   { slug: "oscess", path: ["visual", "image"], was: null },
   { slug: "oscess", path: ["caseStudy", "gallery"], was: null },
+  { slug: "utme-prepgrid", path: ["visual", "image"], was: null },
+  { slug: "utme-prepgrid", path: ["caseStudy", "gallery"], was: null },
   {
     slug: "oscess",
     path: ["caseStudy", "exploration", "intro"],

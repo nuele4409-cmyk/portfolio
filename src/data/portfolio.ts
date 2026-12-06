@@ -258,7 +258,8 @@ export const projects: Project[] = [
     visual: {
       kind: "phone",
       screen: "exam",
-      palette: { bg: "#FFFFFF", surface: "#F6F6F6", brand: "#0A0A0A", ink: "#0A0A0A", soft: "#E6E6E6" },
+      palette: { bg: "#F9FBFC", surface: "#FFFFFF", brand: "#3C82F5", ink: "#0F172A", soft: "#E6EFFD" },
+      image: "/images/work/utme-prepgrid.jpg",
     },
     caseStudy: {
       tagline: "CBT exam practice that keeps working offline.",
@@ -291,6 +292,12 @@ export const projects: Project[] = [
         author: "Tutor",
         role: "Post-UTME Prep Academy",
       },
+      gallery: [
+        { src: "/images/work/utme-prepgrid.jpg", caption: "today's mock, behind a daily code" },
+        { src: "/images/work/utme-prepgrid-subjects.jpg", caption: "4,700+ questions across 4 subjects" },
+        { src: "/images/work/utme-prepgrid-question.jpg", caption: "timer, calculator, read aloud" },
+        { src: "/images/work/utme-prepgrid-review.jpg", caption: "every answer explained" },
+      ],
     },
   },
   {
