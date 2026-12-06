@@ -358,7 +358,7 @@ export const projects: Project[] = [
     caseStudy: {
       tagline: "Crisis and peer support for university students, made easy to find.",
       timeline: "3 weeks · October 2026",
-      team: "Lead developer on a SWEP 200 team project",
+      team: "Lead developer on a team project",
       tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
       problem: [
         "When students face serious stress, a health scare or an emergency on campus, the helpline numbers and counselling details are usually hidden on outdated university portals.",

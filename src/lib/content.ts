@@ -47,6 +47,11 @@ const CORRECTIONS: { slug: string; path: string[]; was: string }[] = [
     path: ["caseStudy", "quote", "text"],
     was: "Thousands of students logged in at once and the CBT site never crashed. The kids got used to the timer before their real exam.",
   },
+  {
+    slug: "oscess",
+    path: ["caseStudy", "team"],
+    was: "Lead developer on a SWEP 200 team project",
+  },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
