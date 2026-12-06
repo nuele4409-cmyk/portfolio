@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/data/portfolio";
-import { SPRING, EASE } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
 import { Logo } from "@/components/ui/Logo";
@@ -136,11 +136,18 @@ export function Navbar() {
                   >
                     {item.label}
                   </Link>
-                  {isActive && (
-                    <motion.span layoutId="nav-underline" transition={SPRING} className="absolute -bottom-1 left-[-10%] h-2.5 w-[120%]" aria-hidden>
-                      <Squiggle className="h-full w-full" />
-                    </motion.span>
-                  )}
+                  {/* Plain CSS draw-in. (A shared-layout underline made Framer re-measure the whole
+                      page on every section change, briefly straightening every tilted element:
+                      the "shake" on phones.) */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none absolute -bottom-1 left-[-10%] h-2.5 w-[120%] origin-left transition-transform duration-500 ease-editorial",
+                      isActive ? "scale-x-100" : "scale-x-0",
+                    )}
+                  >
+                    <Squiggle className="h-full w-full" />
+                  </span>
                 </li>
               );
             })}
