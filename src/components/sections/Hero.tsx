@@ -39,7 +39,8 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
                 alt={portrait.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 470px, 380px"
+                // phones get ~2x their 330px width: as sharp to the eye as 3x, and under half the bytes
+                sizes="(min-width: 1024px) 470px, (min-width: 640px) 380px, 240px"
                 className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
               />
             </div>
