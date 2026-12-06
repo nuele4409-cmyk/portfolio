@@ -179,7 +179,7 @@ export const logos: Logo[] = [
 export const workSection = {
   eyebrow: "Selected work",
   headline: "Things I've built.",
-  sub: "Two products of my own, a hackathon build and a live client site.",
+  sub: "The ones I'm proudest of. There's more on the work page.",
 };
 
 export const workFilters: { id: "all" | ProjectCategory; label: string }[] = [
