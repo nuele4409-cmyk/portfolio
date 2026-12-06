@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProjects } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { pad, cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
-import { StoreBadge } from "@/components/ui/StoreBadge";
+import { StoreBadge, StoreBadges, projectLinks } from "@/components/ui/StoreBadge";
+import { StatusChip } from "@/components/ui/StatusChip";
 import { Device, ProjectStage, isDarkHex } from "@/components/mockups/ProjectVisual";
 import { PhoneFrame } from "@/components/mockups/Frames";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
@@ -27,12 +29,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = (await getProjects()).find((x) => x.slug === slug);
   if (!p) return {};
-  return {
-    title: `${p.title} — ${p.categoryLabel} case study`,
-    description: p.summary,
-    alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${p.title} — case study`, description: p.summary },
-  };
+  return pageMeta({ title: `${p.title}: ${p.categoryLabel} case study`, description: p.summary, path: `/work/${p.slug}` });
 }
 
 /** Notebook chapter: number in the left gutter, content on the page */
@@ -147,6 +144,7 @@ export default async function CaseStudyPage({
             <h1 className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.02em]">
               {p.title}
             </h1>
+            <StatusChip status={p.status} className="mt-5" />
             <p className="mt-5 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-tight text-ink-graphite">
               {cs.tagline}
             </p>
@@ -179,11 +177,12 @@ export default async function CaseStudyPage({
             </div>
           ))}
         </dl>
-        {p.platforms.length > 0 && (
+        {projectLinks(p) && (
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <span className="label-mono mr-1">Available on</span>
+            <StoreBadges appStoreUrl={p.appStoreUrl} playStoreUrl={p.playStoreUrl} project={p.title} />
             {p.platforms.map((pl) => (
-              <StoreBadge key={pl.label} platform={pl} />
+              <StoreBadge key={pl.label} platform={pl} project={p.title} />
             ))}
           </div>
         )}

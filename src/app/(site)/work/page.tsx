@@ -3,12 +3,10 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WorkGallery } from "@/components/work/WorkGallery";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { getProjects } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
+import { workMeta } from "./meta";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Mobile apps, websites and design systems I've designed and built.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = pageMeta({ ...workMeta, path: "/work" });
 
 export default async function WorkPage() {
   const projects = await getProjects();
@@ -20,7 +18,7 @@ export default async function WorkPage() {
           eyebrow="My work"
           headline={
             <>
-              Everything I've worked on.
+              Everything I&apos;ve worked on.
             </>
           }
           sub="Filter by type, or open any project to read how it came together."

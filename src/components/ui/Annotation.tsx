@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotionConfig } from "framer-motion";
 import { useIntroReady } from "@/lib/intro";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -48,6 +48,8 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const ready = useIntroReady();
+  // reduced motion: the note and arrow are simply there, already drawn
+  const calm = useReducedMotionConfig();
   return (
     <motion.div
       ref={ref}
@@ -59,8 +61,8 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
         color === "ink" ? "text-ink-graphite" : "text-crimson",
         className,
       )}
-      initial="hidden"
-      animate={inView && ready ? "show" : "hidden"}
+      initial={calm ? "show" : "hidden"}
+      animate={calm || (inView && ready) ? "show" : "hidden"}
     >
       <motion.span
         className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"

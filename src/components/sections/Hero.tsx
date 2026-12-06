@@ -12,6 +12,8 @@ import { Tape } from "@/components/ui/Tape";
 import { useIntroReady } from "@/lib/intro";
 import { useContact } from "@/components/layout/ContactContext";
 import { mailHref } from "@/lib/contact";
+// 4:5 crop with the face centred, so it sits the same at every breakpoint (no object-position guessing)
+import me from "../../../public/images/me.jpg";
 
 /** CSS-driven entrance (runs before hydration, so it never delays LCP) */
 const up = (delay: number) => ({
@@ -35,13 +37,14 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
             <Tape clear className="-top-5 left-1/2 z-10 h-10 w-36 -translate-x-1/2 -rotate-[3deg]" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-paper-deep">
               <Image
-                src={portrait.src}
+                src={me}
                 alt={portrait.alt}
                 fill
                 priority
+                placeholder="blur"
                 // phones get ~2x their 330px width: as sharp to the eye as 3x, and under half the bytes
                 sizes="(min-width: 1024px) 470px, (min-width: 640px) 380px, 240px"
-                className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+                className="object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
               />
             </div>
             <figcaption className="absolute inset-x-5 bottom-6 font-hand text-[28px] leading-none text-ink sm:inset-x-7 sm:bottom-8">
@@ -88,6 +91,21 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
                 Let&apos;s talk
               </ButtonLink>
             )}
+          </div>
+
+          {/* every item carries a leading "·"; the row is pulled left by one dot so the dot that starts
+              each wrapped line is clipped and only the dots between items show */}
+          <div {...up(0.7)} className="enter mt-7 overflow-hidden py-0.5">
+            <ul aria-label="At a glance" className="-ml-6 flex flex-wrap items-center gap-y-1.5 text-[15px] font-bold text-ink-graphite">
+              {hero.proof.map((item) => (
+                <li key={item} className="flex items-center">
+                  <span aria-hidden className="w-6 shrink-0 text-center text-ink-pencil">
+                    ·
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonials, testimonialsSection } from "@/data/portfolio";
@@ -8,6 +9,15 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MiniAvatar } from "@/components/ui/MiniAvatar";
 import { SPRING } from "@/lib/motion";
 import { pad } from "@/lib/utils";
+import { TESTIMONIALS } from "@/config/site";
+
+/** Only the testimonials switched on in src/config/site.ts, with their optional photo and LinkedIn. */
+const visible = testimonials
+  .map((t) => ({ ...t, ...TESTIMONIALS[t.id] }))
+  .filter((t) => !t.hidden);
+
+/** Uploaded photos (Supabase) and files in /public go through the image optimiser; any other host is shown as is. */
+const optimisable = (src: string) => src.startsWith("/") || /^https:\/\/[^/]+\.supabase\.co\//.test(src);
 
 const variants = {
   enter: (dir: number) => ({
@@ -25,8 +35,8 @@ const variants = {
 
 export function Testimonials() {
   const [[index, dir], setState] = useState<[number, number]>([0, 0]);
-  const total = testimonials.length;
-  const t = testimonials[index];
+  const total = visible.length;
+  const t = visible[index];
 
   const go = useCallback(
     (d: number) => setState(([i]) => [(i + d + total) % total, d]),
@@ -49,6 +59,8 @@ export function Testimonials() {
     if (e.key === "ArrowLeft") go(-1);
   };
 
+  if (!t) return null;
+
   return (
     <section
       id="testimonials"
@@ -63,7 +75,7 @@ export function Testimonials() {
             eyebrow={testimonialsSection.eyebrow}
             headline={testimonialsSection.headline}
           />
-          <div className="flex items-center gap-3">
+          <div className={total > 1 ? "flex items-center gap-3" : "hidden"}>
             <span
               className="mr-2 font-display text-lg text-ink-muted"
               aria-live="polite"
@@ -151,14 +163,36 @@ export function Testimonials() {
                   </p>
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
-                  <MiniAvatar kind={t.avatar} className="size-12 ring-2 ring-paper-card shadow-[0_2px_6px_rgba(27,35,51,0.18)]" />
-                  <span>
+                  {t.avatarUrl ? (
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-full ring-2 ring-paper-card shadow-[0_2px_6px_rgba(27,35,51,0.18)]">
+                      <Image src={t.avatarUrl} alt="" fill sizes="48px" unoptimized={!optimisable(t.avatarUrl)} className="object-cover" />
+                    </span>
+                  ) : (
+                    <MiniAvatar kind={t.avatar} className="size-12 ring-2 ring-paper-card shadow-[0_2px_6px_rgba(27,35,51,0.18)]" />
+                  )}
+                  <span className="min-w-0 flex-1">
                     <span className="block font-display text-xl font-semibold">
-                      {t.name}
+                      {t.linkedinUrl ? (
+                        <a
+                          href={t.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`${t.name} on LinkedIn (opens in a new tab)`}
+                          className="underline decoration-rule-strong decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                        >
+                          {t.name}
+                        </a>
+                      ) : (
+                        t.name
+                      )}
                     </span>
                     <span className="block text-[15px] font-semibold text-ink-muted">
                       {[t.role, t.company].filter(Boolean).join(", ")}
                     </span>
+                  </span>
+                  <span className="shrink-0 self-start rounded-[12px] border-[1.5px] border-accent/25 bg-paper-card px-3 py-1 text-[13px] font-bold text-accent">
+                    {t.tag}
                   </span>
                 </figcaption>
               </motion.figure>

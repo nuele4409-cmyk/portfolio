@@ -68,6 +68,7 @@ export function AnalyticsDashboard() {
   }, [sb, days]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount, then poll every minute
     load();
     const t = setInterval(load, 60_000);
     return () => clearInterval(t);

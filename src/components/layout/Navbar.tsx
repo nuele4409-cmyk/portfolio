@@ -20,10 +20,7 @@ function useActiveHref() {
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setSection(null);
-      return;
-    }
+    if (pathname !== "/") return;
     const ids = nav.filter((n) => n.href.startsWith("/#")).map((n) => n.href.slice(2));
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const visible = new Map<string, boolean>();
@@ -39,6 +36,7 @@ function useActiveHref() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // `section` is only tracked on the home page; elsewhere it's ignored
   if (pathname === "/") return section ? `/#${section}` : "/";
   if (pathname.startsWith("/work")) return "/work";
   return pathname;
@@ -90,7 +88,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // close the mobile menu when the route changes (adjusting state during render, not in an effect)
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const l = getLenis();

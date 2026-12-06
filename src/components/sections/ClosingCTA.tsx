@@ -5,6 +5,7 @@ import { MessageCircle } from "lucide-react";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
 import { DropIn, Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { BookCallButton, hasBooking } from "@/components/ui/BookCallButton";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Annotation } from "@/components/ui/Annotation";
 
@@ -26,12 +27,22 @@ export async function ClosingCTA() {
               <p className="mx-auto mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-graphite">{closing.sub}</p>
             </Reveal>
             <Reveal delay={0.16} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
-                {closing.primaryCta}
-              </ButtonLink>
+              {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
+              {hasBooking ? (
+                <BookCallButton taped />
+              ) : (
+                <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
+                  {closing.primaryCta}
+                </ButtonLink>
+              )}
               {whatsapp && (
                 <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
                   Chat on WhatsApp
+                </ButtonLink>
+              )}
+              {hasBooking && (
+                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="px-2">
+                  {closing.primaryCta}
                 </ButtonLink>
               )}
               {email && <CopyEmailButton email={email} />}

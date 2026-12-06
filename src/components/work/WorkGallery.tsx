@@ -8,6 +8,7 @@ import { workFilters, type Project, type ProjectCategory } from "@/data/portfoli
 import { SPRING, EASE } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
 import { ProjectStage } from "@/components/mockups/ProjectVisual";
+import { StatusChip } from "@/components/ui/StatusChip";
 
 type Filter = "all" | ProjectCategory;
 
@@ -62,7 +63,10 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                       <p className="label-mono">
                         <span className="text-accent">{pad(projects.indexOf(p) + 1)}</span> · {p.categoryLabel} · {p.year}
                       </p>
-                      <h2 className="mt-2 text-[30px] font-semibold">{p.title}</h2>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <h2 className="text-[30px] font-semibold">{p.title}</h2>
+                        <StatusChip status={p.status} />
+                      </div>
                       <p className="mt-1.5 max-w-md text-[16px] font-medium leading-relaxed text-ink-graphite">{p.summary}</p>
                     </div>
                     <span className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-gold">

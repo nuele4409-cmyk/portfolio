@@ -5,6 +5,7 @@ import { MessageCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { BookCallButton, hasBooking } from "@/components/ui/BookCallButton";
 import { cn } from "@/lib/utils";
 import { Tape } from "@/components/ui/Tape";
 import { Squiggle } from "@/components/ui/Squiggle";
@@ -32,6 +33,11 @@ export async function Services() {
     <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
       <div className="container">
         <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={priced ? servicesSection.subPriced : servicesSection.sub} />
+        {hasBooking && (
+          <Reveal delay={0.8} className="mt-8">
+            <BookCallButton taped />
+          </Reveal>
+        )}
 
         <ol className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7">
           {services.map((s, i) => {
@@ -126,10 +132,15 @@ export async function Services() {
             <p className="max-w-2xl pl-5 font-display text-xl font-medium leading-snug sm:pl-6 sm:text-[26px]">
               {servicesSection.helper.text}
             </p>
-            <div className="ml-5 flex shrink-0 flex-wrap gap-3 sm:ml-6 md:ml-0 md:flex-col md:items-stretch lg:flex-row lg:items-center">
-              <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped>
-                {servicesSection.helper.cta}
-              </ButtonLink>
+            <div className="ml-5 flex shrink-0 flex-wrap items-center gap-3 sm:ml-6 md:ml-0 md:flex-col md:items-stretch lg:flex-row lg:items-center">
+              {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
+              {hasBooking ? (
+                <BookCallButton taped />
+              ) : (
+                <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped>
+                  {servicesSection.helper.cta}
+                </ButtonLink>
+              )}
               {whatsapp && (
                 <ButtonLink
                   href={waHref(whatsapp, "Hi! I saw your portfolio. Here's a quick summary of what I'm building:")}
@@ -138,6 +149,11 @@ export async function Services() {
                   icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}
                 >
                   WhatsApp me
+                </ButtonLink>
+              )}
+              {hasBooking && (
+                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="px-2">
+                  {servicesSection.helper.cta}
                 </ButtonLink>
               )}
             </div>

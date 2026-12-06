@@ -1,18 +1,27 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { site, hero } from "@/data/portfolio";
-import { getMedia } from "@/lib/content";
+import { site } from "@/data/portfolio";
 
-export const alt = `${site.nickname} (${site.name}), ${site.role}`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/jpeg";
+/** Every social card is 1200 × 630 (WhatsApp, LinkedIn, X and the rest crop to this). */
+export const ogSize = { width: 1200, height: 630 };
+
+export type OgWord = { t: string; hl?: boolean };
+
+/** Split a sentence into words so it wraps; with `hl` the whole phrase gets one highlighter swipe. */
+export const words = (str: string, hl = false): OgWord[] =>
+  hl
+    ? [{ t: str.trim(), hl: true }]
+    : str
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((t) => ({ t }));
 
 /**
  * The portrait as a data URL, or null. Fetched here (not left to the renderer) so a photo in a
  * format the card can't draw (WebP, SVG) just leaves the photo out instead of breaking the card.
  */
-async function portraitData(src: string): Promise<string | null> {
+export async function portraitData(src: string): Promise<string | null> {
   if (!/^https?:\/\//.test(src)) return null;
   try {
     const res = await fetch(src);
@@ -25,13 +34,32 @@ async function portraitData(src: string): Promise<string | null> {
   }
 }
 
-/** The card people see when the site's link is shared on WhatsApp, LinkedIn, X and the rest. */
-export default async function OG() {
-  const [media, glyph] = await Promise.all([getMedia(), readFile(join(process.cwd(), "src/assets/og-glyph.ttf"))]);
-  const photo = await portraitData(media.portrait.src);
-
-  const split = (str: string, hl = false) => str.split(/\s+/).filter(Boolean).map((t) => ({ t, hl }));
-  const words = [...split(hero.lead), { t: hero.highlight, hl: true }, ...split(hero.tail)];
+/**
+ * The notebook-page social card, shared by every route so they all look like one site:
+ * a taped label, the name and role, a big highlighted headline, a footer line, and the pinned photo.
+ */
+export async function ogCard({
+  tag,
+  headline,
+  sub,
+  path = "",
+  right = "Web · Mobile · AI",
+  photo,
+}: {
+  /** The taped label at the top left (nickname, "My work", a project type…) */
+  tag: string;
+  headline: OgWord[];
+  /** Optional line under the headline */
+  sub?: string;
+  /** Page path shown after the domain, e.g. "/work" */
+  path?: string;
+  right?: string;
+  /** data: URL from portraitData(), or null for a words-only card */
+  photo?: string | null;
+}) {
+  const glyph = await readFile(join(process.cwd(), "src/assets/og-glyph.ttf"));
+  const long = headline.length > 9;
+  const size = photo ? (long ? 50 : 58) : long ? 62 : 72;
 
   const card = new ImageResponse(
     (
@@ -64,23 +92,26 @@ export default async function OG() {
                 transform: "rotate(-1.5deg)",
               }}
             >
-              {site.nickname}
+              {tag}
             </div>
             <div style={{ display: "flex", marginTop: 20, fontSize: 26, fontWeight: 700 }}>{site.name}</div>
             <div style={{ display: "flex", marginTop: 4, fontSize: 18, color: "#B8322A", letterSpacing: 3, textTransform: "uppercase" }}>{site.role}</div>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", columnGap: 14, fontSize: photo ? 58 : 72, fontWeight: 700, lineHeight: 1.14, letterSpacing: -2, maxWidth: photo ? 720 : 1000 }}>
-            {words.map((w, i) => (
-              <span key={i} style={w.hl ? { background: "rgba(255,210,51,0.6)", padding: "0 8px", borderRadius: 8 } : {}}>
-                {w.t}
-              </span>
-            ))}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", columnGap: 14, fontSize: size, fontWeight: 700, lineHeight: 1.14, letterSpacing: -2, maxWidth: photo ? 720 : 1000 }}>
+              {headline.map((w, i) => (
+                <span key={i} style={w.hl ? { background: "rgba(255,210,51,0.6)", padding: "0 8px", borderRadius: 8 } : {}}>
+                  {w.t}
+                </span>
+              ))}
+            </div>
+            {sub && <div style={{ display: "flex", marginTop: 14, fontSize: 26, color: "#3A4356", maxWidth: photo ? 720 : 1000, lineHeight: 1.3 }}>{sub}</div>}
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 21, color: "#3A4356", maxWidth: photo ? 720 : 1056 }}>
-            <span>{site.url.replace(/^https?:\/\//, "")}</span>
-            <span style={{ color: "#1F3A8A", fontWeight: 700 }}>Web · Mobile · AI</span>
+            <span>{site.url.replace(/^https?:\/\//, "") + path}</span>
+            <span style={{ color: "#1F3A8A", fontWeight: 700 }}>{right}</span>
           </div>
         </div>
 
@@ -118,7 +149,7 @@ export default async function OG() {
       </div>
     ),
     {
-      ...size,
+      ...ogSize,
       fonts: [{ name: "Glyph", data: glyph, style: "normal", weight: 400 }],
     },
   );

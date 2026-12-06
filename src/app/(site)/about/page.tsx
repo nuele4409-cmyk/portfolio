@@ -13,13 +13,10 @@ import { Principles } from "@/components/sections/Principles";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { getContact, getMedia } from "@/lib/content";
 import { mailHref, waHref } from "@/lib/contact";
+import { pageMeta } from "@/lib/seo";
 import { MessageCircle } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: about.intro,
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta({ title: `About ${site.nickname.replace(/\s*𓃵/u, "")}`, description: about.intro, path: "/about" });
 
 const [lead, ...rest] = about.headline.split(",");
 

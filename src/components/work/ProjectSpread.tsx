@@ -3,7 +3,8 @@ import type { Project } from "@/data/portfolio";
 import { pad, cn } from "@/lib/utils";
 import { Reveal, WriteOn } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { StoreBadge } from "@/components/ui/StoreBadge";
+import { StoreBadge, StoreBadges, projectLinks } from "@/components/ui/StoreBadge";
+import { StatusChip } from "@/components/ui/StatusChip";
 import { Annotation } from "@/components/ui/Annotation";
 import { ScribbleUnderline } from "@/components/ui/HighlightSwipe";
 import { Squiggle } from "@/components/ui/Squiggle";
@@ -30,6 +31,7 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
               </Link>
             </h3>
             <p className="mt-6 font-display text-2xl font-medium text-ink sm:text-[28px]">{p.categoryLabel}</p>
+            <StatusChip status={p.status} className="mt-4" />
 
             <p className="mt-5 max-w-md text-[17px] font-medium leading-[1.75] text-ink-graphite">{p.summary}</p>
 
@@ -51,11 +53,12 @@ export function ProjectSpread({ project: p, index }: { project: Project; index: 
                 View case study
               </ButtonLink>
             </div>
-            {p.platforms.length > 0 && (
+            {projectLinks(p) && (
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <span className="mr-1 text-[15px] font-bold text-accent">Available on</span>
+                <StoreBadges appStoreUrl={p.appStoreUrl} playStoreUrl={p.playStoreUrl} project={p.title} />
                 {p.platforms.map((pl) => (
-                  <StoreBadge key={pl.label} platform={pl} />
+                  <StoreBadge key={pl.label} platform={pl} project={p.title} />
                 ))}
               </div>
             )}

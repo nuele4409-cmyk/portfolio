@@ -20,6 +20,8 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import type { TestimonialId } from "@/config/site";
+
 /* ────────────────────────────── Types ────────────────────────────── */
 
 export type ProjectCategory = "mobile" | "web" | "system";
@@ -89,6 +91,11 @@ export type Project = {
   platforms: Platform[];
   /** Tiny handwritten margin note beside the visual (optional, use on one project) */
   annotation?: string;
+  /** Short status chip, e.g. "Public beta" (optional) */
+  status?: string;
+  /** Store links: the App Store / Google Play badges only show once these are set */
+  appStoreUrl: string;
+  playStoreUrl: string;
   visual: ProjectVisual;
   caseStudy: CaseStudy;
 };
@@ -132,6 +139,8 @@ export const nav = [
 /* ────────────────────────────── 01 Hero ────────────────────────────── */
 
 export const hero = {
+  /** Small proof row under the hero buttons */
+  proof: ["9,000+ students on my CBT platform", "13.4k+ community", "Registered company RC 9980742"],
   // Headline renders as: lead + [highlight, drawn with an animated swipe] + tail
   lead: "I build web and mobile apps,",
   highlight: "then I add the AI",
@@ -202,6 +211,9 @@ export const projects: Project[] = [
     role: "Founder & lead engineer (mobile & AI)",
     platforms: [{ kind: "web", label: "Inside OAU!, the flagship (beta)", href: "https://insideoau.app" }],
     annotation: "campus life, one app",
+    status: "Public beta",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "phone",
       screen: "campus",
@@ -237,7 +249,7 @@ export const projects: Project[] = [
         { value: "13.4k", label: "People ready for the public launch" },
       ],
       quote: {
-        text: "Big NIFS! 𓃵 doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
+        text: "Nifemi doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
         author: "Fola Adam",
         role: "CTO, Nexus Core Innovations Limited",
       },
@@ -260,6 +272,9 @@ export const projects: Project[] = [
     role: "Solo full-stack & Flutter developer",
     platforms: [],
     annotation: "9,000+ students prepped",
+    status: "Store release coming",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "phone",
       screen: "exam",
@@ -318,6 +333,8 @@ export const projects: Project[] = [
     role: "Full-stack & smart contract developer",
     platforms: [{ kind: "web", label: "Live demo", href: "https://squared-alpha.vercel.app" }],
     annotation: "hackathon build",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "browser",
       screen: "ledger",
@@ -368,6 +385,9 @@ export const projects: Project[] = [
     role: "Lead front-end & full-stack developer",
     platforms: [{ kind: "web", label: "Live prototype", href: "https://oscess.vercel.app" }],
     annotation: "student support hub",
+    status: "Live prototype",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "browser",
       screen: "support",
@@ -420,6 +440,9 @@ export const projects: Project[] = [
     role: "Full-stack developer",
     platforms: [{ kind: "web", label: "Code on GitHub", href: "https://github.com/nuele4409-cmyk/payproof" }],
     annotation: "no more fake receipts",
+    status: "Code on GitHub",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "browser",
       screen: "sketch",
@@ -472,6 +495,8 @@ export const projects: Project[] = [
     role: "Full-stack developer",
     platforms: [{ kind: "web", label: "Live site", href: "https://sheyisusu-fashion-hub.vercel.app" }],
     annotation: "a whole shop, end to end",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "browser",
       screen: "sketch",
@@ -480,11 +505,11 @@ export const projects: Project[] = [
     },
     caseStudy: {
       tagline: "A complete fashion store, from the shop window to the back office.",
-      timeline: "",
+      timeline: "", // TODO(Nifemi): how long it took (see src/config/site.ts)
       team: "Solo",
       tools: ["Next.js 16", "Tailwind CSS", "Supabase", "PostgreSQL", "OPay"],
-      problem: [],
-      exploration: { intro: "", notes: [] },
+      problem: [], // TODO(Nifemi): the problem, in your words (see src/config/site.ts)
+      exploration: { intro: "", notes: [] }, // TODO(Nifemi): your approach + 2–4 screenshots (see src/config/site.ts)
       decisions: [
         { title: "Shop like you browse", body: "Men, women and kids sections, product pages, a cart and customer accounts." },
         { title: "Pay with OPay", body: "Customers pay inside the store with OPay." },
@@ -507,6 +532,8 @@ export const projects: Project[] = [
     role: "Full-stack developer",
     platforms: [{ kind: "web", label: "Live site", href: "https://campusmedia.com.ng" }],
     annotation: "student press, nationwide",
+    appStoreUrl: "",
+    playStoreUrl: "",
     visual: {
       kind: "browser",
       screen: "sketch",
@@ -515,11 +542,11 @@ export const projects: Project[] = [
     },
     caseStudy: {
       tagline: "A home for student journalists and influencers across Nigerian universities.",
-      timeline: "",
+      timeline: "", // TODO(Nifemi): how long it took (see src/config/site.ts)
       team: "Solo",
-      tools: ["Paystack"],
-      problem: [],
-      exploration: { intro: "", notes: [] },
+      tools: ["Paystack"], // TODO(Nifemi): the rest of the stack (see src/config/site.ts)
+      problem: [], // TODO(Nifemi): the problem, in your words (see src/config/site.ts)
+      exploration: { intro: "", notes: [] }, // TODO(Nifemi): your approach + 2–4 screenshots (see src/config/site.ts)
       decisions: [
         { title: "A studio for creators", body: "Write articles, save drafts and schedule posts to go out later." },
         { title: "Ways to earn", body: "Readers can subscribe for ₦1,500 a month and send tips, and creators can get a verified badge for ₦2,500 a month, all through Paystack." },
@@ -575,7 +602,7 @@ export const proof: ProofItem[] = [
     kind: "card",
     stamp: "Education",
     title: "B.Sc. Information Systems, OAU",
-    mark: "Two degrees",
+    mark: "Two degrees in progress",
     detail: "Alongside a B.Sc. in Computer Science at University of the People, due 2029.",
   },
   {
@@ -738,8 +765,22 @@ export const testimonialsSection = {
   headline: "What people I've worked with say.",
 };
 
-export const testimonials = [
+/**
+ * Order here is the order on the site. `tag`: "Client" or "My team".
+ * Hide one, or add a photo / LinkedIn link, in src/config/site.ts (TESTIMONIALS).
+ */
+export const testimonials: {
+  id: TestimonialId;
+  tag: "Client" | "My team";
+  quote: string;
+  name: string;
+  avatar: "man" | "woman";
+  role: string;
+  company: string;
+}[] = [
   {
+    id: "tamkan",
+    tag: "Client",
     quote:
       "He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
     name: "Mr Olamide",
@@ -748,6 +789,8 @@ export const testimonials = [
     company: "Tamkan Nigeria Limited",
   },
   {
+    id: "afolag",
+    tag: "Client",
     quote:
       "Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
     name: "Mr Joel",
@@ -756,24 +799,30 @@ export const testimonials = [
     company: "Afolag Golden Profile",
   },
   {
+    id: "gat-noble",
+    tag: "Client",
     quote:
-      "I told Big NIFS! 𓃵 what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
+      "I told Nifemi what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
     name: "Mr Idowu Akangbe",
     avatar: "man" as const,
     role: "CEO",
     company: "Gat Noble Ventures Limited",
   },
   {
+    id: "inside-oau",
+    tag: "My team",
     quote:
-      "Working with Big NIFS! 𓃵 made pushing campus campaigns way easier. He actually understands how students think online and builds tools people use immediately.",
+      "Working with Nifemi made pushing campus campaigns way easier. He actually understands how students think online and builds tools people use immediately.",
     name: "Zikkish (Oluwagbami M. Isaac)",
     avatar: "man" as const,
     role: "Chief Marketing Partner",
     company: "Inside OAU!",
   },
   {
+    id: "nexus-core",
+    tag: "My team",
     quote:
-      "Big NIFS! 𓃵 doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
+      "Nifemi doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
     name: "Fola Adam",
     avatar: "man" as const,
     role: "CTO",

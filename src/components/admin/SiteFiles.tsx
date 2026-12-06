@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { services, site } from "@/data/portfolio";
 import { dollars, naira, waHref, waNumber } from "@/lib/contact";
-import { SOCIAL_LABELS, type ContactSetting, type PricingSetting, type SiteMedia, type SocialKey } from "@/lib/content";
+import { SOCIAL_LABELS, cleanUrl, type ContactSetting, type PricingSetting, type SiteMedia, type SocialKey } from "@/lib/content";
 import { NO_TRACK_KEY } from "@/components/analytics/VisitTracker";
 import { useAdmin } from "./AdminShell";
 import { publishChanges } from "./data";
@@ -60,6 +60,7 @@ export function SiteFiles() {
           );
       });
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists in the browser
       setSkipMe(Boolean(localStorage.getItem(NO_TRACK_KEY)));
     } catch {}
   }, [sb]);
@@ -86,7 +87,7 @@ export function SiteFiles() {
     const next: ContactSetting = { email, whatsapp: wa };
     for (const k of Object.keys(SOCIAL_LABELS) as SocialKey[]) {
       const raw = (contact[k] ?? "").trim();
-      next[k] = raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw;
+      next[k] = cleanUrl(raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw); // drop utm/tracking params
     }
     setContact(next);
     setContactBusy(true);
@@ -130,7 +131,7 @@ export function SiteFiles() {
         <h1 className="font-display text-[34px] font-semibold leading-tight">Photos &amp; files</h1>
       </div>
 
-      <Card title="Your portrait" desc="Shown in the hero and on the About page. A 4:5 (portrait) photo works best.">
+      <Card title="Your portrait" desc="Shown on the About page and in link previews. The home page hero uses public/images/me.jpg (a fixed, face-centred crop). A 4:5 (portrait) photo works best.">
         <div className="grid gap-4 sm:grid-cols-2">
           <UploadField label="Photo" value={media.portrait.src} folder="site" aspect="aspect-[4/5]" onChange={(src) => save({ ...media, portrait: { ...media.portrait, src: src || site.portrait.src } })} />
           <div>

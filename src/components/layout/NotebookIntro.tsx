@@ -43,6 +43,7 @@ export function NotebookIntro({
       !root.classList.contains("intro-play") ||
       root.classList.contains("intro-done")
     ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads a class the boot script set before hydration; unknowable during the server render
       setGone(true);
       return;
     }

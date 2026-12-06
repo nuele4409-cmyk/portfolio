@@ -244,6 +244,11 @@ export function ProjectEditor({ id }: { id: string }) {
 
           {/* ── Links ── */}
           <Card title="Where to find it" desc="Store and website badges on the case study.">
+            <div className="mb-5 grid gap-4 sm:grid-cols-3">
+              <TextInput label="Status (optional)" hint="A small chip, e.g. Public beta, Live prototype." value={p.status ?? ""} onChange={(v) => set("status", v || undefined)} />
+              <TextInput label="App Store link" hint="Leave empty until it's live." value={p.appStoreUrl ?? ""} onChange={(v) => set("appStoreUrl", v.trim())} />
+              <TextInput label="Google Play link" hint="Leave empty until it's live." value={p.playStoreUrl ?? ""} onChange={(v) => set("playStoreUrl", v.trim())} />
+            </div>
             <ListEditor
               items={p.platforms}
               onChange={(v) => set("platforms", v)}

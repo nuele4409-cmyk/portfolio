@@ -19,10 +19,12 @@ import {
   TokensScreen,
 } from "./Screens";
 
-function Screen({ visual }: { visual: Visual }) {
+function Screen({ visual, priority = false }: { visual: Visual; priority?: boolean }) {
   const p = visual.palette;
   if (visual.image) {
-    return <Image src={visual.image} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top" />;
+    // phones never render wider than ~360px; browser windows cap at 680px
+    const sizes = visual.kind === "phone" ? "(min-width: 640px) 360px, 50vw" : "(min-width: 768px) 680px, 92vw";
+    return <Image src={visual.image} alt="" fill sizes={sizes} priority={priority} className="object-cover object-top" />;
   }
   switch (visual.screen) {
     case "finance":
@@ -59,7 +61,7 @@ export const isDarkHex = (hex: string) => {
 };
 
 /** Just the device + screen */
-export function Device(props: { project: Project; className?: string; wireframe?: boolean }) {
+export function Device(props: { project: Project; className?: string; wireframe?: boolean; priority?: boolean }) {
   const { project, wireframe = false } = props;
   // The coded mockup is artwork: expose it as one labelled image, hide its inner UI text.
   return (
@@ -71,12 +73,12 @@ export function Device(props: { project: Project; className?: string; wireframe?
   );
 }
 
-function DeviceInner({ project, className, wireframe = false }: { project: Project; className?: string; wireframe?: boolean }) {
+function DeviceInner({ project, className, wireframe = false, priority = false }: { project: Project; className?: string; wireframe?: boolean; priority?: boolean }) {
   const v = project.visual;
   if (v.kind === "phone") {
     return (
       <PhoneFrame className={className} bg={wireframe ? "#FBFAF7" : v.palette.bg} dark={!wireframe && isDarkHex(v.palette.bg)} bare={!wireframe && Boolean(v.image)}>
-        {wireframe ? <PhoneWireframe /> : <Screen visual={v} />}
+        {wireframe ? <PhoneWireframe /> : <Screen visual={v} priority={priority} />}
       </PhoneFrame>
     );
   }
@@ -89,7 +91,7 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
   if (url === "github.com") url = "";
   return (
     <BrowserFrame className={className} url={url} bg={wireframe ? "#FBFAF7" : v.palette.bg}>
-      {wireframe ? <BrowserWireframe /> : <Screen visual={v} />}
+      {wireframe ? <BrowserWireframe /> : <Screen visual={v} priority={priority} />}
     </BrowserFrame>
   );
 }
@@ -135,9 +137,11 @@ export function ProjectStage({
   className,
   bare = false,
   whole = false,
+  priority = false,
 }: {
   project: Project;
   className?: string;
+  /** above the fold (case-study hero): load the screenshot first */
   priority?: boolean;
   bare?: boolean;
   /** show the whole phone, top to bottom, instead of letting it rise out of the mat's bottom edge */
@@ -161,7 +165,7 @@ export function ProjectStage({
               "w-[50%] max-w-[290px] -translate-x-[16%] sm:w-[42%]",
               bare ? "w-[50%] max-w-[320px] sm:w-[46%]" : full ? "aspect-[78/163.4] h-full w-auto max-w-none sm:w-auto" : "translate-y-[12%]",
             )}
-            front={<Device project={project} className="w-full" />}
+            front={<Device project={project} className="w-full" priority={priority} />}
             back={<SketchCard project={project} />}
           />
         ) : (
@@ -169,7 +173,7 @@ export function ProjectStage({
             kind="browser"
             tilt={bare}
             className="w-full max-w-[680px]"
-            front={<Device project={project} className="w-full" />}
+            front={<Device project={project} className="w-full" priority={priority} />}
             back={<SketchCard project={project} />}
           />
         )}

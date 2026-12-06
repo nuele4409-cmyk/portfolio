@@ -26,6 +26,7 @@ export function useIntroReady() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!introPending()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads a class the boot script set before hydration; unknowable during the server render
       setReady(true);
       return;
     }

@@ -64,6 +64,11 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "oscess", path: ["caseStudy", "gallery"], was: null },
   { slug: "utme-prepgrid", path: ["visual", "image"], was: null },
   { slug: "utme-prepgrid", path: ["caseStudy", "gallery"], was: null },
+  {
+    slug: "inside",
+    path: ["caseStudy", "quote", "text"],
+    was: "Big NIFS! 𓃵 doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
+  },
   { slug: "inside", path: ["visual", "image"], was: null },
   {
     slug: "inside",
@@ -114,6 +119,7 @@ function corrected<T extends { slug: string }>(p: T): T {
 /** Fill gaps so a half-finished project from the admin can never crash a page. */
 export function normalizeProject(p: Partial<Project> & { slug: string }): Project {
   p = corrected(p);
+  const starter = starterProjects.find((s) => s.slug === p.slug);
   const cs: Partial<Project["caseStudy"]> = p.caseStudy ?? {};
   const v: Partial<Project["visual"]> = p.visual ?? {};
   return {
@@ -128,6 +134,9 @@ export function normalizeProject(p: Partial<Project> & { slug: string }): Projec
     role: p.role ?? "",
     platforms: (p.platforms ?? []).filter((x) => x?.href),
     annotation: p.annotation || undefined,
+    status: p.status ?? starter?.status,
+    appStoreUrl: (p.appStoreUrl || starter?.appStoreUrl || "").trim(),
+    playStoreUrl: (p.playStoreUrl || starter?.playStoreUrl || "").trim(),
     visual: {
       kind: v.kind ?? "browser",
       screen: v.screen ?? "landing",
@@ -177,6 +186,25 @@ export type Contact = { email: string; /** wa.me-ready digits, or "" */ whatsapp
 /** Stored shape of settings.contact, as edited in the admin. */
 export type ContactSetting = { email?: string; whatsapp?: string } & Partial<Record<SocialKey, string>>;
 
+/**
+ * A profile link without share/tracking junk: drops utm_*, Instagram's igsh/cnvx, X's ?s=, LinkedIn's
+ * share params and the like. Anything that isn't a valid URL comes back trimmed, unchanged.
+ */
+export function cleanUrl(raw: string) {
+  const s = raw.trim();
+  try {
+    const u = new URL(s);
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(utm_|fbclid$|gclid$|igsh$|igshid$|cnvx$|si$|s$|t$|ref$|ref_src$|trk$|lipi$|mibextid$)/i.test(k)) u.searchParams.delete(k);
+    }
+    u.hash = "";
+    const out = u.toString();
+    return u.search ? out : out.replace(/\?$/, "");
+  } catch {
+    return s;
+  }
+}
+
 /** Email + social links, as set in the admin (falls back to the ones in portfolio.ts). Empty links are left out. */
 export async function getContact(): Promise<Contact> {
   const rows = await rest<{ value: ContactSetting }[]>("settings?select=value&key=eq.contact");
@@ -187,7 +215,7 @@ export async function getContact(): Promise<Contact> {
     email: (v.email || site.email || "").trim(),
     whatsapp: waNumber(v.whatsapp),
     socials: keys
-      .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key]?.trim() || fromSite[key] || "").trim() }))
+      .map((key) => ({ key, label: SOCIAL_LABELS[key], href: cleanUrl(v[key]?.trim() || fromSite[key] || "") }))
       .filter((s) => /^https?:\/\//.test(s.href)),
   };
 }

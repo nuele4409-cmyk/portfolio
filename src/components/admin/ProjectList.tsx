@@ -30,6 +30,7 @@ export function ProjectList() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [skipped, setSkipped] = useState<string[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists in the browser
   useEffect(() => setSkipped(readSkipped()), []);
   const skip = (slugs: string[]) => {
     const next = [...new Set([...readSkipped(), ...slugs])];
@@ -43,6 +44,7 @@ export function ProjectList() {
     else setRows(data as Row[]);
   }, [sb]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount; state is set when the request returns
     load();
   }, [load]);
 

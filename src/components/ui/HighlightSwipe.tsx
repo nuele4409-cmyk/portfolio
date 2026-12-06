@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { EASE } from "@/lib/motion";
 import { useIntroReady } from "@/lib/intro";
 
@@ -10,6 +10,7 @@ import { useIntroReady } from "@/lib/intro";
  */
 export function HighlightSwipe({ children, delay = 0.7 }: { children: React.ReactNode; delay?: number }) {
   const ready = useIntroReady();
+  const calm = useReducedMotionConfig(); // reduced motion: already painted
   return (
     <span className="relative inline-block whitespace-nowrap">
       <svg
@@ -25,8 +26,8 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
           strokeOpacity={0.6}
           strokeWidth={34}
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: ready ? 1 : 0 }}
+          initial={{ pathLength: calm ? 1 : 0 }}
+          animate={{ pathLength: calm || ready ? 1 : 0 }}
           transition={{ delay, duration: 1.4, ease: EASE }}
         />
       </svg>
@@ -37,6 +38,7 @@ export function HighlightSwipe({ children, delay = 0.7 }: { children: React.Reac
 
 /** Hand-drawn underline stroke used under section titles */
 export function ScribbleUnderline({ className, delay = 0.2 }: { className?: string; delay?: number }) {
+  const calm = useReducedMotionConfig(); // reduced motion: already drawn
   return (
     <motion.svg
       aria-hidden
@@ -44,7 +46,7 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
       fill="none"
       className={className}
       preserveAspectRatio="none"
-      initial="hidden"
+      initial={calm ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.5 }}
     >

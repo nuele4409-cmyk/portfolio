@@ -260,7 +260,11 @@ function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
   return (
     <div
       ref={ref}
-      className="relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-5 pb-[68px] pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]"
+      className={cn(
+        "relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-5 pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]",
+        // a long stamp ("Two degrees in progress") sets on two lines: give it room below the text
+        (item.mark?.length ?? 0) > 14 ? "pb-[108px]" : "pb-[68px]",
+      )}
       style={{
         backgroundImage:
           "repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #D3DBE8 29px, #D3DBE8 30px)",
