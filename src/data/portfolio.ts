@@ -521,7 +521,7 @@ export const projects: Project[] = [
       "A platform for student journalists and influencers across Nigerian universities, with a creator studio, a feed you can filter by school, and ways to earn through Paystack.",
     metrics: ["Subscriptions, tips & badges", "Feed by university"],
     role: "Full-stack developer",
-    platforms: [{ kind: "web", label: "Live site", href: "https://campus-media-network.vercel.app" }],
+    platforms: [{ kind: "web", label: "Live site", href: "https://campusmedia.com.ng" }],
     annotation: "student press, nationwide",
     visual: {
       kind: "browser",
