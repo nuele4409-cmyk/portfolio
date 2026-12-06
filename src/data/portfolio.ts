@@ -466,33 +466,53 @@ export const projects: Project[] = [
 
 export const proofSection = {
   eyebrow: "Proof beyond the pixels",
-  headline: "Proof beyond the pixels.",
+  headline: "The receipts, pinned to the board.",
   sub: "The work off-screen that shapes the work on it.",
 };
 
-export const proof = [
+/**
+ * Each proof point is drawn as a different keepsake:
+ * seal (award rosette) · ticket (stub with a big figure) · card (index card + rubber stamp) · sticky (handwritten note)
+ */
+export type ProofItem = {
+  kind: "seal" | "ticket" | "card" | "sticky";
+  /** small caps label, e.g. "Recognition" */
+  stamp: string;
+  title: string;
+  detail: string;
+  /** big number for ticket / sticky */
+  figure?: string;
+  /** seal: text running around the rim; card: the rubber-stamp text */
+  mark?: string;
+};
+
+export const proof: ProofItem[] = [
   {
-    icon: "award",
+    kind: "seal",
     stamp: "Recognition",
-    title: "Awwwards Honorable Mention",
-    detail: "Halcyon marketing site, 2026.",
+    title: "Honorable Mention",
+    mark: "Awwwards \u00b7 Honorable Mention \u00b7 2026 \u00b7 ",
+    detail: "Awwwards, for the Halcyon marketing site.",
   },
   {
-    icon: "rocket",
+    kind: "ticket",
     stamp: "Shipped",
-    title: "30+ products launched",
+    figure: "30+",
+    title: "products launched",
     detail: "From pre-seed MVPs to apps with a million users.",
   },
   {
-    icon: "graduation",
+    kind: "card",
     stamp: "Education",
-    title: "B.Sc. Computer Science, First Class",
+    title: "B.Sc. Computer Science",
+    mark: "First Class",
     detail: "Thesis on gesture-driven mobile interfaces.",
   },
   {
-    icon: "users",
+    kind: "sticky",
     stamp: "Community",
-    title: "Mentor, 200+ designers",
+    figure: "200+",
+    title: "designers mentored",
     detail: "Monthly portfolio reviews and an open-source UI kit.",
   },
 ];

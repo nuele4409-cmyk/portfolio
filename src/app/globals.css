@@ -594,3 +594,23 @@ html.intro-play:not(.intro-done) .enter {
     font-size: 11px;
   }
 }
+
+/* Proof board: award seal rim turns slowly; rubber stamp gets uneven ink */
+.seal-spin {
+  transform-box: view-box;
+  animation: seal-spin 40s linear infinite;
+}
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.stamp-ink {
+  -webkit-mask-image: linear-gradient(#000, #000), var(--grain-light);
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), var(--grain-light);
+  mask-composite: exclude;
+  -webkit-mask-size: 100% 100%, 120px 120px;
+  mask-size: 100% 100%, 120px 120px;
+  mix-blend-mode: multiply;
+}
