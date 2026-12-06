@@ -235,7 +235,7 @@ export const projects: Project[] = [
         { value: "13.4k", label: "People ready for the public launch" },
       ],
       quote: {
-        text: "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+        text: "Big NIFS! 𓃵 doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
         author: "Fola Adam",
         role: "CTO, Nexus Core Innovations Limited",
       },
@@ -286,7 +286,7 @@ export const projects: Project[] = [
         { value: "<1s", label: "To move between questions" },
       ],
       quote: {
-        text: "Thousands of students logged in at once and the CBT site never crashed. The kids got used to the timer before their real exam.",
+        text: "Thousands of students logged in at once and the CBT site never crashed once. The kids got used to the timer before their actual exam.",
         author: "Tutor",
         role: "Post-UTME Prep Academy",
       },
@@ -625,7 +625,7 @@ export const testimonialsSection = {
 export const testimonials = [
   {
     quote:
-      "I explained what we needed once, and he handled everything from start to finish. I never had to chase him for updates.",
+      "I told Big NIFS! 𓃵 what we needed once, and he handled everything from start to finish without me having to chase him for updates.",
     name: "Gat Noble Ventures Limited",
     avatar: "man" as const,
     role: "Client",
@@ -649,7 +649,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Working with Big NIFS! 𓃵 made our campus campaigns so much easier. He gets how students think online, and he builds things people start using straight away.",
+      "Working with Big NIFS! 𓃵 made pushing campus campaigns way easier. He actually understands how students think online and builds tools people use immediately.",
     name: "Zikkish (Oluwagbami M. Isaac)",
     avatar: "man" as const,
     role: "Chief Marketing Partner",
@@ -657,7 +657,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+      "Big NIFS! 𓃵 doesn't waste time talking—he takes an idea and pushes a working iOS and Android build before most people finish planning.",
     name: "Fola Adam",
     avatar: "man" as const,
     role: "CTO",
