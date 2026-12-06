@@ -241,7 +241,7 @@ html.lenis body {
 }
 
 /* ───────────────────────── Notebook-cover intro ─────────────────────────
-   Shown only when the <head> boot script sets html.intro-play (first visit of the session).
+   Shown when the <head> boot script sets html.intro-play (every full page load).
    Everything on the cover is drawn with CSS so it runs before hydration. */
 #intro {
   display: none;
@@ -259,8 +259,13 @@ html.intro-play #intro {
 html.intro-done #intro:not(.is-open) {
   display: none;
 }
+html,
 body {
   overflow-x: clip;
+}
+/* no rubber-band side-scroll / pull-to-refresh tug on the notebook */
+html {
+  overscroll-behavior-x: none;
 }
 html.intro-play:not(.intro-done) body {
   overflow: hidden;
@@ -484,6 +489,22 @@ html.intro-play:not(.intro-done) .enter {
   animation: intro-light 2.1s ease forwards;
 }
 
+/* Repeat loads in a session: the cover is already lettered and simply opens */
+html.intro-quick #intro :is(.intro-frame, .intro-name svg, .intro-name text, .intro-squiggle path, .intro-kicker, .intro-sub) {
+  animation-duration: 0.01s !important;
+  animation-delay: 0s !important;
+}
+html.intro-quick #intro :is(.intro-nib, .intro-skip-hint) {
+  display: none;
+}
+/* Reduced motion: no swing, the still cover just fades away */
+html.intro-reduce #intro.is-open :is(.intro-cover, .intro-shade, .intro-light) {
+  animation: none !important;
+}
+html.intro-reduce #intro.is-open {
+  animation: intro-fade 0.6s ease forwards !important;
+}
+
 @keyframes intro-draw {
   to {
     stroke-dashoffset: 0;
@@ -584,8 +605,8 @@ html.intro-play:not(.intro-done) .enter {
   .intro-center {
     padding: 0 40px 0 44px;
   }
-  .intro-name text {
-    font-size: 150px;
+  .intro-name {
+    width: 100%;
   }
   .intro-kicker {
     font-size: 11px;
@@ -656,12 +677,22 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
    lines kept in register with the page (Navbar sets --rule-y on scroll) */
 .header-paper {
   background-color: rgb(255 251 230 / 0.94);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--line-gap) - 1px),
-    #f1e6c0 calc(var(--line-gap) - 1px),
-    #f1e6c0 var(--line-gap)
-  );
-  background-position: 0 var(--rule-y, 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .header-paper {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line-gap) - 1px),
+      #f1e6c0 calc(var(--line-gap) - 1px),
+      #f1e6c0 var(--line-gap)
+    );
+    background-position: 0 var(--rule-y, 0);
+  }
+}
+/* phones: the logo and menu button carry their own backgrounds, so the header stays clear */
+@media (max-width: 767px) {
+  .header-paper {
+    background: transparent;
+  }
 }

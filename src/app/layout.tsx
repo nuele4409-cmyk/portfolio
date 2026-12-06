@@ -54,10 +54,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Providers>
           <Navbar />
-          <main id="main" className="relative z-10">
-            {children}
-          </main>
-          <Footer />
+          {/* Clip sideways overflow here, not just on <body>: iOS Safari lets you pan the
+              viewport sideways if anything pokes out mid-animation, which reads as a shake. */}
+          <div className="overflow-x-clip">
+            <main id="main" className="relative z-10">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </Providers>
       </body>
     </html>

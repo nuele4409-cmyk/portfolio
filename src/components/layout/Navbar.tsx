@@ -53,17 +53,33 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let last = window.scrollY;
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--line-gap")) || 40;
+    // Only sync the header's ruled lines where scrolling runs on the main thread (Lenis, mouse/trackpad).
+    // On touch screens native scrolling runs ahead of JS, so synced lines would visibly jitter.
+    const syncLines = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    // Hysteresis: the direction has to hold for a real distance before the header moves,
+    // so finger wobble, momentum settling and iOS rubber-banding never make it flap.
+    const HIDE_AFTER = 24;
+    const SHOW_AFTER = 56;
+    let lastY = window.scrollY;
+    let turn = lastY; // where the current scroll direction began
+    let dir = 0;
+    const set = (v: boolean) => setTucked(v); // React skips same-value updates
     const onScroll = () => {
-      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), max); // ignore overscroll bounce
       setOverContent(y > 140);
-      // keep the header's ruled lines in register with the page's
-      headerRef.current?.style.setProperty("--rule-y", `${-(y % gap)}px`);
-      const delta = y - last;
-      if (y < 140) setTucked(false);
-      else if (Math.abs(delta) > 6) setTucked(delta > 0);
-      if (Math.abs(delta) > 6 || y < 140) last = y;
+      if (syncLines) headerRef.current?.style.setProperty("--rule-y", `${-(y % gap)}px`);
+      const d = Math.sign(y - lastY);
+      if (d !== 0 && d !== dir) {
+        dir = d;
+        turn = lastY;
+      }
+      lastY = y;
+      if (y < 140) return set(false);
+      const travelled = Math.abs(y - turn);
+      if (dir > 0 && travelled > HIDE_AFTER) set(true);
+      else if (dir < 0 && travelled > SHOW_AFTER) set(false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -97,7 +113,7 @@ export function Navbar() {
         )}
         initial={false}
         animate={{ y: tucked && !open ? "-110%" : "0%" }}
-        transition={tucked && !open ? { duration: 0.45, ease: EASE } : { type: "spring", stiffness: 260, damping: 17, mass: 0.9 }}
+        transition={tucked && !open ? { duration: 0.45, ease: EASE } : { type: "spring", stiffness: 240, damping: 20, mass: 0.9 }}
         onFocusCapture={() => setTucked(false)}
       >
         <nav aria-label="Main" className="container flex h-[84px] items-center justify-between gap-6">

@@ -6,15 +6,20 @@ import { getLenis } from "./SmoothScroll";
 
 /** Minimum time the cover stays shut, so the name finishes writing itself. */
 const MIN_SHUT = 4000;
+/** Repeat loads in a session: the cover is already lettered, so it opens sooner. */
+const MIN_SHUT_QUICK = 1700;
 /** Never hold a visitor longer than this, however slow the network. */
 const MAX_SHUT = 5600;
 /** Cover swing duration (keep in sync with `intro-open` in globals.css). */
-const SWING = 2100;
+const SWING_MS = 2100;
+/** Reduced motion: the cover fades instead of swinging. */
+const FADE_MS = 600;
 
 /**
  * First-visit intro: the site is a closed notebook. A gold border is pressed into the
  * maroon cover, the owner's name is written in, then the cover swings open on its spine
- * and you land on the first ruled page. Plays once per session; click or any key skips.
+ * and you land on the first ruled page. Plays on every full load (quicker after the
+ * first one in a session); click, tap or any key skips.
  *
  * Server-rendered so it is on screen at first paint; all drawing is CSS, so it runs
  * before hydration and never blocks the page underneath (which is painted as normal).
@@ -42,6 +47,8 @@ export function NotebookIntro({
       return;
     }
 
+    const quick = root.classList.contains("intro-quick");
+    const SWING = root.classList.contains("intro-reduce") ? FADE_MS : SWING_MS;
     const lenis = getLenis();
     lenis?.stop();
     const timers: number[] = [];
@@ -75,7 +82,7 @@ export function NotebookIntro({
     });
     Promise.all([pageLoaded, document.fonts?.ready]).then(() => {
       timers.push(
-        window.setTimeout(open, Math.max(0, MIN_SHUT - performance.now())),
+        window.setTimeout(open, Math.max(0, (quick ? MIN_SHUT_QUICK : MIN_SHUT) - performance.now())),
       );
     });
     timers.push(window.setTimeout(open, MAX_SHUT));

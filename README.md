@@ -42,7 +42,7 @@ Replace it with your real details before publishing.
 
 ## Motion
 
-- **Intro (first visit per session):** `src/components/layout/NotebookIntro.tsx` + the `#intro` block in
+- **Intro (every full page load; a quicker, already-lettered version after the first in a session, and a still fade for reduced motion):** `src/components/layout/NotebookIntro.tsx` + the `#intro` block in
   `globals.css`. A maroon notebook cover presses in a gold border, writes the owner's name with a pen nib,
   then swings open on its spine onto the page. Click or any key skips it; it never plays for
   `prefers-reduced-motion` and is held to at most ~3.8s. Entrances wait for it via `useIntroReady()` (`src/lib/intro.ts`).

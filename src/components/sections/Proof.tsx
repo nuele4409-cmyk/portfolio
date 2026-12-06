@@ -122,9 +122,12 @@ function Seal({ item }: { item: ProofItem }) {
     return `${(120 + r * Math.cos(a)).toFixed(2)},${(120 + r * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
   const rim = (item.mark ?? "").repeat(2);
+  // only spin the rim while it's on screen (it repaints the SVG every frame)
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref);
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="relative w-[78%] max-w-[230px]">
+      <div ref={ref} className="relative w-[78%] max-w-[230px]">
         {/* ribbon tails */}
         <span
           aria-hidden
@@ -166,7 +169,7 @@ function Seal({ item }: { item: ProofItem }) {
             strokeWidth="1.5"
             strokeDasharray="3 4"
           />
-          <g className="seal-spin" style={{ transformOrigin: "120px 120px" }}>
+          <g className="seal-spin" style={{ transformOrigin: "120px 120px", animationPlayState: visible ? "running" : "paused" }}>
             <text
               fill="#5C1616"
               fontSize="12.5"

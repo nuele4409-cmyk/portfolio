@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useIntroReady } from "@/lib/intro";
 import { cn } from "@/lib/utils";
 
@@ -36,11 +36,17 @@ export function StageMotion({
   const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const k = reduce ? 0 : 1;
-  const backX = useTransform(scrollYProgress, [0, 1], kind === "phone" ? [-5 * k, 7 * k] : [5 * k, -6 * k]);
-  const backY = useTransform(scrollYProgress, [0, 1], [6 * k, -6 * k]);
-  const backR = useTransform(scrollYProgress, [0, 1], kind === "phone" ? [-2.5 * k, 3.5 * k] : [2.5 * k, -3 * k]);
-  const frontY = useTransform(scrollYProgress, [0, 1], [10 * k, -10 * k]);
+  // Scroll-linked drift only where scrolling runs on the main thread (Lenis on desktop).
+  // On touch screens native scrolling runs ahead of JS, so the drift lags a frame and reads as shaking.
+  const drift = useMotionValue(0);
+  useEffect(() => {
+    drift.set(!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches ? 1 : 0);
+  }, [drift, reduce]);
+  const isP = kind === "phone";
+  const backX = useTransform([scrollYProgress, drift], ([p, k]: number[]) => k * (isP ? -5 + 12 * p : 5 - 11 * p));
+  const backY = useTransform([scrollYProgress, drift], ([p, k]: number[]) => k * (6 - 12 * p));
+  const backR = useTransform([scrollYProgress, drift], ([p, k]: number[]) => k * (isP ? -2.5 + 6 * p : 2.5 - 5.5 * p));
+  const frontY = useTransform([scrollYProgress, drift], ([p, k]: number[]) => k * (10 - 20 * p));
   const pct = (v: number) => `${v}%`;
   const backXp = useTransform(backX, pct);
   const backYp = useTransform(backY, pct);
