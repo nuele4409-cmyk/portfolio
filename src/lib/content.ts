@@ -32,7 +32,8 @@ async function rest<T>(path: string): Promise<T | null> {
  * the admin editor opens with them so the next save stores them. Anything already edited in
  * the admin no longer matches, so your own words always win.
  */
-const CORRECTIONS: { slug: string; path: string[]; was: string }[] = [
+/** `was: null` means "still empty", for a picture added after the project was saved. */
+const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   {
     slug: "inside",
     path: ["summary"],
@@ -55,6 +56,8 @@ const CORRECTIONS: { slug: string; path: string[]; was: string }[] = [
   },
   { slug: "oscess", path: ["platforms", "0", "label"], was: "Live site" },
   { slug: "campus-media-network", path: ["platforms", "0", "href"], was: "https://campus-media-network.vercel.app" },
+  { slug: "payproof", path: ["visual", "image"], was: null },
+  { slug: "payproof", path: ["caseStudy", "gallery"], was: null },
   { slug: "oscess", path: ["caseStudy", "results", "1", "value"], was: "Live" },
   { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
 ];
@@ -65,12 +68,15 @@ const at = (o: any, path: string[]) => path.reduce((v, k) => v?.[k], o);
 function corrected<T extends { slug: string }>(p: T): T {
   let out = p;
   for (const c of CORRECTIONS) {
-    if (c.slug !== p.slug || at(out, c.path) !== c.was) continue;
+    if (c.slug !== p.slug) continue;
+    const now = at(out, c.path);
+    const isEmpty = now == null || now === "" || (Array.isArray(now) && now.length === 0);
+    if (c.was === null ? !isEmpty : now !== c.was) continue;
     const fixed = at(starterProjects.find((s) => s.slug === c.slug), c.path);
-    if (typeof fixed !== "string") continue;
+    if (fixed === undefined) continue;
     out = structuredClone(out);
     const parent = at(out, c.path.slice(0, -1));
-    parent[c.path[c.path.length - 1]] = fixed;
+    if (parent && typeof parent === "object") parent[c.path[c.path.length - 1]] = structuredClone(fixed);
   }
   return out;
 }

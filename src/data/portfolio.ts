@@ -444,7 +444,8 @@ export const projects: Project[] = [
     visual: {
       kind: "browser",
       screen: "sketch",
-      palette: { bg: "#FFFFFF", surface: "#F4F6F8", brand: "#0F5132", ink: "#111111", soft: "#E3EFE8" },
+      palette: { bg: "#EDE4D3", surface: "#F5F0E6", brand: "#1F5C3F", ink: "#1E1A14", soft: "#E3DCCB" },
+      image: "/images/work/payproof.jpg",
     },
     caseStudy: {
       tagline: "Escrow for WhatsApp sellers: payments checked with the bank, not with screenshots.",
@@ -472,6 +473,10 @@ export const projects: Project[] = [
       results: [
         { value: "0", label: "Screenshots needed to prove a payment" },
         { value: "6", label: "Order stages, from payment to payout" },
+      ],
+      gallery: [
+        { src: "/images/work/payproof-how-it-works.jpg", caption: "three steps, zero screenshots" },
+        { src: "/images/work/payproof-ledger.jpg", caption: "every sale on the record" },
       ],
     },
   },
