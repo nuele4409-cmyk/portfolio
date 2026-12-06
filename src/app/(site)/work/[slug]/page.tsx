@@ -37,7 +37,7 @@ export async function generateMetadata({
 
 /** Notebook chapter: number in the left gutter, content on the page */
 /** Phone screens per row: 2 and 4 sit evenly; everything else uses three. */
-const PHONE_COLS: Record<number, string> = { 1: "sm:grid-cols-2", 2: "sm:grid-cols-2", 4: "sm:grid-cols-2 lg:grid-cols-4" };
+const PHONE_COLS: Record<number, string> = { 1: "sm:grid-cols-2 sm:max-w-[640px]", 2: "sm:grid-cols-2 sm:max-w-[640px]", 4: "sm:grid-cols-2 lg:grid-cols-4" };
 
 const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 

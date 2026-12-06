@@ -205,7 +205,8 @@ export const projects: Project[] = [
     visual: {
       kind: "phone",
       screen: "campus",
-      palette: { bg: "#000000", surface: "#0E0E0E", brand: "#FFFFFF", ink: "#F5F5F5", soft: "#262626" },
+      palette: { bg: "#0C0C0E", surface: "#141517", brand: "#FFFFFF", ink: "#F5F5F5", soft: "#262626" },
+      image: "/images/work/inside.jpg",
     },
     caseStudy: {
       tagline: "Campus life in one app: social, study, AI and shopping.",
@@ -240,6 +241,10 @@ export const projects: Project[] = [
         author: "Fola Adam",
         role: "CTO, Nexus Core Innovations Limited",
       },
+      gallery: [
+        { src: "/images/work/inside-splash.jpg", caption: "Own. Aspire. Unite." },
+        { src: "/images/work/inside.jpg", caption: "events with tickets, then the feed" },
+      ],
     },
   },
   {
@@ -399,51 +404,6 @@ export const projects: Project[] = [
         { src: "/images/work/oscess-chat.jpg", caption: "anonymous chat, no sign-up" },
         { src: "/images/work/oscess-get-help.jpg", caption: "tap a number to call" },
         { src: "/images/work/oscess-resources.jpg", caption: "short, gentle guides" },
-      ],
-    },
-  },
-  {
-    slug: "creme-de-la-style",
-    title: "Crème de la Style",
-    category: "web",
-    categoryLabel: "Event platform",
-    year: "2026",
-    featured: true,
-    summary:
-      "A big campus fashion show needed contestant sign-ups, paid fan voting and ticket sales without anyone checking transfer screenshots by hand. I built the official site, with every payment running through Paystack.",
-    metrics: ["No manual payment checks", "Live vote counts"],
-    role: "Full-stack web developer",
-    platforms: [{ kind: "web", label: "Live site", href: "https://cremedelastyleoau.com" }],
-    annotation: "live votes & tickets",
-    visual: {
-      kind: "browser",
-      screen: "voting",
-      palette: { bg: "#FFFFFF", surface: "#F7F5F2", brand: "#111111", ink: "#111111", soft: "#E8E4DE" },
-    },
-    caseStudy: {
-      tagline: "Sign-ups, paid voting and tickets for a campus fashion show.",
-      timeline: "3 weeks · May–June 2026",
-      team: "Solo",
-      tools: ["HTML", "Tailwind CSS", "JavaScript", "Supabase", "Paystack API"],
-      problem: [
-        "Campus pageants and fashion shows usually confirm votes and tickets through DMs and receipt screenshots, which means delays, arguments and lost money.",
-        "The organisers needed one fast site that could cope with the rush right before voting closes.",
-      ],
-      exploration: {
-        intro:
-          "I mapped out the three main journeys (contestant sign-up, fan voting and ticket checkout) and connected every payment to Paystack webhooks backed by Supabase, so votes and tickets update the moment someone pays.",
-        notes: [
-          { title: "Check payments on the server", body: "Verifying every payment server-side stopped double-counted votes and ended manual receipt checks." },
-          { title: "Phone first", body: "Over 95% of visitors came from Instagram and WhatsApp links, so checkout had to work easily with one thumb." },
-        ],
-      },
-      decisions: [
-        { title: "Paystack all the way", body: "People pay by card, bank transfer or USSD without leaving the page." },
-        { title: "Everything on one site", body: "Profiles, voting, tickets and the schedule live on one domain, so nobody gets lost between links." },
-      ],
-      results: [
-        { value: "0", label: "Payments checked by hand" },
-        { value: "Live", label: "Vote counts, even in the final-hour rush" },
       ],
     },
   },
