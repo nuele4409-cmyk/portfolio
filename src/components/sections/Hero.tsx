@@ -23,7 +23,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 xl:grid-cols-[minmax(0,470px)_1fr] xl:gap-24">
         {/* ── Portrait, pinned to the page ── */}
         <motion.div
-          className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:max-w-none"
+          className="relative order-last mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:order-none lg:mx-0 lg:max-w-none"
           initial={{ opacity: 0, y: 28, rotate: -5 }}
           animate={ready ? { opacity: 1, y: 0, rotate: -1 } : undefined}
           transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
