@@ -76,7 +76,30 @@ export async function getMedia(): Promise<SiteMedia> {
   const v = rows?.[0]?.value;
   if (!v) return fallback;
   return {
-    portrait: v.portrait?.src ? { src: v.portrait.src, alt: v.portrait.alt || fallback.portrait.alt } : fallback.portrait,
-    resumeUrl: v.resumeUrl || fallback.resumeUrl,
+    // the starter content pointed at a sample résumé and a sample name: treat those as "not set"
+    portrait: v.portrait?.src
+      ? { src: v.portrait.src, alt: v.portrait.alt && !/jordan/i.test(v.portrait.alt) ? v.portrait.alt : fallback.portrait.alt }
+      : fallback.portrait,
+    resumeUrl: v.resumeUrl && v.resumeUrl !== "/resume.pdf" ? v.resumeUrl : fallback.resumeUrl,
+  };
+}
+
+export type SocialKey = "linkedin" | "x" | "github" | "instagram";
+export const SOCIAL_LABELS: Record<SocialKey, string> = { linkedin: "LinkedIn", x: "X", github: "GitHub", instagram: "Instagram" };
+export type Contact = { email: string; socials: { key: SocialKey; label: string; href: string }[] };
+/** Stored shape of settings.contact, as edited in the admin. */
+export type ContactSetting = { email?: string } & Partial<Record<SocialKey, string>>;
+
+/** Email + social links, as set in the admin (falls back to the ones in portfolio.ts). Empty links are left out. */
+export async function getContact(): Promise<Contact> {
+  const rows = await rest<{ value: ContactSetting }[]>("settings?select=value&key=eq.contact");
+  const v: ContactSetting = rows?.[0]?.value ?? {};
+  const keys = Object.keys(SOCIAL_LABELS) as SocialKey[];
+  const fromSite = Object.fromEntries(site.socials.map((s) => [s.icon, s.href])) as Partial<Record<SocialKey, string>>;
+  return {
+    email: (v.email || site.email || "").trim(),
+    socials: keys
+      .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key] ?? fromSite[key] ?? "").trim() }))
+      .filter((s) => /^https?:\/\//.test(s.href)),
   };
 }

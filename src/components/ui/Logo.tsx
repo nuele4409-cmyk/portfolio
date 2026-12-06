@@ -13,7 +13,7 @@ export function Logo({ className }: { className?: string }) {
         <path d="M14 10 C 60 8, 120 9, 186 8" stroke="#2A4BA8" strokeWidth="3" fill="none" opacity="0.6" />
         <path d="M12 51 C 70 53, 130 50, 188 52" stroke="#16296A" strokeWidth="3" fill="none" opacity="0.6" />
       </svg>
-      <span className="relative whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.005em] text-paper-card">{site.name}</span>
+      <span className="relative whitespace-nowrap font-display text-[17px] font-bold tracking-[-0.005em] text-paper-card">{site.nickname}</span>
     </span>
   );
 }

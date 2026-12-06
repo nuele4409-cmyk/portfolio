@@ -1,11 +1,14 @@
-import { closing, site } from "@/data/portfolio";
+import { closing } from "@/data/portfolio";
+import { getContact } from "@/lib/content";
+import { mailHref } from "@/lib/contact";
 import { SplitEyebrow } from "@/components/ui/SplitEyebrow";
 import { DropIn, Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Annotation } from "@/components/ui/Annotation";
 
-export function ClosingCTA() {
+export async function ClosingCTA() {
+  const { email } = await getContact();
   return (
     <section aria-labelledby="closing-title" className="relative py-24 sm:py-32">
       <div className="container">
@@ -22,13 +25,13 @@ export function ClosingCTA() {
               <p className="mx-auto mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-graphite">{closing.sub}</p>
             </Reveal>
             <Reveal delay={0.16} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={site.calendarUrl} size="lg" taped icon="none">
+              <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
                 {closing.primaryCta}
               </ButtonLink>
-              <CopyEmailButton email={site.email} />
+              {email && <CopyEmailButton email={email} />}
             </Reveal>
             <Annotation
-              text="I reply within a day"
+              text={closing.annotation}
               arrow="left"
               color="crimson"
               className="absolute -bottom-10 right-0 hidden lg:flex xl:right-8"

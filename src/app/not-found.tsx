@@ -1,11 +1,14 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ContactProvider } from "@/components/layout/ContactContext";
+import { getContact } from "@/lib/content";
 
 /** Rendered for unknown URLs (outside the site layout), so it brings its own navbar and footer. */
-export default function NotFound() {
+export default async function NotFound() {
+  const contact = await getContact();
   return (
-    <>
+    <ContactProvider value={contact}>
       <Navbar />
       <main id="main" className="relative z-10">
         <section className="container flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
@@ -19,7 +22,7 @@ export default function NotFound() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <Footer contact={contact} />
+    </ContactProvider>
   );
 }

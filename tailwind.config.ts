@@ -46,13 +46,13 @@ const config: Config = {
         margin: "rgba(184, 50, 42, 0.30)", // red notebook margin line
       },
       fontFamily: {
-        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
-        serif: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
-        sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Glyph", "ui-serif", "Georgia", "serif"],
+        serif: ["var(--font-display)", "Glyph", "ui-serif", "Georgia", "serif"],
+        sans: ["var(--font-body)", "Glyph", "ui-sans-serif", "system-ui", "sans-serif"],
         // "mono" is used for index numbers & labels — rendered in the serif to keep it human
-        mono: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
-        ui: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-        hand: ["var(--font-hand)", "cursive"],
+        mono: ["var(--font-display)", "Glyph", "ui-serif", "Georgia", "serif"],
+        ui: ["ui-sans-serif", "system-ui", "Glyph", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        hand: ["var(--font-hand)", "Glyph", "cursive"],
       },
       fontSize: {
         "display-xl": ["clamp(2.6rem, 5vw, 4.6rem)", { lineHeight: "1.06", letterSpacing: "-0.015em" }],

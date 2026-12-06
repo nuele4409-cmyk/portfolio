@@ -20,6 +20,11 @@ const SCREENS: { value: ProjectVisual["screen"]; label: string }[] = [
   { value: "editorial", label: "Editorial site" },
   { value: "dashboard", label: "Dashboard" },
   { value: "tokens", label: "Design tokens" },
+  { value: "campus", label: "Social feed app (phone)" },
+  { value: "exam", label: "Exam / quiz app (phone)" },
+  { value: "ledger", label: "Wallet / ledger (browser)" },
+  { value: "voting", label: "Voting & tickets (browser)" },
+  { value: "support", label: "Help & support site (browser)" },
 ];
 const PLATFORM_KINDS: { value: Platform["kind"]; label: string }[] = [
   { value: "appstore", label: "App Store" },
@@ -150,7 +155,7 @@ export function ProjectEditor({ id }: { id: string }) {
                 label="Title"
                 value={p.title}
                 onChange={(v) => update((d) => ({ ...d, title: v, slug: slugTouched ? d.slug : slugify(v) }))}
-                placeholder="e.g. Tally"
+                placeholder="e.g. INSIDE!"
               />
               <TextInput
                 label="Link name"

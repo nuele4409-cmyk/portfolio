@@ -453,3 +453,313 @@ export function BrowserWireframe({ paper = false }: { paper?: boolean }) {
     </div>
   );
 }
+
+/* ─────────────── Phone: Campus super-app (INSIDE!) ─────────────── */
+export function CampusScreen({ p }: P) {
+  const posts = [
+    { n: "Inside OAU!", h: "@insideoau", t: "2m", body: "Exam timetable for Rain semester is out. Check the Library tab for your faculty’s PDF.", tag: "Academics", likes: "1.2k" },
+    { n: "Tobi A.", h: "@tobi_builds", t: "18m", body: "Who’s going to the NACOS tech week? Tickets are ₦50 on INSIDE!", tag: "Events", likes: "248" },
+    { n: "Delphi AI", h: "@delphi", t: "1h", body: "Stuck on CSC 201? Ask me to explain recursion with an example.", tag: "AI tutor", likes: "96" },
+    { n: "Market", h: "@insidemarket", t: "2h", body: "Fairly used HP laptop, 8GB RAM. Pickup at Moremi Hall. ₦145k, slightly negotiable.", tag: "Marketplace", likes: "61" },
+    { n: "Ada O.", h: "@ada_writes", t: "3h", body: "Just used the CGPA calculator. I need a 4.5 this semester to make first class. We move.", tag: "CGPA", likes: "312" },
+  ];
+  return (
+    <div className="flex h-full flex-col pt-[14%]" style={{ fontSize: "4cqw", background: p.bg, color: p.ink }}>
+      <div className="flex items-center justify-between px-[1.3em]">
+        <p className="text-[1.45em] font-black tracking-[-0.03em]">INSIDE!</p>
+        <span className="rounded-full px-[0.8em] py-[0.3em] text-[0.62em] font-semibold" style={{ background: p.soft }}>
+          OAU · Ile-Ife
+        </span>
+      </div>
+      <div className="mt-[0.9em] flex gap-[1.1em] border-b px-[1.3em] text-[0.78em] font-semibold" style={{ borderColor: p.soft }}>
+        {["For you", "Campus", "Library", "Market"].map((t, i) => (
+          <span key={t} className={cn("pb-[0.55em]", i === 0 ? "border-b-2" : "opacity-55")} style={{ borderColor: p.brand }}>
+            {t}
+          </span>
+        ))}
+      </div>
+      <ul className="flex-1 overflow-hidden">
+        {posts.map((q) => (
+          <li key={q.h} className="flex gap-[0.7em] border-b px-[1.3em] py-[0.85em]" style={{ borderColor: p.soft }}>
+            <span className="grid size-[2.2em] shrink-0 place-items-center rounded-full text-[0.8em] font-bold" style={{ background: p.soft }}>
+              {q.n[0]}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[0.72em]">
+                <b>{q.n}</b> <span className="opacity-55">{q.h} · {q.t}</span>
+              </span>
+              <span className="mt-[0.2em] block text-[0.78em] leading-[1.35]">{q.body}</span>
+              <span className="mt-[0.5em] flex items-center gap-[1em] text-[0.62em] opacity-60">
+                <span className="rounded-full border px-[0.6em] py-[0.1em]" style={{ borderColor: p.soft }}>
+                  {q.tag}
+                </span>
+                <span>♥ {q.likes}</span>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mx-[1.1em] mb-[0.8em] flex items-center gap-[0.7em] rounded-[1em] p-[0.8em]" style={{ background: p.surface, border: `1px solid ${p.soft}` }}>
+        <span className="grid size-[2.4em] place-items-center rounded-[0.5em] text-[0.7em] font-black" style={{ background: p.brand, color: p.bg }}>
+          QR
+        </span>
+        <span className="flex-1 text-[0.72em] leading-tight">
+          <b className="block">Tech Week 2026</b>
+          <span className="opacity-60">Your ticket · Hall B, 10am</span>
+        </span>
+        <span className="text-[0.7em] font-bold">₦50</span>
+      </div>
+      <div className="flex justify-around border-t px-[1em] pb-[2em] pt-[0.7em] text-[0.58em] font-semibold" style={{ borderColor: p.soft }}>
+        {["Feed", "Library", "CGPA", "Delphi", "Tickets"].map((t, i) => (
+          <span key={t} className={i === 0 ? "" : "opacity-50"}>
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── Phone: CBT exam (UTME PrepGrid) ─────────────── */
+export function ExamScreen({ p }: P) {
+  const options = ["Mitochondria", "Ribosome", "Golgi apparatus", "Nucleus"];
+  return (
+    <div className="flex h-full flex-col pt-[14%]" style={{ fontSize: "4cqw", background: p.bg, color: p.ink }}>
+      <div className="flex items-center justify-between px-[1.3em]">
+        <span className="text-[0.75em] font-semibold opacity-70">UTME mock · Biology</span>
+        <span className="rounded-full px-[0.8em] py-[0.3em] font-mono text-[0.75em] font-bold" style={{ background: p.brand, color: p.bg }}>
+          ⏱ 01:42:18
+        </span>
+      </div>
+      <div className="mx-[1.3em] mt-[0.8em] h-[0.35em] overflow-hidden rounded-full" style={{ background: p.soft }}>
+        <div className="h-full w-[46%] rounded-full" style={{ background: p.brand }} />
+      </div>
+      <p className="mt-[1.1em] px-[1.3em] text-[0.7em] font-bold uppercase tracking-[0.12em] opacity-60">Question 23 of 50</p>
+      <p className="mt-[0.4em] px-[1.3em] text-[1.05em] font-semibold leading-[1.35]">Which organelle is known as the powerhouse of the cell?</p>
+      <ul className="mt-[1em] flex flex-col gap-[0.5em] px-[1.2em]">
+        {options.map((o, i) => (
+          <li
+            key={o}
+            className="flex items-center gap-[0.7em] rounded-[0.8em] border px-[0.8em] py-[0.7em] text-[0.82em]"
+            style={i === 0 ? { background: p.brand, color: p.bg, borderColor: p.brand } : { background: p.surface, borderColor: p.soft }}
+          >
+            <span className="grid size-[1.7em] place-items-center rounded-full border text-[0.8em] font-bold" style={{ borderColor: i === 0 ? p.bg : p.soft }}>
+              {"ABCD"[i]}
+            </span>
+            {o}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-[1em] grid grid-cols-10 gap-[0.3em] px-[1.3em]">
+        {Array.from({ length: 30 }, (_, i) => (
+          <span
+            key={i}
+            className="grid aspect-square place-items-center rounded-[0.25em] text-[0.45em] font-semibold"
+            style={i < 22 ? { background: p.brand, color: p.bg } : i === 22 ? { border: `1.5px solid ${p.brand}` } : { background: p.soft }}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <div className="mt-auto flex items-center justify-between gap-[0.6em] px-[1.2em] pb-[2.2em]">
+        <span className="flex-1 rounded-full border py-[0.8em] text-center text-[0.8em] font-semibold" style={{ borderColor: p.soft }}>
+          ← Previous
+        </span>
+        <span className="flex-1 rounded-full py-[0.8em] text-center text-[0.8em] font-semibold" style={{ background: p.brand, color: p.bg }}>
+          Next →
+        </span>
+      </div>
+      <p className="-mt-[1.7em] pb-[0.6em] text-center text-[0.55em] opacity-50">Saved offline · syncs when you&apos;re back online</p>
+    </div>
+  );
+}
+
+/* ─────────────── Browser: Onchain IOUs (Squared) ─────────────── */
+export function LedgerScreen({ p }: P) {
+  const rows = [
+    { who: "0x4f…a91c", what: "Lunch at Ife Grill", amt: "12.5 MON", s: "Owes you", c: "#3DDC97" },
+    { who: "0x9b…22e0", what: "Hackathon cab split", amt: "4.0 MON", s: "You owe", c: "#FF8A65" },
+    { who: "0x17…c3d4", what: "Shared hosting", amt: "20.0 MON", s: "Settled ✓", c: "#9AA0A6" },
+  ];
+  return (
+    <div className="absolute inset-0 flex flex-col" style={{ fontSize: "1.45cqw", background: p.bg, color: p.ink }}>
+      <div className="flex items-center justify-between border-b px-[3em] py-[1.3em]" style={{ borderColor: p.soft }}>
+        <span className="flex items-center gap-[0.5em] text-[1.25em] font-black tracking-tight">
+          <span className="grid size-[1.2em] place-items-center rounded-[0.25em] text-[0.7em]" style={{ background: p.brand, color: p.bg }}>
+            ²
+          </span>
+          Squared
+        </span>
+        <span className="flex items-center gap-[1.4em] text-[0.8em]">
+          <span className="opacity-60">Monad Testnet</span>
+          <span className="rounded-full border px-[1em] py-[0.4em] font-mono font-semibold" style={{ borderColor: p.soft }}>
+            ● 0x8c…7f12
+          </span>
+        </span>
+      </div>
+      <div className="grid flex-1 grid-cols-[1fr_1.5fr] gap-[2.4em] px-[3em] py-[2em]">
+        <div className="flex flex-col gap-[1em]">
+          <div className="rounded-[1em] p-[1.4em]" style={{ background: p.surface, border: `1px solid ${p.soft}` }}>
+            <p className="text-[0.75em] opacity-60">Net balance</p>
+            <p className="mt-[0.3em] text-[2.6em] font-semibold tracking-tight">+8.5 <span className="text-[0.4em] opacity-60">MON</span></p>
+            <p className="mt-[0.3em] text-[0.75em] opacity-60">2 open IOUs · 1 settled</p>
+          </div>
+          <div className="rounded-[1em] p-[1.4em]" style={{ background: p.surface, border: `1px solid ${p.soft}` }}>
+            <p className="text-[0.9em] font-semibold">New IOU</p>
+            <div className="mt-[0.8em] rounded-[0.5em] border px-[0.8em] py-[0.6em] text-[0.75em] opacity-70" style={{ borderColor: p.soft }}>
+              Friend&apos;s wallet or ENS
+            </div>
+            <div className="mt-[0.5em] rounded-[0.5em] border px-[0.8em] py-[0.6em] text-[0.75em] opacity-70" style={{ borderColor: p.soft }}>
+              What&apos;s it for?
+            </div>
+            <div className="mt-[0.8em] rounded-full py-[0.7em] text-center text-[0.8em] font-semibold" style={{ background: p.brand, color: p.bg }}>
+              Record on-chain
+            </div>
+          </div>
+        </div>
+        <div className="rounded-[1em] p-[1.4em]" style={{ background: p.surface, border: `1px solid ${p.soft}` }}>
+          <div className="flex items-center justify-between">
+            <p className="text-[0.95em] font-semibold">Your IOUs</p>
+            <p className="text-[0.7em] opacity-60">Confirmed in under a second</p>
+          </div>
+          <ul className="mt-[1em] flex flex-col">
+            {rows.map((r) => (
+              <li key={r.who} className="flex items-center gap-[1em] border-t py-[0.9em] text-[0.8em]" style={{ borderColor: p.soft }}>
+                <span className="grid size-[2.2em] place-items-center rounded-full font-mono text-[0.75em]" style={{ background: p.soft }}>
+                  {r.who.slice(2, 4)}
+                </span>
+                <span className="flex-1">
+                  <b className="block">{r.what}</b>
+                  <span className="font-mono text-[0.85em] opacity-60">{r.who}</span>
+                </span>
+                <span className="text-right">
+                  <b className="block font-mono">{r.amt}</b>
+                  <span className="text-[0.85em]" style={{ color: r.c }}>
+                    {r.s}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── Browser: Fashion show voting (Crème de la Style) ─────────────── */
+export function VotingScreen({ p }: P) {
+  const people = [
+    { n: "Adaeze O.", d: "Pharmacy", v: 1284, w: 92 },
+    { n: "Tolu B.", d: "Law", v: 1105, w: 79 },
+    { n: "Ifeoluwa K.", d: "Fine Arts", v: 968, w: 69 },
+    { n: "Chidi E.", d: "Engineering", v: 742, w: 53 },
+  ];
+  return (
+    <div className="absolute inset-0 flex flex-col" style={{ fontSize: "1.45cqw", background: p.bg, color: p.ink }}>
+      <div className="flex items-center justify-between border-b px-[3em] py-[1.3em]" style={{ borderColor: p.soft }}>
+        <span className="font-serif text-[1.35em] italic tracking-tight">Crème de la Style</span>
+        <span className="flex items-center gap-[2em] text-[0.8em] opacity-70">
+          <span>Contestants</span>
+          <span>Vote</span>
+          <span>Schedule</span>
+        </span>
+        <span className="rounded-full px-[1.2em] py-[0.5em] text-[0.8em] font-semibold" style={{ background: p.brand, color: p.bg }}>
+          Buy ticket
+        </span>
+      </div>
+      <div className="grid flex-1 grid-cols-[1.4fr_1fr] gap-[2.4em] px-[3em] py-[2em]">
+        <div>
+          <div className="flex items-baseline justify-between">
+            <p className="font-serif text-[2em] leading-none">Live leaderboard</p>
+            <span className="flex items-center gap-[0.4em] text-[0.75em] font-semibold">
+              <span className="size-[0.6em] rounded-full bg-[#E5484D]" /> Voting closes in 02:14:09
+            </span>
+          </div>
+          <ul className="mt-[1.4em] flex flex-col gap-[0.9em]">
+            {people.map((x, i) => (
+              <li key={x.n} className="flex items-center gap-[1em]">
+                <span className="w-[1.4em] font-serif text-[1.2em] italic opacity-60">{i + 1}</span>
+                <span className="size-[2.6em] shrink-0 rounded-full" style={{ background: `linear-gradient(135deg, ${p.soft}, ${p.surface})`, border: `1px solid ${p.soft}` }} />
+                <span className="flex-1">
+                  <span className="flex justify-between text-[0.85em]">
+                    <b>
+                      {x.n} <span className="font-normal opacity-60">· {x.d}</span>
+                    </b>
+                    <span className="font-mono">{x.v.toLocaleString()} votes</span>
+                  </span>
+                  <span className="mt-[0.4em] block h-[0.5em] overflow-hidden rounded-full" style={{ background: p.soft }}>
+                    <span className="block h-full rounded-full" style={{ width: `${x.w}%`, background: p.brand }} />
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-[1em] p-[1.4em]" style={{ background: p.surface, border: `1px solid ${p.soft}` }}>
+          <p className="text-[0.95em] font-semibold">Vote for Adaeze</p>
+          <div className="mt-[1em] grid grid-cols-3 gap-[0.5em] text-center text-[0.8em]">
+            {["5 votes", "20 votes", "50 votes"].map((v, i) => (
+              <span key={v} className="rounded-[0.5em] border py-[0.6em]" style={i === 1 ? { background: p.brand, color: p.bg, borderColor: p.brand } : { borderColor: p.soft }}>
+                {v}
+              </span>
+            ))}
+          </div>
+          <p className="mt-[1em] text-[0.75em] opacity-60">Pay with card, transfer or USSD</p>
+          <div className="mt-[1em] rounded-full py-[0.75em] text-center text-[0.85em] font-semibold" style={{ background: p.brand, color: p.bg }}>
+            Pay ₦2,000 with Paystack
+          </div>
+          <p className="mt-[0.8em] text-center text-[0.7em] opacity-60">Votes count the moment payment clears</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────── Browser: Student support (OSCESS) ─────────────── */
+export function SupportScreen({ p }: P) {
+  return (
+    <div className="absolute inset-0 flex flex-col" style={{ fontSize: "1.45cqw", background: p.bg, color: p.ink }}>
+      <div className="flex items-center justify-between px-[3em] py-[1.3em]">
+        <span className="text-[1.2em] font-bold tracking-tight">OSCESS</span>
+        <span className="flex gap-[2em] text-[0.8em] opacity-70">
+          <span>Get help</span>
+          <span>Peer support</span>
+          <span>Resources</span>
+        </span>
+        <span className="rounded-full bg-[#C2362F] px-[1.2em] py-[0.5em] text-[0.8em] font-semibold text-white">Emergency</span>
+      </div>
+      <div className="px-[3em] pt-[1.2em]">
+        <p className="text-[2.7em] font-semibold leading-[1.08] tracking-[-0.02em]">
+          You don&apos;t have to
+          <br />
+          handle this alone.
+        </p>
+        <p className="mt-[0.8em] max-w-[30em] text-[0.95em] leading-[1.6] opacity-70">Pick what you need right now. Everything here is free and confidential for students.</p>
+      </div>
+      <div className="mt-[1.8em] grid grid-cols-3 gap-[1.2em] px-[3em]">
+        {[
+          { t: "I need help now", d: "Campus security, clinic and helplines, one tap to call.", strong: true },
+          { t: "Talk to someone", d: "Join a moderated peer-support room, anonymously.", strong: false },
+          { t: "Find guidance", d: "Step-by-step help for exams, health and money stress.", strong: false },
+        ].map((c) => (
+          <div
+            key={c.t}
+            className="rounded-[1em] p-[1.3em]"
+            style={c.strong ? { background: p.brand, color: p.bg } : { background: p.surface, border: `1px solid ${p.soft}` }}
+          >
+            <p className="text-[1.05em] font-semibold">{c.t}</p>
+            <p className="mt-[0.5em] text-[0.78em] leading-[1.5] opacity-75">{c.d}</p>
+            <p className="mt-[1em] text-[0.8em] font-semibold">Open →</p>
+          </div>
+        ))}
+      </div>
+      <div className="mx-[3em] mt-auto mb-[1.6em] flex items-center justify-between rounded-[0.8em] px-[1.3em] py-[0.9em] text-[0.8em]" style={{ background: p.soft }}>
+        <span>
+          <b>Health Centre</b> <span className="opacity-60">· open 24 hours</span>
+        </span>
+        <span className="font-mono font-semibold">Call · Directions</span>
+      </div>
+    </div>
+  );
+}

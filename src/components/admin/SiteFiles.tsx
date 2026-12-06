@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/data/portfolio";
-import type { SiteMedia } from "@/lib/content";
+import { SOCIAL_LABELS, type ContactSetting, type SiteMedia, type SocialKey } from "@/lib/content";
 import { NO_TRACK_KEY } from "@/components/analytics/VisitTracker";
 import { useAdmin } from "./AdminShell";
 import { publishChanges } from "./data";
@@ -14,6 +14,9 @@ export function SiteFiles() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [skipMe, setSkipMe] = useState(false);
+  const [contact, setContact] = useState<ContactSetting>({});
+  const [contactBusy, setContactBusy] = useState(false);
+  const [contactStatus, setContactStatus] = useState("");
 
   useEffect(() => {
     sb.from("settings")
@@ -22,8 +25,14 @@ export function SiteFiles() {
       .maybeSingle()
       .then(({ data }) => {
         const v = data?.value as Partial<SiteMedia> | undefined;
-        if (v) setMedia((m) => ({ portrait: { ...m.portrait, ...(v.portrait ?? {}) }, resumeUrl: v.resumeUrl || m.resumeUrl }));
+        // "/resume.pdf" was the starter sample, not a real upload
+        if (v) setMedia((m) => ({ portrait: { ...m.portrait, ...(v.portrait ?? {}) }, resumeUrl: v.resumeUrl && v.resumeUrl !== "/resume.pdf" ? v.resumeUrl : "" }));
       });
+    sb.from("settings")
+      .select("value")
+      .eq("key", "contact")
+      .maybeSingle()
+      .then(({ data }) => setContact((data?.value as ContactSetting) ?? {}));
     try {
       setSkipMe(Boolean(localStorage.getItem(NO_TRACK_KEY)));
     } catch {}
@@ -43,6 +52,27 @@ export function SiteFiles() {
     setStatus(live ? "Saved. It's live on the site." : "Saved. The site will catch up within the hour.");
   };
 
+  const saveContact = async () => {
+    const email = (contact.email ?? "").trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setContactStatus("That email doesn't look right.");
+    const next: ContactSetting = { email };
+    for (const k of Object.keys(SOCIAL_LABELS) as SocialKey[]) {
+      const raw = (contact[k] ?? "").trim();
+      next[k] = raw && !/^https?:\/\//.test(raw) ? `https://${raw}` : raw;
+    }
+    setContact(next);
+    setContactBusy(true);
+    setContactStatus("");
+    const { error } = await sb.from("settings").upsert({ key: "contact", value: next });
+    if (error) {
+      setContactBusy(false);
+      return setContactStatus(error.message);
+    }
+    const live = await publishChanges();
+    setContactBusy(false);
+    setContactStatus(live ? "Saved. It's live on the site." : "Saved. The site will catch up within the hour.");
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -54,7 +84,7 @@ export function SiteFiles() {
         <div className="grid gap-4 sm:grid-cols-2">
           <UploadField label="Photo" value={media.portrait.src} folder="site" aspect="aspect-[4/5]" onChange={(src) => save({ ...media, portrait: { ...media.portrait, src: src || site.portrait.src } })} />
           <div>
-            <TextInput label="Describe the photo" hint="For screen readers and search engines, e.g. “Jordan smiling at a desk”." value={media.portrait.alt} onChange={(alt) => setMedia({ ...media, portrait: { ...media.portrait, alt } })} />
+            <TextInput label="Describe the photo" hint="For screen readers and search engines, e.g. “Nifemi smiling outdoors”." value={media.portrait.alt} onChange={(alt) => setMedia({ ...media, portrait: { ...media.portrait, alt } })} />
             <Btn className="mt-3" variant="ghost" busy={busy} onClick={() => save(media)}>
               Save description
             </Btn>
@@ -62,8 +92,25 @@ export function SiteFiles() {
         </div>
       </Card>
 
-      <Card title="Résumé" desc="The PDF behind every “Download resume” button.">
-        <UploadField label="PDF" accept="application/pdf" preview="file" value={media.resumeUrl} folder="files" onChange={(url) => save({ ...media, resumeUrl: url || site.resumeUrl })} />
+      <Card title="Contact & socials" desc="Every “Let's talk” button opens an email to this address. Social links show in the footer; leave one empty to hide it.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <TextInput label="Email for clients" value={contact.email ?? ""} onChange={(email) => setContact({ ...contact, email })} />
+          </div>
+          {(Object.keys(SOCIAL_LABELS) as SocialKey[]).map((k) => (
+            <TextInput key={k} label={SOCIAL_LABELS[k]} hint="Full link, e.g. https://…" value={contact[k] ?? ""} onChange={(v) => setContact({ ...contact, [k]: v })} />
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Btn busy={contactBusy} onClick={saveContact}>
+            Save contact details
+          </Btn>
+          {contactStatus && <p className="text-[14px] font-bold text-[#2F6B3A]">{contactStatus}</p>}
+        </div>
+      </Card>
+
+      <Card title="Résumé" desc="Upload a PDF to show a “Download résumé” button. With no PDF, the button becomes “Let's talk”.">
+        <UploadField label="PDF" accept="application/pdf" preview="file" value={media.resumeUrl} folder="files" onChange={(url) => save({ ...media, resumeUrl: url || "" })} />
       </Card>
 
       <Card title="This device" desc="Visits from devices where you've signed in to the admin are never counted.">

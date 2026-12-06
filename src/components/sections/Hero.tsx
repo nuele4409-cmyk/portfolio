@@ -10,6 +10,8 @@ import { HighlightSwipe } from "@/components/ui/HighlightSwipe";
 import { Annotation } from "@/components/ui/Annotation";
 import { Tape } from "@/components/ui/Tape";
 import { useIntroReady } from "@/lib/intro";
+import { useContact } from "@/components/layout/ContactContext";
+import { mailHref } from "@/lib/contact";
 
 /** CSS-driven entrance (runs before hydration, so it never delays LCP) */
 const up = (delay: number) => ({
@@ -18,6 +20,7 @@ const up = (delay: number) => ({
 
 export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.href }: { portrait?: { src: string; alt: string }; resumeUrl?: string }) {
   const ready = useIntroReady();
+  const { email } = useContact();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 xl:grid-cols-[minmax(0,470px)_1fr] xl:gap-24">
@@ -41,7 +44,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
               />
             </div>
             <figcaption className="absolute inset-x-5 bottom-6 font-hand text-[28px] leading-none text-ink sm:inset-x-7 sm:bottom-8">
-              {site.name.split(" ")[0]}, {new Date().getFullYear()}
+              {site.nickname}, {new Date().getFullYear()}
             </figcaption>
           </figure>
           <Annotation
@@ -69,15 +72,21 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
             <ButtonLink href={hero.primaryCta.href} size="lg" icon="none">
               {hero.primaryCta.label}
             </ButtonLink>
-            <ButtonLink
-              href={resumeUrl}
-              size="lg"
-              variant="secondary"
-              download
-              icon={<Download aria-hidden strokeWidth={2} className="size-[18px] transition-transform duration-200 group-hover:translate-y-0.5" />}
-            >
-              {hero.secondaryCta.label}
-            </ButtonLink>
+            {resumeUrl ? (
+              <ButtonLink
+                href={resumeUrl}
+                size="lg"
+                variant="secondary"
+                download
+                icon={<Download aria-hidden strokeWidth={2} className="size-[18px] transition-transform duration-200 group-hover:translate-y-0.5" />}
+              >
+                {hero.secondaryCta.label}
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={mailHref(email)} size="lg" variant="secondary" icon="none">
+                Let&apos;s talk
+              </ButtonLink>
+            )}
           </div>
         </div>
       </div>

@@ -47,7 +47,7 @@ export type ProjectVisual = {
   /** Which coded mockup to render */
   kind: "phone" | "browser" | "system";
   /** Which screen design to render inside the frame */
-  screen: "finance" | "fitness" | "landing" | "editorial" | "tokens" | "dashboard";
+  screen: "finance" | "fitness" | "landing" | "editorial" | "tokens" | "dashboard" | "campus" | "exam" | "ledger" | "voting" | "support";
   palette: VisualPalette;
   /**
    * Optional: drop a real screenshot in /public/images/work and set it here.
@@ -96,31 +96,28 @@ export type Project = {
 /* ────────────────────────────── Site ────────────────────────────── */
 
 export const site = {
-  name: "Jordan Ellis", // ← your full name
-  monogram: "JE", // ← initials for the wordmark badge
-  role: "Product Designer & Engineer",
-  discipline: "Design × Code",
-  location: "Lagos · Working worldwide",
-  email: "hello@jordanellis.design", // ← used by Copy Email + mailto links
-  url: "https://jordanellis.design", // ← your production domain (used for OG + sitemap)
-  calendarUrl: "https://cal.com/your-handle/intro", // ← Cal.com / Calendly link for "Book a call"
-  resumeUrl: "/resume.pdf", // ← replace /public/resume.pdf
-  availability: { open: true, label: "Available for new projects · Q1 2027" },
+  name: "Akangbe Oluwanifemi Emmanuel", // ← full name (footer, page titles, social preview)
+  nickname: "Big NIFS! 𓃵", // ← what people call you: logo, photo caption, intro cover
+  monogram: "BN", // ← initials for the wordmark badge
+  role: "Full-Stack Web, Mobile & AI Engineer",
+  company: { name: "Nexus Core Innovations Limited", rc: "RC 9980742" },
+  location: "Ile-Ife, Nigeria · Remote worldwide",
+  // Email and social links are set in the admin (Photos & files → Contact & socials).
+  // These are only used until then.
+  email: "",
+  url: "https://portfolio-ur1n.vercel.app", // ← your production domain (used for OG + sitemap)
+  resumeUrl: "", // ← upload a PDF in the admin to show the "Download résumé" button
+  availability: { open: true, label: "Open for web, mobile & AI projects" },
   portrait: {
-    // Replace with /images/portrait.jpg (4:5 crop). SVG placeholder ships by default.
+    // Upload your photo in the admin. This placeholder is used until then.
     src: "/images/portrait.svg",
-    alt: "Portrait of Jordan Ellis, smiling, in a studio",
+    alt: "Akangbe Oluwanifemi Emmanuel (Big NIFS!), smiling",
     width: 960,
     height: 1200,
   },
   description:
-    "Product designer and engineer. I design and build mobile apps, websites and design systems for founders and small product teams.",
-  socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle", icon: "linkedin" },
-    { label: "X", href: "https://x.com/your-handle", icon: "x" },
-    { label: "GitHub", href: "https://github.com/your-handle", icon: "github" },
-    { label: "Dribbble", href: "https://dribbble.com/your-handle", icon: "dribbble" },
-  ] as const,
+    "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web, mobile and AI engineer in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
+  socials: [] as { label: string; href: string; icon: "linkedin" | "x" | "github" | "instagram" }[],
 };
 
 export const nav = [
@@ -135,28 +132,28 @@ export const nav = [
 
 export const hero = {
   // Headline renders as: lead + [highlight, drawn with an animated swipe] + tail
-  lead: "I design apps and websites,",
-  highlight: "then I build them",
+  lead: "I build web and mobile apps,",
+  highlight: "then I add the AI",
   tail: "too.",
   sub: [
-    "I'm a product designer who also writes the code. For six years I've been taking products from rough sketches to the app store.",
-    "Most of my clients are founders and small teams who want one person to handle both the design and the build.",
+    "I'm a full-stack and AI engineer, and the founder of Nexus Core Innovations Limited. I build cross-platform apps, AI features and web portals that handle real traffic.",
+    "I work with startups, businesses and organisations that want a solid product shipped without the extra fluff.",
   ],
   primaryCta: { label: "View my work", href: "/#work" },
-  secondaryCta: { label: "Download resume", href: "/resume.pdf" },
+  secondaryCta: { label: "Download résumé", href: "" },
   // Handwritten margin note pointing at the portrait — keep it under 5 words
   annotation: "that's me, hi!",
   stats: [
-    { value: "6 yrs", label: "Designing & building" },
-    { value: "30+", label: "Products shipped" },
-    { value: "1.2M", label: "People using them" },
+    { value: "10+", label: "Apps & platforms live" },
+    { value: "13.4k+", label: "People in my community" },
+    { value: "9,000+", label: "Students on my edtech portals" },
   ],
 };
 
 /* ────────────────────────────── 02 Logos ────────────────────────────── */
 /**
- * Fictional sample brands rendered as typographic wordmarks.
- * To use real logos: add `src: "/logos/acme.svg"` (monochrome SVG works best).
+ * Companies and organisations I've worked with, shown as typographic wordmarks.
+ * To use real logos: add `src: "/logos/name.svg"` (monochrome SVG works best).
  */
 export type Logo = {
   name: string;
@@ -166,299 +163,267 @@ export type Logo = {
 };
 
 export const logos: Logo[] = [
-  { name: "Halcyon", mark: "circle", style: "serif" },
-  { name: "Tally", mark: "square", style: "sans" },
-  { name: "Northwind", mark: "triangle", style: "sans" },
-  { name: "Orbit", mark: "ring", style: "sans" },
-  { name: "Fieldwork", mark: "slash", style: "mono" },
-  { name: "Granite", mark: "bars", style: "sans" },
-  { name: "Lumen & Co", mark: "circle", style: "serif" },
-  { name: "Meridian", mark: "bars", style: "mono" },
+  { name: "Nexus Core Innovations", mark: "ring", style: "sans" },
+  { name: "Gat Noble Ventures", mark: "square", style: "serif" },
+  { name: "Afolag Golden Profile", mark: "circle", style: "serif" },
+  { name: "Tamkan Nigeria", mark: "triangle", style: "sans" },
+  { name: "OTA FEST", mark: "bars", style: "mono" },
+  { name: "Inside OAU!", mark: "slash", style: "sans" },
+  { name: "NACOS OAU", mark: "square", style: "mono" },
+  { name: "Crème de la Style", mark: "circle", style: "serif" },
 ];
 
 /* ────────────────────────────── 03 Projects ────────────────────────────── */
 
 export const workSection = {
   eyebrow: "Selected work",
-  headline: "Things I've designed and built.",
-  sub: "Apps, websites and design systems. Most of them are still in use today.",
+  headline: "Things I've built.",
+  sub: "Apps and platforms that real people use, plus a hackathon build I'm proud of.",
 };
 
 export const workFilters: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All work" },
   { id: "mobile", label: "Mobile apps" },
-  { id: "web", label: "Websites" },
-  { id: "system", label: "Design systems" },
+  { id: "web", label: "Web apps & sites" },
 ];
 
 export const projects: Project[] = [
   {
-    slug: "tally",
-    title: "Tally",
+    slug: "inside",
+    title: "INSIDE!",
     category: "mobile",
     categoryLabel: "Mobile app",
     year: "2026",
     featured: true,
     summary:
-      "Small shop owners were spending hours on paper invoices. I designed and built an app that lets them send one in under 30 seconds.",
-    metrics: ["3× faster invoicing", "48k+ downloads"],
-    role: "Lead product designer & React Native engineer",
-    platforms: [
-      { kind: "appstore", label: "App Store", href: "https://apps.apple.com" },
-      { kind: "playstore", label: "Play Store", href: "https://play.google.com" },
-    ],
-    annotation: "30-sec invoices!",
+      "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace and QR event tickets.",
+    metrics: ["80+ beta testers", "13.4k+ community"],
+    role: "Founder & lead engineer (mobile & AI)",
+    platforms: [{ kind: "web", label: "insideoau.app (beta)", href: "https://insideoau.app" }],
+    annotation: "campus life, one app",
     visual: {
       kind: "phone",
-      screen: "finance",
-      palette: { bg: "#F3F1EA", surface: "#FFFFFF", brand: "#1F3D2B", ink: "#14201A", soft: "#D9E7DC" },
+      screen: "campus",
+      palette: { bg: "#000000", surface: "#0E0E0E", brand: "#FFFFFF", ink: "#F5F5F5", soft: "#262626" },
     },
     caseStudy: {
-      tagline: "Invoicing for people with a shop to run.",
-      timeline: "14 weeks · 2025–2026",
-      team: "1 designer (me), 2 engineers, 1 PM",
-      tools: ["Figma", "React Native", "Expo", "TypeScript", "Reanimated", "Supabase"],
+      tagline: "Campus life in one app: social, study, AI and shopping.",
+      timeline: "5 months · 2026",
+      team: "Me as lead engineer, with our CTO and COO at Nexus Core",
+      tools: ["React Native", "Expo SDK 57", "TypeScript", "Supabase", "PostgreSQL", "LLM APIs", "Paystack"],
       problem: [
-        "Tally's users run salons, repair shops and catering businesses. Most of them wrote invoices on paper or sent them over WhatsApp, and then forgot to chase payment.",
-        "The apps already out there were made for accountants. Nobody had designed one for someone standing at a counter with a customer waiting.",
+        "At Obafemi Awolowo University, news, notes and student business happen across hundreds of messy WhatsApp groups and payment links nobody fully trusts.",
+        "Students miss important academic updates, struggle to find past questions, and buying an event ticket or paying a student vendor takes far more effort than it should.",
       ],
       exploration: {
         intro:
-          "For the first two weeks I sat in with six business owners while they worked. After that I sketched every flow on paper and tested it as a clickable prototype before writing any code.",
+          "Running a campus media channel with 13,400+ followers showed me what frustrates students every day, so I built the app around things they already do. I went with a clean, dark, X-style layout for speed, added an AI study assistant, and put beta builds on Google Play and TestFlight for over 80 students and class reps.",
         notes: [
-          { title: "One-thumb use", body: "Every main action sits in the bottom 40% of the screen, where your thumb already is." },
-          { title: "Less typing", body: "Items, tax and due date are copied from the last invoice you sent that customer." },
-          { title: "Works without signal", body: "Invoices save on the phone and go out once the connection comes back. A lot of our users have patchy data." },
+          { title: "Audience first", body: "With 13k+ students already following us, we had real testers and honest feedback from day one." },
+          { title: "Made for bad network", body: "Campus data drops a lot, so the feed and study materials are saved on the phone." },
+          { title: "Tiny fees win", body: "A flat ₦50 ticket fee gave student event organisers no reason to say no." },
         ],
       },
       decisions: [
-        { title: "Dropping the long form", body: "The first version had a 14-field form. I replaced it with a builder that asks one thing at a time, and completion went from 61% to 94%." },
-        { title: "Money first", body: "The home screen opens on how much you're owed this week. We left out the charts because nobody asked for them." },
-        { title: "A clear “sent”", body: "A short animation confirms when an invoice has gone out. Duplicate sends dropped by 80%." },
+        { title: "Expo + Supabase", body: "One codebase let us ship to TestFlight and the Play Console at the same time, with live data sync." },
+        { title: "Black and white only", body: "Leaving out colour keeps busy feeds, timetables and listings easy to read on small screens." },
+        { title: "Built for more campuses", body: "INSIDE! is the core, and Inside OAU! is the first campus on it, so other universities can follow." },
       ],
       results: [
-        { value: "3×", label: "Faster to send an invoice" },
-        { value: "48k", label: "Downloads in 6 months" },
-        { value: "4.8★", label: "Average store rating" },
-        { value: "−32%", label: "Late payments" },
+        { value: "80+", label: "Students and class reps in the beta" },
+        { value: "7", label: "Features in one app" },
+        { value: "13.4k", label: "People ready for the public launch" },
       ],
       quote: {
-        text: "Jordan spent time in our customers' shops before designing anything, and you can feel it in the app.",
-        author: "Ama K.",
-        role: "Co-founder, Tally",
+        text: "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+        author: "Fola Adam",
+        role: "CTO, Nexus Core Innovations Limited",
       },
     },
   },
   {
-    slug: "halcyon",
-    title: "Halcyon",
-    category: "web",
-    categoryLabel: "Marketing website",
+    slug: "utme-prepgrid",
+    title: "UTME PrepGrid",
+    category: "mobile",
+    categoryLabel: "Mobile & web app",
     year: "2026",
     featured: true,
     summary:
-      "Halcyon had a good product and a website that undersold it. I rewrote the story and rebuilt the site in five weeks.",
-    metrics: ["+62% demo requests", "98 Lighthouse"],
-    role: "Brand, web design & Next.js build",
-    platforms: [{ kind: "web", label: "Live site", href: "https://example.com" }],
-    visual: {
-      kind: "browser",
-      screen: "landing",
-      palette: { bg: "#0F1B17", surface: "#16261F", brand: "#C7F284", ink: "#EEF3EC", soft: "#2A3D34" },
-    },
-    caseStudy: {
-      tagline: "Carbon accounting, explained plainly.",
-      timeline: "5 weeks · 2026",
-      team: "1 designer-engineer (me), founder, copywriter",
-      tools: ["Figma", "Next.js", "Tailwind CSS", "Framer Motion", "Sanity"],
-      problem: [
-        "The old site listed features. Buyers mostly wanted to know if they could trust the numbers.",
-        "Sales calls kept starting with the basics, because the website wasn't covering them.",
-      ],
-      exploration: {
-        intro: "I asked the sales team for the five objections they heard most, then built the page to answer them one by one.",
-        notes: [
-          { title: "Words first", body: "I wrote the copy straight into the wireframes, so we knew the story worked before anything was styled." },
-          { title: "Three directions", body: "In five buyer interviews, a calm editorial look beat the “climate green” and dark fintech options." },
-          { title: "Show the real thing", body: "The stock globe illustration went. A small animation of the actual audit trail took its place." },
-        ],
-      },
-      decisions: [
-        { title: "One goal", body: "Every section ends with the same “book a demo” button. The menu went from 9 links to 4." },
-        { title: "Animation that explains", body: "The animations show how data moves through the product. Nothing moves just for decoration." },
-        { title: "Marketing can edit it", body: "Each section is a Sanity block, so the team can put up new pages without me." },
-      ],
-      results: [
-        { value: "+62%", label: "Demo requests in 60 days" },
-        { value: "98", label: "Lighthouse performance" },
-        { value: "−41%", label: "Bounce rate" },
-        { value: "5 wks", label: "Brief to launch" },
-      ],
-    },
-  },
-  {
-    slug: "granite",
-    title: "Granite",
-    category: "system",
-    categoryLabel: "Design system",
-    year: "2025",
-    featured: true,
-    summary:
-      "Four product teams had built four versions of every button. I made one shared system in Figma and React, and all four teams use it now.",
-    metrics: ["120+ components", "−40% UI build time"],
-    role: "Design systems lead",
-    platforms: [{ kind: "figma", label: "Figma library", href: "https://figma.com" }],
-    visual: {
-      kind: "system",
-      screen: "tokens",
-      palette: { bg: "#FFFFFF", surface: "#F6F5F1", brand: "#2563EB", ink: "#141413", soft: "#DBE6FD" },
-    },
-    caseStudy: {
-      tagline: "One set of components, from Figma to code.",
-      timeline: "6 months · 2025",
-      team: "2 designers, 3 engineers, squad champions",
-      tools: ["Figma Variables", "Storybook", "React", "TypeScript", "Style Dictionary", "Radix UI"],
-      problem: [
-        "An audit found 47 button styles, 23 shades of grey and no shared spacing scale across four products.",
-        "Every new feature started from zero, and the same accessibility bugs kept coming back.",
-      ],
-      exploration: {
-        intro: "I ran the audit as a workshop so each team could see the mess for themselves. After that, nobody needed convincing.",
-        notes: [
-          { title: "Tokens first", body: "We agreed on colour, type, spacing and motion tokens before building any components." },
-          { title: "A real test", body: "One team rebuilt checkout with the early version, which showed us what broke in real use." },
-          { title: "Docs people read", body: "Each component comes with do and don't examples, plus code you can copy." },
-        ],
-      },
-      decisions: [
-        { title: "Small pieces", body: "We built small parts that fit together, instead of huge components with 30 settings." },
-        { title: "Accessible by default", body: "Focus states, contrast and keyboard support are built into the components, so nobody has to catch them in review." },
-        { title: "One changelog", body: "Figma and npm releases share a changelog, so design and code stay in step." },
-      ],
-      results: [
-        { value: "120+", label: "Components in production" },
-        { value: "−40%", label: "UI build time per feature" },
-        { value: "4/4", label: "Squads adopted in 6 months" },
-        { value: "AA", label: "WCAG 2.2 across all primitives" },
-      ],
-    },
-  },
-  {
-    slug: "orbit",
-    title: "Orbit",
-    category: "mobile",
-    categoryLabel: "Mobile app",
-    year: "2025",
-    featured: false,
-    summary: "A strength-training app that fits your workouts around your week.",
-    metrics: ["71% week-4 retention"],
-    role: "Product designer",
-    platforms: [{ kind: "appstore", label: "App Store", href: "https://apps.apple.com" }],
+      "Students preparing for JAMB needed realistic CBT practice that still works when their data doesn't. I built a web CBT portal used by over 9,000 students, then UTME PrepGrid, an offline-first Flutter app with a full JAMB simulator.",
+    metrics: ["9,000+ students", "Works offline"],
+    role: "Solo full-stack & Flutter developer",
+    platforms: [],
+    annotation: "9,000+ students prepped",
     visual: {
       kind: "phone",
-      screen: "fitness",
-      palette: { bg: "#111111", surface: "#1C1C1C", brand: "#FF6A3D", ink: "#F5F5F2", soft: "#2B2B2B" },
+      screen: "exam",
+      palette: { bg: "#FFFFFF", surface: "#F6F6F6", brand: "#0A0A0A", ink: "#0A0A0A", soft: "#E6E6E6" },
     },
     caseStudy: {
-      tagline: "A training plan that copes with busy weeks.",
-      timeline: "10 weeks · 2025",
-      team: "2 designers, 3 engineers",
-      tools: ["Figma", "Protopie", "SwiftUI handoff"],
+      tagline: "CBT exam practice that keeps working offline.",
+      timeline: "6 months, over a few versions · 2026",
+      team: "Just me, with 7 tutors writing the questions",
+      tools: ["Flutter", "Dart", "SQLite (Drift)", "Supabase", "HTML", "CSS", "JavaScript"],
       problem: [
-        "People quit fitness apps the first week life gets busy. Miss a few sessions and the plan makes you feel behind.",
+        "Thousands of Nigerian school leavers prepare for JAMB and Post-UTME with old PDFs, or with websites that fall over when mobile data drops.",
+        "Without timed, realistic practice, even strong students lose marks to poor time management on exam day.",
       ],
       exploration: {
-        intro: "We built three ways of rescheduling missed sessions and tested them with real users for two weeks.",
+        intro:
+          "I started with simple web CBT portals, run alongside free online crash classes, to see how they held up with lots of students at once. After more than 9,000 candidates had used them, I built UTME PrepGrid in Flutter, with the questions stored on the phone so a full exam runs smoothly offline.",
         notes: [
-          { title: "Diary study", body: "Twelve people logged every session they skipped, and why." },
-          { title: "A calendar that moves", body: "Missed sessions shift to another day instead of turning red." },
+          { title: "Daily mocks spread fast", body: "Posting a fresh PIN in study groups each day brought a rush of students taking the mock together." },
+          { title: "Web first, app second", body: "The web portals proved people wanted this before I spent time on offline mobile storage." },
         ],
       },
       decisions: [
-        { title: "No guilt", body: "We took out all the “you broke your streak” messages." },
-        { title: "Big numbers", body: "The set counter is big enough to read from a bench, mid-rep." },
+        { title: "Questions saved on the phone", body: "Storing questions locally with SQLite (Drift) means no lag and no lost answers in a timed exam, even on bad network." },
+        { title: "One Flutter codebase", body: "The same code runs on Android, iOS and the web." },
       ],
       results: [
-        { value: "71%", label: "Week-4 retention" },
-        { value: "+2.3", label: "Sessions / week" },
+        { value: "7,000+", label: "UTME candidates on the first portal" },
+        { value: "2,000+", label: "Post-UTME applicants in 2026" },
+        { value: "<1s", label: "To move between questions" },
       ],
+      quote: {
+        text: "Thousands of students logged in at once and the CBT site never crashed. The kids got used to the timer before their real exam.",
+        author: "Tutor",
+        role: "Post-UTME Prep Academy",
+      },
     },
   },
   {
-    slug: "fieldwork-journal",
-    title: "Fieldwork Journal",
+    slug: "squared",
+    title: "Squared",
     category: "web",
-    categoryLabel: "Editorial website",
-    year: "2024",
-    featured: false,
-    summary: "An online journal for an architecture studio, designed so people actually finish the long essays.",
-    metrics: ["4m 40s avg. read time"],
-    role: "Design & front-end",
-    platforms: [{ kind: "web", label: "Live site", href: "https://example.com" }],
+    categoryLabel: "Onchain web app",
+    year: "2026",
+    featured: true,
+    summary:
+      "Splitting bills with friends usually ends with someone forgetting what they owe. For the Spark Hackathon I built Squared, a web app on Monad Testnet that records IOUs onchain and lets friends settle up.",
+    metrics: ["Spark Hackathon 2026", "Live on Monad Testnet"],
+    role: "Full-stack & smart contract developer",
+    platforms: [{ kind: "web", label: "Live demo", href: "https://squared-alpha.vercel.app" }],
+    annotation: "hackathon build",
     visual: {
       kind: "browser",
-      screen: "editorial",
-      palette: { bg: "#F4EFE6", surface: "#FFFFFF", brand: "#9A3412", ink: "#1C1917", soft: "#E7DFD1" },
+      screen: "ledger",
+      palette: { bg: "#0A0A0A", surface: "#141414", brand: "#FFFFFF", ink: "#F2F2F2", soft: "#2A2A2A" },
     },
     caseStudy: {
-      tagline: "Long essays, made easy to read.",
-      timeline: "6 weeks · 2024",
-      team: "Solo, with the studio's editor",
-      tools: ["Figma", "Astro", "MDX"],
-      problem: ["The studio's essays were PDFs that nobody finished. They wanted them read, shared and quoted."],
+      tagline: "Friendly IOUs, recorded onchain.",
+      timeline: "2 weeks · July 2026",
+      team: "Solo hackathon build",
+      tools: ["Solidity", "React", "Vite", "wagmi", "viem", "Vercel"],
+      problem: [
+        "Small loans and shared costs between friends run on memory and trust. When there's a disagreement, there's no shared record both people can check.",
+        "Normal bill-splitting apps keep that record on their own servers, where neither person really owns it.",
+      ],
       exploration: {
-        intro: "I started with the reading itself (line length, spacing, footnotes) before thinking about layout.",
+        intro:
+          "I wrote a small Solidity contract that logs IOUs and settlements on Monad Testnet, then built a simple React + Vite front end with wagmi and viem, so connecting a wallet and creating an IOU takes seconds.",
         notes: [
-          { title: "Sidenotes", body: "Footnotes sit in the margin, so you don't lose your place." },
-          { title: "Pictures and text", body: "Full-width images and text take turns at a steady pace." },
+          { title: "Fast chains feel normal", body: "Monad confirms so quickly that the app feels like any ordinary web app." },
+          { title: "Typed wallet hooks", body: "Using viem and wagmi cut down wallet bugs while shipping under hackathon pressure." },
         ],
       },
       decisions: [
-        { title: "68-character lines", body: "Lines stay around 68 characters on every screen size, which is easy on the eyes." },
-        { title: "No popups", body: "The newsletter sign-up comes at the end of the essay, after people have read it." },
+        { title: "Keep the contract small", body: "Storing only what's needed keeps gas costs low for every IOU." },
+        { title: "No crypto jargon", body: "Creating an IOU reads like sending a receipt, not like making a transaction." },
       ],
       results: [
-        { value: "4:40", label: "Average read time" },
-        { value: "3×", label: "Newsletter sign-ups" },
+        { value: "2 wks", label: "From idea to a working app" },
+        { value: "Live", label: "On Monad Testnet, submitted on time" },
       ],
     },
   },
   {
-    slug: "northwind-ops",
-    title: "Northwind Ops",
-    category: "system",
-    categoryLabel: "Product UI kit",
-    year: "2024",
+    slug: "creme-de-la-style",
+    title: "Crème de la Style",
+    category: "web",
+    categoryLabel: "Event platform",
+    year: "2026",
     featured: false,
-    summary: "A dashboard kit for a logistics platform. 300 dispatchers use it every day.",
-    metrics: ["−22% task time"],
-    role: "Product designer",
-    platforms: [{ kind: "figma", label: "Figma library", href: "https://figma.com" }],
+    summary:
+      "A big campus fashion show needed contestant sign-ups, paid fan voting and ticket sales without anyone checking transfer screenshots by hand. I built the official site, with every payment running through Paystack.",
+    metrics: ["No manual payment checks", "Live vote counts"],
+    role: "Full-stack web developer",
+    platforms: [{ kind: "web", label: "Live site", href: "https://cremedelastyleoau.com" }],
+    annotation: "live votes & tickets",
     visual: {
       kind: "browser",
-      screen: "dashboard",
-      palette: { bg: "#F7F7F5", surface: "#FFFFFF", brand: "#0D6B63", ink: "#111827", soft: "#D5EEEA" },
+      screen: "voting",
+      palette: { bg: "#FFFFFF", surface: "#F7F5F2", brand: "#111111", ink: "#111111", soft: "#E8E4DE" },
     },
     caseStudy: {
-      tagline: "Dashboards for a stressful job.",
-      timeline: "4 months · 2024",
-      team: "2 designers, 6 engineers",
-      tools: ["Figma", "React", "AG Grid"],
-      problem: ["Dispatchers had six tabs open at once and kept missing late shipments buried in long tables."],
+      tagline: "Sign-ups, paid voting and tickets for a campus fashion show.",
+      timeline: "3 weeks · May–June 2026",
+      team: "Solo",
+      tools: ["HTML", "Tailwind CSS", "JavaScript", "Supabase", "Paystack API"],
+      problem: [
+        "Campus pageants and fashion shows usually confirm votes and tickets through DMs and receipt screenshots, which means delays, arguments and lost money.",
+        "The organisers needed one fast site that could cope with the rush right before voting closes.",
+      ],
       exploration: {
-        intro: "I sat with dispatchers during their busiest hours to see what they actually looked at.",
+        intro:
+          "I mapped out the three main journeys (contestant sign-up, fan voting and ticket checkout) and connected every payment to Paystack webhooks backed by Supabase, so votes and tickets update the moment someone pays.",
         notes: [
-          { title: "Problems first", body: "Only rows that need action stand out. Everything else stays quiet." },
-          { title: "Keyboard shortcuts", body: "Every action has a shortcut, so the mouse is optional." },
+          { title: "Check payments on the server", body: "Verifying every payment server-side stopped double-counted votes and ended manual receipt checks." },
+          { title: "Phone first", body: "Over 95% of visitors came from Instagram and WhatsApp links, so checkout had to work easily with one thumb." },
         ],
       },
       decisions: [
-        { title: "Colour means status", body: "Colour is only used for status, so problems are easy to spot." },
-        { title: "Two densities", body: "There's a roomy view and a compact one, both built from the same tokens." },
+        { title: "Paystack all the way", body: "People pay by card, bank transfer or USSD without leaving the page." },
+        { title: "Everything on one site", body: "Profiles, voting, tickets and the schedule live on one domain, so nobody gets lost between links." },
       ],
       results: [
-        { value: "−22%", label: "Average task time" },
-        { value: "300", label: "Daily active dispatchers" },
+        { value: "0", label: "Payments checked by hand" },
+        { value: "Live", label: "Vote counts, even in the final-hour rush" },
+      ],
+    },
+  },
+  {
+    slug: "oscess",
+    title: "OSCESS",
+    category: "web",
+    categoryLabel: "Web platform",
+    year: "2026",
+    featured: false,
+    summary:
+      "When students are in crisis, the help they need is usually buried on old university pages. I built OSCESS, a simple site that gets students to urgent contacts, peer support and guidance quickly.",
+    metrics: ["Help in two taps", "Built in 3 weeks"],
+    role: "Lead front-end & full-stack developer",
+    platforms: [{ kind: "web", label: "Live site", href: "https://oscess.vercel.app" }],
+    annotation: "student support hub",
+    visual: {
+      kind: "browser",
+      screen: "support",
+      palette: { bg: "#FAFAFA", surface: "#FFFFFF", brand: "#111111", ink: "#111111", soft: "#E9E9E9" },
+    },
+    caseStudy: {
+      tagline: "Crisis and peer support for university students, made easy to find.",
+      timeline: "3 weeks · October 2026",
+      team: "Lead developer on a SWEP 200 team project",
+      tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      problem: [
+        "When students face serious stress, a health scare or an emergency on campus, the helpline numbers and counselling details are usually hidden on outdated university portals.",
+        "In moments like that, people need something calm and fast that doesn't make them search.",
+      ],
+      exploration: {
+        intro:
+          "I designed a clean, distraction-free Next.js site focused on getting people to the right help quickly. Urgent contacts, peer support rooms and step-by-step guidance are all within two taps on a phone.",
+        notes: [
+          { title: "Speed calms people down", body: "Fast pages and obvious buttons matter most when someone is stressed." },
+          { title: "Easy to grow", body: "Keeping the Next.js layouts modular made adding new kinds of support simple." },
+        ],
+      },
+      decisions: [
+        { title: "Next.js on Vercel", body: "Server-rendered pages load fast and stay up." },
+        { title: "High contrast, calm type", body: "The key buttons stand out straight away, with nothing competing for attention." },
+      ],
+      results: [
+        { value: "2 taps", label: "To reach urgent help on a phone" },
+        { value: "Live", label: "At oscess.vercel.app" },
       ],
     },
   },
@@ -467,9 +432,9 @@ export const projects: Project[] = [
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
 
 export const proofSection = {
-  eyebrow: "Outside client work",
+  eyebrow: "Beyond client work",
   headline: "A few things I'm proud of.",
-  sub: "Awards, teaching and side projects.",
+  sub: "My company, my community and my studies.",
 };
 
 /**
@@ -491,31 +456,31 @@ export type ProofItem = {
 export const proof: ProofItem[] = [
   {
     kind: "seal",
-    stamp: "Recognition",
-    title: "Honorable Mention",
-    mark: "Awwwards \u00b7 Honorable Mention \u00b7 2026 \u00b7 ",
-    detail: "Awwwards, for the Halcyon marketing site.",
+    stamp: "Founder",
+    title: "Nexus Core",
+    mark: "Nexus Core Innovations Limited \u00b7 RC 9980742 \u00b7 ",
+    detail: "My registered software company. We build our own products and take on client work.",
   },
   {
     kind: "ticket",
-    stamp: "Shipped",
-    figure: "30+",
-    title: "products launched",
-    detail: "From first versions for new startups to apps with a million users.",
+    stamp: "Edtech",
+    figure: "9,000+",
+    title: "students served",
+    detail: "Across the UTME and Post-UTME practice portals I built.",
   },
   {
     kind: "card",
     stamp: "Education",
-    title: "B.Sc. Computer Science",
-    mark: "First Class",
-    detail: "Thesis on gesture-driven mobile interfaces.",
+    title: "B.Sc. Information Systems, OAU",
+    mark: "Two degrees",
+    detail: "Alongside a B.Sc. in Computer Science at University of the People, due 2029.",
   },
   {
     kind: "sticky",
     stamp: "Community",
-    figure: "200+",
-    title: "designers mentored",
-    detail: "Monthly portfolio reviews and an open-source UI kit.",
+    figure: "13.4k+",
+    title: "people follow Inside OAU!",
+    detail: "I'm also acting PRO for NACOS OAU, running a 37-person media team.",
   },
 ];
 
@@ -523,66 +488,72 @@ export const proof: ProofItem[] = [
 
 export const servicesSection = {
   eyebrow: "Working together",
-  headline: "Three ways to work with me.",
-  sub: "Each one has a set price and a clear scope. We always start with a free 30-minute call.",
+  headline: "Three ways I can help.",
+  sub: "Every project gets its own quote, based on what you need. We start with a free 20-minute call to talk through your idea and timeline.",
   helper: {
-    text: "Not sure which one you need? Tell me what you're building and I'll point you to the right one.",
-    cta: "Book a call with me",
+    text: "Not sure which one fits? Send me a short summary of what you're building, your timeline and any links, and I'll tell you how I'd approach it.",
+    cta: "Email me",
   },
 };
 
-export const services = [
+/** Leave `price` out to show the timeline in its place and "Custom quote" in the corner. */
+export const services: {
+  index: string;
+  name: string;
+  badge?: string;
+  featured: boolean;
+  price?: string;
+  cadence: string;
+  timeline: string;
+  summary: string;
+  deliverables: string[];
+  cta: string;
+}[] = [
   {
     index: "01",
-    name: "Product build",
-    badge: "Good for first versions & redesigns",
+    name: "Web apps, AI & MVPs",
+    badge: "Most asked for",
     featured: true,
-    price: "From $8,000",
-    cadence: "fixed project",
-    timeline: "4–8 weeks",
-    summary: "I design and build your mobile or web app, from the first sketch to launch day.",
+    cadence: "Fixed price per milestone",
+    timeline: "2–5 weeks",
+    summary: "For founders and businesses who need a working web platform, AI feature or first version launched quickly.",
     deliverables: [
-      "A kickoff workshop to plan the product",
-      "User flows and final screen designs",
-      "Built in React Native or Next.js",
-      "Help getting it live or into the app stores",
-      "30 days of fixes after launch",
+      "A fast, responsive front end in Next.js and React",
+      "AI features and automations using LLM APIs",
+      "A secure Supabase / PostgreSQL backend with logins",
+      "Paystack or Stripe payments, deployed on Vercel",
     ],
-    cta: "Talk about your app",
+    cta: "Start a web or AI project",
   },
   {
     index: "02",
-    name: "Marketing website",
-    badge: undefined,
+    name: "Mobile apps for iOS & Android",
     featured: false,
-    price: "From $4,500",
-    cadence: "fixed project",
-    timeline: "3–5 weeks",
-    summary: "A fast website that explains what you do and gets people to book a call.",
+    cadence: "Fixed price per milestone",
+    timeline: "4–8 weeks",
+    summary: "One app for both stores, built for people on real phones and patchy data.",
     deliverables: [
-      "Page structure and copy",
-      "Custom visual design",
-      "Built in Next.js, with a CMS you can edit",
-      "SEO, analytics and fast load times",
+      "One codebase in React Native (Expo) or Flutter",
+      "Works offline, with push notifications and live sync",
+      "In-app payments, QR tickets and user dashboards",
+      "Help getting through TestFlight and Google Play",
     ],
-    cta: "Talk about your site",
+    cta: "Build a mobile app",
   },
   {
     index: "03",
-    name: "Ongoing design & dev",
-    badge: undefined,
+    name: "Business, event & shop websites",
     featured: false,
-    price: "$6,000",
-    cadence: "per month",
-    timeline: "Month-to-month",
-    summary: "I join your team part-time and work on your product week to week.",
+    cadence: "Fixed price",
+    timeline: "1–3 weeks",
+    summary: "For companies and event organisers who want a site that takes payments, bookings or votes on its own.",
     deliverables: [
-      "About 20 hours a week of design and code",
-      "I look after your design system",
-      "Written updates and a weekly call",
-      "Pause or cancel anytime",
+      "A fast, mobile-first website",
+      "Automatic registration, ticketing or live voting",
+      "An admin dashboard for users, content and analytics",
+      "SEO basics, speed tuning and support after launch",
     ],
-    cta: "Ask about availability",
+    cta: "Ask for a quote",
   },
 ];
 
@@ -596,21 +567,21 @@ export const toolkitSection = {
 export const toolkit = [
   {
     index: "01",
-    title: "Design & craft",
-    note: "For working ideas out.",
-    tools: ["Figma", "Figma Variables", "Prototyping", "Design systems", "Framer", "User research"],
+    title: "Apps & web",
+    note: "For the apps themselves.",
+    tools: ["React Native", "Expo", "Flutter", "Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "PHP"],
   },
   {
     index: "02",
-    title: "Mobile & front-end",
-    note: "For building the thing.",
-    tools: ["React Native", "Expo", "Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    title: "Backend, data & AI",
+    note: "For everything behind the screen.",
+    tools: ["Supabase", "PostgreSQL", "SQLite", "Python", "LLM / AI APIs", "Solidity"],
   },
   {
     index: "03",
-    title: "Motion & polish",
-    note: "For the finishing touches.",
-    tools: ["Framer Motion", "Reanimated", "Rive", "Micro-interactions", "Lottie"],
+    title: "Design & shipping",
+    note: "For layouts, and getting it live.",
+    tools: ["Figma", "Canva", "Git", "Vercel", "Netlify"],
   },
 ];
 
@@ -624,24 +595,24 @@ export const principlesSection = {
 
 export const principles = [
   {
-    title: "Start with the person using it.",
-    body: "Before I design anything, I want to know who will use it and what they're trying to get done.",
+    title: "Ship early, learn from real users.",
+    body: "Working software in people's hands teaches you more than months of planning in private.",
   },
   {
-    title: "Sweat the small stuff.",
-    body: "Spacing, timing and wording are a big part of whether people trust a product, even if they never notice them.",
+    title: "Keep it simple.",
+    body: "In code and in interfaces, cutting the noise makes things faster and easier to use.",
   },
   {
-    title: "Working isn't the same as done.",
-    body: "Done means fast, accessible, tested on a cheap phone and nice to use.",
+    title: "Build for real phones and real networks.",
+    body: "Apps should stay quick on mid-range phones and patchy mobile data.",
   },
   {
-    title: "Leave things tidy.",
-    body: "Clean files, named layers and documented components, so the team isn't stuck after I leave.",
+    title: "Think about distribution early.",
+    body: "Good code only matters once it reaches the people it was built for.",
   },
   {
-    title: "Ship small and often.",
-    body: "Small, regular releases are easier to get right than one big launch.",
+    title: "Be straight with people.",
+    body: "Clear milestones, honest updates and no vague timelines.",
   },
 ];
 
@@ -655,31 +626,24 @@ export const testimonialsSection = {
 export const testimonials = [
   {
     quote:
-      "We gave Jordan a messy brief and got back the best product we've shipped. Our customers noticed straight away.",
-    name: "Ama Kusi",
-    role: "Co-founder",
-    company: "Tally",
+      "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
+    name: "Fola Adam",
+    role: "CTO",
+    company: "Nexus Core Innovations Limited",
   },
   {
     quote:
-      "Jordan cares about the kerning and the database schema, which is rare. Demo requests went up the week we launched.",
-    name: "Daniel Reyes",
-    role: "CEO",
-    company: "Halcyon",
+      "Working with Big NIFS! 𓃵 made our campus campaigns so much easier. He gets how students think online, and he builds things people start using straight away.",
+    name: "Zikkish (Oluwagbami M. Isaac)",
+    role: "Chief Marketing Partner",
+    company: "Inside OAU!",
   },
   {
     quote:
-      "Four teams use Granite every day now. Jordan got everyone involved early, so nobody felt it was forced on them.",
-    name: "Priya Natarajan",
-    role: "VP Product",
-    company: "Granite Labs",
-  },
-  {
-    quote:
-      "Easy to work with, quick, and calm when things got stressful. The handoff docs were good enough that our engineers actually read them.",
-    name: "Tomás Okafor",
-    role: "Engineering Manager",
-    company: "Northwind",
+      "I explained what we needed once, and he handled everything from start to finish. I never had to chase him for updates.",
+    name: "Client partner",
+    role: "",
+    company: "Gat Noble Ventures Limited",
   },
 ];
 
@@ -687,41 +651,77 @@ export const testimonials = [
 
 export const closing = {
   eyebrow: "Get in touch",
-  lead: "Got a project",
+  lead: "Got an app or website",
   emphasis: "in mind?",
   tail: "Let's talk.",
-  sub: "I only take on a few projects at a time, so each one gets proper attention.",
-  primaryCta: "Tell me about it",
+  sub: "I take on two client projects at a time, so each one gets my full attention. Send a quick summary, your timeline and any links, and I'll get back to you within 24 hours.",
+  primaryCta: "Email me about it",
+  annotation: "I reply within 24 hours",
 };
 
 /* ────────────────────────────── About page ────────────────────────────── */
 
 export const about = {
-  headline: "Trained as a designer, taught myself to code.",
+  headline: "Studying Information Systems, shipping real products.",
   intro:
-    "I'm Jordan. I design products and write the code for them too, so what you see in Figma is what ends up on your phone.",
+    "I'm Akangbe Oluwanifemi Emmanuel, but most people call me Big NIFS! 𓃵. I'm a full-stack web, mobile and AI engineer, and the founder and CEO of Nexus Core Innovations Limited.",
   story: [
-    "It started with posters for my university's tech club. Whenever someone else built my designs, they came out looking different, so in the end I learned to build them myself.",
-    "That was six years ago. Since then I've worked with first-time founders, growing startups and bigger product teams, usually as the person between design and engineering.",
-    "These days I split my time between client work, a small open-source UI kit, and mentoring designers who want to learn to code.",
+    "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
+    "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
+    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People.",
   ],
   timeline: [
-    { year: "2026", title: "Independent designer-engineer", place: "Self-employed", detail: "Products for founders in fintech, climate and health." },
-    { year: "2024", title: "Senior Product Designer", place: "Granite Labs", detail: "Led the Granite design system across four squads." },
-    { year: "2022", title: "Product Designer & RN Engineer", place: "Tally", detail: "Second hire. Designed and built the first app." },
-    { year: "2020", title: "UI Engineer", place: "Northwind", detail: "Front-end for logistics dashboards." },
+    {
+      year: "2026",
+      title: "Founder & CEO",
+      place: "Nexus Core Innovations Limited · now",
+      detail: "I lead product and engineering for client work and our own products, INSIDE! and UTME PrepGrid.",
+    },
+    {
+      year: "2026",
+      title: "Acting Public Relations Officer",
+      place: "NACOS OAU · now",
+      detail: "I run a 37-person creative and editorial team, weekly bulletins and the faculty's online channels.",
+    },
+    {
+      year: "2025",
+      title: "Founder & Lead Engineer",
+      place: "Inside OAU! · now",
+      detail: "Grew a campus media channel to 13,400+ followers, then started building the INSIDE! app on top of it.",
+    },
+    {
+      year: "2026",
+      title: "Full-Stack Developer & Academy Lead",
+      place: "UTME & Post-UTME Prep Portal",
+      detail: "Built a Supabase-backed CBT exam platform and led an 8-person team serving 9,000+ students.",
+    },
+    {
+      year: "2025",
+      title: "Digital Growth & Social Media Manager",
+      place: "OTA FEST, Ogun State · to 2026",
+      detail: "Ran the online campaigns and audience growth for one of Ogun State's biggest cultural festivals.",
+    },
+    {
+      year: "2025",
+      title: "Social Media & Digital Brand Manager",
+      place: "Kayikunmi, public figures & brands · to 2026",
+      detail: "Handled content and online presence for Kayikunmi, reality TV personalities, music artists, blogs and a PR agency.",
+    },
   ],
-  education: [{ year: "2020", title: "B.Sc. Computer Science, First Class", place: "University of Lagos" }],
+  education: [
+    { year: "Now", title: "B.Sc. Information Systems (Part 3)", place: "Obafemi Awolowo University, Ile-Ife" },
+    { year: "2029", title: "B.Sc. Computer Science (expected)", place: "University of the People, online" },
+  ],
   /** handwritten quick facts on the first notebook spread */
   facts: [
-    { label: "Based in", value: "Lagos, working worldwide" },
-    { label: "Doing this for", value: "6 years" },
-    { label: "Best at", value: "turning designs into working apps" },
-    { label: "Off the clock", value: "film photos & long walks" },
+    { label: "Based in", value: "Ile-Ife, Nigeria" },
+    { label: "Doing this for", value: "2+ years" },
+    { label: "Best at", value: "web apps, mobile apps & AI features, shipped fast" },
+    { label: "Off the clock", value: "the gym, singing, styling & cooking" },
   ],
   now: [
-    "Designing a calmer banking app for freelancers",
-    "Writing about motion design for mobile",
-    "Learning to letter by hand (badly)",
+    "Taking INSIDE! from closed beta to more campuses",
+    "Learning Go and high-traffic PostgreSQL backends",
+    "Shipping UTME PrepGrid for 2027 candidates",
   ],
 };

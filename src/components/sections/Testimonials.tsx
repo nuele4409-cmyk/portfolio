@@ -152,16 +152,20 @@ export function Testimonials() {
                 <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
                   <span className="grid size-12 place-items-center rounded-full bg-accent font-display text-base font-semibold text-paper-card">
                     {t.name
-                      .split(" ")
+                      .replace(/\(.*?\)/g, "")
+                      .trim()
+                      .split(/\s+/)
+                      .slice(0, 2)
                       .map((n) => n[0])
-                      .join("")}
+                      .join("")
+                      .toUpperCase()}
                   </span>
                   <span>
                     <span className="block font-display text-xl font-semibold">
                       {t.name}
                     </span>
                     <span className="block text-[15px] font-semibold text-ink-muted">
-                      {t.role}, {t.company}
+                      {[t.role, t.company].filter(Boolean).join(", ")}
                     </span>
                   </span>
                 </figcaption>

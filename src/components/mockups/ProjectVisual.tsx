@@ -5,6 +5,11 @@ import { BrowserFrame, PhoneFrame } from "./Frames";
 import { StageMotion } from "./StageMotion";
 import {
   BrowserWireframe,
+  CampusScreen,
+  ExamScreen,
+  LedgerScreen,
+  SupportScreen,
+  VotingScreen,
   DashboardScreen,
   EditorialScreen,
   FinanceScreen,
@@ -32,6 +37,16 @@ function Screen({ visual }: { visual: Visual }) {
       return <DashboardScreen p={p} />;
     case "tokens":
       return <TokensScreen p={p} />;
+    case "campus":
+      return <CampusScreen p={p} />;
+    case "exam":
+      return <ExamScreen p={p} />;
+    case "ledger":
+      return <LedgerScreen p={p} />;
+    case "voting":
+      return <VotingScreen p={p} />;
+    case "support":
+      return <SupportScreen p={p} />;
   }
 }
 
@@ -63,7 +78,12 @@ function DeviceInner({ project, className, wireframe = false }: { project: Proje
       </PhoneFrame>
     );
   }
-  const url = `${project.slug.replace(/-.*/, "")}.${v.kind === "system" ? "design" : "com"}`;
+  // show the project's real address when it has one
+  const live = project.platforms.find((x) => x.kind === "web")?.href;
+  let url = `${project.slug.replace(/-.*/, "")}.${v.kind === "system" ? "design" : "com"}`;
+  try {
+    if (live) url = new URL(live).host.replace(/^www\./, "");
+  } catch {}
   return (
     <BrowserFrame className={className} url={url} bg={wireframe ? "#FBFAF7" : v.palette.bg}>
       {wireframe ? <BrowserWireframe /> : <Screen visual={v} />}
@@ -77,11 +97,11 @@ function SketchCard({ project }: { project: Project }) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-paper-card shadow-[0_18px_36px_-18px_rgba(59,26,18,0.45),0_2px_4px_rgba(59,26,18,0.08)] [container-type:inline-size]",
+        "relative overflow-hidden bg-paper-card shadow-[0_18px_36px_-18px_rgba(27,35,51,0.45),0_2px_4px_rgba(27,35,51,0.08)] [container-type:inline-size]",
         isPhone ? "aspect-[9/19.5] rounded-[7%/3.2%]" : "aspect-[16/11] rounded-[1.6cqw]",
       )}
       style={{
-        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${isPhone ? 7 : 4.2}cqw - 1px), #EADFB8 calc(${isPhone ? 7 : 4.2}cqw - 1px), #EADFB8 ${isPhone ? 7 : 4.2}cqw)`,
+        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${isPhone ? 7 : 4.2}cqw - 1px), #DCE4F0 calc(${isPhone ? 7 : 4.2}cqw - 1px), #DCE4F0 ${isPhone ? 7 : 4.2}cqw)`,
       }}
     >
       <span className={cn("absolute inset-y-0 w-px bg-margin", isPhone ? "left-[11%]" : "left-[7%]")} />

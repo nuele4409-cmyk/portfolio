@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { nav, site } from "@/data/portfolio";
+import { nav } from "@/data/portfolio";
 import { EASE, isCalm } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
 import { Logo } from "@/components/ui/Logo";
 import { Squiggle } from "@/components/ui/Squiggle";
 import { CornerTape } from "@/components/ui/Tape";
+import { useContact } from "./ContactContext";
+import { mailHref } from "@/lib/contact";
 
 function useActiveHref() {
   const pathname = usePathname();
@@ -44,6 +46,7 @@ function useActiveHref() {
 
 export function Navbar() {
   const active = useActiveHref();
+  const { email } = useContact();
   const [open, setOpen] = useState(false);
   // Tucks away while you read downwards, drops back in as soon as you scroll up.
   const [tucked, setTucked] = useState(false);
@@ -156,13 +159,11 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <a
-              href={site.calendarUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={mailHref(email)}
               className="relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] sm:inline-flex"
             >
               <CornerTape />
-              Book a call
+              Let&apos;s talk
             </a>
             <button
               type="button"
@@ -222,15 +223,13 @@ export function Navbar() {
             </motion.ul>
             <div className="relative px-5 pb-10 pl-[68px] pt-6">
               <a
-                href={site.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={mailHref(email)}
                 className="relative inline-flex h-14 w-full items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-paper-card shadow-[0_3px_0_#14275E]"
               >
                 <CornerTape />
-                Book a call
+                Let&apos;s talk
               </a>
-              <p className="mt-6 text-sm font-semibold text-ink-muted">{site.email}</p>
+              {email && <p className="mt-6 text-sm font-semibold text-ink-muted">{email}</p>}
             </div>
           </motion.div>
         )}

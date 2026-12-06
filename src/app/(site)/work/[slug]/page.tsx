@@ -350,8 +350,8 @@ export default async function CaseStudyPage({
                   <figcaption className="mt-5 text-sm text-ink-muted">
                     <span className="font-semibold text-ink">
                       {cs.quote.author}
-                    </span>{" "}
-                    — {cs.quote.role}
+                    </span>
+                    {cs.quote.role && <> — {cs.quote.role}</>}
                   </figcaption>
                 </figure>
               </Reveal>

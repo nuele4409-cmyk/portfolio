@@ -58,7 +58,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 px-4 sm:px-6">
             <Link href="/admin" className="shrink-0 rounded-[6px] bg-accent px-3 py-1.5 font-display text-[15px] font-semibold text-paper-card">
-              {site.name}
+              {site.nickname}
             </Link>
             <nav aria-label="Admin" className="no-scrollbar flex flex-1 gap-1 overflow-x-auto">
               {NAV.map(({ href, label, icon: Icon }) => {
@@ -139,7 +139,7 @@ function Login({ sb }: { sb: SupabaseClient }) {
 
   return (
     <form onSubmit={submit} className="w-full max-w-[420px] rounded-[24px] border border-rule bg-paper-card p-7 shadow-lift sm:p-9">
-      <p className="font-hand text-[26px] font-semibold text-crimson">{site.name.split(" ")[0]}&apos;s notebook</p>
+      <p className="font-hand text-[26px] font-semibold text-crimson">{site.nickname} · admin</p>
       <h1 className="mt-1 font-display text-[30px] font-semibold leading-tight">
         {mode === "up" ? "Set your admin password" : mode === "reset" ? "Reset your password" : "Admin sign in"}
       </h1>

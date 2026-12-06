@@ -1,4 +1,6 @@
-import { services, servicesSection, site } from "@/data/portfolio";
+import { services, servicesSection } from "@/data/portfolio";
+import { getContact } from "@/lib/content";
+import { mailHref } from "@/lib/contact";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -22,7 +24,8 @@ function HandTick({ className }: { className?: string }) {
   );
 }
 
-export function Services() {
+export async function Services() {
+  const { email } = await getContact();
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
       <div className="container">
@@ -58,7 +61,9 @@ export function Services() {
                       {s.index}
                       <Squiggle className="absolute -bottom-2 -left-1 h-2.5 w-[140%]" />
                     </span>
-                    {!s.badge && <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#F1F4FA]/75">{s.timeline}</span>}
+                    {!s.badge && (
+                      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#F1F4FA]/75">{s.price ? s.timeline : "Custom quote"}</span>
+                    )}
                   </div>
 
                   <h3 id={`svc-${s.index}`} className="mt-8 text-[30px] font-semibold leading-[1.08] text-[#FBFAF6] sm:text-[32px]">
@@ -69,10 +74,11 @@ export function Services() {
                   <span aria-hidden className="mt-7 block h-px w-24 bg-[#F1F4FA]/30" />
 
                   <p className="mt-7">
-                    <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.price}</span>
+                    {/* no price set: the timeline takes the big line instead */}
+                    <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.price ?? s.timeline}</span>
                     <span className="mt-2.5 block text-[14px] font-bold text-[#F1F4FA]/80">
                       {s.cadence}
-                      {s.badge && <> · {s.timeline}</>}
+                      {s.price && s.badge && <> · {s.timeline}</>}
                     </span>
                   </p>
 
@@ -86,7 +92,7 @@ export function Services() {
                   </ul>
 
                   <div className="mt-auto pt-10">
-                    <ButtonLink href={site.calendarUrl} variant={s.featured ? "gold" : "light"} className="w-full" taped={s.featured}>
+                    <ButtonLink href={mailHref(email, s.name)} variant={s.featured ? "gold" : "light"} className="w-full" taped={s.featured}>
                       {s.cta}
                     </ButtonLink>
                   </div>
@@ -102,7 +108,7 @@ export function Services() {
             <p className="max-w-2xl pl-5 font-display text-xl font-medium leading-snug sm:pl-6 sm:text-[26px]">
               {servicesSection.helper.text}
             </p>
-            <ButtonLink href={site.calendarUrl} variant="primary" size="lg" taped className="ml-5 shrink-0 sm:ml-6 md:ml-0">
+            <ButtonLink href={mailHref(email)} variant="primary" size="lg" taped className="ml-5 shrink-0 sm:ml-6 md:ml-0">
               {servicesSection.helper.cta}
             </ButtonLink>
           </div>

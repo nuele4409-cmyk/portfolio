@@ -11,7 +11,8 @@ import { Spread } from "@/components/about/Notebook";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Principles } from "@/components/sections/Principles";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { getMedia } from "@/lib/content";
+import { getContact, getMedia } from "@/lib/content";
+import { mailHref } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,10 +21,9 @@ export const metadata: Metadata = {
 };
 
 const [lead, ...rest] = about.headline.split(",");
-const firstName = site.name.split(" ")[0];
 
 export default async function AboutPage() {
-  const media = await getMedia();
+  const [media, { email }] = await Promise.all([getMedia(), getContact()]);
   return (
     <>
       {/* ── Spread 1: who I am ── */}
@@ -48,7 +48,7 @@ export default async function AboutPage() {
                   ))}
                 </div>
                 <p className="relative mt-10 inline-block font-hand text-[40px] font-semibold leading-none text-accent">
-                  — {firstName}
+                  — {site.nickname}
                   <Squiggle className="absolute -bottom-2 left-6 h-2.5 w-[80%]" />
                 </p>
               </>
@@ -75,24 +75,26 @@ export default async function AboutPage() {
                       <Image src={media.portrait.src} alt={media.portrait.alt} fill sizes="210px" className="object-cover" />
                     </div>
                     <figcaption className="absolute bottom-2 left-3 font-hand text-[21px] text-ink">
-                      {firstName}, {new Date().getFullYear()}
+                      {site.nickname}, {new Date().getFullYear()}
                     </figcaption>
                   </figure>
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <ButtonLink
-                    href={media.resumeUrl}
-                    download
-                    size="lg"
-                    taped
-                    icon={<Download aria-hidden strokeWidth={1.75} className="size-4 transition-transform group-hover:translate-y-0.5" />}
-                  >
-                    Download resume
+                  <ButtonLink href={mailHref(email)} size="lg" taped icon="none">
+                    Let&apos;s talk
                   </ButtonLink>
-                  <ButtonLink href={site.calendarUrl} variant="secondary" size="lg" icon="external">
-                    Book a call
-                  </ButtonLink>
+                  {media.resumeUrl && (
+                    <ButtonLink
+                      href={media.resumeUrl}
+                      download
+                      variant="secondary"
+                      size="lg"
+                      icon={<Download aria-hidden strokeWidth={1.75} className="size-4 transition-transform group-hover:translate-y-0.5" />}
+                    >
+                      Download résumé
+                    </ButtonLink>
+                  )}
                 </div>
               </div>
             }
@@ -162,13 +164,13 @@ export default async function AboutPage() {
                   </ul>
                 </div>
 
-                <div className="relative w-fit max-w-[280px] rotate-[-3deg] bg-[#FFEB8A] px-5 pb-5 pt-6 shadow-[0_12px_18px_-10px_rgba(27,35,51,0.5)]">
+                {email && <div className="relative w-fit max-w-[280px] rotate-[-3deg] bg-[#FFEB8A] px-5 pb-5 pt-6 shadow-[0_12px_18px_-10px_rgba(27,35,51,0.5)]">
                   <Tape className="-top-3 left-1/2 h-5 w-14 -translate-x-1/2 rotate-[4deg]" />
                   <p className="font-hand text-[24px] font-semibold leading-7 text-ink">Say hi, I read every email:</p>
-                  <a href={`mailto:${site.email}`} className="mt-2 block break-all text-[15px] font-bold text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">
-                    {site.email}
+                  <a href={`mailto:${email}`} className="mt-2 block break-all text-[15px] font-bold text-accent underline decoration-gold decoration-2 underline-offset-4 hover:decoration-accent">
+                    {email}
                   </a>
-                </div>
+                </div>}
               </div>
             }
           />
