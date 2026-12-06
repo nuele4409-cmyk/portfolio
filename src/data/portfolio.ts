@@ -626,6 +626,7 @@ export const testimonials = [
     quote:
       "Big NIFS! 𓃵 doesn't waste time talking. He takes an idea and has a working iOS and Android build out before most people finish planning.",
     name: "Fola Adam",
+    avatar: "man" as const,
     role: "CTO",
     company: "Nexus Core Innovations Limited",
   },
@@ -633,6 +634,7 @@ export const testimonials = [
     quote:
       "Working with Big NIFS! 𓃵 made our campus campaigns so much easier. He gets how students think online, and he builds things people start using straight away.",
     name: "Zikkish (Oluwagbami M. Isaac)",
+    avatar: "man" as const,
     role: "Chief Marketing Partner",
     company: "Inside OAU!",
   },
@@ -640,6 +642,7 @@ export const testimonials = [
     quote:
       "I explained what we needed once, and he handled everything from start to finish. I never had to chase him for updates.",
     name: "Client partner",
+    avatar: "woman" as const,
     role: "",
     company: "Gat Noble Ventures Limited",
   },

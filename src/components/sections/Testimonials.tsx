@@ -5,6 +5,7 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonials, testimonialsSection } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MiniAvatar } from "@/components/ui/MiniAvatar";
 import { SPRING } from "@/lib/motion";
 import { pad } from "@/lib/utils";
 
@@ -150,16 +151,7 @@ export function Testimonials() {
                   </p>
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4 border-t border-dashed border-rule-strong pt-6">
-                  <span className="grid size-12 place-items-center rounded-full bg-accent font-display text-base font-semibold text-paper-card">
-                    {t.name
-                      .replace(/\(.*?\)/g, "")
-                      .trim()
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((n) => n[0])
-                      .join("")
-                      .toUpperCase()}
-                  </span>
+                  <MiniAvatar kind={t.avatar} className="size-12 ring-2 ring-paper-card shadow-[0_2px_6px_rgba(27,35,51,0.18)]" />
                   <span>
                     <span className="block font-display text-xl font-semibold">
                       {t.name}

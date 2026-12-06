@@ -11,6 +11,10 @@ import { Btn, IconBtn, Toggle } from "./ui";
 
 type Row = { id: string; slug: string; position: number; published: boolean; updated_at: string; data: Project };
 
+/** The demo projects the site launched with; the swap below removes them. */
+const SAMPLE_SLUGS = ["tally", "halcyon", "granite", "orbit", "fieldwork-journal", "northwind-ops"];
+const HOME_LIMIT = 4;
+
 export function ProjectList() {
   const { sb } = useAdmin();
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -69,6 +73,34 @@ export function ProjectList() {
       if (error) throw error;
     });
 
+  /** Same as supabase/updates/2026-12-real-projects.sql, for when there's no computer to hand. */
+  const swapInReal = () => {
+    if (!window.confirm(`This removes the sample projects and adds your ${starter.length} real ones. Projects you added yourself are kept. Continue?`)) return;
+    return run(async () => {
+      const current = rows ?? [];
+      const del = await sb.from("projects").delete().in("slug", SAMPLE_SLUGS);
+      if (del.error) throw del.error;
+      const have = new Set(current.map((r) => r.slug));
+      const missing = starter.filter((p) => !have.has(p.slug));
+      if (missing.length) {
+        const ins = await sb.from("projects").insert(missing.map((p) => ({ slug: p.slug, position: starter.indexOf(p), published: true, data: p })));
+        if (ins.error) throw ins.error;
+      }
+      // put the real projects first, in order, with the right ones on the home page; keep anything else after them
+      const kept = current.filter((r) => !SAMPLE_SLUGS.includes(r.slug));
+      const updates = [
+        ...starter.flatMap((p, i) => {
+          const r = kept.find((x) => x.slug === p.slug);
+          return r ? [sb.from("projects").update({ position: i, data: { ...r.data, featured: p.featured } }).eq("id", r.id)] : [];
+        }),
+        ...kept.filter((r) => !starter.some((p) => p.slug === r.slug)).map((r, k) => sb.from("projects").update({ position: starter.length + k }).eq("id", r.id)),
+      ];
+      const failed = (await Promise.all(updates)).find((u) => u.error);
+      if (failed?.error) throw failed.error;
+    });
+  };
+  const needsSwap = Boolean(rows?.length) && (rows!.some((r) => SAMPLE_SLUGS.includes(r.slug)) || starter.some((p) => !rows!.some((r) => r.slug === p.slug)));
+
   const featuredCount = rows?.filter((r) => r.published && r.data.featured).length ?? 0;
 
   return (
@@ -78,7 +110,7 @@ export function ProjectList() {
           <p className="font-hand text-[24px] font-semibold text-crimson">Filed and indexed</p>
           <h1 className="font-display text-[34px] font-semibold leading-tight">Projects</h1>
           <p className="mt-1 max-w-xl text-[14px] font-medium text-ink-muted">
-            The order here is the order on the site. Starred projects (up to 3) appear on the home page; the rest live on /work.
+            The order here is the order on the site. Starred projects (up to {HOME_LIMIT}) appear on the home page; the rest live on /work.
           </p>
         </div>
         <Link href="/admin/projects/new" className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold text-paper-card shadow-[0_2px_0_#14275E] hover:bg-accent-ink">
@@ -87,9 +119,20 @@ export function ProjectList() {
       </div>
 
       {error && <p className="rounded-xl border border-crimson/30 bg-white p-4 font-bold text-crimson">{error}</p>}
-      {featuredCount > 3 && (
+      {needsSwap && (
+        <div className="rounded-[20px] border-[1.5px] border-gold bg-paper-tint p-5">
+          <p className="font-display text-[20px] font-semibold">Your real projects are ready</p>
+          <p className="mt-1 max-w-xl text-[14px] font-medium text-ink-muted">
+            One tap removes the sample projects and adds {starter.map((p) => p.title).join(", ")}, in that order. Anything you added yourself stays.
+          </p>
+          <Btn className="mt-4" busy={busy} onClick={swapInReal}>
+            Swap in my real projects
+          </Btn>
+        </div>
+      )}
+      {featuredCount > HOME_LIMIT && (
         <p className="rounded-xl border border-gold bg-paper-tint p-3 text-[14px] font-bold text-ink">
-          {featuredCount} projects are starred: only the first 3 show on the home page.
+          {featuredCount} projects are starred: only the first {HOME_LIMIT} show on the home page.
         </p>
       )}
 
