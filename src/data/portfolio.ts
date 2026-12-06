@@ -505,11 +505,18 @@ export const projects: Project[] = [
     },
     caseStudy: {
       tagline: "A complete fashion store, from the shop window to the back office.",
-      timeline: "", // TODO(Nifemi): how long it took (see src/config/site.ts)
+      timeline: "", // TODO(Nifemi): optional, how long it took
       team: "Solo",
       tools: ["Next.js 16", "Tailwind CSS", "Supabase", "PostgreSQL", "OPay"],
-      problem: [], // TODO(Nifemi): the problem, in your words (see src/config/site.ts)
-      exploration: { intro: "", notes: [] }, // TODO(Nifemi): your approach + 2–4 screenshots (see src/config/site.ts)
+      problem: [
+        "Good fashion pieces are scarce. The styles people actually want are hard to find, and when a brand has them, buyers can't easily see what's available, in which size and at what price.",
+        "Sheyisusu Fashion Hub needed a proper website: one place where customers can see everything the brand has, buy it before it's gone, and pay safely.",
+      ],
+      exploration: {
+        intro:
+          "I built a full online store, not just a catalogue. Customers browse men's, women's and kids' sections, add pieces to a cart and pay with OPay without leaving the site, while the owner runs orders, products, customers and promotions from one back office.",
+        notes: [],
+      },
       decisions: [
         { title: "Shop like you browse", body: "Men, women and kids sections, product pages, a cart and customer accounts." },
         { title: "Pay with OPay", body: "Customers pay inside the store with OPay." },
@@ -542,11 +549,18 @@ export const projects: Project[] = [
     },
     caseStudy: {
       tagline: "A home for student journalists and influencers across Nigerian universities.",
-      timeline: "", // TODO(Nifemi): how long it took (see src/config/site.ts)
+      timeline: "", // TODO(Nifemi): optional, how long it took
       team: "Solo",
       tools: ["Paystack"], // TODO(Nifemi): the rest of the stack (see src/config/site.ts)
-      problem: [], // TODO(Nifemi): the problem, in your words (see src/config/site.ts)
-      exploration: { intro: "", notes: [] }, // TODO(Nifemi): your approach + 2–4 screenshots (see src/config/site.ts)
+      problem: [
+        "Campus blogs are scattered. Every university has its own blogs and student journalists, each on a different site or social page, so readers have to chase stories across many places.",
+        "The students writing those stories put real work in, but have few ways to get paid for it.",
+      ],
+      exploration: {
+        intro:
+          "Campus Media Network brings campus blogs from every university into one place. Readers get one feed they can filter by school, and creators earn stipends from their work through reader subscriptions and tips, paid out to their own bank accounts.",
+        notes: [],
+      },
       decisions: [
         { title: "A studio for creators", body: "Write articles, save drafts and schedule posts to go out later." },
         { title: "Ways to earn", body: "Readers can subscribe for ₦1,500 a month and send tips, and creators can get a verified badge for ₦2,500 a month, all through Paystack." },
@@ -618,9 +632,9 @@ export const proof: ProofItem[] = [
 export const servicesSection = {
   eyebrow: "Working together",
   headline: "Three ways I can help.",
-  sub: "Every project gets its own quote, based on what you need. We start with a free 20-minute call to talk through your idea and timeline.",
+  sub: "Every project gets its own quote, based on what you need. We start with a free 30-minute call to talk through your idea and timeline.",
   /** used instead of `sub` while starting prices are shown */
-  subPriced: "Prices are starting points. After a free 20-minute call about your idea and timeline, you get a fixed quote before any work starts.",
+  subPriced: "Prices are starting points. After a free 30-minute call about your idea and timeline, you get a fixed quote before any work starts.",
   helper: {
     text: "Not sure which one fits? Send me a short summary of what you're building, your timeline and any links, and I'll tell you how I'd approach it.",
     cta: "Email me",
@@ -783,9 +797,9 @@ export const testimonials: {
     tag: "Client",
     quote:
       "He took time to understand how our business actually runs before building anything. What we got was clean, simple for our team to use, and it has worked without fuss since.",
-    name: "Mr Olamide",
+    name: "Mr Olamide Ayoola",
     avatar: "man" as const,
-    role: "",
+    role: "Director",
     company: "Tamkan Nigeria Limited",
   },
   {
@@ -793,9 +807,9 @@ export const testimonials: {
     tag: "Client",
     quote:
       "Professional from the first call to the handover. Clear timelines, quick replies, and he delivered exactly what he said he would.",
-    name: "Mr Joel",
+    name: "Mr Pelumi Joel",
     avatar: "man" as const,
-    role: "",
+    role: "Director",
     company: "Afolag Golden Profile",
   },
   {

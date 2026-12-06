@@ -10,10 +10,10 @@
 /* ─────────────────────────── Booking ─────────────────────────── */
 
 /**
- * Link to book the free 20-minute call (Calendly, Cal.com, Google Calendar booking page…).
- * Empty = no "Book a free 20-min call" buttons anywhere; the email/WhatsApp layout stays as it is.
+ * Link to book the free 30-minute call (Calendly, Cal.com, Google Calendar booking page…).
+ * Empty = no "Book a free 30-min call" buttons anywhere; the email/WhatsApp layout stays as it is.
  */
-export const BOOKING_URL = ""; // TODO(Nifemi): paste your booking link, e.g. https://cal.com/your-name/20min
+export const BOOKING_URL = "https://cal.com/akangbe-oluwanifemi-ta2qvc/30min";
 
 /* ───────────────────────── Testimonials ───────────────────────── */
 
@@ -23,22 +23,17 @@ export type TestimonialId = "tamkan" | "afolag" | "gat-noble" | "inside-oau" | "
 export type TestimonialSettings = {
   /** true = this testimonial is not shown (the "01 / 05" counter adjusts) */
   hidden: boolean;
-  /** Photo URL (square works best). Empty = the drawn avatar. */
+  /** Photo URL (square works best). Empty = the drawn avatar (the current choice for everyone). */
   avatarUrl: string;
   /** Their LinkedIn profile. Empty = the name isn't a link. */
   linkedinUrl: string;
 };
 
 export const TESTIMONIALS: Record<TestimonialId, TestimonialSettings> = {
-  // TODO(Nifemi): Mr Olamide's full name and job title (role is empty in portfolio.ts), plus a photo / LinkedIn if he's happy to share them
   tamkan: { hidden: false, avatarUrl: "", linkedinUrl: "" },
-  // TODO(Nifemi): Mr Joel's full name and job title (role is empty in portfolio.ts), plus a photo / LinkedIn if he's happy to share them
   afolag: { hidden: false, avatarUrl: "", linkedinUrl: "" },
-  // TODO(Nifemi): photo / LinkedIn for Mr Idowu Akangbe, if he's happy to share them
   "gat-noble": { hidden: false, avatarUrl: "", linkedinUrl: "" },
-  // TODO(Nifemi): photo / LinkedIn for Zikkish, if he's happy to share them
   "inside-oau": { hidden: false, avatarUrl: "", linkedinUrl: "" },
-  // TODO(Nifemi): photo / LinkedIn for Fola Adam, if he's happy to share them
   "nexus-core": { hidden: false, avatarUrl: "", linkedinUrl: "" },
 };
 
@@ -46,20 +41,15 @@ export const TESTIMONIALS: Record<TestimonialId, TestimonialSettings> = {
 
 /*
  * TODO(Nifemi): App Store / Google Play links for INSIDE! and UTME PrepGrid once they're live.
- *   Put them in `appStoreUrl` / `playStoreUrl` on the project in src/data/portfolio.ts
- *   (or in the admin's project editor). The store badges appear on their own when a link is set.
- *
- * TODO(Nifemi): Sheyisusu Fashion Hub case study: the problem, what you built (approach + notes),
- *   timeline, and 2–4 screenshots. Only the decisions, results and one cover screenshot exist today.
- *
- * TODO(Nifemi): Campus Media Network case study: the problem, what you built (approach + notes),
- *   timeline, and 2–4 screenshots. Only the decisions, results and one cover screenshot exist today.
+ *   Put them in `appStoreUrl` / `playStoreUrl` on the project (or in the admin's project editor).
+ *   The store badges appear on their own when a link is set.
  *
  * TODO(Nifemi): Campus Media Network's stack. Only Paystack is listed; add the framework, database etc.
  *
- * TODO(Nifemi): Squared and PayProof have 2 screenshots each; INSIDE! has 2 (splash + feed).
- *   One or two more each (e.g. INSIDE!'s e-library, AI tutor, marketplace or a QR ticket) would round them out.
+ * Later, when you have time: screenshots for Sheyisusu Fashion Hub and Campus Media Network
+ *   (2–4 each), and one or two more for Squared, PayProof and INSIDE!. Upload them in the admin.
+ *   Optional: a timeline ("how long it took") for those two case studies.
  *
- * TODO(Nifemi): public/images/me.jpg is the portrait you uploaded in the admin, cropped to 4:5.
+ * Note: public/images/me.jpg is the portrait you uploaded in the admin, cropped to 4:5.
  *   To use a different photo, replace that file (4:5, at least 1200 × 1500, face roughly centred).
  */
