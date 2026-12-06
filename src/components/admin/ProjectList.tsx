@@ -1,0 +1,147 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp, ExternalLink, Pencil, Plus, Star } from "lucide-react";
+import { projects as starter, type Project } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+import { useAdmin } from "./AdminShell";
+import { publishChanges } from "./data";
+import { Btn, IconBtn, Toggle } from "./ui";
+
+type Row = { id: string; slug: string; position: number; published: boolean; updated_at: string; data: Project };
+
+export function ProjectList() {
+  const { sb } = useAdmin();
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const { data, error } = await sb.from("projects").select("id,slug,position,published,updated_at,data").order("position").order("created_at");
+    if (error) setError(error.message);
+    else setRows(data as Row[]);
+  }, [sb]);
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const run = async (fn: () => Promise<unknown>) => {
+    setBusy(true);
+    setError("");
+    try {
+      await fn();
+      await publishChanges();
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const move = (i: number, d: number) =>
+    run(async () => {
+      const list = [...(rows ?? [])];
+      const [x] = list.splice(i, 1);
+      list.splice(i + d, 0, x);
+      // renumber everything so the order is always clean
+      const results = await Promise.all(list.map((r, k) => (r.position === k ? null : sb.from("projects").update({ position: k }).eq("id", r.id))));
+      const failed = results.find((r) => r?.error);
+      if (failed?.error) throw failed.error;
+    });
+
+  const setPublished = (r: Row, published: boolean) =>
+    run(async () => {
+      const { error } = await sb.from("projects").update({ published }).eq("id", r.id);
+      if (error) throw error;
+    });
+
+  const setFeatured = (r: Row) =>
+    run(async () => {
+      const { error } = await sb.from("projects").update({ data: { ...r.data, featured: !r.data.featured } }).eq("id", r.id);
+      if (error) throw error;
+    });
+
+  const importStarter = () =>
+    run(async () => {
+      const { error } = await sb.from("projects").insert(starter.map((p, i) => ({ slug: p.slug, position: i, published: true, data: p })));
+      if (error) throw error;
+    });
+
+  const featuredCount = rows?.filter((r) => r.published && r.data.featured).length ?? 0;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-hand text-[24px] font-semibold text-crimson">Filed and indexed</p>
+          <h1 className="font-display text-[34px] font-semibold leading-tight">Projects</h1>
+          <p className="mt-1 max-w-xl text-[14px] font-medium text-ink-muted">
+            The order here is the order on the site. Starred projects (up to 3) appear on the home page; the rest live on /work.
+          </p>
+        </div>
+        <Link href="/admin/projects/new" className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold text-gold shadow-[0_2px_0_#3A0C0C] hover:bg-accent-ink">
+          <Plus className="size-4" aria-hidden /> New project
+        </Link>
+      </div>
+
+      {error && <p className="rounded-xl border border-crimson/30 bg-white p-4 font-bold text-crimson">{error}</p>}
+      {featuredCount > 3 && (
+        <p className="rounded-xl border border-gold bg-paper-tint p-3 text-[14px] font-bold text-ink">
+          {featuredCount} projects are starred: only the first 3 show on the home page.
+        </p>
+      )}
+
+      {rows && rows.length === 0 && (
+        <div className="rounded-[20px] border border-dashed border-rule-strong bg-paper-card p-8 text-center">
+          <p className="font-hand text-[26px] text-ink-muted">No projects in the database yet.</p>
+          <Btn className="mt-4" busy={busy} onClick={importStarter}>
+            Import the {starter.length} current projects
+          </Btn>
+        </div>
+      )}
+
+      <ol className="space-y-3">
+        {rows?.map((r, i) => (
+          <li key={r.id} className={cn("flex flex-wrap items-center gap-4 rounded-[18px] border border-rule bg-paper-card p-4 shadow-paper", !r.published && "opacity-70")}>
+            <span className="w-8 font-display text-[22px] font-semibold text-crimson">{String(i + 1).padStart(2, "0")}</span>
+            <div className="min-w-[180px] flex-1">
+              <p className="font-display text-[20px] font-semibold leading-tight">{r.data.title || r.slug}</p>
+              <p className="text-[13px] font-semibold text-ink-muted">
+                {r.data.categoryLabel} · {r.data.year} · /work/{r.slug}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFeatured(r)}
+              disabled={busy}
+              className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-bold transition", r.data.featured ? "border-gold bg-gold/25 text-ink" : "border-rule-strong text-ink-muted hover:bg-paper-tint")}
+              aria-pressed={r.data.featured}
+            >
+              <Star className={cn("size-4", r.data.featured && "fill-gold text-[#B8902A]")} aria-hidden />
+              {r.data.featured ? "On home page" : "Star for home"}
+            </button>
+            <Toggle label={r.published ? "Live" : "Hidden"} checked={r.published} onChange={(v) => setPublished(r, v)} />
+            <div className="flex items-center gap-1">
+              <IconBtn label="Move up" disabled={i === 0 || busy} onClick={() => move(i, -1)}>
+                <ArrowUp className="size-4" />
+              </IconBtn>
+              <IconBtn label="Move down" disabled={i === rows.length - 1 || busy} onClick={() => move(i, 1)}>
+                <ArrowDown className="size-4" />
+              </IconBtn>
+              {r.published && (
+                <a href={`/work/${r.slug}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-paper-tint hover:text-ink" title="View on site" aria-label="View on site">
+                  <ExternalLink className="size-4" />
+                </a>
+              )}
+              <Link href={`/admin/projects/${r.id}`} className="ml-1 inline-flex h-9 items-center gap-1.5 rounded-full border border-rule-strong bg-white px-3.5 text-[13px] font-bold text-ink hover:bg-paper-tint">
+                <Pencil className="size-3.5" aria-hidden /> Edit
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

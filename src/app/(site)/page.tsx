@@ -8,11 +8,13 @@ import { Principles } from "@/components/sections/Principles";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { RuledDivider } from "@/components/ui/SectionHeader";
+import { getMedia } from "@/lib/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const media = await getMedia();
   return (
     <>
-      <Hero />
+      <Hero portrait={media.portrait} resumeUrl={media.resumeUrl} />
       <LogoMarquee />
       <FeaturedProjects />
       <RuledDivider index="02" label="Proof" />

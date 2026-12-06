@@ -70,6 +70,8 @@ export type CaseStudy = {
   decisions: { title: string; body: string }[];
   results: { value: string; label: string }[];
   quote?: { text: string; author: string; role: string };
+  /** Optional screenshots / photos shown as pinned prints in the case study */
+  gallery?: { src: string; caption?: string }[];
 };
 
 export type Project = {

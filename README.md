@@ -27,6 +27,34 @@ Replace it with your real details before publishing.
 | Favicon | `src/app/icon.svg` (update the monogram) |
 | Social preview | Generated automatically by `src/app/opengraph-image.tsx` from `site` + `hero` |
 
+## Admin dashboard — projects, photos & visitors
+
+Visit **`/admin`** to manage the site without touching code:
+
+- **Projects** — add, edit, reorder, hide, star for the home page, delete. Every field of a case
+  study (summary, numbers, cover, screenshots, problem, exploration, decisions, results, photo
+  gallery) is a form; the device preview updates as you type. Save with the button or Ctrl/⌘+S.
+- **Photos & files** — portrait and résumé PDF. Images are shrunk to WebP in the browser before upload.
+- **Visitors** — visitors, page views, time on page, bounce, live count, daily chart, countries,
+  cities, sources, pages, devices, browsers and recent visits. No cookies and no IP addresses are
+  stored: a visitor is a hash of IP + browser + a salt that is thrown away every day. Your own
+  devices are skipped once you sign in.
+
+Changes appear on the live site within seconds (the dashboard refreshes the cached pages on save).
+Until the database is connected the site shows the built-in content from `portfolio.ts`.
+
+### One-time setup (Supabase, free plan)
+
+1. Create a Supabase project. In **SQL Editor** run [`supabase/schema.sql`](supabase/schema.sql),
+   then [`supabase/seed.sql`](supabase/seed.sql) (imports the current projects; regenerate it with
+   `node scripts/seed-sql.mts` after editing `portfolio.ts`).
+2. Allow your email to sign in (nobody else can create an account):
+   `insert into public.admins (email) values ('your@email.com');`
+3. In Vercel → Settings → Environment Variables add `NEXT_PUBLIC_SUPABASE_URL` and
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase → Project Settings → API keys; both are public), then redeploy.
+4. Supabase → Authentication → URL Configuration: set **Site URL** to your domain (for password-reset links).
+5. Open `/admin`, choose **First time? Set your password**, and sign in.
+
 ## Design tokens
 
 - Colors, fonts, shadows and the type scale live in `tailwind.config.ts`.

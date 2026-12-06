@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { projects, workFilters, type ProjectCategory } from "@/data/portfolio";
+import { workFilters, type Project, type ProjectCategory } from "@/data/portfolio";
 import { SPRING, EASE } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
 import { ProjectStage } from "@/components/mockups/ProjectVisual";
 
 type Filter = "all" | ProjectCategory;
 
-export function WorkGallery() {
+export function WorkGallery({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const list = projects.filter((p) => filter === "all" || p.category === filter);
   const count = (id: Filter) => (id === "all" ? projects.length : projects.filter((p) => p.category === id).length);

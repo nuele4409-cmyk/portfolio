@@ -11,6 +11,7 @@ import { Spread } from "@/components/about/Notebook";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Principles } from "@/components/sections/Principles";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { getMedia } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
 const [lead, ...rest] = about.headline.split(",");
 const firstName = site.name.split(" ")[0];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const media = await getMedia();
   return (
     <>
       {/* ── Spread 1: who I am ── */}
@@ -70,7 +72,7 @@ export default function AboutPage() {
                   <figure className="relative mx-auto w-[200px] shrink-0 rotate-[3deg] bg-white p-2.5 pb-10 shadow-[0_14px_22px_-12px_rgba(59,26,18,0.5)] transition-transform duration-500 ease-editorial hover:rotate-0 sm:mx-0 sm:w-[210px]">
                     <Tape clear className="-top-3 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-[4deg]" />
                     <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
-                      <Image src={site.portrait.src} alt={site.portrait.alt} fill sizes="210px" className="object-cover" />
+                      <Image src={media.portrait.src} alt={media.portrait.alt} fill sizes="210px" className="object-cover" />
                     </div>
                     <figcaption className="absolute bottom-2 left-3 font-hand text-[21px] text-ink">
                       {firstName}, {new Date().getFullYear()}
@@ -80,7 +82,7 @@ export default function AboutPage() {
 
                 <div className="flex flex-wrap gap-3">
                   <ButtonLink
-                    href={site.resumeUrl}
+                    href={media.resumeUrl}
                     download
                     size="lg"
                     taped

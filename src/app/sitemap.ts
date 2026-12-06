@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { projects, site } from "@/data/portfolio";
+import { site } from "@/data/portfolio";
+import { getProjects } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const projects = await getProjects();
   return [
     { url: site.url, lastModified: now, priority: 1 },
     { url: `${site.url}/work`, lastModified: now, priority: 0.9 },

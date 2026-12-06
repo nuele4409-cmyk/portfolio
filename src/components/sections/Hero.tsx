@@ -16,7 +16,7 @@ const up = (delay: number) => ({
   style: { "--d": `${delay}s` } as React.CSSProperties,
 });
 
-export function Hero() {
+export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.href }: { portrait?: { src: string; alt: string }; resumeUrl?: string }) {
   const ready = useIntroReady();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
@@ -32,8 +32,8 @@ export function Hero() {
             <Tape clear className="-top-5 left-1/2 z-10 h-10 w-36 -translate-x-1/2 -rotate-[3deg]" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-paper-deep">
               <Image
-                src={site.portrait.src}
-                alt={site.portrait.alt}
+                src={portrait.src}
+                alt={portrait.alt}
                 fill
                 priority
                 sizes="(min-width: 1024px) 470px, 380px"
@@ -70,7 +70,7 @@ export function Hero() {
               {hero.primaryCta.label}
             </ButtonLink>
             <ButtonLink
-              href={hero.secondaryCta.href}
+              href={resumeUrl}
               size="lg"
               variant="secondary"
               download

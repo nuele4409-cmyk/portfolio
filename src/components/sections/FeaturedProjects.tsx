@@ -1,9 +1,11 @@
-import { projects, workSection } from "@/data/portfolio";
+import { workSection } from "@/data/portfolio";
+import { getProjects } from "@/lib/content";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProjectSpread } from "@/components/work/ProjectSpread";
 
-export function FeaturedProjects() {
+export async function FeaturedProjects() {
+  const projects = await getProjects();
   const featured = projects.filter((p) => p.featured).slice(0, 3);
   return (
     <section id="work" aria-labelledby="work-title" className="relative py-24 sm:py-32">

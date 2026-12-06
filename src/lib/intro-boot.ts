@@ -8,4 +8,4 @@ export const INTRO_KEY = "je-intro-seen";
  * session" meant most phone visits never saw it). Repeat loads in a session get the quick
  * version (already lettered, just opens); reduced-motion gets a still cover that fades.
  */
-export const introBootScript = `(function(){var d=document.documentElement;try{var seen=sessionStorage.getItem("${INTRO_KEY}"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;d.classList.add("intro-play");if(seen||rm)d.classList.add("intro-quick");if(rm)d.classList.add("intro-reduce");setTimeout(function(){d.classList.add("intro-done")},7500)}catch(e){d.classList.add("intro-skip")}})();`;
+export const introBootScript = `(function(){var d=document.documentElement;if(location.pathname.indexOf("/admin")===0){d.classList.add("intro-skip");return}try{var seen=sessionStorage.getItem("${INTRO_KEY}"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;d.classList.add("intro-play");if(seen||rm)d.classList.add("intro-quick");if(rm)d.classList.add("intro-reduce");setTimeout(function(){d.classList.add("intro-done")},7500)}catch(e){d.classList.add("intro-skip")}})();`;

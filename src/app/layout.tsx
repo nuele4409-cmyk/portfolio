@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Fraunces, Quicksand } from "next/font/google";
 import { site } from "@/data/portfolio";
-import { Providers } from "@/components/layout/Providers";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { NotebookIntro } from "@/components/layout/NotebookIntro";
 import { introBootScript } from "@/lib/intro-boot";
 import "./globals.css";
 
@@ -44,26 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
-      <body>
-        <NotebookIntro name={site.name} kicker={`Field notes \u00b7 Vol. ${new Date().getFullYear()}`} sub={site.role} />
-        <a
-          href="#main"
-          className="sr-only z-[100] rounded-full bg-accent px-4 py-2 text-gold focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Skip to content
-        </a>
-        <Providers>
-          <Navbar />
-          {/* Clip sideways overflow here, not just on <body>: iOS Safari lets you pan the
-              viewport sideways if anything pokes out mid-animation, which reads as a shake. */}
-          <div className="overflow-x-clip">
-            <main id="main" className="relative z-10">
-              {children}
-            </main>
-            <Footer />
-          </div>
-        </Providers>
-      </body>
+      {/* the public site and /admin each bring their own chrome: see (site)/layout and admin/layout */}
+      <body>{children}</body>
     </html>
   );
 }
