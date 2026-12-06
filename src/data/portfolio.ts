@@ -592,19 +592,26 @@ export const servicesSection = {
   eyebrow: "Working together",
   headline: "Three ways I can help.",
   sub: "Every project gets its own quote, based on what you need. We start with a free 20-minute call to talk through your idea and timeline.",
+  /** used instead of `sub` while starting prices are shown */
+  subPriced: "Prices are starting points. After a free 20-minute call about your idea and timeline, you get a fixed quote before any work starts.",
   helper: {
     text: "Not sure which one fits? Send me a short summary of what you're building, your timeline and any links, and I'll tell you how I'd approach it.",
     cta: "Email me",
   },
 };
 
-/** Leave `price` out to show the timeline in its place and "Custom quote" in the corner. */
+/**
+ * Starting prices are whole amounts: `ngn` in naira for clients in Nigeria, `usd` in dollars for
+ * clients abroad. They're only the built-in defaults: the admin (Photos & files → Starting prices)
+ * overrides them. Leave both out to show the timeline in their place and "Custom quote" in the corner.
+ */
 export const services: {
   index: string;
   name: string;
   badge?: string;
   featured: boolean;
-  price?: string;
+  ngn?: number;
+  usd?: number;
   cadence: string;
   timeline: string;
   summary: string;
@@ -616,6 +623,8 @@ export const services: {
     name: "Web apps, AI & MVPs",
     badge: "Most asked for",
     featured: true,
+    ngn: 1000000,
+    usd: 1500,
     cadence: "Typical timeline",
     timeline: "2–5 weeks",
     summary: "For founders and businesses who need a working web platform, AI feature or first version launched quickly.",
@@ -631,6 +640,8 @@ export const services: {
     index: "02",
     name: "Mobile apps for iOS & Android",
     featured: false,
+    ngn: 1500000,
+    usd: 2500,
     cadence: "Typical timeline",
     timeline: "4–8 weeks",
     summary: "One app for both stores, built for people on real phones and patchy data.",
@@ -646,6 +657,8 @@ export const services: {
     index: "03",
     name: "Business, event & shop websites",
     featured: false,
+    ngn: 350000,
+    usd: 500,
     cadence: "Typical timeline",
     timeline: "1–3 weeks",
     summary: "For companies and event organisers who want a site that takes payments, bookings or votes on its own.",

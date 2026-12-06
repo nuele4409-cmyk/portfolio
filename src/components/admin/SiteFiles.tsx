@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/data/portfolio";
-import { waHref, waNumber } from "@/lib/contact";
-import { SOCIAL_LABELS, type ContactSetting, type SiteMedia, type SocialKey } from "@/lib/content";
+import { services, site } from "@/data/portfolio";
+import { dollars, naira, waHref, waNumber } from "@/lib/contact";
+import { SOCIAL_LABELS, type ContactSetting, type PricingSetting, type SiteMedia, type SocialKey } from "@/lib/content";
 import { NO_TRACK_KEY } from "@/components/analytics/VisitTracker";
 import { useAdmin } from "./AdminShell";
 import { publishChanges } from "./data";
@@ -18,6 +18,13 @@ export function SiteFiles() {
   const [contact, setContact] = useState<ContactSetting>({});
   const [contactBusy, setContactBusy] = useState(false);
   const [contactStatus, setContactStatus] = useState("");
+  // prices as typed (digits, commas allowed); "" means no price
+  const [showPrices, setShowPrices] = useState(true);
+  const [prices, setPrices] = useState<Record<string, { ngn: string; usd: string }>>(() =>
+    Object.fromEntries(services.map((x) => [x.index, { ngn: x.ngn ? String(x.ngn) : "", usd: x.usd ? String(x.usd) : "" }])),
+  );
+  const [priceBusy, setPriceBusy] = useState(false);
+  const [priceStatus, setPriceStatus] = useState("");
 
   useEffect(() => {
     sb.from("settings")
@@ -34,6 +41,24 @@ export function SiteFiles() {
       .eq("key", "contact")
       .maybeSingle()
       .then(({ data }) => setContact((data?.value as ContactSetting) ?? {}));
+    sb.from("settings")
+      .select("value")
+      .eq("key", "pricing")
+      .maybeSingle()
+      .then(({ data }) => {
+        const v = data?.value as PricingSetting | undefined;
+        if (!v) return;
+        setShowPrices(v.show !== false);
+        if (v.prices)
+          setPrices((cur) =>
+            Object.fromEntries(
+              Object.entries(cur).map(([k, c]) => {
+                const saved = v.prices?.[k];
+                return [k, saved ? { ngn: saved.ngn ? String(saved.ngn) : "", usd: saved.usd ? String(saved.usd) : "" } : c];
+              }),
+            ),
+          );
+      });
     try {
       setSkipMe(Boolean(localStorage.getItem(NO_TRACK_KEY)));
     } catch {}
@@ -74,6 +99,28 @@ export function SiteFiles() {
     const live = await publishChanges();
     setContactBusy(false);
     setContactStatus(live ? "Saved. It's live on the site." : "Saved. The site will catch up within the hour.");
+  };
+
+  const amount = (raw: string) => {
+    const digits = raw.replace(/[^\d]/g, "");
+    return digits ? Number(digits) : null;
+  };
+
+  const savePrices = async () => {
+    const value: PricingSetting = {
+      show: showPrices,
+      prices: Object.fromEntries(Object.entries(prices).map(([k, v]) => [k, { ngn: amount(v.ngn), usd: amount(v.usd) }])),
+    };
+    setPriceBusy(true);
+    setPriceStatus("");
+    const { error } = await sb.from("settings").upsert({ key: "pricing", value });
+    if (error) {
+      setPriceBusy(false);
+      return setPriceStatus(error.message);
+    }
+    const live = await publishChanges();
+    setPriceBusy(false);
+    setPriceStatus(live ? "Saved. It's live on the site." : "Saved. The site will catch up within the hour.");
   };
 
   return (
@@ -123,6 +170,49 @@ export function SiteFiles() {
             Save contact details
           </Btn>
           {contactStatus && <p className="text-[14px] font-bold text-[#2F6B3A]">{contactStatus}</p>}
+        </div>
+      </Card>
+
+      <Card
+        title="Starting prices"
+        desc="Shown on each service card as “From …”. Naira is the big figure; dollars show underneath for clients outside Nigeria. Leave both empty on a card to show “Custom quote” instead."
+      >
+        <Toggle label="Show prices on the site" checked={showPrices} onChange={setShowPrices} />
+        <div className={showPrices ? "mt-5 space-y-5" : "mt-5 space-y-5 opacity-50"}>
+          {services.map((x) => {
+            const v = prices[x.index] ?? { ngn: "", usd: "" };
+            const ngn = amount(v.ngn);
+            const usd = amount(v.usd);
+            return (
+              <div key={x.index}>
+                <p className="font-display text-[18px] font-semibold">
+                  {x.index} · {x.name}
+                </p>
+                <div className="mt-2 grid gap-4 sm:grid-cols-2">
+                  <TextInput
+                    label="Naira (₦)"
+                    inputMode="numeric"
+                    hint={ngn ? `Shows as “From ${naira(ngn)}”` : "Empty: no naira price"}
+                    value={v.ngn}
+                    onChange={(n) => setPrices({ ...prices, [x.index]: { ...v, ngn: n } })}
+                  />
+                  <TextInput
+                    label="Dollars ($), for clients abroad"
+                    inputMode="numeric"
+                    hint={usd ? `Shows as “From ${dollars(usd)}”` : "Empty: no dollar price"}
+                    value={v.usd}
+                    onChange={(n) => setPrices({ ...prices, [x.index]: { ...v, usd: n } })}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Btn busy={priceBusy} onClick={savePrices}>
+            Save prices
+          </Btn>
+          {priceStatus && <p className="text-[14px] font-bold text-[#2F6B3A]">{priceStatus}</p>}
         </div>
       </Card>
 

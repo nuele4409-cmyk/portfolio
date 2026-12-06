@@ -1,6 +1,6 @@
 import { services, servicesSection } from "@/data/portfolio";
-import { getContact } from "@/lib/content";
-import { mailHref, waHref } from "@/lib/contact";
+import { getContact, getPricing } from "@/lib/content";
+import { dollars, mailHref, naira, waHref } from "@/lib/contact";
 import { MessageCircle } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -26,15 +26,19 @@ function HandTick({ className }: { className?: string }) {
 }
 
 export async function Services() {
-  const { email, whatsapp } = await getContact();
+  const [{ email, whatsapp }, pricing] = await Promise.all([getContact(), getPricing()]);
+  const priced = Object.values(pricing).some(Boolean);
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
       <div className="container">
-        <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={servicesSection.sub} />
+        <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={priced ? servicesSection.subPriced : servicesSection.sub} />
 
         <ol className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7">
           {services.map((s, i) => {
             const cloth = CLOTH[i % CLOTH.length];
+            const price = pricing[s.index];
+            // the big figure: naira first; dollars only when that's the one price set
+            const headline = price ? (price.ngn ? naira(price.ngn) : dollars(price.usd!)) : null;
             return (
               <Reveal as="li" key={s.name} delay={i * 0.12} className="h-full">
                 <article
@@ -63,7 +67,7 @@ export async function Services() {
                       <Squiggle className="absolute -bottom-2 -left-1 h-2.5 w-[140%]" />
                     </span>
                     {!s.badge && (
-                      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#F1F4FA]/75">{s.price ? s.timeline : "Custom quote"}</span>
+                      <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#F1F4FA]/75">{price ? "Starting price" : "Custom quote"}</span>
                     )}
                   </div>
 
@@ -74,14 +78,27 @@ export async function Services() {
 
                   <span aria-hidden className="mt-7 block h-px w-24 bg-[#F1F4FA]/30" />
 
-                  <p className="mt-7">
-                    {/* no price set: the timeline takes the big line instead */}
-                    <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.price ?? s.timeline}</span>
-                    <span className="mt-2.5 block text-[14px] font-bold text-[#F1F4FA]/80">
-                      {s.cadence}
-                      {s.price && s.badge && <> · {s.timeline}</>}
-                    </span>
-                  </p>
+                  {price ? (
+                    <p className="mt-7">
+                      <span className="block text-[14px] font-bold text-[#F1F4FA]/80">From</span>
+                      <span className="mt-1 block font-display text-[40px] font-semibold leading-none text-gold">{headline}</span>
+                      <span className="mt-2.5 block text-[14px] font-bold leading-relaxed text-[#F1F4FA]/80">
+                        {price.ngn && price.usd && (
+                          <>
+                            From {dollars(price.usd)} for clients outside Nigeria
+                            <br />
+                          </>
+                        )}
+                        {s.cadence}: {s.timeline}
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="mt-7">
+                      {/* no price set: the timeline takes the big line instead */}
+                      <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.timeline}</span>
+                      <span className="mt-2.5 block text-[14px] font-bold text-[#F1F4FA]/80">{s.cadence}</span>
+                    </p>
+                  )}
 
                   <ul className="mt-8 flex flex-col gap-3.5 text-[16px] font-medium">
                     {s.deliverables.map((d) => (

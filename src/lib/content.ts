@@ -1,4 +1,4 @@
-import { projects as starterProjects, site, type Project } from "@/data/portfolio";
+import { projects as starterProjects, services, site, type Project } from "@/data/portfolio";
 import { SUPABASE_KEY, SUPABASE_URL, cmsEnabled } from "@/lib/supabase/config";
 import { waNumber } from "@/lib/contact";
 
@@ -190,4 +190,26 @@ export async function getContact(): Promise<Contact> {
       .map((key) => ({ key, label: SOCIAL_LABELS[key], href: (v[key]?.trim() || fromSite[key] || "").trim() }))
       .filter((s) => /^https?:\/\//.test(s.href)),
   };
+}
+
+/** Stored shape of settings.pricing, as edited in the admin. Amounts are whole numbers; empty means "no price". */
+export type PricingSetting = { show?: boolean; prices?: Record<string, { ngn?: number | null; usd?: number | null }> };
+export type Price = { ngn: number | null; usd: number | null };
+
+/** Starting price per service index ("01", "02", …), or null when prices are hidden or none is set. */
+export async function getPricing(): Promise<Record<string, Price | null>> {
+  const rows = await rest<{ value: PricingSetting }[]>("settings?select=value&key=eq.pricing");
+  const v = rows?.[0]?.value;
+  const out: Record<string, Price | null> = {};
+  for (const s of services) {
+    if (v?.show === false) {
+      out[s.index] = null;
+      continue;
+    }
+    const saved = v?.prices?.[s.index];
+    const ngn = saved ? (saved.ngn ?? null) : (s.ngn ?? null);
+    const usd = saved ? (saved.usd ?? null) : (s.usd ?? null);
+    out[s.index] = ngn || usd ? { ngn: ngn || null, usd: usd || null } : null;
+  }
+  return out;
 }

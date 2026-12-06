@@ -17,3 +17,15 @@ export function waHref(number: string, text = "Hi! I saw your portfolio and I'd 
 export function mailHref(email: string, subject = "New project") {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
+
+/** ₦350k, ₦1M, ₦1.5M: short enough for a big headline figure. */
+export function naira(n: number) {
+  if (n >= 1_000_000) return `₦${+(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 1_000) return `₦${+(n / 1_000).toFixed(1)}k`;
+  return `₦${n}`;
+}
+
+/** $500, $1,500 */
+export function dollars(n: number) {
+  return `$${n.toLocaleString("en-US")}`;
+}
