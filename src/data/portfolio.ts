@@ -197,10 +197,10 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards.",
+      "University students run campus life across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app for every university, with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards. Its flagship campus is Obafemi Awolowo University.",
     metrics: ["80+ beta testers", "13.4k+ community"],
     role: "Founder & lead engineer (mobile & AI)",
-    platforms: [{ kind: "web", label: "insideoau.app (beta)", href: "https://insideoau.app" }],
+    platforms: [{ kind: "web", label: "Inside OAU!, the flagship (beta)", href: "https://insideoau.app" }],
     annotation: "campus life, one app",
     visual: {
       kind: "phone",
@@ -209,12 +209,12 @@ export const projects: Project[] = [
       image: "/images/work/inside.jpg",
     },
     caseStudy: {
-      tagline: "Campus life in one app: social, study, AI and shopping.",
+      tagline: "One campus app for every university, starting with OAU.",
       timeline: "5 months · 2026",
       team: "Me as lead engineer, with our CTO and COO at Nexus Core",
       tools: ["React Native", "Expo SDK 57", "TypeScript", "Supabase", "PostgreSQL", "LLM APIs", "Paystack"],
       problem: [
-        "At Obafemi Awolowo University, news, notes and student business happen across hundreds of messy WhatsApp groups and payment links nobody fully trusts.",
+        "On university campuses, news, notes and student business happen across hundreds of messy WhatsApp groups and payment links nobody fully trusts. Obafemi Awolowo University, our first campus, was no different.",
         "Students miss important academic updates, struggle to find past questions, and buying an event ticket or paying a student vendor takes far more effort than it should.",
       ],
       exploration: {
@@ -229,7 +229,7 @@ export const projects: Project[] = [
       decisions: [
         { title: "Expo + Supabase", body: "One codebase let us ship to TestFlight and the Play Console at the same time, with live data sync." },
         { title: "Black and white only", body: "Leaving out colour keeps busy feeds, timetables and listings easy to read on small screens." },
-        { title: "Built for more campuses", body: "INSIDE! is the core, and Inside OAU! is the first campus on it, so other universities can follow." },
+        { title: "Built for more campuses", body: "INSIDE! is one platform for every university, and each campus gets its own space on it. Inside OAU!, at Obafemi Awolowo University, is the flagship." },
       ],
       results: [
         { value: "80+", label: "Students and class reps in the beta" },
@@ -789,7 +789,7 @@ export const about = {
   story: [
     "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
     "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
-    "Right now I'm rolling out INSIDE!, starting with Inside OAU! in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for the Nigeria Association of Computing Students (NACOS) in the South West and acting PRO for NACOS OAU. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
+    "Right now I'm rolling out INSIDE!, a campus app for every university, starting with its flagship, Inside OAU!, in closed beta on iOS and Android, building UTME PrepGrid, and taking on web, mobile and AI work for clients. I'm also studying for two degrees: Information Systems at OAU and Computer Science at University of the People. On campus, I'm PRO for the Nigeria Association of Computing Students (NACOS) in the South West and acting PRO for NACOS OAU. I'm also an Honourable Member of the Great Ife Students' Union and my class rep.",
   ],
   timeline: [
     // newest first, by start date
@@ -826,8 +826,8 @@ export const about = {
     {
       year: "2025",
       title: "Founder & Lead Engineer",
-      place: "Inside OAU! · now",
-      detail: "Grew a campus media channel to 13,400+ followers, then started building the INSIDE! app on top of it.",
+      place: "INSIDE! & Inside OAU! · now",
+      detail: "Grew the Inside OAU! media channel to 13,400+ followers, then built INSIDE!, a campus app for every university, with OAU as its flagship.",
     },
     {
       year: "2025",

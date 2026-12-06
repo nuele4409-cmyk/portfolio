@@ -65,6 +65,23 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | null }[] = [
   { slug: "utme-prepgrid", path: ["visual", "image"], was: null },
   { slug: "utme-prepgrid", path: ["caseStudy", "gallery"], was: null },
   { slug: "inside", path: ["visual", "image"], was: null },
+  {
+    slug: "inside",
+    path: ["summary"],
+    was: "Students at OAU had campus life spread across WhatsApp groups, loose PDFs and payment links. I built INSIDE!, one app with a social feed, e-library, CGPA calculator, an AI tutor, a marketplace, QR event tickets and creator rewards.",
+  },
+  { slug: "inside", path: ["platforms", "0", "label"], was: "insideoau.app (beta)" },
+  { slug: "inside", path: ["caseStudy", "tagline"], was: "Campus life in one app: social, study, AI and shopping." },
+  {
+    slug: "inside",
+    path: ["caseStudy", "problem", "0"],
+    was: "At Obafemi Awolowo University, news, notes and student business happen across hundreds of messy WhatsApp groups and payment links nobody fully trusts.",
+  },
+  {
+    slug: "inside",
+    path: ["caseStudy", "decisions", "2", "body"],
+    was: "INSIDE! is the core, and Inside OAU! is the first campus on it, so other universities can follow.",
+  },
   { slug: "inside", path: ["caseStudy", "gallery"], was: null },
   {
     slug: "oscess",
