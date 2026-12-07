@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { unlockStudio, type GateState } from "@/app/studio/actions";
 import { Logo } from "@/components/ui/Logo";
 import { SketchOutline } from "@/components/ui/SketchOutline";
@@ -8,6 +8,7 @@ import { SketchOutline } from "@/components/ui/SketchOutline";
 /** The studio's front cover: a ruled index card asking for the password. */
 export function StudioGate({ locked = false }: { locked?: boolean }) {
   const [state, action, pending] = useActionState<GateState, FormData>(unlockStudio, {});
+  const [show, setShow] = useState(false);
   return (
     <main className="grid min-h-screen place-items-center px-5 py-16">
       <div className="ruled-page relative w-full max-w-[460px] rounded-[6px] px-8 pb-10 pt-8 shadow-lift">
@@ -26,19 +27,35 @@ export function StudioGate({ locked = false }: { locked?: boolean }) {
               <label htmlFor="studio-password" className="label-mono">
                 Password
               </label>
-              <input
-                id="studio-password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                autoFocus
-                className="mt-2 block h-12 w-full rounded-[12px] border-[1.5px] border-rule-strong bg-paper-card px-4 text-[17px] font-semibold text-ink outline-none focus:border-accent"
-              />
+              <div className="relative mt-2">
+                <input
+                  id="studio-password"
+                  name="password"
+                  type={show ? "text" : "password"}
+                  autoComplete="current-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  autoFocus
+                  className="block h-12 w-full rounded-[12px] border-[1.5px] border-rule-strong bg-paper-card pl-4 pr-20 text-[17px] font-semibold text-ink outline-none focus:border-accent"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShow((v) => !v)}
+                  aria-pressed={show}
+                  className="absolute inset-y-0 right-2 my-auto h-9 rounded-[8px] px-3 text-[14px] font-bold text-accent hover:bg-accent-soft"
+                >
+                  {show ? "Hide" : "Show"}
+                </button>
+              </div>
               {state.error && (
-                <p role="alert" className="mt-3 text-[15px] font-bold text-crimson">
-                  {state.error}
-                </p>
+                <div role="alert" className="mt-3 text-[15px] font-bold text-crimson">
+                  <p>{state.error}</p>
+                  <p className="mt-1 font-semibold text-ink-graphite">
+                    It must match STUDIO_PASSWORD in Vercel exactly, capital letters included. Tap Show to check what you typed. Changed it in Vercel? Redeploy first.
+                  </p>
+                </div>
               )}
               <button
                 type="submit"

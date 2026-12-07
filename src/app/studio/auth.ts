@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 /** The studio's lock. Set STUDIO_PASSWORD in the environment (Vercel → Settings → Environment Variables). */
 export const STUDIO_COOKIE = "studio_session";
 
-const password = () => process.env.STUDIO_PASSWORD?.trim() ?? "";
+/** The password as saved, minus stray spaces and the quotes people often paste around it in Vercel. */
+const password = () => (process.env.STUDIO_PASSWORD ?? "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
 
 export const studioConfigured = () => password().length > 0;
 
