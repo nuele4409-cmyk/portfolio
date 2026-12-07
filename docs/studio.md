@@ -1,0 +1,148 @@
+# Post studio
+
+A private page on the portfolio for making social posts about my apps and sites. Every post is
+built from the portfolio's own design system, so it reads as mine before anyone sees the name.
+
+**Where:** `/studio` (for example https://bignifs.vercel.app/studio). It isn't linked anywhere, it's
+`noindex`, it's blocked in `robots.txt`, and the server also sends an `X-Robots-Tag: noindex` header.
+It asks for a password.
+
+## Turning it on
+
+The studio stays locked until a password is set.
+
+1. **On Vercel:** Project → Settings → Environment Variables → add `STUDIO_PASSWORD` (any long
+   phrase) → redeploy.
+2. **On your computer:** add `STUDIO_PASSWORD=…` to `.env.local` (this file is git-ignored).
+
+Once you enter the password, a cookie keeps you signed in on that browser for 30 days. The cookie
+holds a hash of the password, never the password itself, so changing the password signs every
+browser out. **Lock** (top left) signs out straight away.
+
+## Making a post (about 2 minutes)
+
+1. **Project:** pick a preset (every project on the portfolio is one) or type a product name, URL
+   and screen colour.
+2. **Template** and **Size** (see below). Picking a template fills in sample words taken from that
+   project's case study, so you start from real facts and edit from there.
+3. **Colour:** Notebook, Navy cover or Kraft card.
+4. **Words:** title, subtitle and the fields that template uses. Wrap words in `*stars*` to put the
+   yellow highlighter behind them (on navy they turn gold). Counters show each field's limit.
+5. **Screenshots:** drag several onto the drop zone, choose the frame (phone, browser or none), then
+   use Zoom, Left/right and Top/bottom to choose what shows. Screenshots are cropped, never
+   stretched. The first screenshot is the main one; ↑ ↓ reorder them.
+6. **Download PNG** (or **JPG**, see Export). Carousels download as a ZIP or as numbered files.
+
+Tick **Show safe area** to see the margins that apps cover with their own buttons. The guide never
+goes into the file.
+
+## Templates
+
+| Template | What it's for | What it shows |
+| --- | --- | --- |
+| **Now building** | Work in progress | The screen half pencil sketch ("sketch v0.1"), half real, torn across. A handwritten note points at the seam. Slide **Sketch** sets how much is still sketch. Stamp: IN PROGRESS. |
+| **Shipped** | A launch | Big device, product name, the problem it solves in one line, stamp (SHIPPED / LIVE), and the store badges once you add store links (otherwise the live address). |
+| **Feature spotlight** | One feature, up close | One screen, cropped close (no frame by default), with up to 3 handwritten notes. Each note has **Points at ↔ / ↕** sliders: the spot on the screenshot its arrow circles. |
+| **Before / after** | Progress | Two screens, labelled by hand, with an arrow between them. With one screenshot, "before" is the pencil sketch it started as. With two, the first is before. |
+| **Behind the build** | How it works | A notebook page with numbered steps (one per line) or a code snippet, and the screenshot pinned beside it as a taped print with its caption. |
+| **Client project** | Work for a client | What was built, proof lines and a result on the "Admit one" ticket stub. Stamp: CLIENT WORK. **The client is only named when the permission box is ticked.** Until then the post says "Client work" and the browser's address bar is left empty. |
+| **Carousel** | A case study in 5 slides | p. 01 cover → p. 02 the problem → p. 03 the screens (up to 3, with captions) → p. 04 results on ticket stubs → p. 05 call to action with the link. |
+
+Every post carries the same signature in the same place, bottom left: the brush-stroke **Big NIFS! 𓃵**
+mark, then **@big_nifs** and/or **bignifs.vercel.app** (choose under Signature). A **Hire me →**
+button sits at the bottom right (on by default; untick “Hire me” to hide it).
+
+## Sizes
+
+Each size has its own layout (not one design scaled): landscape puts the words beside the picture,
+the taller sizes put them above it. Type is scaled so every size reads the same at phone-feed width
+(about 375 px). Titles shrink to fit their lines and never run off the canvas; longer text blocks
+scale down rather than overflow.
+
+| Size | For | Kept clear (top / right / bottom / left) |
+| --- | --- | --- |
+| 1600 × 900 | X, LinkedIn | 70 / 88 / 60 / 104 |
+| 1080 × 1080 | Square feed posts | 72 / 72 / 56 / 92 |
+| 1080 × 1350 | Instagram portrait | 84 / 80 / 64 / 96 (Instagram's grid crops the sides to 3:4) |
+| 1080 × 1920 | Stories, WhatsApp Status | 250 / 80 / 300 / 96 (the progress bar, name and reply box cover these) |
+
+## Export
+
+- **PNG** at 2× (a 1080 × 1080 post saves as 2160 × 2160). This is the sharpest option. The paper
+  grain and cloth texture make PNGs 5–14 MB.
+- **JPG** at the same 2× size, usually under 2.5 MB. Use it for X and LinkedIn, which take images up
+  to 5 MB.
+- Files are named `{product}-{template}-{size}`, e.g. `payproof-shipped-1600x900.png`. Carousel
+  slides are numbered: `utme-prepgrid-carousel-01-1080x1350.png`, in
+  `utme-prepgrid-carousel-1080x1350.zip`.
+- Before drawing, the export waits for every font (Fraunces, Quicksand, Caveat and the 𓃵 glyph)
+  and every image, then draws a full-size copy of the canvas. The file matches the preview.
+
+## Presets
+
+- **From the portfolio:** every project in `src/data/portfolio.ts`, with its name, live address
+  (or its case study page when there's no live site), screen colour, device, screenshots, and the
+  sample words per template from its case study. Edit `portfolio.ts` and the presets follow.
+  `STUDIO_EXTRAS` in `src/components/studio/presets.ts` only chooses which facts lead (e.g. the
+  UTME PrepGrid spotlight points at the timer, calculator and read-aloud buttons, as its gallery
+  caption says).
+- **Saved in this browser:** **Save as preset** stores the product name, URL, screen colour, store
+  links and frame in this browser's localStorage. There's no database. Screenshots aren't saved;
+  drop them in again.
+
+## Where everything comes from
+
+Nothing is redrawn for the studio. It reuses the site's parts:
+
+| Piece | Source |
+| --- | --- |
+| Colours | `tailwind.config.ts` (the CSS variables in `globals.css` now read from it too) |
+| Fonts | Fraunces, Quicksand and Caveat from `src/app/layout.tsx`; the 𓃵 glyph from `public/fonts/glyph.woff2` |
+| Ruled paper, margin line, highlighter, washi tape | `globals.css` (`.ruled-page`, `.highlight-mark`, `.tape`, `--rule`, `--margin`) |
+| Navy cover | The notebook-cover intro's cloth and gold stitching (`.intro-front`) |
+| Kraft card and mat | `paper.kraft` and the graph grid |
+| Torn edge | `src/lib/torn.ts` (shared with the "margin notes" board) |
+| Rubber stamp | `src/components/ui/RubberStamp.tsx` (shared with Services) |
+| Handwritten arrows | `ARROWS` in `src/components/ui/Annotation.tsx` |
+| Pencil ticks | `src/components/ui/HandCheck.tsx` |
+| Phone and browser frames | `src/components/mockups/Frames.tsx` |
+| Sketch v0.1 wireframes | `PhoneWireframe` / `BrowserWireframe` and `SketchCard` (shared with the project spreads) |
+| Ticket stub | The "Admit one" ticket from the margin-notes board |
+| Page markers "p. 01" | The section dividers' page numbers |
+| Logo | `src/components/ui/Logo.tsx` (gold version on navy) |
+
+Colour roles: navy is the main colour, yellow is the highlighter and accents, and crimson is only for
+handwritten notes and the stamp. On the navy cover, notes turn gold so they stay readable.
+
+## Code map
+
+```
+src/app/studio/            page (gate or studio), layout (noindex), auth + server actions
+src/components/studio/
+  Studio.tsx               the controls, preview and export buttons
+  model.ts                 sizes, safe areas, templates, the Post type, limits
+  presets.ts               built-in presets from portfolio.ts, saved presets, empty post
+  kit.tsx                  the brand pieces, sized for a fixed canvas
+  geometry.ts              frame and screen maths, so arrows land on the right pixel
+  export.ts, zip.ts        PNG/JPG drawing (modern-screenshot), fonts/images ready, ZIP writer
+  templates/               one component per template, plus the shared Shell and Head
+```
+
+**Adding a template:** add its id to `TEMPLATES` in `model.ts`, write a component in `templates/`
+using `Shell` + `Head` + kit pieces, add it to `templates/index.tsx`, and give it sample words in
+`contentFor` (`presets.ts`).
+
+## Samples
+
+One of every template at every size, made with real projects (in `docs/studio/`):
+
+![Now building](studio/now-building.jpg)
+![Shipped](studio/shipped.jpg)
+![Feature spotlight](studio/spotlight.jpg)
+![Before / after](studio/before-after.jpg)
+![Behind the build](studio/behind.jpg)
+![Client project](studio/client.jpg)
+![Carousel 1080×1350](studio/carousel-1080x1350.jpg)
+![Carousel 1080×1920](studio/carousel-1080x1920.jpg)
+![Carousel 1080×1080](studio/carousel-1080x1080.jpg)
+![Carousel 1600×900](studio/carousel-1600x900.jpg)

@@ -96,24 +96,29 @@ function DeviceInner({ project, className, wireframe = false, priority = false }
   );
 }
 
-/** Ruled index card with the screen's pencil wireframe: the "before" that slides out from behind. */
-function SketchCard({ project }: { project: Project }) {
-  const isPhone = project.visual.kind === "phone";
+/**
+ * Ruled index card with the screen's pencil wireframe: the "before" that slides out from behind.
+ * Shared with the post studio (before/after), so the sketch looks the same everywhere.
+ */
+export function SketchCard({ title, kind, className }: { title: string; kind: "phone" | "browser"; className?: string }) {
+  const isPhone = kind === "phone";
+  const gap = isPhone ? 7 : 4.2;
   return (
     <div
       className={cn(
         "relative overflow-hidden bg-paper-card shadow-[0_18px_36px_-18px_rgba(27,35,51,0.45),0_2px_4px_rgba(27,35,51,0.08)] [container-type:inline-size]",
         isPhone ? "aspect-[9/19.5] rounded-[7%/3.2%]" : "aspect-[16/11] rounded-[1.6cqw]",
+        className,
       )}
       style={{
-        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${isPhone ? 7 : 4.2}cqw - 1px), #DCE4F0 calc(${isPhone ? 7 : 4.2}cqw - 1px), #DCE4F0 ${isPhone ? 7 : 4.2}cqw)`,
+        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${gap}cqw - 1px), var(--rule) calc(${gap}cqw - 1px), var(--rule) ${gap}cqw)`,
       }}
     >
       <span className={cn("absolute inset-y-0 w-px bg-margin", isPhone ? "left-[11%]" : "left-[7%]")} />
       <p
         className={cn("absolute font-hand font-semibold leading-none text-accent", isPhone ? "right-[7%] top-[3.5%] text-right text-[9cqw]" : "left-[10%] top-[5%] text-[4.4cqw]")}
       >
-        {project.title} — sketch v0.1
+        {title} — sketch v0.1
       </p>
       {isPhone ? (
         <div className="absolute inset-x-[9%] bottom-[3%] top-[10%] [container-type:inline-size]">
@@ -166,7 +171,7 @@ export function ProjectStage({
               bare ? "w-[50%] max-w-[320px] sm:w-[46%]" : full ? "aspect-[78/163.4] h-full w-auto max-w-none sm:w-auto" : "translate-y-[12%]",
             )}
             front={<Device project={project} className="w-full" priority={priority} />}
-            back={<SketchCard project={project} />}
+            back={<SketchCard title={project.title} kind={isPhone ? "phone" : "browser"} />}
           />
         ) : (
           <StageMotion
@@ -174,7 +179,7 @@ export function ProjectStage({
             tilt={bare}
             className="w-full max-w-[680px]"
             front={<Device project={project} className="w-full" priority={priority} />}
-            back={<SketchCard project={project} />}
+            back={<SketchCard title={project.title} kind={isPhone ? "phone" : "browser"} />}
           />
         )}
       </div>

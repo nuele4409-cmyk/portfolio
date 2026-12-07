@@ -12,10 +12,16 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f9f8f4;
-  --ink: #1b2333;
-  --accent: #1f3a8a;
-  --rule: #dce4f0;
+  /* read from the tokens in tailwind.config.ts, so the palette changes in one place */
+  --paper: theme("colors.paper.DEFAULT");
+  --paper-card: theme("colors.paper.card");
+  --ink: theme("colors.ink.DEFAULT");
+  --ink-pencil: theme("colors.ink.pencil");
+  --accent: theme("colors.accent.DEFAULT");
+  --gold: theme("colors.gold.DEFAULT");
+  --crimson: theme("colors.crimson");
+  --rule: theme("colors.rule.DEFAULT");
+  --margin: theme("colors.margin");
   --line-gap: 40px;
   /* Warm brown fleck for kraft paper (black noise greys the paper out) */
   --grain-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0 0.38 0 0 0 1.2 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -43,8 +49,8 @@
       to bottom,
       transparent 0,
       transparent calc(var(--line-gap) - 1px),
-      #dce4f0 calc(var(--line-gap) - 1px),
-      #dce4f0 var(--line-gap)
+      var(--rule) calc(var(--line-gap) - 1px),
+      var(--rule) var(--line-gap)
     );
   }
 
@@ -95,6 +101,12 @@
     @apply rounded-2xl border border-rule bg-paper-card shadow-paper;
   }
 
+  /* Display type as the headings set it (soft terminals, no wonky letters), for non-heading elements */
+  .display-soft {
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    text-wrap: balance;
+  }
+
   /* Hand-highlighter mark behind words */
   .highlight-mark {
     background-image: linear-gradient(
@@ -116,13 +128,13 @@
 
   /* Ruled notebook page */
   .ruled-page {
-    background-color: #fffefc;
+    background-color: var(--paper-card);
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
       transparent 39px,
-      #dce4f0 39px,
-      #dce4f0 40px
+      var(--rule) 39px,
+      var(--rule) 40px
     );
   }
 
@@ -695,8 +707,8 @@ html.intro-play:not(.intro-done) .page-turn > .page-content {
       to bottom,
       transparent 0,
       transparent calc(var(--line-gap) - 1px),
-      #dce4f0 calc(var(--line-gap) - 1px),
-      #dce4f0 var(--line-gap)
+      var(--rule) calc(var(--line-gap) - 1px),
+      var(--rule) var(--line-gap)
     );
     background-position: 0 var(--rule-y, 0);
   }

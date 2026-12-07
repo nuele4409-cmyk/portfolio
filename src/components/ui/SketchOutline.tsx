@@ -27,7 +27,9 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
  * One wobbly pencil stroke along an edge. Each edge is its own SVG stretched only along its length
  * (the wobble is across it), so the outline keeps the same pencil weight on any button size.
  */
-function Edge({ side, rand }: { side: "top" | "bottom" | "left" | "right"; rand: () => number }) {
+function Edge({ side, seed }: { side: "top" | "bottom" | "left" | "right"; seed: string }) {
+  // its own generator, made here, so a second render (React strict mode) draws the same line
+  const rand = rng(hash(`${seed}:${side}`));
   const across = () => r1(4 + (rand() - 0.5) * 2.6); // stays within the 8px band
   const [a, b, c, d] = [across(), across(), across(), across()];
   const horizontal = side === "top" || side === "bottom";
@@ -72,10 +74,10 @@ export function SketchOutline({ seed, tone = "ink", className }: { seed: string;
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       <span className="absolute inset-0 transition-transform duration-300 ease-editorial group-hover:-translate-y-[1.5px] group-hover:translate-x-[1.5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0">
-        <Edge side="top" rand={rand} />
-        <Edge side="right" rand={rand} />
-        <Edge side="bottom" rand={rand} />
-        <Edge side="left" rand={rand} />
+        <Edge side="top" seed={seed} />
+        <Edge side="right" seed={seed} />
+        <Edge side="bottom" seed={seed} />
+        <Edge side="left" seed={seed} />
       </span>
     </span>
   );

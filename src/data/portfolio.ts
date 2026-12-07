@@ -106,6 +106,7 @@ export const site = {
   name: "Akangbe Oluwanifemi Emmanuel", // ← full name (footer, page titles, social preview)
   nickname: "Big NIFS! 𓃵", // ← what people call you: logo, photo caption, intro cover
   monogram: "BN", // ← initials for the wordmark badge
+  handle: "@big_nifs", // ← social handle: the signature on every post made in /studio
   role: "Full-Stack Web, Mobile & AI Engineer",
   company: { name: "Nexus Core Innovations Limited", rc: "RC 9980742" },
   location: "Ile-Ife, Nigeria · Remote worldwide",

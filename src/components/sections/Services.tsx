@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { BookCallButton, hasBooking } from "@/components/ui/BookCallButton";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "@/components/ui/Squiggle";
+import { RubberStamp } from "@/components/ui/RubberStamp";
 
 /** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss. */
 const CLOTH = [
@@ -22,53 +23,6 @@ function HandTick({ className }: { className?: string }) {
     <svg aria-hidden viewBox="0 0 20 16" fill="none" className={className}>
       <path d="M2 9.5c1.6.6 3 2.2 4.3 4.3C9 8.4 12.8 4.4 18 2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-/**
- * Red rubber stamp on the corner of the featured card, cut from the same stock as the board's
- * "Admit one" ticket and ringed like the Nexus Core seal: ticket-paper disc, double crimson ring,
- * dashed inner ring, worn ink. The paper disc keeps the red readable where it crosses the dark cloth.
- */
-function RubberStamp({ text }: { text: string }) {
-  const lines = text.toUpperCase().split(/\s+/).slice(0, 3);
-  const y0 = 60 - ((lines.length - 1) * 15) / 2;
-  return (
-    <span className="absolute -top-10 right-1 z-10 block size-[112px] -rotate-[8deg] sm:right-2 lg:-right-5">
-      <span className="sr-only">{text}</span>
-      <svg aria-hidden viewBox="0 0 120 120" className="size-full drop-shadow-[0_4px_6px_rgba(0,0,0,0.22)]">
-        <defs>
-          {/* worn ink: speckles of noise knocked out of the red, not the paper */}
-          <filter id="stamp-wear" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="noise" />
-            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.4" result="wear" />
-            <feComposite in="SourceGraphic" in2="wear" operator="in" />
-          </filter>
-        </defs>
-        <circle cx="60" cy="60" r="57" fill="#F6F8FC" />
-        <g filter="url(#stamp-wear)" fill="none" stroke="#B8322A">
-          <circle cx="60" cy="60" r="53" strokeWidth="3" />
-          <circle cx="60" cy="60" r="47.5" strokeWidth="1.2" />
-          <circle cx="60" cy="60" r="41" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.7" />
-          <text
-            x="60"
-            textAnchor="middle"
-            fill="#B8322A"
-            stroke="none"
-            fontSize="15.5"
-            fontWeight="700"
-            letterSpacing="1.6"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {lines.map((l, i) => (
-              <tspan key={l + i} x="60" y={y0 + i * 15 + 5}>
-                {l}
-              </tspan>
-            ))}
-          </text>
-        </g>
-      </svg>
-    </span>
   );
 }
 
@@ -101,7 +55,7 @@ export async function Services() {
                   style={{ backgroundColor: cloth.bg }}
                   aria-labelledby={`svc-${s.index}`}
                 >
-                  {s.badge && <RubberStamp text={s.badge} />}
+                  {s.badge && <RubberStamp text={s.badge} className="absolute -top-10 right-1 z-10 size-[112px] -rotate-[8deg] sm:right-2 lg:-right-5" />}
 
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="relative font-display text-[30px] font-semibold leading-none text-[#FBFAF6]">

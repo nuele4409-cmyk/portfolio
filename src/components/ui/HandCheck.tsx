@@ -20,7 +20,7 @@ const TICKS = [
  * Hand-drawn checkbox with a pencil tick that draws itself when it scrolls into view
  * (already ticked with reduced motion). Decorative: aria-hidden.
  */
-export function HandCheck({ index = 0, delay = 0, className }: { index?: number; delay?: number; className?: string }) {
+export function HandCheck({ index = 0, delay = 0, className, style, box = "#3A4356", tick = "#1F3A8A" }: { index?: number; delay?: number; className?: string; style?: React.CSSProperties; box?: string; tick?: string }) {
   const calm = useReducedMotionConfig();
   const k = index % BOXES.length;
   return (
@@ -29,14 +29,15 @@ export function HandCheck({ index = 0, delay = 0, className }: { index?: number;
       viewBox="0 0 34 32"
       fill="none"
       className={cn("size-[34px] shrink-0 overflow-visible", className)}
+      style={style}
       initial={calm ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.8 }}
     >
-      <path d={BOXES[k]} stroke="#3A4356" strokeOpacity={0.75} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={BOXES[k]} stroke={box} strokeOpacity={0.75} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
       <motion.path
         d={TICKS[k]}
-        stroke="#1F3A8A"
+        stroke={tick}
         strokeWidth={2.4}
         strokeLinecap="round"
         strokeLinejoin="round"

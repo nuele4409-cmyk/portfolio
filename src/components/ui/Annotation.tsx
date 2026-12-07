@@ -15,7 +15,8 @@ type Props = {
   color?: "accent" | "ink" | "crimson";
 };
 
-const paths: Record<Exclude<Props["arrow"], "none" | undefined>, { d: string; head: string; box: string }> = {
+/** The hand-drawn arrows, shared with the post studio. */
+export const ARROWS: Record<Exclude<Props["arrow"], "none" | undefined>, { d: string; head: string; box: string }> = {
   "down-left": {
     box: "0 0 90 70",
     d: "M78 6 C 70 30, 50 48, 14 58",
@@ -43,7 +44,7 @@ const paths: Record<Exclude<Props["arrow"], "none" | undefined>, { d: string; he
  * Use sparingly: 3–4 per site.
  */
 export function Annotation({ text, className, arrow = "down-left", delay = 0.6, color = "accent" }: Props) {
-  const p = arrow !== "none" ? paths[arrow] : null;
+  const p = arrow !== "none" ? ARROWS[arrow] : null;
   const isHorizontal = arrow === "left" || arrow === "right";
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });

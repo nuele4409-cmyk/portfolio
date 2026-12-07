@@ -6,27 +6,10 @@ import { proof, proofSection, type ProofItem } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tape } from "@/components/ui/Tape";
 import { cn } from "@/lib/utils";
+import { tornEdge } from "@/lib/torn";
 
 const BOARD = "#1A2132";
 
-/** Deterministic torn-paper edge for the board (top and bottom). */
-function tornEdge(points = 72, depth = 13) {
-  let seed = 11;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  const top: string[] = [];
-  const bottom: string[] = [];
-  for (let i = 0; i <= points; i++) {
-    const x = ((i / points) * 100).toFixed(2);
-    const spike = rnd() > 0.86 ? 1.6 : 1;
-    top.push(`${x}% ${(rnd() * depth * spike).toFixed(1)}px`);
-  }
-  for (let i = points; i >= 0; i--) {
-    const x = ((i / points) * 100).toFixed(2);
-    const spike = rnd() > 0.86 ? 1.6 : 1;
-    bottom.push(`${x}% calc(100% - ${(rnd() * depth * spike).toFixed(1)}px)`);
-  }
-  return `polygon(${[...top, ...bottom].join(", ")})`;
-}
 const TORN = tornEdge();
 
 /** How each keepsake rests on the board (desktop offsets make it feel pinned by hand). */
