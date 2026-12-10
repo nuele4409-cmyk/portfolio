@@ -144,14 +144,16 @@ export const nav = [
 export const hero = {
   /** Small proof row under the hero buttons */
   proof: ["9,000+ students on my CBT platform", "13.4k+ community", "Registered company RC 9980742"],
-  // The headline, in pieces: `hl` pieces get a highlighter swipe, one after another, so each thing I do is marked
+  // The headline, in pieces: `hl` pieces get a highlighter swipe, one after another; `br` starts a new line after the piece
   headline: [
-    { t: "I build " },
-    { t: "apps and AI features", hl: true },
-    { t: " and design " },
-    { t: "graphics", hl: true },
-    { t: "." },
-  ] as { t: string; hl?: boolean }[],
+    { t: "I " },
+    { t: "design", hl: true },
+    { t: " it.", br: true },
+    { t: "I " },
+    { t: "build", hl: true },
+    { t: " it.", br: true },
+    { t: "I ship it." },
+  ] as { t: string; hl?: boolean; br?: boolean }[],
   sub: [
     "I'm a full-stack web, mobile and AI engineer, a graphic designer and a social media manager, and the founder of Nexus Core Innovations Limited. My apps and portals handle real traffic, and I've run online campaigns for festivals, brands and public figures.",
     "I work with startups, businesses and organisations that want a solid product shipped without the extra fluff.",

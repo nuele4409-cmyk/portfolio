@@ -15,6 +15,7 @@ export default async function OG() {
       const next = words(h.t, h.hl);
       // punctuation right after a highlight ("," ".") sticks to it instead of floating on its own
       if (!h.hl && /^[,.]/.test(h.t) && out.length) out[out.length - 1] = { ...out[out.length - 1], t: out[out.length - 1].t + next.shift()!.t };
+      if (h.br && next.length) next[next.length - 1] = { ...next[next.length - 1], br: true };
       return [...out, ...next];
     }, []),
     photo: await portraitData(media.portrait.src),

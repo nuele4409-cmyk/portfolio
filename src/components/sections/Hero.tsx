@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
@@ -74,7 +75,12 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
         {/* ── Copy ── */}
         <div className="relative">
           <h1 id="hero-title" {...up(0)} className="enter text-display-xl font-semibold">
-            {highlights.map((h) => (h.hl ? <HighlightSwipe key={h.t} delay={h.delay}>{h.t}</HighlightSwipe> : h.t))}
+            {highlights.map((h, i) => (
+              <Fragment key={i}>
+                {h.hl ? <HighlightSwipe delay={h.delay}>{h.t}</HighlightSwipe> : h.t}
+                {h.br && <br />}
+              </Fragment>
+            ))}
           </h1>
 
           <div {...up(0.3)} className="enter mt-8 max-w-[36rem] space-y-3 text-[18px] font-medium leading-[1.75] text-ink-graphite sm:text-[19px]">

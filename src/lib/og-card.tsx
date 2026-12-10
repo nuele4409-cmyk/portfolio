@@ -6,7 +6,8 @@ import { site } from "@/data/portfolio";
 /** Every social card is 1200 × 630 (WhatsApp, LinkedIn, X and the rest crop to this). */
 export const ogSize = { width: 1200, height: 630 };
 
-export type OgWord = { t: string; hl?: boolean };
+/** `br`: the headline starts a new line after this word */
+export type OgWord = { t: string; hl?: boolean; br?: boolean };
 
 /** Split a sentence into words so it wraps; with `hl` the whole phrase gets one highlighter swipe. */
 export const words = (str: string, hl = false): OgWord[] =>
@@ -107,11 +108,13 @@ export async function ogCard({
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", flexWrap: "wrap", columnGap: 14, fontSize: size, fontWeight: 700, lineHeight: 1.14, letterSpacing: -2, maxWidth: photo ? 720 : 1000 }}>
-              {headline.map((w, i) => (
+              {headline.flatMap((w, i) => [
                 <span key={i} style={w.hl ? { background: "rgba(255,210,51,0.6)", padding: "0 8px", borderRadius: 8 } : {}}>
                   {w.t}
-                </span>
-              ))}
+                </span>,
+                // a full-width, zero-height item pushes the next word onto a new line
+                ...(w.br ? [<div key={`br${i}`} style={{ flexBasis: "100%", height: 0 }} />] : []),
+              ])}
             </div>
             {sub && <div style={{ display: "flex", marginTop: 14, fontSize: 26, color: "#3A4356", maxWidth: photo ? 720 : 1000, lineHeight: 1.3 }}>{sub}</div>}
           </div>
