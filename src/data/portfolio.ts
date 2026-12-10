@@ -148,10 +148,8 @@ export const hero = {
   headline: [
     { t: "I build " },
     { t: "apps and AI features", hl: true },
-    { t: ", design " },
+    { t: " and design " },
     { t: "graphics", hl: true },
-    { t: " and run " },
-    { t: "social media", hl: true },
     { t: "." },
   ] as { t: string; hl?: boolean }[],
   sub: [
