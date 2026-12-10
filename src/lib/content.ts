@@ -1,4 +1,4 @@
-import { projects as starterProjects, services, site, type Project } from "@/data/portfolio";
+import { designWork, nav, projects as starterProjects, services, site, type DesignKind, type DesignPiece, type Project } from "@/data/portfolio";
 import { SUPABASE_KEY, SUPABASE_URL, cmsEnabled } from "@/lib/supabase/config";
 import { waNumber } from "@/lib/contact";
 
@@ -245,4 +245,47 @@ export async function getPricing(): Promise<Record<string, Price | null>> {
     out[s.index] = ngn || usd ? { ngn: ngn || null, usd: usd || null } : null;
   }
   return out;
+}
+
+/** Stored shape of settings.design, as edited in the admin. */
+export type DesignSetting = { pieces?: Partial<DesignPiece>[] };
+
+const KINDS: DesignKind[] = ["print", "social", "ui"];
+
+/** Fill gaps so a half-filled piece from the admin can never break the page; pieces without an image are left out. */
+export function normalizeDesign(list: Partial<DesignPiece>[]): DesignPiece[] {
+  return list
+    .filter((d) => d?.src)
+    .map((d, i) => ({
+      id: d.id || `piece-${i}`,
+      title: (d.title ?? "").trim(),
+      kind: KINDS.includes(d.kind as DesignKind) ? (d.kind as DesignKind) : "print",
+      client: (d.client ?? "").trim(),
+      year: (d.year ?? "").trim(),
+      caption: (d.caption ?? "").trim(),
+      src: d.src!,
+      w: d.w && d.w > 0 ? d.w : 4,
+      h: d.h && d.h > 0 ? d.h : 5,
+      href: /^https?:\/\//.test(d.href ?? "") ? d.href!.trim() : "",
+      featured: Boolean(d.featured),
+    }));
+}
+
+/** Published design work in the order set in the admin (falls back to the list in portfolio.ts). */
+export async function getDesignWork(): Promise<DesignPiece[]> {
+  const rows = await rest<{ value: DesignSetting }[]>("settings?select=value&key=eq.design");
+  const v = rows?.[0]?.value;
+  return normalizeDesign(v?.pieces ?? designWork);
+}
+
+/** The home page's pieces: the ones marked for it, or the first ones when none are marked. */
+export function homeDesign(pieces: DesignPiece[], max = 6) {
+  const marked = pieces.filter((d) => d.featured);
+  return (marked.length ? marked : pieces).slice(0, max);
+}
+
+/** The menu links that have something behind them: Design only once there's work to see. */
+export async function getNav() {
+  const design = await getDesignWork();
+  return nav.filter((n) => n.href !== "/design" || design.length > 0);
 }

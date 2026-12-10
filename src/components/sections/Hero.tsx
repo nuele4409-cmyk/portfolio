@@ -20,6 +20,17 @@ const up = (delay: number) => ({
   style: { "--d": `${delay}s` } as React.CSSProperties,
 });
 
+/** The highlighter goes over each marked phrase in turn, a short lift of the pen between them. */
+const highlights = (() => {
+  let at = 1.3;
+  return hero.headline.map((h) => {
+    if (!h.hl) return { ...h, delay: 0 };
+    const out = { ...h, delay: at };
+    at += 1.1;
+    return out;
+  });
+})();
+
 export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.href }: { portrait?: { src: string; alt: string }; resumeUrl?: string }) {
   const ready = useIntroReady();
   const { email } = useContact();
@@ -63,7 +74,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
         {/* ── Copy ── */}
         <div className="relative">
           <h1 id="hero-title" {...up(0)} className="enter text-display-xl font-semibold">
-            {hero.lead} <HighlightSwipe delay={1.3}>{hero.highlight}</HighlightSwipe> {hero.tail}
+            {highlights.map((h) => (h.hl ? <HighlightSwipe key={h.t} delay={h.delay}>{h.t}</HighlightSwipe> : h.t))}
           </h1>
 
           <div {...up(0.3)} className="enter mt-8 max-w-[36rem] space-y-3 text-[18px] font-medium leading-[1.75] text-ink-graphite sm:text-[19px]">

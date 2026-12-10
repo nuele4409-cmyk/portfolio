@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { nav } from "@/data/portfolio";
+import type { nav } from "@/data/portfolio";
+
+type Links = typeof nav;
 import { EASE, isCalm } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { getLenis } from "./SmoothScroll";
@@ -15,7 +17,7 @@ import { SketchOutline } from "@/components/ui/SketchOutline";
 import { useContact } from "./ContactContext";
 import { mailHref } from "@/lib/contact";
 
-function useActiveHref() {
+function useActiveHref(nav: Links) {
   const pathname = usePathname();
   const [section, setSection] = useState<string | null>(null);
 
@@ -34,7 +36,7 @@ function useActiveHref() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [pathname]);
+  }, [pathname, nav]);
 
   // `section` is only tracked on the home page; elsewhere it's ignored
   if (pathname === "/") return section ? `/#${section}` : "/";
@@ -42,8 +44,9 @@ function useActiveHref() {
   return pathname;
 }
 
-export function Navbar() {
-  const active = useActiveHref();
+/** `nav` = the menu links that have something behind them (the layout leaves out Design until there's work). */
+export function Navbar({ nav }: { nav: Links }) {
+  const active = useActiveHref(nav);
   const { email } = useContact();
   const [open, setOpen] = useState(false);
   // Tucks away while you read downwards, drops back in as soon as you scroll up.

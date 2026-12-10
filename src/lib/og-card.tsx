@@ -43,7 +43,7 @@ export async function ogCard({
   headline,
   sub,
   path = "",
-  right = "Web · Mobile · AI",
+  right = "Web · Mobile · AI · Design",
   photo,
 }: {
   /** The taped label at the top left (nickname, "My work", a project type…) */
@@ -95,7 +95,14 @@ export async function ogCard({
               {tag}
             </div>
             <div style={{ display: "flex", marginTop: 20, fontSize: 26, fontWeight: 700 }}>{site.name}</div>
-            <div style={{ display: "flex", marginTop: 4, fontSize: 18, color: "#B8322A", letterSpacing: 3, textTransform: "uppercase" }}>{site.role}</div>
+            <div style={{ display: "flex", flexWrap: "wrap", columnGap: 12, marginTop: 4, fontSize: 18, color: "#B8322A", letterSpacing: 3, textTransform: "uppercase" }}>
+              {/* wraps between roles, never in the middle of one; the dot stays at the end of a line */}
+              {site.role.split(" · ").map((r, i, all) => (
+                <span key={r} style={{ whiteSpace: "nowrap" }}>
+                  {i < all.length - 1 ? `${r}\u00a0·` : r}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>

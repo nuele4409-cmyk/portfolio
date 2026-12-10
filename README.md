@@ -35,6 +35,10 @@ Visit **`/admin`** to manage the site without touching code:
   study (summary, numbers, cover, screenshots, problem, exploration, decisions, results, photo
   gallery) is a form; the device preview updates as you type. Save with the button or Ctrl/⌘+S.
 - **Photos & files** — portrait and résumé PDF. Images are shrunk to WebP in the browser before upload.
+- **Design work** — flyers, posters, social media graphics and app screens. Drop several images at
+  once, then give each a title, type, client, year and an optional link; mark up to 6 for the home
+  page. The Scrapbook section, the `/design` page and the Design menu link only appear once at
+  least one piece is saved. Stored in `settings` (key `design`), so no database change is needed.
 - **Visitors** — visitors, page views, time on page, bounce, live count, daily chart, countries,
   cities, sources, pages, devices, browsers and recent visits. No cookies and no IP addresses are
   stored: a visitor is a hash of IP + browser + a salt that is thrown away every day. Your own

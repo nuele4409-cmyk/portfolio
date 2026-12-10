@@ -10,11 +10,12 @@ import { cn } from "@/lib/utils";
 import { Squiggle } from "@/components/ui/Squiggle";
 import { RubberStamp } from "@/components/ui/RubberStamp";
 
-/** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss. */
+/** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss, conker brown. */
 const CLOTH = [
   { bg: "#1F3A8A", tilt: "lg:-rotate-[0.6deg]" },
   { bg: "#39414F", tilt: "lg:rotate-[0.4deg]" },
   { bg: "#434A34", tilt: "lg:-rotate-[0.3deg]" },
+  { bg: "#4A3A30", tilt: "lg:rotate-[0.5deg]" },
 ];
 
 /** A quick pen tick, not an icon-font checkmark */
@@ -39,7 +40,7 @@ export async function Services() {
           </Reveal>
         )}
 
-        <ol className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7">
+        <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:gap-7">
           {services.map((s, i) => {
             const cloth = CLOTH[i % CLOTH.length];
             const price = pricing[s.index];
@@ -85,16 +86,16 @@ export async function Services() {
                             <br />
                           </>
                         )}
-                        {s.cadence}: {s.timeline}
+                        {s.timeline && `${s.cadence}: ${s.timeline}`}
                       </span>
                     </p>
-                  ) : (
+                  ) : s.timeline ? (
                     <p className="mt-7">
                       {/* no price set: the timeline takes the big line instead */}
                       <span className="block font-display text-[40px] font-semibold leading-none text-gold">{s.timeline}</span>
                       <span className="mt-2.5 block text-[14px] font-bold text-[#F1F4FA]/80">{s.cadence}</span>
                     </p>
-                  )}
+                  ) : null}
 
                   <ul className="mt-8 flex flex-col gap-3.5 text-[16px] font-medium">
                     {s.deliverables.map((d) => (

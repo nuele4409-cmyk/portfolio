@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { DesignWork } from "@/components/sections/DesignWork";
 import { Proof } from "@/components/sections/Proof";
 import { Services } from "@/components/sections/Services";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -8,13 +9,17 @@ import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { RuledDivider } from "@/components/ui/SectionHeader";
 import type { Metadata } from "next";
 import { site } from "@/data/portfolio";
-import { getContact, getMedia } from "@/lib/content";
+import { getContact, getDesignWork, getMedia } from "@/lib/content";
+import { pad } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({ title: `${site.name} — ${site.role}`, description: site.description, path: "/", absolute: true });
 
 export default async function HomePage() {
-  const [media, contact] = await Promise.all([getMedia(), getContact()]);
+  const [media, contact, design] = await Promise.all([getMedia(), getContact(), getDesignWork()]);
+  // page numbers run on without a gap whether or not the scrapbook page is there
+  let page = 1;
+  const next = () => pad(++page);
   // Person schema for search engines; sameAs = the social links set in the admin (tracking params stripped)
   const person = {
     "@context": "https://schema.org",
@@ -34,11 +39,17 @@ export default async function HomePage() {
       <Hero portrait={media.portrait} resumeUrl={media.resumeUrl} />
       <LogoMarquee />
       <FeaturedProjects />
-      <RuledDivider index="02" label="Margin notes" />
+      {design.length > 0 && (
+        <>
+          <RuledDivider index={next()} label="Design" />
+          <DesignWork pieces={design} />
+        </>
+      )}
+      <RuledDivider index={next()} label="Margin notes" />
       <Proof />
-      <RuledDivider index="03" label="Services" />
+      <RuledDivider index={next()} label="Services" />
       <Services />
-      <RuledDivider index="04" label="Testimonials" />
+      <RuledDivider index={next()} label="Testimonials" />
       <Testimonials />
       <ClosingCTA />
     </>

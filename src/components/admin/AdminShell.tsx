@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
-import { BarChart3, ExternalLink, FolderOpen, ImageIcon, LogOut } from "lucide-react";
+import { BarChart3, ExternalLink, FolderOpen, ImageIcon, LogOut, Palette } from "lucide-react";
 import { supabase } from "@/lib/supabase/browser";
 import { cmsEnabled } from "@/lib/supabase/config";
 import { site } from "@/data/portfolio";
@@ -23,6 +23,7 @@ export const useAdmin = () => {
 const NAV = [
   { href: "/admin", label: "Visitors", icon: BarChart3 },
   { href: "/admin/projects", label: "Projects", icon: FolderOpen },
+  { href: "/admin/design", label: "Design work", icon: Palette },
   { href: "/admin/site", label: "Photos & files", icon: ImageIcon },
 ];
 

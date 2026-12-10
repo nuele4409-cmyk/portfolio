@@ -6,33 +6,50 @@ import { useIntroReady } from "@/lib/intro";
 
 /**
  * Hand-drawn highlighter swipe that paints itself behind a phrase on load.
- * The phrase itself stays real, selectable text.
+ * The phrase itself stays real, selectable text. Each word gets its own stroke (timed as one pass of
+ * the pen), so a long phrase can wrap on a phone instead of running off the page; a word's stroke
+ * reaches over the space to the next one, so on one line it reads as a single swipe.
  */
-export function HighlightSwipe({ children, delay = 0.7 }: { children: React.ReactNode; delay?: number }) {
+export function HighlightSwipe({ children, delay = 0.7, duration = 1.4 }: { children: string; delay?: number; duration?: number }) {
   const ready = useIntroReady();
   const calm = useReducedMotionConfig(); // reduced motion: already painted
+  const parts = children.split(" ");
+  const total = parts.reduce((n, w) => n + w.length, 0) || 1;
+  // how far along the phrase each word starts, so the pen moves at one speed
+  const starts = parts.map((_, i) => parts.slice(0, i).reduce((n, w) => n + w.length, 0));
   return (
-    <span className="relative inline-block whitespace-nowrap">
-      <svg
-        aria-hidden
-        className="absolute -left-[0.08em] bottom-[0.02em] -z-0 h-[0.62em] w-[calc(100%+0.16em)] overflow-visible"
-        viewBox="0 0 300 40"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <motion.path
-          d="M14 24 C 60 16, 140 30, 200 20 S 272 18, 286 22"
-          stroke="#FFD233"
-          strokeOpacity={0.6}
-          strokeWidth={34}
-          strokeLinecap="round"
-          initial={{ pathLength: calm ? 1 : 0 }}
-          animate={{ pathLength: calm || ready ? 1 : 0 }}
-          transition={{ delay, duration: 1.4, ease: EASE }}
-        />
-      </svg>
-      <span className="relative">{children}</span>
-    </span>
+    <>
+      {parts.map((word, i) => {
+        const start = delay + (starts[i] / total) * duration;
+        const last = i === parts.length - 1;
+        return (
+          <span key={i}>
+            <span className="relative inline-block whitespace-nowrap">
+              <svg
+                aria-hidden
+                className={`absolute -left-[0.08em] bottom-[0.02em] -z-0 h-[0.62em] overflow-visible ${last ? "w-[calc(100%+0.16em)]" : "w-[calc(100%+0.4em)]"}`}
+                viewBox="0 0 300 40"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <motion.path
+                  d="M14 24 C 60 16, 140 30, 200 20 S 272 18, 286 22"
+                  stroke="#FFD233"
+                  strokeOpacity={0.6}
+                  strokeWidth={34}
+                  strokeLinecap="round"
+                  initial={{ pathLength: calm ? 1 : 0 }}
+                  animate={{ pathLength: calm || ready ? 1 : 0 }}
+                  transition={{ delay: start, duration: (word.length / total) * duration, ease: last ? EASE : "linear" }}
+                />
+              </svg>
+              <span className="relative">{word}</span>
+            </span>
+            {!last && " "}
+          </span>
+        );
+      })}
+    </>
   );
 }
 

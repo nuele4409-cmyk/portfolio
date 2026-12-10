@@ -2,14 +2,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ContactProvider } from "@/components/layout/ContactContext";
-import { getContact } from "@/lib/content";
+import { getContact, getNav } from "@/lib/content";
 
 /** Rendered for unknown URLs (outside the site layout), so it brings its own navbar and footer. */
 export default async function NotFound() {
-  const contact = await getContact();
+  const [contact, links] = await Promise.all([getContact(), getNav()]);
   return (
     <ContactProvider value={contact}>
-      <Navbar />
+      <Navbar nav={links} />
       <main id="main" className="relative z-10">
         <section className="container flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
           <p className="label-mono">[ 404 // page torn out ]</p>
@@ -22,7 +22,7 @@ export default async function NotFound() {
           </div>
         </section>
       </main>
-      <Footer contact={contact} />
+      <Footer contact={contact} nav={links} />
     </ContactProvider>
   );
 }

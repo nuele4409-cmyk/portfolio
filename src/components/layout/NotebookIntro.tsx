@@ -143,7 +143,14 @@ export function NotebookIntro({
                 pathLength={1}
               />
             </svg>
-            <p className="intro-sub">{sub}</p>
+            <p className="intro-sub">
+              {/* a long title wraps between roles, never in the middle of one */}
+              {sub.split(" · ").map((r, i, all) => (
+                <span key={r}>
+                  <span className="whitespace-nowrap">{i < all.length - 1 ? `${r}\u00a0·` : r}</span>{" "}
+                </span>
+              ))}
+            </p>
           </div>
           <p className="intro-skip-hint">click anywhere to open</p>
         </div>

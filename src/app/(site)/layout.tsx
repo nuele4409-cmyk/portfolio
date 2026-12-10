@@ -5,11 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 import { NotebookIntro } from "@/components/layout/NotebookIntro";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { ContactProvider } from "@/components/layout/ContactContext";
-import { getContact } from "@/lib/content";
+import { getContact, getNav } from "@/lib/content";
 
 /** The public notebook: cover intro, navbar, footer, smooth scrolling and the visit counter. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const contact = await getContact();
+  const [contact, links] = await Promise.all([getContact(), getNav()]);
   return (
     <>
       <NotebookIntro name={site.nickname} kicker={`Field notes · Vol. ${new Date().getFullYear()}`} sub={site.role} />
@@ -21,14 +21,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </a>
       <Providers>
         <ContactProvider value={contact}>
-        <Navbar />
+        <Navbar nav={links} />
         {/* Clip sideways overflow here, not just on <body>: iOS Safari lets you pan the
             viewport sideways if anything pokes out mid-animation, which reads as a shake. */}
         <div className="overflow-x-clip">
           <main id="main" className="relative z-10">
             {children}
           </main>
-          <Footer contact={contact} />
+          <Footer contact={contact} nav={links} />
         </div>
         </ContactProvider>
       </Providers>

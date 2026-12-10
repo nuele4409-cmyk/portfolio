@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Scissors } from "lucide-react";
-import { nav, site } from "@/data/portfolio";
+import { site, type nav as Nav } from "@/data/portfolio";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Squiggle } from "@/components/ui/Squiggle";
 import { waHref } from "@/lib/contact";
@@ -11,7 +11,7 @@ import type { Contact } from "@/lib/content";
  * the rest of the site. Name and role, the page links, a scribbled "let's connect" pointing
  * at the socials, and a tear-off line above the small print.
  */
-export function Footer({ contact }: { contact: Contact }) {
+export function Footer({ contact, nav }: { contact: Contact; nav: typeof Nav }) {
   const year = new Date().getFullYear();
   return (
     <footer className="relative z-10 pb-10 pt-6 sm:pt-10">

@@ -107,7 +107,7 @@ export const site = {
   nickname: "Big NIFS! 𓃵", // ← what people call you: logo, photo caption, intro cover
   monogram: "BN", // ← initials for the wordmark badge
   handle: "@big_nifs", // ← social handle: the signature on every post made in /studio
-  role: "Full-Stack Web, Mobile & AI Engineer",
+  role: "Web, Mobile & AI Engineer · Graphic Designer · Social Media Manager",
   company: { name: "Nexus Core Innovations Limited", rc: "RC 9980742" },
   location: "Ile-Ife, Nigeria · Remote worldwide",
   // Email and social links are set in the admin (Photos & files → Contact & socials).
@@ -115,7 +115,7 @@ export const site = {
   email: "",
   url: "https://bignifs.vercel.app", // ← your production domain (used for OG + sitemap)
   resumeUrl: "", // ← upload a PDF in the admin to show the "Download résumé" button
-  availability: { open: true, label: "Open for web, mobile & AI projects" },
+  availability: { open: true, label: "Open for web, mobile, AI & design projects" },
   portrait: {
     // Upload your photo in the admin. This placeholder is used until then.
     src: "/images/portrait.svg",
@@ -124,7 +124,7 @@ export const site = {
     height: 1200,
   },
   description:
-    "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web, mobile and AI engineer in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
+    "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web, mobile and AI engineer, graphic designer and social media manager in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
   // Built-in defaults: a link saved in the admin replaces these; a blank admin field falls back to them.
   socials: [{ label: "GitHub", href: "https://github.com/nuele4409-cmyk", icon: "github" }] as { label: string; href: string; icon: "linkedin" | "x" | "github" | "instagram" }[],
 };
@@ -133,6 +133,8 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Work", href: "/work" },
+  // only shown once there's design work to see (added in the admin)
+  { label: "Design", href: "/design" },
   { label: "Services", href: "/#services" },
   { label: "Testimonials", href: "/#testimonials" },
 ];
@@ -142,12 +144,18 @@ export const nav = [
 export const hero = {
   /** Small proof row under the hero buttons */
   proof: ["9,000+ students on my CBT platform", "13.4k+ community", "Registered company RC 9980742"],
-  // Headline renders as: lead + [highlight, drawn with an animated swipe] + tail
-  lead: "I build web and mobile apps,",
-  highlight: "then I add the AI",
-  tail: "too.",
+  // The headline, in pieces: `hl` pieces get a highlighter swipe, one after another, so each thing I do is marked
+  headline: [
+    { t: "I build " },
+    { t: "apps and AI features", hl: true },
+    { t: ", design " },
+    { t: "graphics", hl: true },
+    { t: " and run " },
+    { t: "social media", hl: true },
+    { t: "." },
+  ] as { t: string; hl?: boolean }[],
   sub: [
-    "I'm a full-stack and AI engineer, and the founder of Nexus Core Innovations Limited. I build cross-platform apps, AI features and web portals that handle real traffic.",
+    "I'm a full-stack web, mobile and AI engineer, a graphic designer and a social media manager, and the founder of Nexus Core Innovations Limited. My apps and portals handle real traffic, and I've run online campaigns for festivals, brands and public figures.",
     "I work with startups, businesses and organisations that want a solid product shipped without the extra fluff.",
   ],
   primaryCta: { label: "View my work", href: "/#work" },
@@ -183,6 +191,49 @@ export const logos: Logo[] = [
   { name: "NACOS OAU", mark: "square", style: "mono" },
   { name: "Crème de la Style", mark: "circle", style: "serif" },
 ];
+
+/* ────────────────────────────── Design work ────────────────────────────── */
+
+export type DesignKind = "print" | "social" | "ui";
+
+/** One finished design, shown as a taped print in the scrapbook. */
+export type DesignPiece = {
+  id: string;
+  title: string;
+  kind: DesignKind;
+  /** Who it was for. Empty = my own work */
+  client: string;
+  year: string;
+  /** One short line about what it was for */
+  caption: string;
+  src: string;
+  /** The image's size in pixels, so each print keeps its shape before it loads */
+  w: number;
+  h: number;
+  /** Optional: the live post, a Figma file, a Behance page… */
+  href: string;
+  /** Shown on the home page (the first 6) */
+  featured: boolean;
+};
+
+export const designSection = {
+  eyebrow: "Scrapbook",
+  headline: "Things I've designed.",
+  sub: "Flyers, posters, social media graphics and app screens. Tap any piece to see it up close.",
+};
+
+export const designKinds: { id: DesignKind; label: string }[] = [
+  { id: "print", label: "Flyers & posters" },
+  { id: "social", label: "Social media" },
+  { id: "ui", label: "UI & app design" },
+];
+
+/**
+ * TODO(Nifemi): your design work. Add pieces in the admin (Design work): upload the image and fill
+ * in the title, type, client and year. The Scrapbook section, the /design page and the "Design" link
+ * in the menu only appear once at least one piece is published.
+ */
+export const designWork: DesignPiece[] = [];
 
 /* ────────────────────────────── 03 Projects ────────────────────────────── */
 
@@ -632,7 +683,7 @@ export const proof: ProofItem[] = [
 
 export const servicesSection = {
   eyebrow: "Working together",
-  headline: "Three ways I can help.",
+  headline: "Four ways I can help.",
   sub: "Every project gets its own quote, based on what you need. We start with a free 30-minute call to talk through your idea and timeline.",
   /** used instead of `sub` while starting prices are shown */
   subPriced: "Prices are starting points. After a free 30-minute call about your idea and timeline, you get a fixed quote before any work starts.",
@@ -712,6 +763,23 @@ export const services: {
     ],
     cta: "Ask for a quote",
   },
+  {
+    // TODO(Nifemi): starting prices (USD and naira) and a typical turnaround. Set the prices in the admin
+    // (Photos & files → Starting prices); until then this card says "Custom quote".
+    index: "04",
+    name: "Graphic design",
+    featured: false,
+    cadence: "Typical turnaround",
+    timeline: "",
+    summary: "For events, brands and businesses that need flyers, posts and screens that look the part.",
+    deliverables: [
+      "Event flyers and posters, ready to print or post",
+      "Social media graphics and carousels for campaigns and launches",
+      "App and website screens designed in Figma",
+      "Every file sized for Instagram, X, WhatsApp Status and print",
+    ],
+    cta: "Ask about a design",
+  },
 ];
 
 /* ────────────────────────────── 06 Toolkit ────────────────────────────── */
@@ -737,7 +805,8 @@ export const toolkit = [
   {
     index: "03",
     title: "Design & shipping",
-    note: "For layouts, and getting it live.",
+    // TODO(Nifemi): any other design tools you use (Photoshop, Illustrator, CorelDRAW…)
+    note: "For flyers, posts and screens, and getting it live.",
     tools: ["Figma", "Canva", "Git", "Vercel", "Netlify"],
   },
 ];
@@ -843,7 +912,7 @@ export const testimonials: {
 
 export const closing = {
   eyebrow: "Get in touch",
-  lead: "Got an app or website",
+  lead: "Got an app, a website or a design",
   emphasis: "in mind?",
   tail: "Let's talk.",
   sub: "I take on two client projects at a time, so each one gets my full attention. Send a quick summary, your timeline and any links, and I'll get back to you within 24 hours.",
@@ -856,7 +925,7 @@ export const closing = {
 export const about = {
   headline: "Studying Information Systems, shipping real products.",
   intro:
-    "I'm Akangbe Oluwanifemi Emmanuel, but most people call me Big NIFS! 𓃵. I'm a full-stack web, mobile and AI engineer, and the founder and CEO of Nexus Core Innovations Limited.",
+    "I'm Akangbe Oluwanifemi Emmanuel, but most people call me Big NIFS! 𓃵. I'm a full-stack web, mobile and AI engineer, a graphic designer and a social media manager, and the founder and CEO of Nexus Core Innovations Limited.",
   story: [
     "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
     "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
@@ -928,6 +997,7 @@ export const about = {
     { label: "Based in", value: "Ile-Ife, Nigeria" },
     { label: "Doing this for", value: "2+ years" },
     { label: "Best at", value: "web apps, mobile apps & AI features, shipped fast" },
+    { label: "Also", value: "flyers, posters, social media graphics & app screens" },
     { label: "Off the clock", value: "the gym, singing, styling & cooking" },
   ],
   now: [
