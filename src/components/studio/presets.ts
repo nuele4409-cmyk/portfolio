@@ -1,10 +1,10 @@
 /**
- * Project presets. The built-in ones come straight from the portfolio's projects
- * (src/data/portfolio.ts): name, live address, screen colour, screenshots and the words of each
- * case study. Nothing here is made up; STUDIO_EXTRAS only picks which of those facts each template
+ * Project presets. The built-in ones come straight from the portfolio's projects, the same list the
+ * live site shows (the admin's projects, or src/data/portfolio.ts when the database can't be reached):
+ * name, live address, screen colour, screenshots and the words of each case study. Nothing here is made up; STUDIO_EXTRAS only picks which of those facts each template
  * leads with. Presets you save in the studio live in this browser (localStorage), not in a database.
  */
-import { projects, site, type Project } from "@/data/portfolio";
+import { site, type Project } from "@/data/portfolio";
 import type { Frame, Note, Post, Shot, Stamp, TemplateId } from "./model";
 
 export type ProductFields = Pick<Post, "name" | "slug" | "url" | "screenBg" | "appStoreUrl" | "playStoreUrl" | "frame">;
@@ -95,7 +95,8 @@ function contentFor(p: Project): Preset["content"] {
   return base;
 }
 
-export const BUILT_IN_PRESETS: Preset[] = projects.map((p) => {
+/** One preset per project, so a project added in the admin shows up here too. */
+export const presetsFrom = (projects: Project[]): Preset[] => projects.map((p) => {
   const shots = [...(p.visual.image ? [{ src: p.visual.image, caption: "" }] : []), ...(p.caseStudy.gallery ?? []).map((g) => ({ src: g.src, caption: g.caption ?? "" }))];
   // the same screenshot can be both the cover and a captioned gallery print: keep one, with its caption
   const caption = (src: string) => shots.find((s) => s.src === src && s.caption)?.caption ?? "";

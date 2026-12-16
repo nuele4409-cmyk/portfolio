@@ -5,9 +5,10 @@ import { lockStudio } from "@/app/studio/actions";
 import { Logo } from "@/components/ui/Logo";
 import { SketchOutline } from "@/components/ui/SketchOutline";
 import { cn } from "@/lib/utils";
+import type { Project } from "@/data/portfolio";
 import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
 import { MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
-import { BUILT_IN_PRESETS, deleteUserPreset, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
+import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
 import { CAROUSEL_SLIDES, PostImage, slideCount } from "./templates";
 import { zip } from "./zip";
 
@@ -136,10 +137,12 @@ async function postFromPreset(preset: Preset, template: TemplateId, size: SizeId
   return normalise({ ...emptyPost(product, template, size), ...content, url: content.url ?? product.url, frame: content.frame ?? preset.frame, shots });
 }
 
-export function Studio() {
+/** `projects`: the portfolio's projects as the live site has them, admin additions included. */
+export function Studio({ projects }: { projects: Project[] }) {
+  const builtIn = useMemo(() => presetsFrom(projects), [projects]);
   const [userPresets, setUserPresets] = useState<Preset[]>([]);
-  const presets = useMemo(() => [...BUILT_IN_PRESETS, ...userPresets], [userPresets]);
-  const [presetId, setPresetId] = useState(BUILT_IN_PRESETS.find((p) => p.slug === "payproof")?.id ?? BUILT_IN_PRESETS[0].id);
+  const presets = useMemo(() => [...builtIn, ...userPresets], [builtIn, userPresets]);
+  const [presetId, setPresetId] = useState(builtIn.find((p) => p.slug === "payproof")?.id ?? builtIn[0].id);
   const [post, setPost] = useState<Post | null>(null);
   const [slide, setSlide] = useState(0);
   const [guide, setGuide] = useState(false);
@@ -278,7 +281,7 @@ export function Studio() {
               <span className="text-[13px] font-bold text-ink-graphite">Preset</span>
               <select aria-label="Preset" value={presetId} onChange={(e) => choosePreset(e.target.value)} className={cn(inputCls, "mt-1")}>
                 <optgroup label="From the portfolio">
-                  {BUILT_IN_PRESETS.map((p) => (
+                  {builtIn.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
                     </option>
@@ -319,7 +322,7 @@ export function Studio() {
                   type="button"
                   onClick={() => {
                     setUserPresets(deleteUserPreset(preset.id));
-                    setPresetId(BUILT_IN_PRESETS[0].id);
+                    setPresetId(builtIn[0].id);
                   }}
                   className="rounded-[10px] px-3 py-1.5 text-[13px] font-bold text-ink-muted hover:text-crimson"
                 >

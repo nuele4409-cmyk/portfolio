@@ -80,9 +80,11 @@ scale down rather than overflow.
 
 ## Presets
 
-- **From the portfolio:** every project in `src/data/portfolio.ts`, with its name, live address
-  (or its case study page when there's no live site), screen colour, device, screenshots, and the
-  sample words per template from its case study. Edit `portfolio.ts` and the presets follow.
+- **From the portfolio:** every published project, the same list the live site shows: the ones
+  in the admin (including any you add there), or `src/data/portfolio.ts` if the database can't be
+  reached. Each has its name, live address (or its case study page when there's no live site),
+  screen colour, device, screenshots, and the sample words per template from its case study. Add
+  or edit a project in the admin and the studio follows on the next load.
   `STUDIO_EXTRAS` in `src/components/studio/presets.ts` only chooses which facts lead (e.g. the
   UTME PrepGrid spotlight points at the timer, calculator and read-aloud buttons, as its gallery
   caption says).
