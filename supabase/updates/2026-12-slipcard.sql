@@ -16,7 +16,7 @@ set data = data || '{
     "27 currencies, one dashboard",
     "No account, works offline"
   ],
-  "role": "Product design, UI/UX, brand & motion · built with Claude Code",
+  "role": "Designed and built it all: product, brand, UI/UX, motion and code",
   "platforms": [],
   "annotation": "a receipt in about ten seconds",
   "status": "Coming soon to iPhone & Android",
@@ -32,12 +32,12 @@ set data = data || '{
       "ink": "#141413",
       "soft": "#7FD3A0"
     },
-    "image": "/images/work/slipcard.jpg"
+    "image": "/images/work/slipcard-home.jpg"
   },
   "caseStudy": {
     "tagline": "Branded invoices and receipts for small and big businesses, sent on WhatsApp in seconds.",
     "timeline": "Started December 2026",
-    "team": "",
+    "team": "Solo: design and build",
     "tools": [
       "Expo SDK 58",
       "React Native 0.88",
@@ -113,15 +113,15 @@ set data = data || '{
     ],
     "gallery": [
       {
-        "src": "/images/work/slipcard-new-receipt.jpg",
+        "src": "/images/work/slipcard-receipt.jpg",
         "caption": "items, tax and currency in one screen"
       },
       {
-        "src": "/images/work/slipcard-preview.jpg",
+        "src": "/images/work/slipcard-share.jpg",
         "caption": "share on WhatsApp in one tap"
       },
       {
-        "src": "/images/work/slipcard-pro.jpg",
+        "src": "/images/work/slipcard-pro-plan.jpg",
         "caption": "your logo and signature on every page"
       }
     ]

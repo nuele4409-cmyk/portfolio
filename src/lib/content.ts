@@ -108,7 +108,7 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | string[] | Reco
   { slug: "slipcard", path: ["visual", "image"], was: "https://ucfnynlkuiiacmoxzzzs.supabase.co/storage/v1/object/public/media/projects/slipcard/mxdy0z1p-img-6645.jpeg" },
   { slug: "slipcard", path: ["visual", "palette"], was: { bg: "#FFFFFF", ink: "#1E1E1E", soft: "#DCE5F7", brand: "#1F3A8A", surface: "#F6F1E6" } },
   ...(["summary", "metrics", "annotation"] as const).map((k) => ({ slug: "slipcard", path: [k], was: null })),
-  ...(["tagline", "timeline", "tools", "problem", "decisions", "results", "gallery"] as const).map((k) => ({ slug: "slipcard", path: ["caseStudy", k], was: null })),
+  ...(["tagline", "timeline", "team", "tools", "problem", "decisions", "results", "gallery"] as const).map((k) => ({ slug: "slipcard", path: ["caseStudy", k], was: null })),
   { slug: "slipcard", path: ["caseStudy", "exploration", "intro"], was: null },
   { slug: "slipcard", path: ["caseStudy", "exploration", "notes"], was: null },
 ];

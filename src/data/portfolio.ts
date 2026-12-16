@@ -633,7 +633,7 @@ export const projects: Project[] = [
     summary:
       "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped. Slipcard turns a sale into a branded invoice or receipt, ready to send on WhatsApp in seconds.",
     metrics: ["27 currencies, one dashboard", "No account, works offline"],
-    role: "Product design, UI/UX, brand & motion · built with Claude Code",
+    role: "Designed and built it all: product, brand, UI/UX, motion and code",
     platforms: [],
     annotation: "a receipt in about ten seconds",
     status: "Coming soon to iPhone & Android",
@@ -643,12 +643,12 @@ export const projects: Project[] = [
       kind: "phone",
       screen: "finance",
       palette: { bg: "#F5F4EE", surface: "#F7F3DF", brand: "#143829", ink: "#141413", soft: "#7FD3A0" },
-      image: "/images/work/slipcard.jpg",
+      image: "/images/work/slipcard-home.jpg",
     },
     caseStudy: {
       tagline: "Branded invoices and receipts for small and big businesses, sent on WhatsApp in seconds.",
       timeline: "Started December 2026",
-      team: "",
+      team: "Solo: design and build",
       tools: [
         "Expo SDK 58",
         "React Native 0.88",
@@ -691,9 +691,9 @@ export const projects: Project[] = [
         { value: "1 tap", label: "To share on WhatsApp" },
       ],
       gallery: [
-        { src: "/images/work/slipcard-new-receipt.jpg", caption: "items, tax and currency in one screen" },
-        { src: "/images/work/slipcard-preview.jpg", caption: "share on WhatsApp in one tap" },
-        { src: "/images/work/slipcard-pro.jpg", caption: "your logo and signature on every page" },
+        { src: "/images/work/slipcard-receipt.jpg", caption: "items, tax and currency in one screen" },
+        { src: "/images/work/slipcard-share.jpg", caption: "share on WhatsApp in one tap" },
+        { src: "/images/work/slipcard-pro-plan.jpg", caption: "your logo and signature on every page" },
       ],
     },
   },
