@@ -317,31 +317,39 @@ function Built({ post, n }: { post: Post; n: number }) {
     .split(/\s*(?:·|,|\n)\s*/)
     .map((x) => x.trim())
     .filter(Boolean);
-  const t = titleSpec(s, s.id === "landscape" ? 0.86 : 0.9);
+  const wide = s.id === "landscape";
+  const t = titleSpec(s, wide ? 0.86 : 0.9);
   return (
     <Page post={post} n={n} kicker="Who built it" theme="navy">
       {(box) => (
-        <div className="flex flex-col justify-center" style={{ height: box.h }}>
-          <HandNote text="designed & built by Big NIFS!" size={44} rotate={-3} />
-          {filled(post.role) && <FitTitle text={post.role} max={t.max} min={t.min} lines={3} style={{ marginTop: 22 * k }} />}
-          {filled(post.team) && (
-            <Sub className="mt-[0.5em]" size={s.id === "landscape" ? 26 : 32}>
-              {post.team}
-            </Sub>
-          )}
+        // landscape is short: the role on the left, the stack in its own column on the right
+        <div className={cn("flex", wide ? "flex-row items-stretch" : "flex-col", (!tools.length || wide) && "justify-center")} style={{ height: box.h, paddingTop: tools.length && !wide ? box.h * 0.06 : 0, gap: wide ? 56 * k : 0 }}>
+          <div className={cn("shrink-0", wide && "flex flex-col justify-center")} style={wide && tools.length ? { width: "48%" } : undefined}>
+            <HandNote text="designed & built by Big NIFS!" size={44} rotate={-3} />
+            {filled(post.role) && <FitTitle text={post.role} max={t.max} min={t.min} lines={3} style={{ marginTop: 22 * k }} />}
+            {filled(post.team) && (
+              <Sub className="mt-[0.5em]" size={s.id === "landscape" ? 26 : 32}>
+                {post.team}
+              </Sub>
+            )}
+          </div>
           {tools.length > 0 && (
-            <FitBox max={(s.id === "landscape" ? 24 : 28) * k} min={16 * k} deps={[tools, s.id]} style={{ marginTop: 44 * k, maxHeight: box.h * 0.5 }}>
-              <p className="font-sans font-bold uppercase text-gold" style={{ fontSize: "0.82em", letterSpacing: "0.14em" }}>
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col" style={wide ? { paddingBlock: 24 * k } : undefined}>
+              <p className="shrink-0 font-sans font-bold uppercase text-gold" style={{ fontSize: 22 * k, letterSpacing: "0.14em", marginTop: wide ? 0 : 44 * k }}>
                 Built with
               </p>
-              <ul className="flex flex-wrap" style={{ gap: "0.45em", marginTop: "0.7em" }}>
-                {tools.map((tool) => (
-                  <li key={tool} className="rounded-[0.5em] border-gold/45 bg-white/[0.06] font-sans font-bold text-paper-card" style={{ borderWidth: "0.08em", padding: "0.32em 0.7em", lineHeight: 1.2 }}>
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-            </FitBox>
+              {/* the tags get whatever room is left, a fixed box (flex-1), so their size settles once instead of
+                  resizing the box it's measured against */}
+              <FitBox max={{ landscape: 26, square: 34, portrait: 40, story: 44 }[s.id] * k} min={16 * k} deps={[tools, s.id]} className="flex-1" style={{ marginTop: 18 * k }}>
+                <ul className="flex flex-wrap" style={{ gap: "0.45em" }}>
+                  {tools.map((tool) => (
+                    <li key={tool} className="rounded-[0.5em] border-gold/45 bg-white/[0.06] font-sans font-bold text-paper-card" style={{ borderWidth: "0.08em", padding: "0.32em 0.7em", lineHeight: 1.2 }}>
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </FitBox>
+            </div>
           )}
         </div>
       )}
