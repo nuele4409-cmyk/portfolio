@@ -39,18 +39,11 @@ set data = data || '{
     "timeline": "Started December 2026",
     "team": "Solo project, end to end",
     "tools": [
-      "Expo SDK 58",
-      "React Native 0.88",
+      "Figma",
+      "React Native",
+      "Expo",
       "TypeScript",
-      "Expo Router",
-      "SQLite (expo-sqlite)",
-      "Drizzle ORM",
-      "expo-print",
-      "Reanimated 4",
-      "RevenueCat",
-      "Lucide",
-      "EAS Build & Submit",
-      "Jest"
+      "SQLite + Drizzle"
     ],
     "problem": [
       "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped.",
