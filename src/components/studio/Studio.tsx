@@ -10,6 +10,7 @@ import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } fr
 import { MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
 import { CAROUSEL_SLIDES, PostImage, slideCount } from "./templates";
+import { clearDraft, loadDraft, saveDraft, type Draft } from "./draft";
 import { zip } from "./zip";
 
 /* ───────────────────────── small form pieces ───────────────────────── */
@@ -154,13 +155,37 @@ export function Studio({ projects }: { projects: Project[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const preset = presets.find((p) => p.id === presetId) ?? presets[0];
 
-  // first load: your saved presets (this browser only) and the first sample post
+  // first load: your saved presets (this browser only), then the post you left last time, or a sample one
   useEffect(() => {
-    postFromPreset(preset, "shipped", "landscape").then((p) => {
-      setUserPresets(loadUserPresets());
-      setPost(p);
+    const saved = loadUserPresets();
+    loadDraft().then(async (draft) => {
+      setUserPresets(saved);
+      if (!draft) return setPost(await postFromPreset(preset, "shipped", "landscape"));
+      // the preset may have gone since (a project unpublished): the words and screenshots are yours, so keep them
+      if ([...builtIn, ...saved].some((p) => p.id === draft.presetId)) setPresetId(draft.presetId);
+      setFormat(draft.format);
+      setShotsTouched(draft.shotsTouched);
+      // fields added to the studio since the draft was saved get their defaults
+      setPost(normalise({ ...emptyPost(productOf(draft.post), draft.post.template, draft.post.size), ...draft.post }));
+      setMessage("Picked up where you left off. “Start over” clears it.");
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // everything you change is kept in this browser, half a second after you stop typing
+  const latest = useRef<Draft | null>(null);
+  useEffect(() => {
+    if (!post) return;
+    const draft: Draft = { post, presetId, format, shotsTouched };
+    latest.current = draft;
+    const timer = setTimeout(() => saveDraft(draft).catch(() => undefined), 500);
+    return () => clearTimeout(timer);
+  }, [post, presetId, format, shotsTouched]);
+  // closing or switching away within that half second still saves
+  useEffect(() => {
+    const flush = () => document.visibilityState === "hidden" && latest.current && saveDraft(latest.current).catch(() => undefined);
+    document.addEventListener("visibilitychange", flush);
+    return () => document.removeEventListener("visibilitychange", flush);
   }, []);
 
   const set = useCallback(<K extends keyof Post>(key: K, value: Post[K]) => setPost((p) => (p ? { ...p, [key]: value } : p)), []);
@@ -249,6 +274,15 @@ export function Studio({ projects }: { projects: Project[] }) {
     }
   };
 
+  const startOver = async () => {
+    if (!confirm("Clear this post and start again from the sample?")) return;
+    await clearDraft();
+    setShotsTouched(false);
+    setSlide(0);
+    setPost(await postFromPreset(preset, post.template, post.size));
+    setMessage("Started over.");
+  };
+
   const savePreset = () => {
     const slug = post.slug || slugify(post.name);
     setUserPresets(saveUserPreset({ ...productOf(post), slug }));
@@ -268,11 +302,16 @@ export function Studio({ projects }: { projects: Project[] }) {
             <Logo className="scale-[0.82] origin-left" />
             <span className="font-display text-[19px] font-semibold">Post studio</span>
           </div>
-          <form action={lockStudio}>
-            <button type="submit" className="text-[13px] font-bold text-ink-muted underline-offset-4 hover:text-accent hover:underline">
-              Lock
+          <div className="flex items-center gap-4">
+            <button type="button" onClick={startOver} className="text-[13px] font-bold text-ink-muted underline-offset-4 hover:text-crimson hover:underline">
+              Start over
             </button>
-          </form>
+            <form action={lockStudio}>
+              <button type="submit" className="text-[13px] font-bold text-ink-muted underline-offset-4 hover:text-accent hover:underline">
+                Lock
+              </button>
+            </form>
+          </div>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto">

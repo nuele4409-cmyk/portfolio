@@ -33,6 +33,11 @@ browser out. **Lock** (top left) signs out straight away.
    stretched. The first screenshot is the main one; ↑ ↓ reorder them.
 6. **Download PNG** (or **JPG**, see Export). Carousels download as a ZIP or as numbered files.
 
+**Your work is kept.** Everything on the page (project, template, size, words, screenshots and their
+crops) saves itself in this browser as you go, so it's still there when you come back, even after
+closing the tab. **Start over** (top left, next to Lock) clears it. It's this browser only: another
+phone or computer starts fresh, and a private window doesn't remember.
+
 Tick **Show safe area** to see the margins that apps cover with their own buttons. The guide never
 goes into the file.
 
@@ -127,6 +132,7 @@ src/components/studio/
   kit.tsx                  the brand pieces, sized for a fixed canvas
   geometry.ts              frame and screen maths, so arrows land on the right pixel
   export.ts, zip.ts        PNG/JPG drawing (modern-screenshot), fonts/images ready, ZIP writer
+  draft.ts                 keeps the post you're working on (screenshots too) in IndexedDB
   templates/               one component per template, plus the shared Shell and Head
 ```
 
