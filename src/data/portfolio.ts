@@ -633,7 +633,7 @@ export const projects: Project[] = [
     summary:
       "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped. Slipcard turns a sale into a branded invoice or receipt, ready to send on WhatsApp in seconds.",
     metrics: ["27 currencies, one dashboard", "No account, works offline"],
-    role: "Designed and built it all: product, brand, UI/UX, motion and code",
+    role: "Lead product designer & mobile engineer",
     platforms: [],
     annotation: "a receipt in about ten seconds",
     status: "Coming soon to iPhone & Android",
@@ -648,7 +648,7 @@ export const projects: Project[] = [
     caseStudy: {
       tagline: "Branded invoices and receipts for small and big businesses, sent on WhatsApp in seconds.",
       timeline: "Started December 2026",
-      team: "Solo: design and build",
+      team: "Solo project, end to end",
       tools: [
         "Expo SDK 58",
         "React Native 0.88",

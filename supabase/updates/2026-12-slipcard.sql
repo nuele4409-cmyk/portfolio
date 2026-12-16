@@ -16,7 +16,7 @@ set data = data || '{
     "27 currencies, one dashboard",
     "No account, works offline"
   ],
-  "role": "Designed and built it all: product, brand, UI/UX, motion and code",
+  "role": "Lead product designer & mobile engineer",
   "platforms": [],
   "annotation": "a receipt in about ten seconds",
   "status": "Coming soon to iPhone & Android",
@@ -37,7 +37,7 @@ set data = data || '{
   "caseStudy": {
     "tagline": "Branded invoices and receipts for small and big businesses, sent on WhatsApp in seconds.",
     "timeline": "Started December 2026",
-    "team": "Solo: design and build",
+    "team": "Solo project, end to end",
     "tools": [
       "Expo SDK 58",
       "React Native 0.88",
