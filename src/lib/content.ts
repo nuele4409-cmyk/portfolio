@@ -33,7 +33,7 @@ async function rest<T>(path: string): Promise<T | null> {
  * the admin no longer matches, so your own words always win.
  */
 /** `was: null` means "still empty", for a picture added after the project was saved. */
-const CORRECTIONS: { slug: string; path: string[]; was: string | string[] | null }[] = [
+const CORRECTIONS: { slug: string; path: string[]; was: string | string[] | Record<string, string> | null }[] = [
   {
     slug: "inside",
     path: ["summary"],
@@ -100,6 +100,17 @@ const CORRECTIONS: { slug: string; path: string[]; was: string | string[] | null
   { slug: "campus-media-network", path: ["caseStudy", "exploration", "intro"], was: null },
   { slug: "oscess", path: ["caseStudy", "results", "1", "label"], was: "At oscess.vercel.app" },
   { slug: "campus-media-network", path: ["caseStudy", "tools"], was: ["Paystack"] },
+  // Slipcard: filled from the portfolio brief until edited in the admin
+  { slug: "slipcard", path: ["title"], was: "SlipCard" },
+  { slug: "slipcard", path: ["categoryLabel"], was: "Mobile app" },
+  { slug: "slipcard", path: ["role"], was: "Lead Product Designer and Developer" },
+  { slug: "slipcard", path: ["status"], was: "Work in Progress" },
+  { slug: "slipcard", path: ["visual", "image"], was: "https://ucfnynlkuiiacmoxzzzs.supabase.co/storage/v1/object/public/media/projects/slipcard/mxdy0z1p-img-6645.jpeg" },
+  { slug: "slipcard", path: ["visual", "palette"], was: { bg: "#FFFFFF", ink: "#1E1E1E", soft: "#DCE5F7", brand: "#1F3A8A", surface: "#F6F1E6" } },
+  ...(["summary", "metrics", "annotation"] as const).map((k) => ({ slug: "slipcard", path: [k], was: null })),
+  ...(["tagline", "timeline", "tools", "problem", "decisions", "results", "gallery"] as const).map((k) => ({ slug: "slipcard", path: ["caseStudy", k], was: null })),
+  { slug: "slipcard", path: ["caseStudy", "exploration", "intro"], was: null },
+  { slug: "slipcard", path: ["caseStudy", "exploration", "notes"], was: null },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
