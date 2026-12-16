@@ -50,8 +50,7 @@ set data = data || '{
       "RevenueCat",
       "Lucide",
       "EAS Build & Submit",
-      "Jest",
-      "Claude Code"
+      "Jest"
     ],
     "problem": [
       "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped.",

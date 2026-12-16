@@ -662,7 +662,6 @@ export const projects: Project[] = [
         "Lucide",
         "EAS Build & Submit",
         "Jest",
-        "Claude Code",
       ],
       problem: [
         "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped.",
