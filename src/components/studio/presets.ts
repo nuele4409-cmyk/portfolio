@@ -13,7 +13,7 @@ export type Preset = ProductFields & {
   id: string;
   builtIn: boolean;
   /** Screenshot paths (built-ins only); measured when the preset loads */
-  shots: { src: string; caption: string }[];
+  shots: { src: string; caption: string; detail?: string }[];
   /** Sample words per template, from the case study */
   content: Partial<Record<TemplateId, Partial<Post> & { shotOrder?: string[] }>>;
 };
@@ -53,9 +53,34 @@ const STUDIO_EXTRAS: Record<string, Partial<Record<TemplateId, Partial<Post> & {
     },
   },
   oscess: { shipped: { stamp: "LIVE" } },
+  slipcard: {
+    // "How it works" and the solution, as the Slipcard portfolio brief tells them
+    carousel: {
+      solution: "A professional invoice or receipt in about ten seconds, shared straight into a WhatsApp chat. No sign-up, works offline, and the data stays on the phone.",
+      steps: [
+        "Set up once: business name, logo and payout details",
+        "Tap New receipt or New invoice, pick the customer, add items",
+        "Slipcard works out discounts and tax",
+        "Share it to WhatsApp as a PDF or image, in one tap",
+      ],
+    },
+  },
   "sheyisusu-fashion-hub": {
     // its metrics ("OPay checkout", "Full admin back office"), said without the store's address
     client: { result: "Live, with OPay checkout and a full back office" },
+  },
+};
+
+/**
+ * Words for a project's screenshots beyond the case study's gallery captions: a caption for the
+ * cover screen, and the one line each carousel screen slide says about it (from the project's brief).
+ */
+const SHOT_TEXT: Record<string, Record<string, { caption?: string; detail?: string }>> = {
+  slipcard: {
+    "/images/work/slipcard-home.jpg": { caption: "money in, money owed, at a glance", detail: "Collected this month, % paid, unpaid and overdue, for every currency." },
+    "/images/work/slipcard-receipt.jpg": { detail: "Line items with a quantity stepper, discounts, VAT and automatic numbering." },
+    "/images/work/slipcard-share.jpg": { detail: "One tap shares it as a PDF or image, or saves it to Photos." },
+    "/images/work/slipcard-pro-plan.jpg": { detail: "Slipcard Pro: five document themes, your logo, your signature and a Verified mark." },
   },
 };
 
@@ -83,7 +108,15 @@ function contentFor(p: Project): Preset["content"] {
       theme: "navy",
       title: p.title,
       subtitle: cs.tagline,
+      status: p.status ?? "",
       problem: cs.problem[0] ?? "",
+      pains: cs.problem.slice(1, 3),
+      solution: cs.exploration.intro,
+      steps: [],
+      features: cs.decisions.slice(0, 4).map((d) => ({ title: d.title, body: d.body })),
+      role: p.role,
+      team: cs.team,
+      tools: cs.tools.join(" · "),
       results: cs.results.slice(0, 3),
       cta: "Read the full case study",
       url: `${site.url}/work/${p.slug}`,
@@ -99,7 +132,8 @@ function contentFor(p: Project): Preset["content"] {
 export const presetsFrom = (projects: Project[]): Preset[] => projects.map((p) => {
   const shots = [...(p.visual.image ? [{ src: p.visual.image, caption: "" }] : []), ...(p.caseStudy.gallery ?? []).map((g) => ({ src: g.src, caption: g.caption ?? "" }))];
   // the same screenshot can be both the cover and a captioned gallery print: keep one, with its caption
-  const caption = (src: string) => shots.find((s) => s.src === src && s.caption)?.caption ?? "";
+  const text = SHOT_TEXT[p.slug] ?? {};
+  const caption = (src: string) => shots.find((s) => s.src === src && s.caption)?.caption || text[src]?.caption || "";
   const seen = new Set<string>();
   return {
     id: p.slug,
@@ -111,7 +145,7 @@ export const presetsFrom = (projects: Project[]): Preset[] => projects.map((p) =
     appStoreUrl: p.appStoreUrl,
     playStoreUrl: p.playStoreUrl,
     frame: (p.visual.kind === "phone" ? "phone" : "browser") as Frame,
-    shots: shots.filter((s) => (seen.has(s.src) ? false : (seen.add(s.src), true))).map((s) => ({ ...s, caption: caption(s.src) })),
+    shots: shots.filter((s) => (seen.has(s.src) ? false : (seen.add(s.src), true))).map((s) => ({ ...s, caption: caption(s.src), detail: text[s.src]?.detail ?? "" })),
     content: contentFor(p),
   };
 });
@@ -168,9 +202,9 @@ export function measure(src: string): Promise<{ w: number; h: number }> {
   });
 }
 
-export async function makeShot(src: string, caption = ""): Promise<Shot> {
+export async function makeShot(src: string, caption = "", detail = ""): Promise<Shot> {
   const { w, h } = await measure(src);
-  return { id: shotId(), src, w, h, x: 50, y: 0, zoom: 1, caption };
+  return { id: shotId(), src, w, h, x: 50, y: 0, zoom: 1, caption, detail };
 }
 
 const BLANK_NOTES: Note[] = [
@@ -203,7 +237,16 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     clientName: "",
     clientPermission: false,
     result: "",
+    status: "",
     problem: "",
+    pains: ["", ""],
+    solution: "",
+    steps: ["", "", "", ""],
+    features: Array.from({ length: 4 }, () => ({ title: "", body: "" })),
+    role: "",
+    team: "",
+    tools: "",
+    hiddenSlides: [],
     results: [
       { value: "", label: "" },
       { value: "", label: "" },
@@ -221,5 +264,9 @@ export function normalise(post: Post): Post {
     body: pad(post.body, 3, ""),
     notes: pad(post.notes, 3, { text: "", x: 0.5, y: 0.5 }),
     results: pad(post.results, 3, { value: "", label: "" }),
+    pains: pad(post.pains ?? [], 2, ""),
+    steps: pad(post.steps ?? [], 4, ""),
+    features: pad(post.features ?? [], 4, { title: "", body: "" }),
+    hiddenSlides: post.hiddenSlides ?? [],
   };
 }

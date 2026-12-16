@@ -41,7 +41,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "before-after", label: "Before / after", hint: "Two screens, labelled by hand" },
   { id: "behind", label: "Behind the build", hint: "Code or a how-it-works note, screenshot pinned" },
   { id: "client", label: "Client project", hint: "What I built for a client, and the result" },
-  { id: "carousel", label: "Carousel", hint: "Case study: cover, problem, screens, result, call" },
+  { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
 ];
 
 export const STAMPS = ["IN PROGRESS", "SHIPPED", "LIVE", "CLIENT WORK"] as const;
@@ -62,12 +62,25 @@ export const THEMES: { id: Theme; label: string }[] = [
 ];
 
 /** An uploaded or built-in screenshot. x/y (0–100) choose which part shows when it's cropped; zoom ≥ 1. */
-export type Shot = { id: string; src: string; w: number; h: number; x: number; y: number; zoom: number; caption: string };
+export type Shot = {
+  id: string;
+  src: string;
+  w: number;
+  h: number;
+  x: number;
+  y: number;
+  zoom: number;
+  caption: string;
+  /** Carousel: one line under the caption saying what this screen does */
+  detail?: string;
+};
 
 /** A handwritten note. x/y (0–1) is the point on the first screenshot its arrow points at (spotlight). */
 export type Note = { text: string; x: number; y: number };
 
 export type Result = { value: string; label: string };
+
+export type Feature = { title: string; body: string };
 
 export type Post = {
   template: TemplateId;
@@ -109,9 +122,24 @@ export type Post = {
   clientPermission: boolean;
   result: string;
   /** Carousel */
+  /** Short status under the cover title, e.g. "Coming soon to iPhone & Android" */
+  status: string;
   problem: string;
+  /** Up to two more lines on the problem page */
+  pains: string[];
+  /** How it works: what the product does, then up to four steps */
+  solution: string;
+  steps: string[];
+  /** Key features, up to four */
+  features: Feature[];
+  /** Who built it: role, team and the stack */
+  role: string;
+  team: string;
+  tools: string;
   results: Result[];
   cta: string;
+  /** Carousel slides switched off (by slide id) */
+  hiddenSlides: string[];
 };
 
-export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60 } as const;
+export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120 } as const;

@@ -9,7 +9,7 @@ import type { Project } from "@/data/portfolio";
 import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
 import { MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
-import { CAROUSEL_SLIDES, PostImage, slideCount } from "./templates";
+import { allSlides, carouselSlides, PostImage, slideCount } from "./templates";
 import { clearDraft, loadDraft, saveDraft, type Draft } from "./draft";
 import { zip } from "./zip";
 
@@ -88,6 +88,92 @@ function Check({ label, checked, onChange }: { label: ReactNode; checked: boolea
   );
 }
 
+/* ───────────────────────── carousel words ───────────────────────── */
+
+type SetField = <K extends keyof Post>(key: K, value: Post[K]) => void;
+
+/** One slide's fields, with the switch that keeps it in (or out of) the carousel. */
+function SlideGroup({ post, set, ids, title, children }: { post: Post; set: SetField; ids: string[]; title: string; children?: ReactNode }) {
+  const hidden = post.hiddenSlides ?? [];
+  const on = ids.length > 0 && ids.some((id) => !hidden.includes(id));
+  const exists = ids.length > 0;
+  return (
+    <div className="rounded-[12px] border border-rule bg-paper px-3 py-3">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-accent">{title}</span>
+        {exists ? (
+          <label className="flex items-center gap-1.5 text-[12px] font-bold text-ink-muted">
+            <input
+              type="checkbox"
+              checked={on}
+              onChange={(e) => set("hiddenSlides", e.target.checked ? hidden.filter((h) => !ids.includes(h)) : [...hidden, ...ids])}
+              className="size-4 accent-[#1F3A8A]"
+            />
+            In the carousel
+          </label>
+        ) : (
+          <span className="text-[12px] font-bold text-ink-pencil">fill in to add this slide</span>
+        )}
+      </div>
+      {children && <div className={cn("mt-2 flex flex-col gap-2", !on && exists && "opacity-50")}>{children}</div>}
+    </div>
+  );
+}
+
+function CarouselFields({ post, set }: { post: Post; set: SetField }) {
+  const all = allSlides(post);
+  const ids = (kind: string) => all.filter((x) => x.kind === kind).map((x) => x.id);
+  const list = <T,>(arr: T[], i: number, v: T) => arr.map((x, j) => (j === i ? v : x));
+  const count = slideCount(post);
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-[13px] font-semibold text-ink-muted">
+        {count} slides. Each part below is one slide; untick one to leave it out. Every screenshot with a caption gets its own big slide (captions and “what it does” are under Screenshots).
+      </p>
+      <SlideGroup post={post} set={set} ids={ids("cover")} title="Cover">
+        <Text label="Status (optional)" value={post.status} max={MAX.status} onChange={(v) => set("status", v)} placeholder="Live · Coming soon to iPhone & Android" />
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("problem")} title="The problem">
+        <Text label="The problem, in a sentence or two" value={post.problem} max={MAX.problem} onChange={(v) => set("problem", v)} area rows={3} />
+        {post.pains.map((p, i) => (
+          <Text key={i} label={`Pain point ${i + 1} (optional)`} value={p} max={MAX.pain} onChange={(v) => set("pains", list(post.pains, i, v))} area rows={2} />
+        ))}
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("how")} title="How it works">
+        <Text label="What it does" value={post.solution} max={MAX.solution} onChange={(v) => set("solution", v)} area rows={3} />
+        {post.steps.map((st, i) => (
+          <Text key={i} label={`Step ${i + 1} (optional)`} value={st} max={MAX.step} onChange={(v) => set("steps", list(post.steps, i, v))} />
+        ))}
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("screen")} title={`The screens (${ids("screen").length})`} />
+      <SlideGroup post={post} set={set} ids={ids("features")} title="What it does: features">
+        {post.features.map((f, i) => (
+          <div key={i} className="flex flex-col gap-1.5 border-t border-rule pt-2 first:border-t-0 first:pt-0">
+            <Text label={`Feature ${i + 1}`} value={f.title} max={MAX.featureTitle} onChange={(v) => set("features", list(post.features, i, { ...f, title: v }))} />
+            <Text label="In one line" value={f.body} max={MAX.featureBody} onChange={(v) => set("features", list(post.features, i, { ...f, body: v }))} area rows={2} />
+          </div>
+        ))}
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("built")} title="Who built it">
+        <Text label="My role" value={post.role} max={MAX.role} onChange={(v) => set("role", v)} />
+        <Text label="Team" value={post.team} max={MAX.team} onChange={(v) => set("team", v)} placeholder="Solo project, end to end" />
+        <Text label="Built with (separate with · or commas)" value={post.tools} max={MAX.tools} onChange={(v) => set("tools", v)} area rows={3} />
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("results")} title="Results">
+        {post.results.map((r, i) => (
+          <div key={i} className="grid grid-cols-[90px_1fr] gap-2">
+            <input aria-label={`Result ${i + 1} figure`} value={r.value} maxLength={10} placeholder="7,000+" onChange={(e) => set("results", list(post.results, i, { ...r, value: e.target.value }))} className={inputCls} />
+            <input aria-label={`Result ${i + 1} label`} value={r.label} maxLength={48} placeholder="what it measures" onChange={(e) => set("results", list(post.results, i, { ...r, label: e.target.value }))} className={inputCls} />
+          </div>
+        ))}
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("cta")} title="Call to action">
+        <Text label="Call to action" value={post.cta} max={MAX.cta} onChange={(v) => set("cta", v)} />
+      </SlideGroup>
+    </div>
+  );
+}
+
 /* ───────────────────────── preview ───────────────────────── */
 
 /** The post at its real size, scaled down to fit the panel (the export draws the real-size node). */
@@ -131,8 +217,8 @@ async function postFromPreset(preset: Preset, template: TemplateId, size: SizeId
   let shots = keep?.shots;
   if (!shots) {
     const order = shotOrder ?? preset.shots.map((s) => s.src);
-    const caption = (src: string) => preset.shots.find((s) => s.src === src)?.caption ?? "";
-    shots = (await Promise.all(order.map((src) => makeShot(src, caption(src)).catch(() => null)))).filter((s): s is Shot => Boolean(s));
+    const of = (src: string) => preset.shots.find((s) => s.src === src);
+    shots = (await Promise.all(order.map((src) => makeShot(src, of(src)?.caption ?? "", of(src)?.detail ?? "").catch(() => null)))).filter((s): s is Shot => Boolean(s));
   }
   // the frame follows the template's sample (a spotlight close-up is unframed), else the project's device
   return normalise({ ...emptyPost(product, template, size), ...content, url: content.url ?? product.url, frame: content.frame ?? preset.frame, shots });
@@ -292,6 +378,8 @@ export function Studio({ projects }: { projects: Project[] }) {
 
   const t = post.template;
   const size = SIZES[post.size];
+  // switching slides off can leave the open tab past the end
+  const shown = Math.min(slide, slideCount(post) - 1);
 
   return (
     <div className="flex min-h-screen flex-col lg:h-screen lg:flex-row">
@@ -454,21 +542,7 @@ export function Studio({ projects }: { projects: Project[] }) {
                 <Text label="Result line" value={post.result} max={MAX.result} onChange={(v) => set("result", v)} />
               </>
             )}
-            {t === "carousel" && (
-              <>
-                <Text label="The problem (p. 02)" value={post.problem} max={MAX.problem} onChange={(v) => set("problem", v)} area rows={4} />
-                <div className="flex flex-col gap-2">
-                  <span className="text-[13px] font-bold text-ink-graphite">Results (p. 04)</span>
-                  {post.results.map((r, i) => (
-                    <div key={i} className="grid grid-cols-[90px_1fr] gap-2">
-                      <input aria-label={`Result ${i + 1} figure`} value={r.value} maxLength={10} placeholder="7,000+" onChange={(e) => set("results", post.results.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} className={inputCls} />
-                      <input aria-label={`Result ${i + 1} label`} value={r.label} maxLength={48} placeholder="what it measures" onChange={(e) => set("results", post.results.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} className={inputCls} />
-                    </div>
-                  ))}
-                </div>
-                <Text label="Call to action (p. 05)" value={post.cta} max={MAX.cta} onChange={(v) => set("cta", v)} />
-              </>
-            )}
+            {t === "carousel" && <CarouselFields post={post} set={set} />}
             {t !== "carousel" && (
               <label className="block">
                 <span className="text-[13px] font-bold text-ink-graphite">Stamp</span>
@@ -522,7 +596,10 @@ export function Studio({ projects }: { projects: Project[] }) {
                     {/* eslint-disable-next-line @next/next/no-img-element -- local uploads (blob: URLs) */}
                     <img src={s.src} alt="" className="h-16 w-12 shrink-0 rounded-[6px] object-cover object-top ring-1 ring-rule" />
                     <div className="min-w-0 flex-1">
-                      <input aria-label={`Screenshot ${i + 1} caption`} value={s.caption} placeholder="caption (optional)" maxLength={40} onChange={(e) => updateShot(s.id, { caption: e.target.value })} className={cn(inputCls, "py-1.5 text-[14px]")} />
+                      <input aria-label={`Screenshot ${i + 1} caption`} value={s.caption} placeholder={t === "carousel" ? "caption: gives it its own slide" : "caption (optional)"} maxLength={40} onChange={(e) => updateShot(s.id, { caption: e.target.value })} className={cn(inputCls, "py-1.5 text-[14px]")} />
+                      {t === "carousel" && (
+                        <textarea aria-label={`Screenshot ${i + 1}: what it does`} value={s.detail ?? ""} placeholder="what this screen does (one line, optional)" maxLength={MAX.detail} rows={2} onChange={(e) => updateShot(s.id, { detail: e.target.value })} className={cn(inputCls, "mt-1.5 resize-y py-1.5 text-[13px] leading-snug")} />
+                      )}
                       <div className="mt-1.5 flex items-center gap-3 text-[12px] font-bold text-ink-muted">
                         <span className="tabular-nums">
                           {i + 1}. {s.w}×{s.h}
@@ -594,9 +671,9 @@ export function Studio({ projects }: { projects: Project[] }) {
         </div>
         {t === "carousel" && (
           <div role="tablist" aria-label="Slides" className="flex flex-wrap gap-2">
-            {CAROUSEL_SLIDES.map((label, i) => (
-              <button key={label} type="button" role="tab" aria-selected={slide === i} onClick={() => setSlide(i)} className={cn("rounded-full px-3 py-1 text-[13px] font-bold", slide === i ? "bg-ink text-paper-card" : "bg-paper-deep text-ink-graphite hover:bg-paper-tint")}>
-                p. {String(i + 1).padStart(2, "0")} {label}
+            {carouselSlides(post).map((def, i) => (
+              <button key={def.id} type="button" role="tab" aria-selected={shown === i} onClick={() => setSlide(i)} className={cn("rounded-full px-3 py-1 text-[13px] font-bold", shown === i ? "bg-ink text-paper-card" : "bg-paper-deep text-ink-graphite hover:bg-paper-tint")}>
+                p. {String(i + 1).padStart(2, "0")} {def.label}
               </button>
             ))}
           </div>
@@ -604,7 +681,7 @@ export function Studio({ projects }: { projects: Project[] }) {
         {post.shots.length === 0 && (
           <p className="font-hand text-[22px] font-semibold text-crimson">no screenshots yet: drop one in on the left and the picture side fills in</p>
         )}
-        <Preview post={post} slide={t === "carousel" ? slide : 0} guide={guide} />
+        <Preview post={post} slide={t === "carousel" ? shown : 0} guide={guide} />
         <p aria-live="polite" className="min-h-[24px] text-[14px] font-bold text-ink-muted">
           {busy ?? message}
         </p>

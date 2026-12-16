@@ -33,6 +33,14 @@ browser out. **Lock** (top left) signs out straight away.
    stretched. The first screenshot is the main one; ↑ ↓ reorder them.
 6. **Download PNG** (or **JPG**, see Export). Carousels download as a ZIP or as numbered files.
 
+**Carousels.** Every part of the story is one slide, filled in from the project's case study (problem,
+how it works, decisions as features, role, team, tools, results). Each part has an **In the
+carousel** tick: untick it to leave that slide out, and the pages renumber. A part left empty
+simply has no slide. **Every screenshot with a caption gets its own big slide** (if none has a
+caption, they all do), in the order of the Screenshots list; under each screenshot there's a
+"what this screen does" line that goes under its caption. Instagram takes up to 20 slides, so
+the whole story fits in one post.
+
 **Your work is kept.** Everything on the page (project, template, size, words, screenshots and their
 crops) saves itself in this browser as you go, so it's still there when you come back, even after
 closing the tab. **Start over** (top left, next to Lock) clears it. It's this browser only: another
@@ -51,7 +59,7 @@ goes into the file.
 | **Before / after** | Progress | Two screens, labelled by hand, with an arrow between them. With one screenshot, "before" is the pencil sketch it started as. With two, the first is before. |
 | **Behind the build** | How it works | A notebook page with numbered steps (one per line) or a code snippet, and the screenshot pinned beside it as a taped print with its caption. |
 | **Client project** | Work for a client | What was built, proof lines and a result on the "Admit one" ticket stub. Stamp: CLIENT WORK. **The client is only named when the permission box is ticked.** Until then the post says "Client work" and the browser's address bar is left empty. |
-| **Carousel** | A case study in 5 slides | p. 01 cover → p. 02 the problem → p. 03 the screens (up to 3, with captions) → p. 04 results on ticket stubs → p. 05 call to action with the link. |
+| **Carousel** | The whole project, told without opening the site | Cover (big screen, name, one-liner, status) → the problem (lead line and up to two pain points) → how it works (what it does and up to four steps) → **one slide per screen**, the phone as tall as the page with a big caption and one line on what that screen does → what it does (up to four features) → who built it (role, team, the stack as chips) → results on ticket stubs → call to action with the link. Usually 8–11 slides. |
 
 Every post carries the same signature in the same place, bottom left: the brush-stroke **Big NIFS! 𓃵**
 mark, then **@big_nifs** and/or **bignifs.vercel.app** (choose under Signature). A **Hire me →**
@@ -92,7 +100,9 @@ scale down rather than overflow.
   or edit a project in the admin and the studio follows on the next load.
   `STUDIO_EXTRAS` in `src/components/studio/presets.ts` only chooses which facts lead (e.g. the
   UTME PrepGrid spotlight points at the timer, calculator and read-aloud buttons, as its gallery
-  caption says).
+  caption says; Slipcard's "how it works" steps come from its portfolio brief). `SHOT_TEXT` in
+  the same file holds extra captions and the "what this screen does" lines for a project's
+  screenshots (Slipcard's, from its brief).
 - **Saved in this browser:** **Save as preset** stores the product name, URL, screen colour, store
   links and frame in this browser's localStorage. There's no database. Screenshots aren't saved;
   drop them in again.

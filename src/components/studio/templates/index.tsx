@@ -5,16 +5,16 @@ import { SafeGuide, SizeProvider, ThemeProvider } from "../kit";
 import { SIZES, type Post } from "../model";
 import { BeforeAfter } from "./BeforeAfter";
 import { Behind } from "./Behind";
-import { CarouselSlide, CAROUSEL_SLIDES } from "./Carousel";
+import { allSlides, CarouselSlide, carouselSlides } from "./Carousel";
 import { Client } from "./Client";
 import { NowBuilding } from "./NowBuilding";
 import { Shipped } from "./Shipped";
 import { Spotlight } from "./Spotlight";
 
-export { CAROUSEL_SLIDES };
+export { allSlides, carouselSlides };
 
-/** How many images a post exports: five for a carousel, one otherwise. */
-export const slideCount = (post: Post) => (post.template === "carousel" ? CAROUSEL_SLIDES.length : 1);
+/** How many images a post exports: one per carousel slide switched on, one otherwise. */
+export const slideCount = (post: Post) => (post.template === "carousel" ? carouselSlides(post).length : 1);
 
 /**
  * One post image at its real size. Motion is set to "already drawn" so arrows, ticks and stamps
