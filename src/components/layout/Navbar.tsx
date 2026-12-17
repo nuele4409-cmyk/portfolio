@@ -17,13 +17,17 @@ import { SketchOutline } from "@/components/ui/SketchOutline";
 import { useContact } from "./ContactContext";
 import { mailHref } from "@/lib/contact";
 
+/** Pages whose preview section sits on the homepage: scrolling past it lights up that page's link. */
+const PAGE_SECTIONS: Record<string, string> = { "/work": "work", "/design": "design" };
+
 function useActiveHref(nav: Links) {
   const pathname = usePathname();
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => {
     if (pathname !== "/") return;
-    const ids = nav.filter((n) => n.href.startsWith("/#")).map((n) => n.href.slice(2));
+    // "/#services" tracks #services; "/work" and "/design" track their homepage previews (#work, #design)
+    const ids = nav.flatMap((n) => (n.href.startsWith("/#") ? [n.href.slice(2)] : PAGE_SECTIONS[n.href] ? [PAGE_SECTIONS[n.href]] : []));
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const visible = new Map<string, boolean>();
     const io = new IntersectionObserver(
@@ -39,7 +43,7 @@ function useActiveHref(nav: Links) {
   }, [pathname, nav]);
 
   // `section` is only tracked on the home page; elsewhere it's ignored
-  if (pathname === "/") return section ? `/#${section}` : "/";
+  if (pathname === "/") return section ? (Object.keys(PAGE_SECTIONS).find((h) => PAGE_SECTIONS[h] === section) ?? `/#${section}`) : "/";
   if (pathname.startsWith("/work")) return "/work";
   return pathname;
 }
@@ -131,7 +135,7 @@ export function Navbar({ nav }: { nav: Links }) {
             <Logo />
           </Link>
 
-          <ul className="hidden items-center gap-9 md:flex">
+          <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
             {nav.map((item) => {
               const isActive = active === item.href;
               return (
@@ -152,8 +156,9 @@ export function Navbar({ nav }: { nav: Links }) {
                   <span
                     aria-hidden
                     className={cn(
-                      "pointer-events-none absolute -bottom-1 left-[-10%] h-2.5 w-[120%] origin-left transition-transform duration-500 ease-editorial",
-                      isActive ? "scale-x-100" : "scale-x-0",
+                      "pointer-events-none absolute -bottom-1 left-[-10%] h-2.5 w-[120%] origin-left transition-transform ease-editorial",
+                      // the old underline goes at once, so two items are never underlined together
+                      isActive ? "scale-x-100 duration-500" : "scale-x-0 duration-0",
                     )}
                   >
                     <Squiggle className="h-full w-full" />
@@ -163,7 +168,7 @@ export function Navbar({ nav }: { nav: Links }) {
             })}
           </ul>
 
-          <div className="flex items-center gap-2 sm:gap-5 md:gap-2">
+          <div className="flex items-center gap-2 sm:gap-5 lg:gap-2">
             <a
               href={mailHref(email)}
               className="group relative hidden h-12 items-center rounded-full bg-accent px-6 font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,box-shadow,background-color] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] sm:inline-flex"
@@ -174,7 +179,7 @@ export function Navbar({ nav }: { nav: Links }) {
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
-              className="grid size-11 place-items-center rounded-full border border-rule-strong bg-paper-card text-ink md:hidden"
+              className="grid size-11 place-items-center rounded-full border border-rule-strong bg-paper-card text-ink lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -192,7 +197,7 @@ export function Navbar({ nav }: { nav: Links }) {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="ruled-page fixed inset-0 top-[84px] z-40 overflow-y-auto md:hidden"
+            className="ruled-page fixed inset-0 top-[84px] z-40 overflow-y-auto lg:hidden"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.18 } }}

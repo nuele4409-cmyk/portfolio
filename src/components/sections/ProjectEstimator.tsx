@@ -253,22 +253,17 @@ export function ProjectEstimator({
 
               <div className="mt-6 flex flex-col gap-3">
                 {whatsapp && (
-                  <a
+                  <SendLink
                     href={ready ? waHref(whatsapp, message) : undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-disabled={!ready}
-                    onClick={(e) => !ready && e.preventDefault()}
+                    external
                     className={cn(btn, "h-14 whitespace-nowrap px-4 text-[17px] sm:text-[18px]", ready ? "bg-accent text-paper-card shadow-[0_3px_0_#14275E] hover:bg-accent-ink" : "cursor-not-allowed bg-rule text-ink-muted")}
                   >
                     <MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />
                     Send it on WhatsApp
-                  </a>
+                  </SendLink>
                 )}
-                <a
+                <SendLink
                   href={ready ? mail : undefined}
-                  aria-disabled={!ready}
-                  onClick={(e) => !ready && e.preventDefault()}
                   className={cn(
                     btn,
                     "h-12 whitespace-nowrap border-[1.5px] px-4 text-[17px]",
@@ -277,10 +272,10 @@ export function ProjectEstimator({
                 >
                   <Mail aria-hidden strokeWidth={2} className="size-[18px]" />
                   {whatsapp ? "Or email it" : "Email it to me"}
-                </a>
+                </SendLink>
                 {bookingUrl && (
-                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center justify-center gap-2 text-center font-display text-[16px] font-semibold text-accent underline-offset-4 hover:underline">
-                    <CalendarDays aria-hidden strokeWidth={2} className="size-4" />
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block text-balance text-center font-display text-[16px] font-semibold text-accent underline-offset-4 hover:underline">
+                    <CalendarDays aria-hidden strokeWidth={2} className="mr-2 inline size-4 align-[-2px]" />
                     Rather talk? Book a <span className="whitespace-nowrap">free 30-min call</span>
                   </a>
                 )}
@@ -290,5 +285,20 @@ export function ProjectEstimator({
         </div>
       </div>
     </div>
+  );
+}
+
+/** A send link that is a real link once the brief is ready, and a disabled button until then. */
+function SendLink({ href, external, className, children }: { href?: string; external?: boolean; className: string; children: React.ReactNode }) {
+  if (!href)
+    return (
+      <button type="button" disabled className={className}>
+        {children}
+      </button>
+    );
+  return (
+    <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {children}
+    </a>
   );
 }
