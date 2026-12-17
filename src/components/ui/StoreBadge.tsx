@@ -2,12 +2,24 @@ import { Figma, Globe } from "./icons";
 import type { Platform } from "@/data/portfolio";
 import { BrandIcon } from "./BrandIcon";
 
-const TOP: Record<Platform["kind"], string> = {
+const TOP: Record<Exclude<Platform["kind"], "web">, string> = {
   appstore: "Download on the",
   playstore: "Get it on",
   figma: "Explore the",
-  web: "Visit the",
 };
+
+const isGitHub = (href: string) => /^https?:\/\/(www\.)?github\.com\//i.test(href);
+
+/**
+ * A web link reads as one plain line, never split across two:
+ *   GitHub → "View code on GitHub"; "Inside OAU!, the flagship (beta)" → "Visit Inside OAU! (beta)";
+ *   "Live demo" → "Try the live demo".
+ */
+function webLabel(platform: Platform) {
+  if (isGitHub(platform.href)) return "View code on GitHub";
+  const label = platform.label.replace(/,\s*the [^(),]+/i, "").replace(/\s*\(/, " (").trim();
+  return /^live /i.test(label) ? `Try the ${label.charAt(0).toLowerCase()}${label.slice(1)}` : `Visit ${label}`;
+}
 
 /**
  * Screen-reader name: short and plain, with the project in it.
@@ -27,6 +39,20 @@ function ariaFor(platform: Platform, project?: string) {
 }
 
 export function StoreBadge({ platform, project }: { platform: Platform; project?: string }) {
+  if (platform.kind === "web") {
+    return (
+      <a
+        href={platform.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={isGitHub(platform.href) ? `View the ${project ?? platform.label} code on GitHub` : ariaFor(platform, project)}
+        className="group inline-flex h-[52px] items-center gap-2.5 rounded-[12px] border-[1.5px] border-ink bg-white px-4 font-ui text-[16px] font-semibold tracking-tight text-ink shadow-[0_2px_0_#1B2333] transition-[transform,box-shadow] duration-200 ease-editorial hover:-translate-y-0.5 hover:shadow-[0_4px_0_#1B2333]"
+      >
+        {isGitHub(platform.href) ? <BrandIcon name="github" className="size-5" /> : <Globe aria-hidden className="size-5" />}
+        <span aria-hidden>{webLabel(platform)}</span>
+      </a>
+    );
+  }
   return (
     <a
       href={platform.href}
@@ -37,10 +63,8 @@ export function StoreBadge({ platform, project }: { platform: Platform; project?
     >
       {platform.kind === "appstore" || platform.kind === "playstore" ? (
         <BrandIcon name={platform.kind} />
-      ) : platform.kind === "figma" ? (
-        <Figma aria-hidden className="size-5" />
       ) : (
-        <Globe aria-hidden className="size-5" />
+        <Figma aria-hidden className="size-5" />
       )}
       <span aria-hidden className="flex flex-col leading-none">
         <span className="font-ui text-[10px] font-medium text-ink-graphite">{TOP[platform.kind]}</span>

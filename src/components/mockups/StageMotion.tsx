@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useIntroReady } from "@/lib/intro";
 import { cn } from "@/lib/utils";
+import { VIEWPORT } from "@/lib/motion";
 
 type Kind = "phone" | "browser";
 
@@ -34,7 +35,7 @@ export function StageMotion({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const inView = useInView(ref, VIEWPORT);
   const ready = useIntroReady();
   const go = inView && ready;
   const reduce = useReducedMotion();
@@ -76,20 +77,22 @@ export function StageMotion({
           )}
         >
           <motion.div
+            data-reveal=""
             initial={isPhone ? { opacity: 0, x: "-57%", rotate: -4, scale: 0.94 } : { opacity: 0, x: "34%", y: "30%", rotate: 0, scale: 0.94 }}
             animate={go ? { opacity: 1, x: "0%", y: "0%", rotate: rest, scale: 1 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 42, damping: 13, mass: 1.2, delay: 1.0, restDelta: 0.05 },
-              opacity: { duration: 0.4, delay: 1.0 },
+              default: { type: "spring", stiffness: 110, damping: 17, delay: 0.2, restDelta: 0.05 },
+              opacity: { duration: 0.3, delay: 0.2 },
             }}
           >
             <div className="relative">
               {back}
               <motion.span
+                data-reveal=""
                 className={cn("tape absolute z-10 h-[7%] w-[44%]", isPhone ? "-top-[2.5%] left-[28%]" : "-top-[5%] left-[30%] h-[12%]")}
                 initial={{ opacity: 0, scale: 1.6, y: -14, rotate: -14 }}
                 animate={go ? { opacity: 1, scale: 1, y: 0, rotate: -4 } : undefined}
-                transition={{ delay: 2.3, duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
+                transition={{ delay: 0.55, duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
               />
             </div>
           </motion.div>
@@ -100,11 +103,12 @@ export function StageMotion({
       <motion.div className="relative z-10" style={{ y: frontY }}>
         <div className="stage-front transition-transform duration-1000 ease-editorial [@media(hover:hover)]:group-hover:-translate-y-[2%] [@media(hover:hover)]:group-hover:-rotate-[1deg]">
           <motion.div
-            initial={{ opacity: 0, y: 70, rotate: isPhone ? -7 : 2 }}
+            data-reveal=""
+            initial={{ opacity: 0, y: 40, rotate: isPhone ? -5 : 2 }}
             animate={go ? { opacity: 1, y: 0, rotate: tilt && !isPhone ? -1.5 : 0 } : undefined}
             transition={{
-              default: { type: "spring", stiffness: 45, damping: 15, mass: 1.2, restDelta: 0.05 },
-              opacity: { duration: 0.7 },
+              default: { type: "spring", stiffness: 140, damping: 20, restDelta: 0.05 },
+              opacity: { duration: 0.35 },
             }}
           >
             {front}

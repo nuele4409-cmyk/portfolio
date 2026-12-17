@@ -416,7 +416,6 @@ export function PhoneWireframe({ paper = false }: { paper?: boolean }) {
         </div>
       ))}
       <span className="mb-[2.2em] mt-auto block h-[3em] rounded-full border-[0.12em] border-dashed border-ink/40" />
-      <span className="pointer-events-none absolute right-[8%] top-[30%] rotate-[-8deg] font-hand text-[1.2em] text-accent">CTA bigger?</span>
     </div>
   );
 }
