@@ -1,7 +1,6 @@
 import { services, servicesSection } from "@/data/portfolio";
 import { getContact, getPricing } from "@/lib/content";
-import { dollars, mailHref, naira, waHref } from "@/lib/contact";
-import { MessageCircle } from "lucide-react";
+import { dollars, naira } from "@/lib/contact";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -9,6 +8,8 @@ import { BookCallButton, hasBooking } from "@/components/ui/BookCallButton";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "@/components/ui/Squiggle";
 import { RubberStamp } from "@/components/ui/RubberStamp";
+import { BOOKING_URL } from "@/config/site";
+import { ProjectEstimator } from "./ProjectEstimator";
 
 /** Each offer is a different cloth-bound notebook: fountain-pen blue, ink-slate, moss, conker brown. */
 const CLOTH = [
@@ -107,7 +108,7 @@ export async function Services() {
                   </ul>
 
                   <div className="mt-auto pt-10">
-                    <ButtonLink href={mailHref(email, s.name)} variant={s.featured ? "gold" : "light"} className="w-full" sketched={s.featured ? "light" : false}>
+                    <ButtonLink href={`#plan-${s.index}`} variant={s.featured ? "gold" : "light"} className="w-full" sketched={s.featured ? "light" : false}>
                       {s.cta}
                     </ButtonLink>
                   </div>
@@ -117,38 +118,21 @@ export async function Services() {
           })}
         </ol>
 
-        <Reveal className="mt-8">
-          <div className="ruled-page relative flex flex-col gap-6 rounded-[22px] border border-rule-strong p-7 sm:p-8 md:flex-row md:items-center md:justify-between">
-            <span aria-hidden className="absolute inset-y-0 left-5 w-px bg-margin sm:left-7" />
-            <p className="max-w-2xl pl-5 font-display text-xl font-medium leading-snug sm:pl-6 sm:text-[26px]">
-              {servicesSection.helper.text}
-            </p>
-            <div className="ml-5 flex shrink-0 flex-wrap items-center gap-3 sm:ml-6 md:ml-0 md:flex-col md:items-stretch lg:flex-row lg:items-center">
-              {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
-              {hasBooking ? (
-                <BookCallButton sketched />
-              ) : (
-                <ButtonLink href={mailHref(email)} variant="primary" size="lg" sketched>
-                  {servicesSection.helper.cta}
-                </ButtonLink>
-              )}
-              {whatsapp && (
-                <ButtonLink
-                  href={waHref(whatsapp, "Hi! I saw your portfolio. Here's a quick summary of what I'm building:")}
-                  variant="secondary"
-                  size="lg"
-                  icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}
-                >
-                  WhatsApp me
-                </ButtonLink>
-              )}
-              {hasBooking && (
-                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="px-2">
-                  {servicesSection.helper.cta}
-                </ButtonLink>
-              )}
-            </div>
-          </div>
+        <Reveal className="mt-10">
+          <ProjectEstimator
+            copy={servicesSection.estimator}
+            whatsapp={whatsapp}
+            email={email}
+            bookingUrl={BOOKING_URL.trim()}
+            options={services.map((s) => ({
+              index: s.index,
+              name: s.name,
+              usd: pricing[s.index]?.usd ?? null,
+              ngn: pricing[s.index]?.ngn ?? null,
+              timeline: s.timeline,
+              cadence: s.cadence,
+            }))}
+          />
         </Reveal>
       </div>
     </section>

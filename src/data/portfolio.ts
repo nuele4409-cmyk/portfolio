@@ -753,9 +753,13 @@ export const servicesSection = {
   sub: "Every project gets its own quote, based on what you need. We start with a free 30-minute call to talk through your idea and timeline.",
   /** used instead of `sub` while starting prices are shown */
   subPriced: "Prices are starting points. After a free 30-minute call about your idea and timeline, you get a fixed quote before any work starts.",
-  helper: {
-    text: "Not sure which one fits? Send me a short summary of what you're building, your timeline and any links, and I'll tell you how I'd approach it.",
-    cta: "Email me",
+  /** the "Plan your project" card under the services: prices and timelines come from `services` below */
+  estimator: {
+    eyebrow: "Plan your project",
+    headline: "What are we building?",
+    sub: "Pick what you need and see where it starts. Then send me the brief on WhatsApp or by email, already written for you.",
+    when: ["As soon as possible", "In the next 1–2 months", "In 3 months or more", "Just exploring for now"],
+    note: "These are starting prices. After a free 30-minute call you get a fixed quote before any work starts.",
   },
 };
 
