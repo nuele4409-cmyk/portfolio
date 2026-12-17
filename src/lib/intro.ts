@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 /**
- * The notebook-cover intro plays once per session. While it is on screen,
+ * The notebook-cover intro plays on the first page load of a session. While it is on screen,
  * entrance animations wait for it, so the page "writes itself" as the cover swings open.
  *
  * <html> classes (set by an inline script in <head> before first paint):
  *   intro-play  → the cover is showing
  *   intro-done  → the cover has started opening, entrances may run
- *   intro-skip  → repeat visit / reduced motion: no cover at all
+ *   intro-skip  → any later load in the session (or /admin, /studio): no cover at all
  */
 import { INTRO_EVENT } from "./intro-boot";
 
@@ -32,7 +32,7 @@ export function useIntroReady() {
     }
     const on = () => setReady(true);
     window.addEventListener(INTRO_EVENT, on);
-    const failsafe = window.setTimeout(on, 7700);
+    const failsafe = window.setTimeout(on, 3000);
     return () => {
       window.removeEventListener(INTRO_EVENT, on);
       window.clearTimeout(failsafe);

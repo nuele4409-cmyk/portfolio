@@ -1,25 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INTRO_EVENT, INTRO_KEY } from "@/lib/intro";
+import { INTRO_FADE_MS, INTRO_OPEN_EVENT, INTRO_SWING_MS } from "@/lib/intro-boot";
 import { getLenis } from "./SmoothScroll";
-
-/** Minimum time the cover stays shut, so the name finishes writing itself. */
-const MIN_SHUT = 4000;
-/** Repeat loads in a session: the cover is already lettered, so it opens sooner. */
-const MIN_SHUT_QUICK = 1700;
-/** Never hold a visitor longer than this, however slow the network. */
-const MAX_SHUT = 5600;
-/** Cover swing duration (keep in sync with `intro-open` in globals.css). */
-const SWING_MS = 2100;
-/** Reduced motion: the cover fades instead of swinging. */
-const FADE_MS = 600;
 
 /**
  * First-visit intro: the site is a closed notebook. A gold border is pressed into the
  * blue cloth cover, the owner's name is written in, then the cover swings open on its spine
- * and you land on the first ruled page. Plays on every full load (quicker after the
- * first one in a session); click, tap or any key skips.
+ * and you land on the first ruled page. Plays once per browser session (the boot script
+ * decides), opens by itself within 1.4s, and a click, tap, Esc or any key opens it at once.
  *
  * Server-rendered so it is on screen at first paint; all drawing is CSS, so it runs
  * before hydration and never blocks the page underneath (which is painted as normal).
@@ -41,60 +30,30 @@ export function NotebookIntro({
     if (
       !el ||
       !root.classList.contains("intro-play") ||
-      root.classList.contains("intro-done")
+      // the 2.8s failsafe gave up on the cover (it never opened): nothing left to show
+      (root.classList.contains("intro-done") && !root.classList.contains("intro-open"))
     ) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reads a class the boot script set before hydration; unknowable during the server render
       setGone(true);
       return;
     }
 
-    const quick = root.classList.contains("intro-quick");
-    const SWING = root.classList.contains("intro-reduce") ? FADE_MS : SWING_MS;
-    const lenis = getLenis();
-    lenis?.stop();
+    // The boot script in <head> opens the cover (timer, key or tap) so it never waits for React.
+    // Here we only hold smooth scrolling while it's shut and unmount it once it has swung away.
+    const SWING = root.classList.contains("intro-reduce") ? INTRO_FADE_MS : INTRO_SWING_MS;
+    getLenis()?.stop();
     const timers: number[] = [];
-    let opened = false;
-
-    const open = () => {
-      if (opened) return;
-      opened = true;
-      el.classList.add("is-open");
-      // Let the page start writing itself while the cover is mid-swing.
-      timers.push(
-        window.setTimeout(() => {
-          root.classList.add("intro-done");
-          window.dispatchEvent(new Event(INTRO_EVENT));
-          getLenis()?.start();
-        }, SWING * 0.3),
-      );
-      timers.push(
-        window.setTimeout(() => {
-          try {
-            sessionStorage.setItem(INTRO_KEY, "1");
-          } catch {}
-          setGone(true);
-        }, SWING + 60),
-      );
+    const afterOpen = () => {
+      const at = (window as Window & { __jeIntroAt?: number }).__jeIntroAt ?? performance.now();
+      const since = performance.now() - at;
+      timers.push(window.setTimeout(() => getLenis()?.start(), Math.max(0, SWING * 0.3 - since)));
+      timers.push(window.setTimeout(() => setGone(true), Math.max(0, SWING + 60 - since)));
     };
-
-    const pageLoaded = new Promise<void>((resolve) => {
-      if (document.readyState === "complete") resolve();
-      else window.addEventListener("load", () => resolve(), { once: true });
-    });
-    Promise.all([pageLoaded, document.fonts?.ready]).then(() => {
-      timers.push(
-        window.setTimeout(open, Math.max(0, (quick ? MIN_SHUT_QUICK : MIN_SHUT) - performance.now())),
-      );
-    });
-    timers.push(window.setTimeout(open, MAX_SHUT));
-
-    const skip = () => open();
-    el.addEventListener("click", skip);
-    window.addEventListener("keydown", skip, { once: true });
+    if (root.classList.contains("intro-open")) afterOpen();
+    else window.addEventListener(INTRO_OPEN_EVENT, afterOpen, { once: true });
     return () => {
       timers.forEach(clearTimeout);
-      el.removeEventListener("click", skip);
-      window.removeEventListener("keydown", skip);
+      window.removeEventListener(INTRO_OPEN_EVENT, afterOpen);
       getLenis()?.start();
     };
   }, []);
@@ -152,7 +111,7 @@ export function NotebookIntro({
               ))}
             </p>
           </div>
-          <p className="intro-skip-hint">click anywhere to open</p>
+          <p className="intro-skip-hint">tap or press any key to open</p>
         </div>
       </div>
     </div>
