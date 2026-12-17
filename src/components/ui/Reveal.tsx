@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView, useMotionTemplate, useMotionValue, type HTMLMotionProps } from "framer-motion";
-import { EASE, VIEWPORT } from "@/lib/motion";
+import { EASE, REVEAL, VIEWPORT, revealDelay } from "@/lib/motion";
 
 type RevealProps = HTMLMotionProps<"div"> & {
   delay?: number;
@@ -10,15 +10,20 @@ type RevealProps = HTMLMotionProps<"div"> & {
   as?: "div" | "li" | "section" | "article";
 };
 
-/** Subtle 16px fade-up on scroll into view. Respects reduced motion via MotionConfig. */
+/**
+ * Subtle 16px fade-up on scroll into view (0.6s, delay capped at 0.2s).
+ * `data-reveal` lets globals.css show it straight away with reduced motion, or when JavaScript
+ * is off or too slow to start. Wrap pieces of a tall section, never the whole section.
+ */
 export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: RevealProps) {
   const Comp = motion[as] as typeof motion.div;
   return (
     <Comp
+      data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.9, ease: EASE, delay }}
+      transition={{ duration: REVEAL.duration, ease: EASE, delay: revealDelay(delay) }}
       {...rest}
     >
       {children}
@@ -36,17 +41,17 @@ export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: Rev
 export function WriteOn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   // Observe an unclipped wrapper: a fully clipped element never reports as intersecting.
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.8 });
+  const inView = useInView(ref, VIEWPORT);
   const right = useMotionValue(100);
   const clipPath = useMotionTemplate`inset(-25% ${right}% -35% 0%)`;
   useEffect(() => {
     if (!inView) return;
-    const run = animate(right, -4, { duration: 1.6, ease: [0.4, 0.05, 0.35, 1], delay });
+    const run = animate(right, -4, { duration: 0.7, ease: [0.4, 0.05, 0.35, 1], delay: revealDelay(delay) });
     return () => run.stop();
   }, [inView, delay, right]);
   return (
     <span ref={ref} className={className ?? "inline-block"}>
-      <motion.span className="inline-block" style={{ clipPath }}>
+      <motion.span data-reveal="" className="inline-block" style={{ clipPath }}>
         {children}
       </motion.span>
     </span>
@@ -60,15 +65,17 @@ export function WriteOn({ children, className, delay = 0 }: { children: React.Re
  */
 export function DropIn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, VIEWPORT);
+  const d = revealDelay(delay);
   return (
     <div ref={ref} className={className}>
       <motion.div
-        initial={{ opacity: 0, y: -44 }}
-        animate={inView ? { opacity: 1, y: [-44, 5, 0] } : undefined}
+        data-reveal=""
+        initial={{ opacity: 0, y: -28 }}
+        animate={inView ? { opacity: 1, y: [-28, 4, 0] } : undefined}
         transition={{
-          y: { duration: 0.85, times: [0, 0.62, 1], ease: ["easeIn", "easeOut"], delay },
-          opacity: { duration: 0.3, delay },
+          y: { duration: REVEAL.duration, times: [0, 0.62, 1], ease: ["easeIn", "easeOut"], delay: d },
+          opacity: { duration: 0.25, delay: d },
         }}
       >
         {children}

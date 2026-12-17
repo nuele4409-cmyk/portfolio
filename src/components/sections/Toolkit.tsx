@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tape } from "@/components/ui/Tape";
 import { cn } from "@/lib/utils";
+import { VIEWPORT } from "@/lib/motion";
 
 /** Sticker stock: palette colours with readable text on each. */
 const STICKERS = [
@@ -22,13 +23,13 @@ const SHEET_TILT = ["lg:-rotate-[1deg]", "lg:rotate-[0.8deg]", "lg:-rotate-[0.5d
 
 export function Toolkit() {
   return (
-    <section aria-labelledby="toolkit-title" className="relative py-24 sm:py-28">
+    <section aria-labelledby="toolkit-title" className="relative py-12 sm:py-16">
       <div className="container">
         <SectionHeader id="toolkit-title" eyebrow={toolkitSection.eyebrow} headline={toolkitSection.headline} />
 
-        <ol className="mt-16 grid gap-8 lg:grid-cols-3 lg:gap-7">
+        <ol className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-7">
           {toolkit.map((row, i) => (
-            <Reveal as="li" key={row.title} delay={i * 0.15} className="h-full">
+            <Reveal as="li" key={row.title} delay={i * 0.08} className="h-full">
               <article
                 aria-labelledby={`kit-${row.index}`}
                 className={cn("kraft relative flex h-full flex-col rounded-[22px] px-7 pb-9 pt-9 shadow-paper sm:px-8", SHEET_TILT[i % SHEET_TILT.length])}
@@ -49,8 +50,8 @@ export function Toolkit() {
                   className="mt-8 flex flex-wrap gap-x-3 gap-y-4"
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: true, amount: 0.5 }}
-                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.35 + i * 0.15 } } }}
+                  viewport={VIEWPORT}
+                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } } }}
                 >
                   {row.tools.map((t, j) => {
                     const k = i * 3 + j;
@@ -58,6 +59,7 @@ export function Toolkit() {
                     return (
                       <motion.li
                         key={t}
+                        data-reveal=""
                         className={cn(
                           "relative cursor-default select-none rounded-full border-[3px] border-white px-4 py-2 text-[15px] font-bold shadow-[0_3px_6px_-1px_rgba(27,35,51,0.3)]",
                           STICKERS[k % STICKERS.length],
@@ -69,7 +71,7 @@ export function Toolkit() {
                             scale: [1.45, 0.95, 1],
                             rotate: [tilt * 3, tilt, tilt],
                             y: 0,
-                            transition: { duration: 0.5, times: [0, 0.65, 1], ease: ["easeIn", "easeOut"] },
+                            transition: { duration: 0.4, times: [0, 0.65, 1], ease: ["easeIn", "easeOut"] },
                           },
                         }}
                         whileHover={{ rotate: 0, y: -4, scale: 1.06, boxShadow: "0 10px 14px -6px rgba(27,35,51,0.4)" }}

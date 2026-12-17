@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { EASE } from "@/lib/motion";
+import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -27,7 +27,7 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
       )}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={VIEWPORT}
     >
       <span className="sr-only">{index ? `${index} — ${text}` : text}</span>
       {index && (
@@ -38,15 +38,16 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
       <motion.span
         aria-hidden
         className="inline-flex flex-wrap"
-        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.028 } } }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.02 } } }}
       >
         {chars.map((c, i) => (
           <motion.span
             key={i}
+            data-reveal=""
             className="inline-block"
             variants={{
               hidden: { opacity: 0, y: "0.6em", filter: "blur(2px)" },
-              show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.4, ease: EASE } },
+              show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.3, ease: EASE } },
             }}
           >
             {c === " " ? "\u00A0" : c}

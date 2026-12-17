@@ -65,7 +65,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-title"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative overflow-hidden py-12 sm:py-16"
     >
       <div className="container">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -110,7 +110,7 @@ export function Testimonials() {
         </div>
 
         <div
-          className="relative mt-14 max-w-4xl rounded-[22px] focus-visible:outline-offset-8"
+          className="relative mt-10 max-w-4xl rounded-[22px] focus-visible:outline-offset-8"
           role="region"
           aria-roledescription="carousel"
           aria-label="Testimonials (tap a card or use the arrow keys for the next one)"

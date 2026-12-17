@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotionConfig } from "framer-motion";
-import { EASE } from "@/lib/motion";
+import { EASE, VIEWPORT } from "@/lib/motion";
 import { useIntroReady } from "@/lib/intro";
 
 /**
@@ -65,7 +65,7 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
       preserveAspectRatio="none"
       initial={calm ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={VIEWPORT}
     >
       {["M3 9 C 50 3, 120 3, 217 7", "M30 12 C 80 8, 150 8, 200 11"].map((d, i) => (
         <motion.path
@@ -76,7 +76,7 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
           strokeLinecap="round"
           variants={{
             hidden: { pathLength: 0, opacity: 0 },
-            show: { pathLength: 1, opacity: 1, transition: { delay: delay + i * 0.7, duration: 1, ease: EASE } },
+            show: { pathLength: 1, opacity: 1, transition: { delay: Math.min(delay, 0.5) + i * 0.35, duration: 0.6, ease: EASE } },
           }}
         />
       ))}

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotionConfig } from "framer-motion";
 import { useIntroReady } from "@/lib/intro";
-import { EASE } from "@/lib/motion";
+import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -47,7 +47,8 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
   const p = arrow !== "none" ? ARROWS[arrow] : null;
   const isHorizontal = arrow === "left" || arrow === "right";
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, VIEWPORT);
+  const d = Math.min(delay, 0.4);
   const ready = useIntroReady();
   // reduced motion: the note and arrow are simply there, already drawn
   const calm = useReducedMotionConfig();
@@ -68,7 +69,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
       <motion.span
         className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"
         style={{ rotate: -6 }}
-        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay, duration: 0.8, ease: EASE } } }}
+        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay: d, duration: 0.5, ease: EASE } } }}
       >
         {text}
       </motion.span>
@@ -79,7 +80,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
             stroke="currentColor"
             strokeWidth={2}
             strokeLinecap="round"
-            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 0.35, duration: 1.1, ease: EASE } } }}
+            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: d + 0.2, duration: 0.6, ease: EASE } } }}
           />
           <motion.path
             d={p.head}
@@ -87,7 +88,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: delay + 1.4, duration: 0.4 } } }}
+            variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: d + 0.75, duration: 0.25 } } }}
           />
         </svg>
       )}

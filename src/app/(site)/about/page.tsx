@@ -120,8 +120,8 @@ export default async function AboutPage() {
                   </h2>
                 </DropIn>
                 <ol className="mt-10">
-                  {about.timeline.map((t, i) => (
-                    <Reveal as="li" key={t.title + t.year} delay={i * 0.12} className="relative pb-8">
+                  {about.timeline.map((t) => (
+                    <Reveal as="li" key={t.title + t.year} className="relative pb-8">
                       {/* the year sits out in the margin */}
                       <span className="absolute -left-[60px] top-0 font-hand text-[24px] font-semibold leading-8 text-crimson sm:-left-[84px]">{t.year}</span>
                       <h3 className="font-display text-[22px] font-semibold leading-8">{t.title}</h3>

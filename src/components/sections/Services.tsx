@@ -32,23 +32,23 @@ export async function Services() {
   const [{ email, whatsapp }, pricing] = await Promise.all([getContact(), getPricing()]);
   const priced = Object.values(pricing).some(Boolean);
   return (
-    <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
+    <section id="services" aria-labelledby="services-title" className="relative py-12 sm:py-16">
       <div className="container">
-        <SectionHeader id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={priced ? servicesSection.subPriced : servicesSection.sub} />
+        <SectionHeader underline id="services-title" index="03" eyebrow={servicesSection.eyebrow} headline={servicesSection.headline} sub={priced ? servicesSection.subPriced : servicesSection.sub} />
         {hasBooking && (
-          <Reveal delay={0.8} className="mt-8">
+          <Reveal delay={0.16} className="mt-8">
             <BookCallButton sketched note="right" />
           </Reveal>
         )}
 
-        <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:gap-7">
+        <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-7">
           {services.map((s, i) => {
             const cloth = CLOTH[i % CLOTH.length];
             const price = pricing[s.index];
             // the big figure: dollars first; naira only when that's the one price set
             const headline = price ? (price.usd ? dollars(price.usd) : naira(price.ngn!)) : null;
             return (
-              <Reveal as="li" key={s.name} delay={i * 0.12} className="h-full">
+              <Reveal as="li" key={s.name} delay={(i % 2) * 0.08} className="h-full">
                 <article
                   className={cn(
                     "cloth flex h-full flex-col rounded-[22px] p-8 shadow-[0_22px_40px_-22px_rgba(27,35,51,0.65),0_2px_0_rgba(27,35,51,0.15)] transition-transform duration-500 ease-editorial hover:-translate-y-1.5 sm:p-9",

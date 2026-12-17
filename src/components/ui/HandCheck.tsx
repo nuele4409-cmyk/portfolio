@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotionConfig } from "framer-motion";
-import { EASE } from "@/lib/motion";
+import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** Three slightly different pencil boxes, so a list of them doesn't look stamped out. */
@@ -32,7 +32,7 @@ export function HandCheck({ index = 0, delay = 0, className, style, box = "#3A43
       style={style}
       initial={calm ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.8 }}
+      viewport={VIEWPORT}
     >
       <path d={BOXES[k]} stroke={box} strokeOpacity={0.75} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
       <motion.path

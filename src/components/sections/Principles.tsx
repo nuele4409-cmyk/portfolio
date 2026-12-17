@@ -6,13 +6,13 @@ import { HandCheck } from "@/components/ui/HandCheck";
 /** "How I work": the rules written on one index card, each one ticked off in pencil. */
 export function Principles() {
   return (
-    <section aria-labelledby="principles-title" className="relative py-24 sm:py-32">
+    <section aria-labelledby="principles-title" className="relative py-12 sm:py-16">
       <div className="container grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,640px)] lg:gap-16">
         <header>
           <DropIn>
             <h2 id="principles-title" className="relative inline-block text-display-lg font-semibold">
               <WriteOn>{principlesSection.eyebrow}</WriteOn>
-              <ScribbleUnderline delay={1.4} className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
+              <ScribbleUnderline delay={0.3} className="absolute -bottom-3 left-0 h-3.5 w-full text-gold" />
             </h2>
           </DropIn>
           <p className="mt-8 text-lg font-bold text-ink sm:text-xl">{principlesSection.headline}</p>
@@ -36,7 +36,7 @@ export function Principles() {
             <ul className="mt-4 space-y-8">
               {principles.map((pr, i) => (
                 <li key={pr.title} className="grid grid-cols-[34px_1fr] gap-x-4">
-                  <HandCheck index={i} delay={0.25 + i * 0.35} className="-mt-0.5" />
+                  <HandCheck index={i} delay={0.1 + i * 0.08} className="-mt-0.5" />
                   <div>
                     <p className="font-display text-[20px] font-semibold leading-[32px] text-ink sm:text-[21px]">{pr.title}</p>
                     <p className="text-[16px] font-medium leading-[32px] text-ink-graphite">{pr.body}</p>

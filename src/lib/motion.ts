@@ -24,8 +24,16 @@ export const stagger = (staggerChildren = 0.08, delayChildren = 0): Variants => 
 });
 
 /**
- * Reveal as soon as the top of a block is 15% up from the bottom of the screen.
- * (A fraction-visible threshold never fires for blocks several screens tall, like the
- * About timeline on a phone, which then stayed invisible.)
+ * Reveal as soon as a block is on screen: 10% of it showing, measured from a line 10% up from
+ * the bottom edge. Blocks taller than the screen don't reveal as one piece: their heading, cards
+ * and so on reveal separately, so a screen is never blank while you scroll.
  */
-export const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -15% 0px" } as const;
+export const VIEWPORT = { once: true, amount: 0.1, margin: "0px 0px -10% 0px" } as const;
+
+/**
+ * Timing caps for anything that brings content in: nothing takes longer than 0.6s, list items
+ * step 0.08s apart, and no delay goes past 0.2s, so content is readable within 0.8s of
+ * appearing on screen. Decorative strokes (underlines, arrows) may run a little behind.
+ */
+export const REVEAL = { duration: 0.6, step: 0.08, maxDelay: 0.2 } as const;
+export const revealDelay = (d = 0) => Math.min(Math.max(d, 0), REVEAL.maxDelay);
