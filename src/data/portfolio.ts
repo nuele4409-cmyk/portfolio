@@ -107,7 +107,8 @@ export const site = {
   nickname: "Big NIFS! 𓃵", // ← what people call you: logo, photo caption, intro cover
   monogram: "BN", // ← initials for the wordmark badge
   handle: "@big_nifs", // ← social handle: the signature on every post made in /studio
-  role: "Web, Mobile & AI Engineer · Graphic Designer · Social Media Manager",
+  // One clear positioning. Design and social media sit underneath it as proof (Scrapbook, Margin notes).
+  role: "Full-stack web & mobile engineer who also designs",
   company: { name: "Nexus Core Innovations Limited", rc: "RC 9980742" },
   location: "Ile-Ife, Nigeria · Remote worldwide",
   // Email and social links are set in the admin (Photos & files → Contact & socials).
@@ -124,7 +125,7 @@ export const site = {
     height: 1200,
   },
   description:
-    "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web, mobile and AI engineer, graphic designer and social media manager in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
+    "Big NIFS! (Akangbe Oluwanifemi Emmanuel) is a full-stack web and mobile engineer who also designs, based in Ile-Ife, Nigeria, and the founder of Nexus Core Innovations Limited. Available for remote work.",
   // Built-in defaults: a link saved in the admin replaces these; a blank admin field falls back to them.
   socials: [{ label: "GitHub", href: "https://github.com/nuele4409-cmyk", icon: "github" }] as { label: string; href: string; icon: "linkedin" | "x" | "github" | "instagram" }[],
 };
@@ -154,8 +155,9 @@ export const hero = {
     { t: " it.", br: true },
     { t: "I ship it." },
   ] as { t: string; hl?: boolean; br?: boolean }[],
+  // Option A (live). Option B is in the report: swap the headline and these lines to use it.
   sub: [
-    "I'm a full-stack web, mobile and AI engineer, a graphic designer and a social media manager, and the founder of Nexus Core Innovations Limited. My apps and portals handle real traffic, and I've run online campaigns for festivals, brands and public figures.",
+    "I'm a full-stack web and mobile engineer who also designs, so the app you approve in Figma is the app that ships. My apps and portals already handle real traffic.",
     "I work with startups, businesses and organisations that want a solid product shipped without the extra fluff.",
   ],
   primaryCta: { label: "View my work", href: "/#work" },
@@ -270,7 +272,7 @@ export const projects: Project[] = [
       kind: "phone",
       screen: "campus",
       palette: { bg: "#0C0C0E", surface: "#141517", brand: "#FFFFFF", ink: "#F5F5F5", soft: "#262626" },
-      image: "/images/work/inside.jpg",
+      image: "/images/work/inside-feed.jpg",
     },
     caseStudy: {
       tagline: "One campus app for every university, starting with OAU.",
@@ -307,7 +309,7 @@ export const projects: Project[] = [
       },
       gallery: [
         { src: "/images/work/inside-splash.jpg", caption: "Own. Aspire. Unite." },
-        { src: "/images/work/inside.jpg", caption: "events with tickets, then the feed" },
+        { src: "/images/work/inside-feed.jpg", caption: "events with tickets, then the feed" },
       ],
     },
   },
@@ -739,7 +741,7 @@ export const proof: ProofItem[] = [
   },
   {
     kind: "sticky",
-    stamp: "Before the code",
+    stamp: "Social media manager",
     title: "I ran the online campaigns for OTA FEST",
     detail: "Plus BBNaija Season 10 housemate Kayikunmi, the Hertz Foundation's celebrity roster and other brands. It's why I plan how people will find a product from day one.",
   },

@@ -15,6 +15,21 @@
  */
 export const BOOKING_URL = "https://cal.com/akangbe-oluwanifemi-ta2qvc/30min";
 
+/* ───────────────────────── Hero photo ───────────────────────── */
+
+/**
+ * The photo in the polaroid at the top of the home page. Swap the file and change this one value.
+ *
+ * TODO(Nifemi): send a new, professional photo to replace the current selfie (it has the Instagram
+ *   "still🤍" sticker and a dotted filter baked into the image, so code can't clean it up).
+ *   - Portrait, 4:5 ratio, at least 1200 × 1500 px (1600 × 2000 is ideal), JPG.
+ *   - Face roughly centred and in the top half; head and shoulders; plain or soft background.
+ *   - Natural light, no filters, stickers or text on the image.
+ *   Save it as public/images/me.jpg (same name: nothing else to change), or under another
+ *   name in public/images/ and put that path here.
+ */
+export const HERO_PHOTO = "/images/me.jpg";
+
 /* ───────────────────────── Testimonials ───────────────────────── */
 
 /** Ids match `id` in the testimonials list in src/data/portfolio.ts. */
@@ -48,6 +63,5 @@ export const TESTIMONIALS: Record<TestimonialId, TestimonialSettings> = {
  *   (2–4 each), and one or two more for Squared, PayProof and INSIDE!. Upload them in the admin.
  *   Optional: a timeline ("how long it took") for those two case studies.
  *
- * Note: public/images/me.jpg is the portrait you uploaded in the admin, cropped to 4:5.
- *   To use a different photo, replace that file (4:5, at least 1200 × 1500, face roughly centred).
+ * The hero photo: see HERO_PHOTO above.
  */

@@ -13,8 +13,7 @@ import { Tape } from "@/components/ui/Tape";
 import { useIntroReady } from "@/lib/intro";
 import { useContact } from "@/components/layout/ContactContext";
 import { mailHref } from "@/lib/contact";
-// 4:5 crop with the face centred, so it sits the same at every breakpoint (no object-position guessing)
-import me from "../../../public/images/me.jpg";
+import { HERO_PHOTO } from "@/config/site";
 
 /** CSS-driven entrance (runs before hydration, so it never delays LCP) */
 const up = (delay: number) => ({
@@ -36,24 +35,25 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
   const ready = useIntroReady();
   const { email } = useContact();
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-10 pt-10 sm:pt-14 lg:pb-14 lg:pt-16">
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 xl:grid-cols-[minmax(0,470px)_1fr] xl:gap-24">
         {/* ── Portrait, pinned to the page ── */}
         <motion.div
+          data-reveal=""
           className="relative order-last mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:order-none lg:mx-0 lg:max-w-none"
-          initial={{ opacity: 0, y: 28, rotate: -5 }}
+          initial={{ opacity: 0, y: 20, rotate: -4 }}
           animate={ready ? { opacity: 1, y: 0, rotate: -1 } : undefined}
-          transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
+          transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
         >
           <figure className="group relative rounded-[10px] bg-paper-card p-4 pb-20 shadow-lift transition-transform duration-500 ease-editorial hover:rotate-[1.5deg] sm:p-6 sm:pb-24">
             <Tape clear className="-top-5 left-1/2 z-10 h-10 w-36 -translate-x-1/2 -rotate-[3deg]" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-paper-deep">
+              {/* 4:5, face centred: swap the photo in src/config/site.ts (HERO_PHOTO) */}
               <Image
-                src={me}
+                src={HERO_PHOTO}
                 alt={portrait.alt}
                 fill
                 priority
-                placeholder="blur"
                 // phones get ~2x their 330px width: as sharp to the eye as 3x, and under half the bytes
                 sizes="(min-width: 1024px) 470px, (min-width: 640px) 380px, 240px"
                 className="object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
@@ -89,8 +89,9 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
             ))}
           </div>
 
-          <div {...up(0.55)} className="enter mt-10 flex flex-wrap items-center gap-4">
-            <ButtonLink href={hero.primaryCta.href} size="lg" icon="none">
+          {/* stacked on phones at one shared width; side by side from sm up */}
+          <div {...up(0.55)} className="enter mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <ButtonLink href={hero.primaryCta.href} size="lg" icon="none" className="w-full sm:w-auto">
               {hero.primaryCta.label}
             </ButtonLink>
             {resumeUrl ? (
@@ -99,12 +100,13 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
                 size="lg"
                 variant="secondary"
                 download
+                className="w-full sm:w-auto"
                 icon={<Download aria-hidden strokeWidth={2} className="size-[18px] transition-transform duration-200 group-hover:translate-y-0.5" />}
               >
                 {hero.secondaryCta.label}
               </ButtonLink>
             ) : (
-              <ButtonLink href={mailHref(email)} size="lg" variant="secondary" icon="none">
+              <ButtonLink href={mailHref(email)} size="lg" variant="secondary" icon="none" className="w-full sm:w-auto">
                 Let&apos;s talk
               </ButtonLink>
             )}

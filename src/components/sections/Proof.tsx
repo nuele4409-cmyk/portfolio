@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tape } from "@/components/ui/Tape";
 import { cn } from "@/lib/utils";
 import { tornEdge } from "@/lib/torn";
+import { REVEAL, VIEWPORT } from "@/lib/motion";
 
 const BOARD = "#1A2132";
 
@@ -15,15 +16,16 @@ const TORN = tornEdge();
 /** How each keepsake rests on the board (desktop offsets make it feel pinned by hand). */
 const LAYOUT: Record<ProofItem["kind"], { rotate: number; className: string }> =
   {
-    seal: { rotate: -5, className: "lg:mt-2" },
-    ticket: { rotate: 3, className: "lg:mt-16" },
-    card: { rotate: -2.5, className: "lg:mt-4" },
-    sticky: { rotate: 4, className: "lg:mt-20" },
+    seal: { rotate: -5, className: "max-w-[300px] lg:mt-2" },
+    // the ticket holds the most text: it gets the widest column (see the grid below)
+    ticket: { rotate: 2, className: "max-w-[380px] lg:mt-16" },
+    card: { rotate: -2.5, className: "max-w-[300px] lg:mt-4" },
+    sticky: { rotate: 4, className: "max-w-[300px] lg:mt-20" },
   };
 
 export function Proof() {
   return (
-    <section id="margin-notes" aria-labelledby="margin-notes-title" className="relative py-20 sm:py-24">
+    <section id="margin-notes" aria-labelledby="margin-notes-title" className="relative py-10 sm:py-12">
       <div className="container">
         {/* drop-shadow on a wrapper: clip-path would cut off a box-shadow */}
         <div className="-mx-2 [filter:drop-shadow(0_26px_28px_rgba(27,35,51,0.32))] sm:mx-0">
@@ -39,14 +41,15 @@ export function Proof() {
               sub={proofSection.sub}
             />
 
-            <ul className="mt-16 grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-12 grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-[0.85fr_1.3fr_1fr_1fr] lg:gap-x-7">
               {proof.map((item, i) => {
                 const l = LAYOUT[item.kind];
                 return (
                   <motion.li
                     key={item.title}
+                    data-reveal=""
                     className={cn(
-                      "relative mx-auto w-full max-w-[300px]",
+                      "relative mx-auto w-full",
                       l.className,
                     )}
                     initial={{
@@ -62,17 +65,17 @@ export function Proof() {
                       rotate: l.rotate,
                     }}
                     whileHover={{ rotate: 0, y: -6, scale: 1.02 }}
-                    viewport={{ once: true, amount: 0.4 }}
+                    viewport={VIEWPORT}
                     transition={{
                       type: "spring",
-                      stiffness: 70,
-                      damping: 16,
-                      mass: 1,
+                      stiffness: 220,
+                      damping: 22,
                       restDelta: 0.05,
-                      delay: i * 0.28,
+                      delay: i * REVEAL.step,
+                      opacity: { duration: 0.3, delay: i * REVEAL.step },
                     }}
                   >
-                    <Keepsake item={item} delay={i * 0.28} />
+                    <Keepsake item={item} delay={i * REVEAL.step} />
                   </motion.li>
                 );
               })}
@@ -198,7 +201,7 @@ function Seal({ item }: { item: ProofItem }) {
 function Ticket({ item }: { item: ProofItem }) {
   return (
     <div className="relative flex overflow-hidden rounded-[10px] bg-[#F6F8FC] text-ink shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]">
-      <div className="flex w-[22%] shrink-0 items-center justify-center border-r-2 border-dashed border-[#1A2132]/25 bg-gold py-6">
+      <div className="flex w-14 shrink-0 items-center justify-center border-r-2 border-dashed border-[#1A2132]/25 bg-gold py-6">
         <span className="rotate-180 text-[11px] font-bold uppercase tracking-[0.32em] text-accent-ink [writing-mode:vertical-rl]">
           Admit one
         </span>
@@ -206,12 +209,12 @@ function Ticket({ item }: { item: ProofItem }) {
       {/* perforation notches */}
       <span
         aria-hidden
-        className="absolute left-[22%] top-0 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        className="absolute left-14 top-0 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{ background: BOARD }}
       />
       <span
         aria-hidden
-        className="absolute bottom-0 left-[22%] size-5 -translate-x-1/2 translate-y-1/2 rounded-full"
+        className="absolute bottom-0 left-14 size-5 -translate-x-1/2 translate-y-1/2 rounded-full"
         style={{ background: BOARD }}
       />
       <div className="min-w-0 flex-1 px-5 pb-5 pt-4">
@@ -239,15 +242,11 @@ function Ticket({ item }: { item: ProofItem }) {
 function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
   // Watch the card, not the stamp: the stamp starts scaled up and mostly clipped.
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, VIEWPORT);
   return (
     <div
       ref={ref}
-      className={cn(
-        "relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-5 pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]",
-        // a long stamp ("Two degrees in progress") sets on two lines: give it room below the text
-        (item.mark?.length ?? 0) > 14 ? "pb-[108px]" : "pb-[68px]",
-      )}
+      className="relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-5 pb-6 pt-4 shadow-[0_14px_22px_-12px_rgba(0,0,0,0.6)]"
       style={{
         backgroundImage:
           "repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #D3DBE8 29px, #D3DBE8 30px)",
@@ -270,12 +269,13 @@ function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
         {item.detail}
       </p>
       {item.mark && (
+        // in the flow under the text, so the stamp can never land on the words
         <motion.span
-          className="stamp-ink absolute bottom-[18px] right-4 rounded-[6px] border-[3px] border-double border-crimson px-3 py-1 font-display text-[19px] font-bold uppercase tracking-[0.12em] text-crimson"
-          initial={{ opacity: 0, scale: 2.2, rotate: -4 }}
-          animate={inView ? { opacity: 0.9, scale: 1, rotate: -13 } : undefined}
+          className="stamp-ink relative ml-auto mt-5 block w-fit max-w-full rounded-[6px] border-[3px] border-double border-crimson px-3 py-1 text-center font-display text-[17px] font-bold uppercase leading-tight tracking-[0.1em] text-crimson"
+          initial={{ opacity: 0, scale: 2.2, rotate: -2 }}
+          animate={inView ? { opacity: 0.9, scale: 1, rotate: -6 } : undefined}
           transition={{
-            delay: delay + 1.1,
+            delay: delay + 0.35,
             duration: 0.28,
             ease: [0.5, 0, 0.75, 0],
           }}
