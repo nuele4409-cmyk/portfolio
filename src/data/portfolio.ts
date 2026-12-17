@@ -777,6 +777,8 @@ export const services: {
   featured: boolean;
   ngn?: number;
   usd?: number;
+  /** what the price is for when it isn't the whole project, e.g. "per design" */
+  unit?: string;
   cadence: string;
   timeline: string;
   summary: string;
@@ -788,8 +790,8 @@ export const services: {
     name: "Web apps, AI & MVPs",
     badge: "Most asked for",
     featured: true,
-    ngn: 1000000,
-    usd: 1500,
+    ngn: 600000,
+    usd: 800,
     cadence: "Typical timeline",
     timeline: "2–5 weeks",
     summary: "For founders and businesses who need a working web platform, AI feature or first version launched quickly.",
@@ -805,8 +807,8 @@ export const services: {
     index: "02",
     name: "Mobile apps for iOS & Android",
     featured: false,
-    ngn: 1500000,
-    usd: 2500,
+    ngn: 800000,
+    usd: 1200,
     cadence: "Typical timeline",
     timeline: "4–8 weeks",
     summary: "One app for both stores, built for people on real phones and patchy data.",
@@ -822,8 +824,8 @@ export const services: {
     index: "03",
     name: "Business, event & shop websites",
     featured: false,
-    ngn: 350000,
-    usd: 500,
+    ngn: 200000,
+    usd: 300,
     cadence: "Typical timeline",
     timeline: "1–3 weeks",
     summary: "For companies and event organisers who want a site that takes payments, bookings or votes on its own.",
@@ -836,11 +838,13 @@ export const services: {
     cta: "Ask for a quote",
   },
   {
-    // TODO(Nifemi): starting prices (USD and naira) and a typical turnaround. Set the prices in the admin
-    // (Photos & files → Starting prices); until then this card says "Custom quote".
+    // Starting price is per design. TODO(Nifemi): a typical turnaround (e.g. "2–3 days") for the line under it.
     index: "04",
     name: "Graphic design",
     featured: false,
+    ngn: 15000,
+    usd: 40,
+    unit: "per design",
     cadence: "Typical turnaround",
     timeline: "",
     summary: "For events, brands and businesses that need flyers, posts and screens that look the part.",

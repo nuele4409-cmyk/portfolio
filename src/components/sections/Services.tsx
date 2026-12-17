@@ -79,11 +79,14 @@ export async function Services() {
                   {price ? (
                     <p className="mt-7">
                       <span className="block text-[14px] font-bold text-[#F1F4FA]/80">From</span>
-                      <span className="mt-1 block font-display text-[40px] font-semibold leading-none text-gold">{headline}</span>
+                      <span className="mt-1 block font-display text-[40px] font-semibold leading-none text-gold">
+                        {headline}
+                        {s.unit && <span className="ml-2 font-sans text-[16px] font-bold text-[#F1F4FA]/80">{s.unit}</span>}
+                      </span>
                       <span className="mt-2.5 block text-[14px] font-bold leading-relaxed text-[#F1F4FA]/80">
                         {price.ngn && price.usd && (
                           <>
-                            From {naira(price.ngn)} for clients in Nigeria
+                            From {naira(price.ngn)}{s.unit && ` ${s.unit}`} for clients in Nigeria
                             <br />
                           </>
                         )}
@@ -129,6 +132,7 @@ export async function Services() {
               name: s.name,
               usd: pricing[s.index]?.usd ?? null,
               ngn: pricing[s.index]?.ngn ?? null,
+              unit: s.unit,
               timeline: s.timeline,
               cadence: s.cadence,
             }))}

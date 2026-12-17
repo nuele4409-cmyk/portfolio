@@ -12,6 +12,8 @@ export type EstimatorOption = {
   /** null when no price is set: shows "Custom quote" */
   usd: number | null;
   ngn: number | null;
+  /** e.g. "per design" */
+  unit?: string;
   timeline: string;
   cadence: string;
 };
@@ -30,7 +32,7 @@ const MAX_ABOUT = 500;
 
 function priceOf(o: EstimatorOption, cur: Currency) {
   const v = cur === "ngn" ? o.ngn : o.usd;
-  return v ? (cur === "ngn" ? naira(v) : dollars(v)) : null;
+  return v ? (cur === "ngn" ? naira(v) : dollars(v)) + (o.unit ? ` ${o.unit}` : "") : null;
 }
 
 /**
