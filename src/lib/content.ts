@@ -291,6 +291,16 @@ const DESIGN_FIXES: Record<string, Partial<DesignPiece> & { drop?: true }> = {
 };
 const GENERIC_TITLES = ["", "campaign flyer"];
 
+/**
+ * Uploaded images swapped for a copy with private details blurred: the two Sale of Forms notices
+ * list three students' personal phone numbers. Keyed by the uploaded file, so a new upload wins.
+ */
+const BLURRED_COPIES: Record<string, string> = {
+  "design/mxhevlyt-img-6752.jpeg": "/images/design/sale-of-forms-blurred.jpg",
+  "design/mxhevoyz-img-6754.png": "/images/design/sale-of-forms-closed-blurred.jpg",
+};
+const blurredCopy = (src: string) => Object.entries(BLURRED_COPIES).find(([file]) => src.endsWith(file))?.[1] ?? src;
+
 export function normalizeDesign(list: Partial<DesignPiece>[]): DesignPiece[] {
   return list
     .filter((d) => d?.src && !(d.id && DESIGN_FIXES[d.id]?.drop))
@@ -305,7 +315,7 @@ export function normalizeDesign(list: Partial<DesignPiece>[]): DesignPiece[] {
       client: (d.client ?? "").trim(),
       year: (d.year ?? "").trim(),
       caption: (d.caption ?? "").trim(),
-      src: d.src!,
+      src: blurredCopy(d.src!),
       w: d.w && d.w > 0 ? d.w : 4,
       h: d.h && d.h > 0 ? d.h : 5,
       href: /^https?:\/\//.test(d.href ?? "") ? d.href!.trim() : "",
