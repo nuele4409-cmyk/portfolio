@@ -14,7 +14,16 @@ type Filter = "all" | DesignKind;
  * The scrapbook: prints taped in columns, each pinned on with a little spring as it scrolls in.
  * With `filters`, a row of type filters sits above (only the types that have work in them).
  */
-export function DesignBoard({ pieces, filters = false }: { pieces: DesignPiece[]; filters?: boolean }) {
+/** Home page grid, sized to the count homeDesign returns (6, 4, 3, 2 or 1), so no slot is left empty. */
+const GRID: Record<number, string> = {
+  6: "grid-cols-2 lg:grid-cols-3",
+  4: "grid-cols-2 lg:grid-cols-4",
+  3: "grid-cols-1 sm:grid-cols-3",
+  2: "grid-cols-2",
+  1: "mx-auto max-w-sm grid-cols-1",
+};
+
+export function DesignBoard({ pieces, filters = false, grid = false }: { pieces: DesignPiece[]; filters?: boolean; grid?: boolean }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<number | null>(null);
   const kinds = designKinds.filter((k) => pieces.some((d) => d.kind === k.id));
@@ -56,11 +65,12 @@ export function DesignBoard({ pieces, filters = false }: { pieces: DesignPiece[]
       )}
 
       {/* keyed by filter so a new set is pinned in fresh instead of shuffling the columns about */}
-      <ul key={filter} aria-live="polite" className="columns-2 gap-4 sm:gap-7 lg:columns-3">
+      <ul key={filter} aria-live="polite" className={grid ? cn("grid items-start gap-x-4 gap-y-6 sm:gap-x-7 sm:gap-y-9", GRID[list.length] ?? GRID[6]) : "columns-2 gap-4 sm:gap-7 lg:columns-3"}>
         {list.map((d, i) => (
           <motion.li
             key={d.id}
-            className="mb-6 break-inside-avoid pt-3 sm:mb-9"
+            data-reveal=""
+            className={grid ? "pt-3" : "mb-6 break-inside-avoid pt-3 sm:mb-9"}
             initial={{ opacity: 0, y: -14, rotate: (seeded(d.id) - 0.5) * 6 }}
             whileInView={{ opacity: 1, y: 0, rotate: 0 }}
             viewport={VIEWPORT}

@@ -50,6 +50,8 @@ export function DesignPrint({ piece, onOpen, sizes }: { piece: DesignPiece; onOp
       {(piece.title || meta) && (
         <figcaption className="px-1 pt-2.5">
           {piece.title && <span className="block font-hand text-[21px] font-semibold leading-6 text-ink sm:text-[23px]">{piece.title}</span>}
+          {/* what kind of piece it is, in its own words ("Election countdown post") */}
+          {piece.caption && <span className="mt-0.5 block text-[13px] font-semibold leading-snug text-ink-graphite">{piece.caption}</span>}
           {meta && <span className="mt-1 block text-[12px] font-bold uppercase leading-4 tracking-[0.12em] text-ink-muted">{meta}</span>}
         </figcaption>
       )}

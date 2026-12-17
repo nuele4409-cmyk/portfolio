@@ -264,9 +264,40 @@ export type DesignSetting = { pieces?: Partial<DesignPiece>[] };
 const KINDS: DesignKind[] = ["print", "social", "ui"];
 
 /** Fill gaps so a half-filled piece from the admin can never break the page; pieces without an image are left out. */
+/**
+ * Fixes for pieces uploaded before they had their own titles (every one said "CAMPAIGN FLYER" for
+ * "TOMI"). Applied only while a piece still has that generic or an empty title, so anything edited
+ * in the admin wins; pressing Save in the admin writes these in for good.
+ * `drop` removes a piece: those two still show template placeholder text on the image itself
+ * ("NAME SURNAME" with a grey avatar; "bit.ly/your-link-here" and "Deadline: DD MONTH YYYY").
+ */
+const TOMI = "Tomi for NACOS VP";
+const COMMISSION = "NACOS OAU Electoral Commission";
+const DESIGN_FIXES: Record<string, Partial<DesignPiece> & { drop?: true }> = {
+  "d-mxherr15-0": { title: "Meet Tomi", caption: "Campaign launch post", kind: "social", client: TOMI, year: "2026", featured: true },
+  "d-mxherypz-1": { title: "A Vision Beyond the Office", caption: "Manifesto carousel, cover", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxhesn9d-2": { title: "Core Pillars", caption: "Manifesto carousel, slide 2", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxheszwr-3": { title: "Beyond the Classroom", caption: "Manifesto carousel, slide 3", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxhetebt-4": { drop: true },
+  "d-mxhetszd-5": { drop: true },
+  "d-mxheu42f-6": { title: "Hear the Vision Live", caption: "Manifesto night event flyer", kind: "print", client: TOMI, year: "2026", featured: false },
+  "d-mxheu7ue-7": { title: "3 Days to Go", caption: "Election countdown post", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxheub2t-8": { title: "2 Days to Go", caption: "Election countdown post", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxheuef4-9": { title: "1 Day to Go", caption: "Election countdown post", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxhev8uf-10": { title: "Declaration of Intent", caption: "Candidacy announcement post", kind: "social", client: TOMI, year: "2026", featured: true },
+  "d-mxhevlvd-11": { title: "How to Vote Tomi for VP", caption: "Election-day guide (info post)", kind: "social", client: TOMI, year: "2026", featured: false },
+  "d-mxhevovs-12": { title: "Sale of Forms", caption: "Official notice", kind: "print", client: COMMISSION, year: "2026", featured: true },
+  "d-mxhevsi5-13": { title: "Sale of Forms: Closed", caption: "Official notice, follow-up", kind: "print", client: COMMISSION, year: "2026", featured: true },
+};
+const GENERIC_TITLES = ["", "campaign flyer"];
+
 export function normalizeDesign(list: Partial<DesignPiece>[]): DesignPiece[] {
   return list
-    .filter((d) => d?.src)
+    .filter((d) => d?.src && !(d.id && DESIGN_FIXES[d.id]?.drop))
+    .map((d) => {
+      const fix = d.id ? DESIGN_FIXES[d.id] : undefined;
+      return fix && GENERIC_TITLES.includes((d.title ?? "").trim().toLowerCase()) ? { ...d, ...fix } : d;
+    })
     .map((d, i) => ({
       id: d.id || `piece-${i}`,
       title: (d.title ?? "").trim(),
@@ -289,10 +320,23 @@ export async function getDesignWork(): Promise<DesignPiece[]> {
   return normalizeDesign(v?.pieces ?? designWork);
 }
 
-/** The home page's pieces: the ones marked for it, or the first ones when none are marked. */
+/**
+ * The home page's pieces: the ones marked for it first, then the rest, with at most two from any
+ * one client or campaign, so the page shows range. Trimmed to 6, 4, 3, 2 or 1 so the grid
+ * always comes out full (5 in a three-column grid left an empty slot).
+ */
 export function homeDesign(pieces: DesignPiece[], max = 6) {
-  const marked = pieces.filter((d) => d.featured);
-  return (marked.length ? marked : pieces).slice(0, max);
+  const perClient = new Map<string, number>();
+  const picked: DesignPiece[] = [];
+  for (const d of [...pieces.filter((d) => d.featured), ...pieces.filter((d) => !d.featured)]) {
+    const key = d.client.toLowerCase();
+    const n = perClient.get(key) ?? 0;
+    if (n >= 2) continue;
+    perClient.set(key, n + 1);
+    picked.push(d);
+  }
+  const fit = [6, 4, 3, 2, 1].find((k) => k <= Math.min(max, picked.length)) ?? 0;
+  return picked.slice(0, fit);
 }
 
 /** The menu links that have something behind them: Design only once there's work to see. */
