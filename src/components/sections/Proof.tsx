@@ -11,7 +11,8 @@ import { REVEAL, VIEWPORT } from "@/lib/motion";
 
 const BOARD = "#1A2132";
 
-const TORN = tornEdge();
+// torn on all four sides: on wide screens straight sides made the board read as a floating box
+const TORN = tornEdge(72, 13, 11, 40);
 
 /** How each keepsake rests on the board (desktop offsets make it feel pinned by hand). */
 const LAYOUT: Record<ProofItem["kind"], { rotate: number; className: string }> =
@@ -108,7 +109,8 @@ function Seal({ item }: { item: ProofItem }) {
     const r = k % 2 ? 104 : 116;
     return `${(120 + r * Math.cos(a)).toFixed(2)},${(120 + r * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
-  const rim = (item.mark ?? "").repeat(2);
+  // the rim text once, stretched to the circle (2πr for r=77): repeating it clipped mid-word ("NEXUS NEXUS")
+  const rim = (item.mark ?? "").trim().replace(/\s*·$/, "") + " · ";
   // only spin the rim while it's on screen (it repaints the SVG every frame)
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref);
@@ -159,15 +161,16 @@ function Seal({ item }: { item: ProofItem }) {
           <g className="seal-spin" style={{ transformOrigin: "120px 120px", animationPlayState: visible ? "running" : "paused" }}>
             <text
               fill="#1F3A8A"
-              fontSize="12.5"
+              fontSize="11"
               fontWeight="700"
-              letterSpacing="2.6"
               style={{
                 fontFamily: "var(--font-body)",
                 textTransform: "uppercase",
               }}
             >
-              <textPath href="#seal-rim">{rim}</textPath>
+              <textPath href="#seal-rim" textLength={483} lengthAdjust="spacing">
+                {rim}
+              </textPath>
             </text>
           </g>
           <circle cx="120" cy="120" r="62" fill="#1F3A8A" />

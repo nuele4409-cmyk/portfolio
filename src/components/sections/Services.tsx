@@ -1,4 +1,5 @@
-import { services, servicesSection } from "@/data/portfolio";
+import { designAddon, services, servicesSection } from "@/data/portfolio";
+import { Tape } from "@/components/ui/Tape";
 import { getContact, getPricing } from "@/lib/content";
 import { dollars, naira } from "@/lib/contact";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -121,8 +122,28 @@ export async function Services() {
           })}
         </ol>
 
+        {/* graphic & brand design: an add-on, not a fifth offer */}
+        <Reveal className="mt-10">
+          <a
+            href="#plan-addon"
+            className="group relative flex flex-col gap-2 rounded-[14px] border-[1.5px] border-dashed border-ink/30 bg-[#FFF6C9] px-6 py-5 shadow-[0_10px_18px_-14px_rgba(27,35,51,0.6)] transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 lg:-rotate-[0.3deg]"
+          >
+            <Tape className="-top-3 left-8 h-6 w-20 -rotate-[4deg]" />
+            <span>
+              <span className="block text-[12px] font-bold uppercase tracking-[0.18em] text-crimson">{designAddon.name} · add-on</span>
+              <span className="mt-1 block font-display text-[19px] font-semibold leading-snug text-ink sm:text-[20px]">
+                {designAddon.line} <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </span>
+            </span>
+            <span className="shrink-0 text-[15px] font-bold text-ink-graphite">
+              From {dollars(designAddon.usd)} / {naira(designAddon.ngn)} {designAddon.unit}
+            </span>
+          </a>
+        </Reveal>
+
         <Reveal className="mt-10">
           <ProjectEstimator
+            addon={{ name: designAddon.name, label: designAddon.estimatorLabel, hint: designAddon.estimatorHint, usd: designAddon.usd, ngn: designAddon.ngn, unit: designAddon.unit }}
             copy={servicesSection.estimator}
             whatsapp={whatsapp}
             email={email}

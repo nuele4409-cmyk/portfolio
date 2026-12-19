@@ -20,6 +20,9 @@ import { mailHref } from "@/lib/contact";
 /** Pages whose preview section sits on the homepage: scrolling past it lights up that page's link. */
 const PAGE_SECTIONS: Record<string, string> = { "/work": "work", "/design": "design" };
 
+/** a section that has no link of its own is in view: nothing is underlined */
+const NO_LINK = "-";
+
 function useActiveHref(nav: Links) {
   const pathname = usePathname();
   const [section, setSection] = useState<string | null>(null);
@@ -29,21 +32,31 @@ function useActiveHref(nav: Links) {
     // "/#services" tracks #services; "/work" and "/design" track their homepage previews (#work, #design)
     const ids = nav.flatMap((n) => (n.href.startsWith("/#") ? [n.href.slice(2)] : PAGE_SECTIONS[n.href] ? [PAGE_SECTIONS[n.href]] : []));
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const visible = new Map<string, boolean>();
+    // every other section with an id (Margin notes, Tools…) is watched too: while one of those sits
+    // across the middle of the screen, no link is underlined, instead of the last one staying lit
+    // (the hero isn't one of them: over the hero, Home is the active link)
+    const others = Array.from(document.querySelectorAll<HTMLElement>("main section")).filter(
+      (el) => !els.some((t) => t === el || t.contains(el) || el.contains(t)) && el.getAttribute("aria-labelledby") !== "hero-title",
+    );
+    const visible = new Map<Element, boolean>();
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
-        const current = ids.find((id) => visible.get(id));
-        setSection(current ?? null);
+        entries.forEach((e) => visible.set(e.target, e.isIntersecting));
+        const current = ids.find((id) => els.some((el) => el.id === id && visible.get(el))) ?? (others.some((el) => visible.get(el)) ? NO_LINK : null);
+        setSection(current);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
+    others.forEach((el) => io.observe(el));
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname, nav]);
 
   // `section` is only tracked on the home page; elsewhere it's ignored
-  if (pathname === "/") return section ? (Object.keys(PAGE_SECTIONS).find((h) => PAGE_SECTIONS[h] === section) ?? `/#${section}`) : "/";
+  if (pathname === "/") {
+    if (section === NO_LINK) return null;
+    return section ? (Object.keys(PAGE_SECTIONS).find((h) => PAGE_SECTIONS[h] === section) ?? `/#${section}`) : "/";
+  }
   if (pathname.startsWith("/work")) return "/work";
   return pathname;
 }

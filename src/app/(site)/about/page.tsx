@@ -15,6 +15,7 @@ import { getContact, getMedia } from "@/lib/content";
 import { mailHref, waHref } from "@/lib/contact";
 import { pageMeta } from "@/lib/seo";
 import { MessageCircle } from "lucide-react";
+import { ABOUT_PORTRAIT } from "@/config/site";
 
 export const metadata: Metadata = pageMeta({ title: `About ${site.nickname.replace(/\s*𓃵/u, "")}`, description: about.intro, path: "/about" });
 
@@ -70,7 +71,7 @@ export default async function AboutPage() {
                   <figure className="relative mx-auto w-[200px] shrink-0 rotate-[3deg] bg-white p-2.5 pb-10 shadow-[0_14px_22px_-12px_rgba(27,35,51,0.5)] transition-transform duration-500 ease-editorial hover:rotate-0 sm:mx-0 sm:w-[210px]">
                     <Tape clear className="-top-3 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-[4deg]" />
                     <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
-                      <Image src={media.portrait.src} alt={media.portrait.alt} fill sizes="210px" className="object-cover" />
+                      <Image src={process.env.NEXT_PUBLIC_HAS_ABOUT_PORTRAIT ? ABOUT_PORTRAIT : media.portrait.src} alt={media.portrait.alt} fill sizes="210px" className="object-cover" />
                     </div>
                     <figcaption className="absolute bottom-2 left-3 font-hand text-[21px] text-ink">
                       {site.nickname}, {new Date().getFullYear()}

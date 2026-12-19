@@ -39,8 +39,8 @@ export function CopyEmailButton({ email, className, label = "Copy email" }: { em
       )}
       aria-label={`${label}: ${email}`}
     >
-      <span className="text-[16px] font-bold">{email}</span>
-      <span className="grid size-8 place-items-center rounded-full bg-accent/10 transition-colors group-hover:bg-accent group-hover:text-paper-card">
+      <span className="min-w-0 truncate text-[16px] font-bold">{email}</span>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/10 transition-colors group-hover:bg-accent group-hover:text-paper-card">
         {copied ? <Check aria-hidden className="size-3.5" strokeWidth={2.25} /> : <Copy aria-hidden className="size-3.5" strokeWidth={1.75} />}
       </span>
     </button>

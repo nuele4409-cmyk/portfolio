@@ -13,7 +13,10 @@ import { Tape } from "@/components/ui/Tape";
 import { useIntroReady } from "@/lib/intro";
 import { useContact } from "@/components/layout/ContactContext";
 import { mailHref } from "@/lib/contact";
-import { HERO_PHOTO } from "@/config/site";
+import { HERO_PHOTO, HERO_PORTRAIT } from "@/config/site";
+
+/** the new portrait once public/images/hero-portrait.jpg exists (checked at build), else the current one */
+const PHOTO = process.env.NEXT_PUBLIC_HAS_HERO_PORTRAIT ? HERO_PORTRAIT : HERO_PHOTO;
 
 /** CSS-driven entrance (runs before hydration, so it never delays LCP) */
 const up = (delay: number) => ({
@@ -48,9 +51,9 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
           <figure className="group relative rounded-[10px] bg-paper-card p-4 pb-20 shadow-lift transition-transform duration-500 ease-editorial hover:rotate-[1.5deg] sm:p-6 sm:pb-24">
             <Tape clear className="-top-5 left-1/2 z-10 h-10 w-36 -translate-x-1/2 -rotate-[3deg]" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-paper-deep">
-              {/* 4:5, face centred: swap the photo in src/config/site.ts (HERO_PHOTO) */}
+              {/* 4:5, face centred: drop the photo at public/images/hero-portrait.jpg (src/config/site.ts) */}
               <Image
-                src={HERO_PHOTO}
+                src={PHOTO}
                 alt={portrait.alt}
                 fill
                 priority

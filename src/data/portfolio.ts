@@ -20,7 +20,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import type { TestimonialId } from "@/config/site";
+import { PRICES, type TestimonialId } from "@/config/site";
 
 /* ────────────────────────────── Types ────────────────────────────── */
 
@@ -682,7 +682,7 @@ export const projects: Project[] = [
         { value: "27", label: "Currencies supported, one dashboard" },
         { value: "5", label: "Brand themes for every document" },
         { value: "0", label: "Accounts or servers: data stays on the phone" },
-        { value: "1 tap", label: "To share on WhatsApp" },
+        { value: "1 tap", label: "to share on WhatsApp" },
       ],
       gallery: [
         { src: "/images/work/slipcard-receipt.jpg", caption: "items, tax and currency in one screen" },
@@ -723,7 +723,8 @@ export const proof: ProofItem[] = [
     stamp: "Founder",
     title: "Nexus Core",
     mark: "Nexus Core Innovations Limited \u00b7 RC 9980742 \u00b7 ",
-    detail: "My registered software company. We build our own products and take on client work.",
+    // TODO(Nifemi): a concrete metric for the company (e.g. clients served, products shipped) to add here
+    detail: "My registered software company, home of INSIDE! and UTME PrepGrid.",
   },
   {
     kind: "ticket",
@@ -741,7 +742,7 @@ export const proof: ProofItem[] = [
   },
   {
     kind: "sticky",
-    stamp: "Social media manager",
+    stamp: "Distribution & growth",
     title: "I ran the online campaigns for OTA FEST",
     detail: "Plus BBNaija Season 10 housemate Kayikunmi, the Hertz Foundation's celebrity roster and other brands. It's why I plan how people will find a product from day one.",
   },
@@ -790,8 +791,7 @@ export const services: {
     name: "Web apps, AI & MVPs",
     badge: "Most asked for",
     featured: true,
-    ngn: 600000,
-    usd: 800,
+    ...PRICES.web,
     cadence: "Typical timeline",
     timeline: "2–5 weeks",
     summary: "For founders and businesses who need a working web platform, AI feature or first version launched quickly.",
@@ -807,8 +807,7 @@ export const services: {
     index: "02",
     name: "Mobile apps for iOS & Android",
     featured: false,
-    ngn: 800000,
-    usd: 1200,
+    ...PRICES.mobile,
     cadence: "Typical timeline",
     timeline: "4–8 weeks",
     summary: "One app for both stores, built for people on real phones and patchy data.",
@@ -824,8 +823,7 @@ export const services: {
     index: "03",
     name: "Business, event & shop websites",
     featured: false,
-    ngn: 200000,
-    usd: 300,
+    ...PRICES.websites,
     cadence: "Typical timeline",
     timeline: "1–3 weeks",
     summary: "For companies and event organisers who want a site that takes payments, bookings or votes on its own.",
@@ -838,52 +836,67 @@ export const services: {
     cta: "Ask for a quote",
   },
   {
-    // Starting price is per design. TODO(Nifemi): a typical turnaround (e.g. "2–3 days") for the line under it.
     index: "04",
-    name: "Graphic design",
+    name: "Embedded engineer, monthly retainer",
     featured: false,
-    ngn: 15000,
-    usd: 40,
-    unit: "per design",
-    cadence: "Typical turnaround",
-    timeline: "",
-    summary: "For events, brands and businesses that need flyers, posts and screens that look the part.",
+    usd: PRICES.retainer.usd,
+    ...(PRICES.retainer.ngn ? { ngn: PRICES.retainer.ngn } : {}),
+    unit: "per month",
+    cadence: "Commitment",
+    timeline: "Month to month",
+    summary: "For teams who need an engineer on their product every month, not just for one project.",
     deliverables: [
-      "Event flyers and posters, ready to print or post",
-      "Social media graphics and carousels for campaigns and launches",
-      "App and website screens designed in Figma",
-      "Every file sized for Instagram, X, WhatsApp Status and print",
+      "Ongoing web, mobile and AI work on your product",
+      "New features, fixes and releases, planned in short cycles",
+      "I work inside your repo, your tools and your team chat",
+      "Weekly updates, and a clean handover whenever you need one",
     ],
-    cta: "Ask about a design",
+    cta: "Ask about a retainer",
   },
 ];
+
+/** Graphic & brand design: an add-on to a build, or its own enquiry (not one of the four main offers). */
+export const designAddon = {
+  name: "Graphic & brand design",
+  line: "Need flyers, launch visuals or Figma screens? Available as an add-on or separate inquiry",
+  estimatorLabel: "Add graphic & brand design",
+  estimatorHint: "Flyers, launch visuals or Figma screens",
+  unit: "per design",
+  ...PRICES.design,
+};
 
 /* ────────────────────────────── 06 Toolkit ────────────────────────────── */
 
 export const toolkitSection = {
-  eyebrow: "Tools",
-  headline: "What I use every day.",
+  eyebrow: "Core stack",
+  headline: "What I ship production work with.",
+  /** tools I've used, but not what I reach for on client work */
+  alsoLabel: "Also worked with:",
+  also: ["PHP", "Solidity (Squared, on Monad Testnet)", "Prisma", "Upstash Redis", "OPay checkout"],
 };
 
+/**
+ * Only tools with a shipped project behind them. TODO(Nifemi): confirm before adding any of
+ * TanStack Query, Stripe, webhooks, CI/testing or Docker (none of the case studies mention them yet).
+ */
 export const toolkit = [
   {
     index: "01",
     title: "Apps & web",
     note: "For the apps themselves.",
-    tools: ["React Native", "Expo", "Flutter", "Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "PHP"],
+    tools: ["React Native", "Expo", "Flutter", "Next.js", "React", "TypeScript / JavaScript", "Tailwind CSS"],
   },
   {
     index: "02",
     title: "Backend, data & AI",
     note: "For everything behind the screen.",
-    tools: ["Supabase", "PostgreSQL", "SQLite", "Python", "LLM / AI APIs", "Solidity"],
+    tools: ["Supabase", "PostgreSQL", "SQLite + Drizzle", "Python", "LLM / AI APIs"],
   },
   {
     index: "03",
-    title: "Design & shipping",
-    // TODO(Nifemi): any other design tools you use (Photoshop, Illustrator, CorelDRAW…)
-    note: "For flyers, posts and screens, and getting it live.",
-    tools: ["Figma", "Canva", "Git", "Vercel", "Netlify"],
+    title: "Payments & shipping",
+    note: "For getting paid, and getting it live.",
+    tools: ["Paystack", "Monnify", "Figma", "Git", "Vercel", "Netlify"],
   },
 ];
 
@@ -891,12 +904,11 @@ export const toolkit = [
 
 export const principlesSection = {
   eyebrow: "How I work",
-  headline: "Three things I try to stick to.",
+  headline: "Five things I try to stick to.",
   /** title of the index card the rules are written on */
   card: "House rules",
 };
 
-/** The original five, merged into three: each pair kept its own words. */
 export const principles = [
   {
     title: "Ship early, learn from real users, think about distribution.",
@@ -905,6 +917,14 @@ export const principles = [
   {
     title: "Keep it simple, and build for real phones and real networks.",
     body: "In code and in interfaces, cutting the noise makes things faster and easier to use. Apps should stay quick on mid-range phones and patchy mobile data.",
+  },
+  {
+    title: "AI speeds me up. I own every line.",
+    body: "I use AI tools to move faster, never to ship blind. Every generated line is reviewed, properly typed, tested, and understood before it reaches production.",
+  },
+  {
+    title: "Built for failure states and the next engineer.",
+    body: "\u201cIt works on my phone\u201d isn't done. I build for poor networks, edge cases, and clean handovers so the next developer inherits readable code, not tech debt.",
   },
   {
     title: "Be straight with people.",
@@ -921,6 +941,8 @@ export const testimonialsSection = {
 
 /**
  * Order here is the order on the site. `tag`: "Client" or "My team".
+ * TODO(Nifemi): for the three clients, what you built for them (a project slug, or tell me the
+ *   project and I'll add a short case study) so their card can say "Built: …".
  * Hide one, or add a photo / LinkedIn link, in src/config/site.ts (TESTIMONIALS).
  */
 export const testimonials: {
@@ -931,6 +953,8 @@ export const testimonials: {
   avatar: "man" | "woman";
   role: string;
   company: string;
+  /** slug of the case study this person's work was on: shows "Built: <project>" linking to it */
+  project?: string;
 }[] = [
   {
     id: "tamkan",
@@ -971,6 +995,7 @@ export const testimonials: {
     avatar: "man" as const,
     role: "Chief Marketing Partner",
     company: "Inside OAU!",
+    project: "inside",
   },
   {
     id: "nexus-core",
@@ -981,6 +1006,7 @@ export const testimonials: {
     avatar: "man" as const,
     role: "CTO",
     company: "Nexus Core Innovations Limited",
+    project: "inside",
   },
 ];
 
@@ -991,8 +1017,9 @@ export const closing = {
   lead: "Got an app, a website or a design",
   emphasis: "in mind?",
   tail: "Let's talk.",
-  sub: "I take on two client projects at a time, so each one gets my full attention. Send a quick summary, your timeline and any links, and I'll get back to you within 24 hours.",
-  primaryCta: "Email me about it",
+  sub: "I take on two client projects at a time, so each one gets my full attention. Send a quick summary, your timeline and any links.",
+  /** the navy button when there's no booking link (BOOKING_URL in src/config/site.ts) */
+  primaryCta: "Email me",
   annotation: "I reply within 24 hours",
 };
 
@@ -1001,7 +1028,7 @@ export const closing = {
 export const about = {
   headline: "Studying Information Systems, shipping real products.",
   intro:
-    "I'm Akangbe Oluwanifemi Emmanuel, but most people call me Big NIFS! 𓃵. I'm a full-stack web, mobile and AI engineer, a graphic designer and a social media manager, and the founder and CEO of Nexus Core Innovations Limited.",
+    "I'm Akangbe Oluwanifemi Emmanuel—most people call me Big NIFS. I'm a full-stack web, mobile, and AI engineer who designs and ships real products end to end, from Figma screens to live traffic. I also run Nexus Core Innovations Limited.",
   story: [
     "I started out building websites and small tools to fix problems right in front of me, from publishing campus news to helping students get ready for exams. I learned quickly that people only stick with software that's simple to use.",
     "Since then I've grown Inside OAU! to more than 13,400 followers, built UTME and Post-UTME practice portals used by over 9,000 students, run digital campaigns for festivals, brands and public figures, and registered Nexus Core Innovations Limited (RC 9980742).",
@@ -1073,7 +1100,7 @@ export const about = {
     { label: "Based in", value: "Ile-Ife, Nigeria" },
     { label: "Doing this for", value: "2+ years" },
     { label: "Best at", value: "web apps, mobile apps & AI features, shipped fast" },
-    { label: "Also", value: "flyers, posters, social media graphics & app screens" },
+    { label: "Also", value: "flyers, posters & app screens, plus social media growth" },
     { label: "Off the clock", value: "the gym, singing, styling & cooking" },
   ],
   now: [

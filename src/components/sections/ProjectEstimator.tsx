@@ -28,9 +28,12 @@ type Copy = {
 
 type Currency = "usd" | "ngn";
 
+/** An optional extra ticked under the main options (graphic & brand design). */
+export type EstimatorAddon = { name: string; label: string; hint: string; usd: number | null; ngn: number | null; unit?: string };
+
 const MAX_ABOUT = 500;
 
-function priceOf(o: EstimatorOption, cur: Currency) {
+function priceOf(o: Pick<EstimatorOption, "usd" | "ngn" | "unit">, cur: Currency) {
   const v = cur === "ngn" ? o.ngn : o.usd;
   return v ? (cur === "ngn" ? naira(v) : dollars(v)) + (o.unit ? ` ${o.unit}` : "") : null;
 }
@@ -39,16 +42,20 @@ function priceOf(o: EstimatorOption, cur: Currency) {
  * "Plan your project": pick what you need and when, add a line about it, then send the brief
  * on WhatsApp or by email, already written. Prices and timelines are the real starting points
  * from the service cards (editable in the admin); nothing is estimated beyond adding them up.
- * The service cards link here with #plan-01 … #plan-04 to start with that service picked.
+ * The service cards link here with #plan-01 … #plan-04 to start with that service picked, and the
+ * design strip with #plan-addon. Prices with a unit ("per month", "per design") are listed, not added
+ * to the one-off total.
  */
 export function ProjectEstimator({
   options,
+  addon,
   copy,
   whatsapp,
   email,
   bookingUrl,
 }: {
   options: EstimatorOption[];
+  addon?: EstimatorAddon;
   copy: Copy;
   whatsapp: string;
   email: string;
@@ -58,6 +65,7 @@ export function ProjectEstimator({
   const [when, setWhen] = useState("");
   const [about, setAbout] = useState("");
   const [name, setName] = useState("");
+  const [withAddon, setWithAddon] = useState(false);
   const hasNgn = options.some((o) => o.ngn);
   const hasUsd = options.some((o) => o.usd);
   const [cur, setCur] = useState<Currency>(hasUsd ? "usd" : "ngn");
@@ -66,18 +74,32 @@ export function ProjectEstimator({
   // a service card's button lands here with that service already picked
   useEffect(() => {
     const fromHash = () => {
-      const m = window.location.hash.match(/^#plan-(\d+)$/);
-      if (!m || !options.some((o) => o.index === m[1])) return;
-      setPicked((p) => (p.includes(m[1]) ? p : [...p, m[1]]));
+      const m = window.location.hash.match(/^#plan-(\d+|addon)$/);
+      if (!m) return;
+      if (m[1] === "addon") {
+        if (!addon) return;
+        setWithAddon(true);
+      } else {
+        if (!options.some((o) => o.index === m[1])) return;
+        setPicked((p) => (p.includes(m[1]) ? p : [...p, m[1]]));
+      }
       box.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
-  }, [options]);
+  }, [options, addon]);
 
-  const chosen = options.filter((o) => picked.includes(o.index));
-  const priced = chosen.filter((o) => priceOf(o, cur));
+  const chosen: EstimatorOption[] = useMemo(
+    () => [
+      ...options.filter((o) => picked.includes(o.index)),
+      ...(addon && withAddon ? [{ index: "addon", name: addon.name, usd: addon.usd, ngn: addon.ngn, unit: addon.unit, timeline: "", cadence: "" }] : []),
+    ],
+    [options, picked, addon, withAddon],
+  );
+  // one-off prices add up; "per month" / "per design" ones are listed beside the total
+  const priced = chosen.filter((o) => priceOf(o, cur) && !o.unit);
+  const extras = chosen.filter((o) => priceOf(o, cur) && o.unit);
   const custom = chosen.filter((o) => !priceOf(o, cur));
   const total = priced.reduce((sum, o) => sum + ((cur === "ngn" ? o.ngn : o.usd) ?? 0), 0);
   const totalText = cur === "ngn" ? naira(total) : dollars(total);
@@ -165,6 +187,29 @@ export function ProjectEstimator({
                   );
                 })}
               </div>
+              {addon && (
+                <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-[16px] border-[1.5px] border-dashed border-rule-strong bg-paper-card/70 px-4 py-3.5 transition-colors hover:border-accent/60 has-[:checked]:border-accent has-[:checked]:bg-accent-soft/40">
+                  <input type="checkbox" checked={withAddon} onChange={(e) => setWithAddon(e.target.checked)} className="peer sr-only" />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-[1.5px] transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+                      withAddon ? "border-accent bg-accent text-paper-card" : "border-ink-pencil text-transparent",
+                    )}
+                  >
+                    <Check strokeWidth={3} className="size-3.5" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[17px] font-semibold leading-snug text-ink">
+                      {addon.label} <span className="font-sans text-[14px] font-bold text-ink-muted">· add-on</span>
+                    </span>
+                    <span className="mt-0.5 block text-[14px] font-bold text-ink-muted">
+                      {addon.hint}
+                      {priceOf(addon, cur) && ` · from ${priceOf(addon, cur)}`}
+                    </span>
+                  </span>
+                </label>
+              )}
             </fieldset>
 
             <fieldset className="mt-9">
@@ -242,6 +287,11 @@ export function ProjectEstimator({
                           {totalText}
                           {custom.length > 0 && <span className="text-[18px]"> + quote</span>}
                         </span>
+                      </p>
+                    )}
+                    {priced.length > 0 && extras.length > 0 && (
+                      <p className="mt-2 text-right text-[15px] font-bold text-ink-graphite">
+                        {extras.map((o) => `+ from ${priceOf(o, cur)}`).join(" · ")}
                       </p>
                     )}
                     {when && <p className="mt-4 text-[15px] font-semibold text-ink-graphite">When: {when}</p>}

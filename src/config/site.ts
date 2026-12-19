@@ -15,6 +15,52 @@
  */
 export const BOOKING_URL = "https://cal.com/akangbe-oluwanifemi-ta2qvc/30min";
 
+/* ───────────────────────── Email ───────────────────────── */
+
+/**
+ * The one address every email button, the copy-email button and the footer use.
+ * TODO(Nifemi): set this to your domain address once it exists, e.g. "hello@yourdomain.com".
+ * Empty = the address saved in the admin (Photos & files → Contact & socials) is used.
+ */
+export const SITE_EMAIL = "";
+
+/* ─────────────────────────── Prices ─────────────────────────── */
+
+/**
+ * Starting prices, whole amounts: `usd` in dollars, `ngn` in naira. The admin's
+ * "Starting prices" (if saved) still wins over these. null = no price, "Custom quote" shows.
+ * TODO(Nifemi): confirm these. They sit at the low end of the ranges you suggested
+ *   (web $1,500–2,000 · mobile $2,500–3,500 · websites $500–800), with naira kept in proportion.
+ */
+export const PRICES = {
+  web: { usd: 1500, ngn: 1000000 },
+  mobile: { usd: 2500, ngn: 1500000 },
+  websites: { usd: 500, ngn: 350000 },
+  /** per month. TODO(Nifemi): confirm the monthly rate and give a naira figure (shown in USD only until then) */
+  retainer: { usd: 1200, ngn: null as number | null },
+  /** graphic & brand design add-on, per design */
+  design: { usd: 40, ngn: 15000 },
+};
+
+/* ───────────────────────── Draft notes ───────────────────────── */
+
+/**
+ * [TODO: …] markers and anything that is still waiting on real content show only on local
+ * dev and Vercel preview builds, never on the live site.
+ */
+export const SHOW_TODOS =
+  process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" || process.env.NEXT_PUBLIC_SHOW_TODOS === "1";
+
+/* ───────────────────────── Portraits ───────────────────────── */
+
+/**
+ * New, professional photos for the home page and the About page polaroids. Drop the files at these
+ * paths (4:5, at least 1200 × 1500 px, JPG). Until a file exists, the current photo stays.
+ * TODO(Nifemi): send both photos (they can be the same shot).
+ */
+export const HERO_PORTRAIT = "/images/hero-portrait.jpg";
+export const ABOUT_PORTRAIT = "/images/about-portrait.jpg";
+
 /* ───────────────────────── Hero photo ───────────────────────── */
 
 /**
@@ -28,7 +74,7 @@ export const BOOKING_URL = "https://cal.com/akangbe-oluwanifemi-ta2qvc/30min";
  *   Save it as public/images/me.jpg (same name: nothing else to change), or under another
  *   name in public/images/ and put that path here.
  */
-export const HERO_PHOTO = "/images/me.jpg";
+export const HERO_PHOTO = "/images/me.jpg"; // fallback until HERO_PORTRAIT exists
 
 /* ───────────────────────── Testimonials ───────────────────────── */
 

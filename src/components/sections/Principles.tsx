@@ -8,7 +8,8 @@ export function Principles() {
   return (
     <section aria-labelledby="principles-title" className="relative py-12 sm:py-16">
       <div className="container grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,640px)] lg:gap-16">
-        <header>
+        {/* the heading stays beside the card while the five rules scroll past (desktop) */}
+        <header className="lg:sticky lg:top-28">
           <DropIn>
             <h2 id="principles-title" className="relative inline-block text-display-lg font-semibold">
               <WriteOn>{principlesSection.eyebrow}</WriteOn>
@@ -19,21 +20,17 @@ export function Principles() {
         </header>
 
         <Reveal className="w-full max-w-[640px]">
-          <div
-            className="relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-6 pb-8 pt-5 shadow-lift sm:px-9 lg:-rotate-[0.6deg]"
-            style={{
-              backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #D3DBE8 31px, #D3DBE8 32px)",
-              backgroundPosition: "0 76px",
-              backgroundRepeat: "repeat-x",
-              backgroundSize: "100% calc(100% - 76px)",
-            }}
-          >
+          <div className="relative overflow-hidden rounded-[6px] bg-[#FFFEFC] px-6 pb-8 pt-5 shadow-lift sm:px-9 lg:-rotate-[0.6deg]">
             <h3 className="font-hand text-[34px] font-semibold leading-[40px] text-ink">{principlesSection.card}</h3>
             {/* the red header rule of an index card */}
             <span aria-hidden className="absolute inset-x-0 top-[64px] h-[1.5px] bg-crimson/60" />
 
-            {/* every line of text is 32px tall, so it sits on the card's 32px ruling */}
-            <ul className="mt-4 space-y-8">
+            {/* the ruling is drawn on the list itself, one rule under every 32px line of text, so it
+                stays locked to the line-height however the header or the wrapping changes */}
+            <ul
+              className="mt-4 space-y-8"
+              style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #D3DBE8 31px, #D3DBE8 32px)" }}
+            >
               {principles.map((pr, i) => (
                 <li key={pr.title} className="grid grid-cols-[34px_1fr] gap-x-4">
                   <HandCheck index={i} delay={0.1 + i * 0.08} className="-mt-0.5" />

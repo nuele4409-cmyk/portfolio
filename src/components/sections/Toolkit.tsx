@@ -85,6 +85,12 @@ export function Toolkit() {
             </Reveal>
           ))}
         </ol>
+
+        <Reveal className="mt-10">
+          <p className="max-w-3xl text-[15px] font-medium leading-relaxed text-ink-graphite">
+            <span className="font-hand text-[22px] font-semibold text-crimson">{toolkitSection.alsoLabel}</span> {toolkitSection.also.join(" · ")}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

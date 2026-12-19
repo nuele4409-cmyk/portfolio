@@ -1,6 +1,7 @@
 import { designWork, nav, projects as starterProjects, services, site, type DesignKind, type DesignPiece, type Project } from "@/data/portfolio";
 import { SUPABASE_KEY, SUPABASE_URL, cmsEnabled } from "@/lib/supabase/config";
 import { waNumber } from "@/lib/contact";
+import { SITE_EMAIL } from "@/config/site";
 
 /** Every cached read is tagged with this; /api/revalidate expires it when the admin saves. */
 export const CONTENT_TAG = "content";
@@ -174,11 +175,21 @@ export function normalizeProject(p: Partial<Project> & { slug: string }): Projec
   };
 }
 
+/**
+ * These lead the list, in this order (the live products first: the 9,000+ student CBT platform,
+ * then INSIDE!); everything else keeps the order set in the admin.
+ */
+const LEAD_PROJECTS = ["utme-prepgrid", "inside"];
+const leadFirst = (list: Project[]) => {
+  const rank = (slug: string) => (LEAD_PROJECTS.includes(slug) ? LEAD_PROJECTS.indexOf(slug) : LEAD_PROJECTS.length);
+  return list.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p.slug) - rank(b.p.slug) || a.i - b.i).map((x) => x.p);
+};
+
 /** Published projects in the order set in the admin; the built-in ones if Supabase is unavailable. */
 export async function getProjects(): Promise<Project[]> {
   const rows = await rest<{ slug: string; data: Project }[]>("projects?select=slug,data&published=is.true&order=position.asc,created_at.asc");
-  if (!rows) return starterProjects;
-  return rows.map((r) => normalizeProject({ ...r.data, slug: r.slug }));
+  if (!rows) return leadFirst(starterProjects);
+  return leadFirst(rows.map((r) => normalizeProject({ ...r.data, slug: r.slug })));
 }
 
 /** Portrait + résumé, as uploaded in the admin (falls back to the built-in ones). */
@@ -228,7 +239,8 @@ export async function getContact(): Promise<Contact> {
   const keys = Object.keys(SOCIAL_LABELS) as SocialKey[];
   const fromSite = Object.fromEntries(site.socials.map((s) => [s.icon, s.href])) as Partial<Record<SocialKey, string>>;
   return {
-    email: (v.email || site.email || "").trim(),
+    // SITE_EMAIL (src/config/site.ts) wins; until it is set, the address saved in the admin
+    email: (SITE_EMAIL || v.email || site.email || "").trim(),
     whatsapp: waNumber(v.whatsapp),
     socials: keys
       .map((key) => ({ key, label: SOCIAL_LABELS[key], href: cleanUrl(v[key]?.trim() || fromSite[key] || "") }))

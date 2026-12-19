@@ -26,26 +26,21 @@ export async function ClosingCTA() {
             <Reveal delay={0.08}>
               <p className="mx-auto mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-graphite">{closing.sub}</p>
             </Reveal>
-            <Reveal delay={0.16} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-              {/* with a booking link: Book (filled) → WhatsApp (outline) → Email (text link) */}
+            {/* three equal buttons: Book a call (navy) · WhatsApp (outline) · copy the email (outline) */}
+            <Reveal delay={0.16} className="mx-auto mt-10 grid w-full max-w-[880px] gap-3 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
               {hasBooking ? (
-                <BookCallButton sketched />
+                <BookCallButton sketched className="w-full" />
               ) : (
-                <ButtonLink href={mailHref(email)} size="lg" sketched icon="none">
+                <ButtonLink href={mailHref(email)} size="lg" sketched icon="none" className="w-full">
                   {closing.primaryCta}
                 </ButtonLink>
               )}
               {whatsapp && (
-                <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" className="whitespace-nowrap" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
+                <ButtonLink href={waHref(whatsapp)} size="lg" variant="secondary" className="w-full whitespace-nowrap" icon={<MessageCircle aria-hidden strokeWidth={2} className="size-[18px]" />}>
                   Chat on WhatsApp
                 </ButtonLink>
               )}
-              {hasBooking && (
-                <ButtonLink href={mailHref(email)} variant="ghost" size="md" icon="none" className="whitespace-nowrap px-2">
-                  {closing.primaryCta}
-                </ButtonLink>
-              )}
-              {email && <CopyEmailButton email={email} />}
+              {email && <CopyEmailButton email={email} className="w-full justify-center" />}
             </Reveal>
             {/* the section's one margin note, under the buttons it's about (no arrow pointing at nothing) */}
             <Annotation text={closing.annotation} arrow="none" color="crimson" className="mx-auto mt-8 w-fit" />
