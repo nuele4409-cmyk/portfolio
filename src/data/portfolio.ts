@@ -633,7 +633,7 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "From market stalls to growing companies, sales happen on WhatsApp, but receipts are handwritten, screenshotted or skipped. Slipcard turns a sale into a branded invoice or receipt, ready to send on WhatsApp in seconds.",
+      "Slipcard turns a sale into a branded invoice or receipt in about ten seconds, ready to send on WhatsApp. No account and no server: it works offline.",
     metrics: ["27 currencies, one dashboard", "No account, works offline"],
     role: "Lead product designer & mobile engineer",
     platforms: [],
@@ -692,6 +692,88 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/**
+ * Extra, code-only parts of a case study (not edited in the admin): keyed by project slug.
+ * Anything marked `todo` shows only on dev and preview builds (SHOW_TODOS), never on the live site.
+ */
+export type CaseStudyExtras = {
+  /** the paragraph beside the title on the case study, when it should differ from the card summary */
+  lede?: string;
+  /** heading of the results chapter (default "What changed") */
+  resultsTitle?: string;
+  /** flagship status bar, shown in place of the spec table */
+  statusBar?: { label: string; value: string; todo?: string; href?: string }[];
+  /** v1 → v2 screenshots for a before/after slider (paths under /public) */
+  versions?: { before: string; after: string; beforeLabel: string; afterLabel: string; todo: string };
+  /** results still waiting on real numbers */
+  outcomesTodo?: string[];
+  /** "Under the hood" engineering notes */
+  engineering?: { title: string; body: string; todo?: boolean }[];
+  /** interactive demo under the engineering notes */
+  demo?: "cbt" | "receipt";
+};
+
+export const caseStudyExtras: Record<string, CaseStudyExtras> = {
+  "utme-prepgrid": {
+    statusBar: [
+      { label: "Students", value: "9,000+" },
+      { label: "Status", value: "Web CBT live · app store release coming" },
+      // TODO(Nifemi): the live web CBT link (add it to the project's links in the admin, or here)
+      { label: "Live", value: "", todo: "live link to the web CBT" },
+      { label: "Timeline", value: "6 months, over a few versions · 2026" },
+      { label: "Stack", value: "Flutter · SQLite (Drift) · Supabase" },
+    ],
+    // TODO(Nifemi): two screenshots, the first web portal (v1) and the Flutter app (v2), same size
+    versions: {
+      before: "",
+      after: "",
+      beforeLabel: "v1 · web portal",
+      afterLabel: "v2 · Flutter app",
+      todo: "v1 web portal and v2 app screenshots, e.g. /images/work/utme-prepgrid-v1.jpg and -v2.jpg",
+    },
+    outcomesTodo: ["peak number of students in one mock at the same time", "average score change between first and last mock"],
+    engineering: [
+      {
+        title: "Questions live on the phone",
+        body: "The app stores the question bank in SQLite through Drift, so a full timed exam runs with no network at all, and moving between questions takes under a second.",
+      },
+      {
+        title: "One daily code, thousands at once",
+        body: "Each day's mock sat behind a fresh code posted in study groups, so students arrived in a rush and took the same mock together on a Supabase backend.",
+      },
+      {
+        title: "Web first, offline second",
+        body: "The web portals proved the demand with over 9,000 candidates before I spent time on offline storage in the Flutter app.",
+      },
+      // TODO(Nifemi): how each of these works in UTME PrepGrid, in a sentence or two
+      { title: "Data fetching & caching", body: "", todo: true },
+      { title: "Auth & security", body: "", todo: true },
+      { title: "Exam-timer integrity", body: "", todo: true },
+      { title: "Payment & access sync", body: "", todo: true },
+    ],
+    demo: "cbt",
+  },
+  slipcard: {
+    lede: "Set up your business once with your name, logo and payout details. After that, every sale becomes a branded PDF or image your customer can trust, shared in one tap.",
+    resultsTitle: "Built in",
+    engineering: [
+      {
+        title: "Offline-first: SQLite + Drizzle",
+        body: "Receipts, customers and settings live in SQLite on the phone, typed end to end with Drizzle. There is no account and no server, and a backup is a file you can carry to a new phone.",
+      },
+      {
+        title: "Integer money, 27 currencies",
+        body: "Amounts are kept as whole minor units (kobo, cents, pence), never floating-point, so line totals, tax and the dashboard never drift by a fraction in any of the 27 currencies.",
+      },
+      {
+        title: "Hold-to-confirm gestures",
+        body: "Mark paid and Delete fill up while you hold them. Let go early and the action is cancelled, so a stray tap in a busy shop can't change a record.",
+      },
+    ],
+    demo: "receipt",
+  },
+};
 
 /* ────────────────────────────── 04 Proof ────────────────────────────── */
 

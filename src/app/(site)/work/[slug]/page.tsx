@@ -14,6 +14,12 @@ import { Device, ProjectStage, isDarkHex } from "@/components/mockups/ProjectVis
 import { PhoneFrame } from "@/components/mockups/Frames";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { Annotation } from "@/components/ui/Annotation";
+import { Todo } from "@/components/ui/Todo";
+import { CbtSimulator } from "@/components/work/demos/CbtSimulator";
+import { ReceiptSandbox } from "@/components/work/demos/ReceiptSandbox";
+import { caseStudyExtras } from "@/data/portfolio";
+import { SHOW_TODOS } from "@/config/site";
 
 type Params = { slug: string };
 
@@ -36,7 +42,7 @@ export async function generateMetadata({
 /** Phone screens per row: 2 and 4 sit evenly; everything else uses three. */
 const PHONE_COLS: Record<number, string> = { 1: "sm:grid-cols-2 sm:max-w-[640px]", 2: "sm:grid-cols-2 sm:max-w-[640px]", 4: "sm:grid-cols-2 lg:grid-cols-4" };
 
-const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
+const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
 
 function Chapter({
   n,
@@ -104,6 +110,11 @@ export default async function CaseStudyPage({
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
   const cs = p.caseStudy;
+  // code-only extras: flagship status bar, v1 → v2, engineering notes, demos (src/data/portfolio.ts)
+  const x = caseStudyExtras[p.slug] ?? {};
+  const engineering = (x.engineering ?? []).filter((e) => !e.todo || SHOW_TODOS);
+  const versions = x.versions && x.versions.before && x.versions.after ? x.versions : null;
+  const statusBar = (x.statusBar ?? []).filter((s) => s.value || (s.todo && SHOW_TODOS));
   const specs = [
     ["Role", p.role],
     ["Timeline", cs.timeline],
@@ -150,7 +161,7 @@ export default async function CaseStudyPage({
             </p>
           </div>
           <p className="max-w-md text-lg leading-relaxed text-ink-graphite lg:justify-self-end">
-            {p.summary}
+            {x.lede || p.summary}
           </p>
         </div>
       </header>
@@ -165,8 +176,25 @@ export default async function CaseStudyPage({
         />
       </div>
 
+      {/* ── Flagship status bar (in place of the spec table) ── */}
+      {statusBar.length > 0 && (
+        <div className="container mt-10">
+          <dl className={cn("grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2", LG_COLS[statusBar.length])}>
+            {statusBar.map((s, idx) => (
+              <div key={s.label} className={cn("bg-paper-card p-5 sm:p-6", idx === 0 && "bg-accent text-paper-card")}>
+                <dt className={cn("label-mono", idx === 0 && "text-gold")}>{s.label}</dt>
+                <dd className={cn("mt-2 font-display font-semibold leading-snug tracking-tight", idx === 0 ? "text-[30px] leading-none text-gold" : "text-[17px]")}>
+                  {s.value ? s.href ? <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">{s.value}</a> : s.value : <Todo>{s.todo}</Todo>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
       {/* ── Spec table ── */}
-      <div className="container mt-10">
+      <div className={cn("container", statusBar.length ? "mt-5" : "mt-10")}>
+        {statusBar.length === 0 && (
         <dl className={cn("grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2", LG_COLS[specs.length])}>
           {specs.map(([k, v], idx) => (
             <div key={k} className={cn("bg-paper-card p-6", specs.length % 2 === 1 && idx === specs.length - 1 && "sm:col-span-2 lg:col-span-1")}>
@@ -177,6 +205,7 @@ export default async function CaseStudyPage({
             </div>
           ))}
         </dl>
+        )}
         {projectLinks(p) && (
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <span className="label-mono mr-1">Available on</span>
@@ -317,6 +346,23 @@ export default async function CaseStudyPage({
             </p>
           </Reveal>
           )}
+          {versions ? (
+            <Reveal className="mt-10">
+              <div className="rounded-[24px] border border-rule bg-paper-card p-2 shadow-paper">
+                <BeforeAfter
+                  beforeLabel={versions.beforeLabel}
+                  afterLabel={versions.afterLabel}
+                  before={<div className="relative aspect-[16/10] bg-paper-deep"><Image src={versions.before} alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-top" /></div>}
+                  after={<div className="relative aspect-[16/10] bg-paper-deep"><Image src={versions.after} alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-top" /></div>}
+                />
+              </div>
+              <p className="label-mono mt-4 text-center">Drag to compare · {versions.beforeLabel} → {versions.afterLabel}</p>
+            </Reveal>
+          ) : x.versions ? (
+            <p className="mt-8">
+              <Todo>v1 → v2 slider: {x.versions.todo}</Todo>
+            </p>
+          ) : null}
         </Chapter>
         )}
 
@@ -349,9 +395,9 @@ export default async function CaseStudyPage({
 
         {/* 04 Results */}
         {(cs.results.length > 0 || cs.quote) && (
-          <Chapter n={num()} title="What changed">
+          <Chapter n={num()} title={x.resultsTitle ?? "What changed"}>
             {cs.results.length > 0 && (
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-rule bg-rule lg:grid-cols-4">
+              <dl className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-rule bg-rule", LG_COLS[Math.min(4, cs.results.length)] ?? "lg:grid-cols-4", cs.results.length % 2 === 1 && "[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1")}>
                 {cs.results.map((r) => (
                   <div
                     key={r.label}
@@ -367,6 +413,15 @@ export default async function CaseStudyPage({
                 ))}
               </dl>
             )}
+            {SHOW_TODOS && (x.outcomesTodo ?? []).length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {x.outcomesTodo!.map((o) => (
+                  <li key={o}>
+                    <Todo>outcome metric: {o}</Todo>
+                  </li>
+                ))}
+              </ul>
+            )}
             {cs.quote && (
               <Reveal>
                 <figure className="ruled-page mt-10 rounded-2xl border border-rule p-8 sm:p-10">
@@ -381,6 +436,32 @@ export default async function CaseStudyPage({
                   </figcaption>
                 </figure>
               </Reveal>
+            )}
+          </Chapter>
+        )}
+
+        {/* Under the hood: engineering notes, then a demo to try */}
+        {(engineering.length > 0 || x.demo) && (
+          <Chapter n={num()} title="Under the hood">
+            {engineering.length > 0 && (
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {engineering.map((e, k) => (
+                  <Reveal as="li" key={e.title} delay={(k % 3) * 0.06} className="index-card p-6">
+                    <p className="font-display text-xl font-semibold text-crimson">{String.fromCharCode(65 + k)}.</p>
+                    <h3 className="mt-3 text-lg font-semibold tracking-tight">{e.title}</h3>
+                    {e.body ? <p className="mt-2 text-[15px] leading-relaxed text-ink-graphite">{e.body}</p> : <Todo className="mt-2">how this works, in a sentence or two</Todo>}
+                  </Reveal>
+                ))}
+              </ul>
+            )}
+            {x.demo && (
+              <div className={engineering.length ? "mt-12" : ""}>
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                  <h3 className="font-display text-[24px] font-semibold leading-tight">{x.demo === "cbt" ? "Try a three-question mock" : "Try the receipt maths"}</h3>
+                  <Annotation text={x.demo === "cbt" ? "try it — works offline →" : "try it — change a number →"} arrow="none" color="crimson" className="w-fit" />
+                </div>
+                {x.demo === "cbt" ? <CbtSimulator /> : <ReceiptSandbox />}
+              </div>
             )}
           </Chapter>
         )}
