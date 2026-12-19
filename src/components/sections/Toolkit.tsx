@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { toolkit, toolkitSection } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -46,7 +46,7 @@ export function Toolkit() {
                 </div>
                 <p className="mt-1 font-hand text-[24px] font-semibold leading-tight text-crimson">{row.note}</p>
 
-                <motion.ul
+                <m.ul
                   className="mt-8 flex flex-wrap gap-x-3 gap-y-4"
                   initial="hidden"
                   whileInView="show"
@@ -57,7 +57,7 @@ export function Toolkit() {
                     const k = i * 3 + j;
                     const tilt = TILT[k % TILT.length];
                     return (
-                      <motion.li
+                      <m.li
                         key={t}
                         data-reveal=""
                         className={cn(
@@ -77,10 +77,10 @@ export function Toolkit() {
                         whileHover={{ rotate: 0, y: -4, scale: 1.06, boxShadow: "0 10px 14px -6px rgba(27,35,51,0.4)" }}
                       >
                         {t}
-                      </motion.li>
+                      </m.li>
                     );
                   })}
-                </motion.ul>
+                </m.ul>
               </article>
             </Reveal>
           ))}

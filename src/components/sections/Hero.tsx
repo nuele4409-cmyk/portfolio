@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Download } from "lucide-react";
 import { hero, site } from "@/data/portfolio";
 import { EASE } from "@/lib/motion";
@@ -38,7 +38,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
     <section aria-labelledby="hero-title" className="relative overflow-hidden pb-10 pt-10 sm:pt-14 lg:pb-14 lg:pt-16">
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16 xl:grid-cols-[minmax(0,470px)_1fr] xl:gap-24">
         {/* ── Portrait, pinned to the page ── */}
-        <motion.div
+        <m.div
           data-reveal=""
           className="relative order-last mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:order-none lg:mx-0 lg:max-w-none"
           initial={{ opacity: 0, y: 20, rotate: -4 }}
@@ -70,7 +70,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
             delay={2.4}
             className="absolute -right-24 -top-4 hidden sm:flex lg:-right-20"
           />
-        </motion.div>
+        </m.div>
 
         {/* ── Copy ── */}
         <div className="relative">

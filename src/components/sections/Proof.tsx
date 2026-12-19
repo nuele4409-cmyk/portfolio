@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { proof, proofSection, type ProofItem } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tape } from "@/components/ui/Tape";
@@ -45,7 +45,7 @@ export function Proof() {
               {proof.map((item, i) => {
                 const l = LAYOUT[item.kind];
                 return (
-                  <motion.li
+                  <m.li
                     key={item.title}
                     data-reveal=""
                     className={cn(
@@ -76,7 +76,7 @@ export function Proof() {
                     }}
                   >
                     <Keepsake item={item} delay={i * REVEAL.step} />
-                  </motion.li>
+                  </m.li>
                 );
               })}
             </ul>
@@ -270,7 +270,7 @@ function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
       </p>
       {item.mark && (
         // in the flow under the text, so the stamp can never land on the words
-        <motion.span
+        <m.span
           className="stamp-ink relative ml-auto mt-5 block w-fit max-w-full rounded-[6px] border-[3px] border-double border-crimson px-3 py-1 text-center font-display text-[17px] font-bold uppercase leading-tight tracking-[0.1em] text-crimson"
           initial={{ opacity: 0, scale: 2.2, rotate: -2 }}
           animate={inView ? { opacity: 0.9, scale: 1, rotate: -6 } : undefined}
@@ -281,7 +281,7 @@ function IndexCard({ item, delay }: { item: ProofItem; delay: number }) {
           }}
         >
           {item.mark}
-        </motion.span>
+        </m.span>
       )}
     </div>
   );

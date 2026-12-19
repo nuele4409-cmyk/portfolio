@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutGroup, motion } from "framer-motion";
+import { LayoutGroup, m } from "framer-motion";
 import { designKinds, type DesignKind, type DesignPiece } from "@/data/portfolio";
 import { SPRING, VIEWPORT } from "@/lib/motion";
 import { cn, pad } from "@/lib/utils";
@@ -52,7 +52,7 @@ export function DesignBoard({ pieces, filters = false, grid = false }: { pieces:
                     }}
                     className={cn("relative whitespace-nowrap rounded-[12px] px-4 py-2.5 text-[15px] font-bold transition-colors", active ? "text-gold" : "text-ink-graphite hover:text-ink")}
                   >
-                    {active && <motion.span layoutId="design-filter-pill" transition={SPRING} className="absolute inset-0 rounded-[12px] bg-accent" aria-hidden />}
+                    {active && <m.span layoutId="design-filter-pill" transition={SPRING} className="absolute inset-0 rounded-[12px] bg-accent" aria-hidden />}
                     <span className="relative">
                       {t.label} <span className={cn("font-mono text-[11px]", active ? "text-gold/70" : "text-ink-muted")}>{pad(t.n)}</span>
                     </span>
@@ -67,7 +67,7 @@ export function DesignBoard({ pieces, filters = false, grid = false }: { pieces:
       {/* keyed by filter so a new set is pinned in fresh instead of shuffling the columns about */}
       <ul key={filter} aria-live="polite" className={grid ? cn("grid items-start gap-x-4 gap-y-6 sm:gap-x-7 sm:gap-y-9", GRID[list.length] ?? GRID[6]) : "columns-2 gap-4 sm:gap-7 lg:columns-3"}>
         {list.map((d, i) => (
-          <motion.li
+          <m.li
             key={d.id}
             data-reveal=""
             className={grid ? "pt-3" : "mb-6 break-inside-avoid pt-3 sm:mb-9"}
@@ -77,7 +77,7 @@ export function DesignBoard({ pieces, filters = false, grid = false }: { pieces:
             transition={{ opacity: { duration: 0.4, delay: (i % 3) * 0.08 }, default: { type: "spring", stiffness: 260, damping: 18, delay: (i % 3) * 0.08 } }}
           >
             <DesignPrint piece={d} onOpen={() => setOpen(i)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 50vw" />
-          </motion.li>
+          </m.li>
         ))}
       </ul>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { m, useReducedMotionConfig } from "framer-motion";
 import { EASE, VIEWPORT } from "@/lib/motion";
 import { useIntroReady } from "@/lib/intro";
 
@@ -32,7 +32,7 @@ export function HighlightSwipe({ children, delay = 0.7, duration = 1.4 }: { chil
                 preserveAspectRatio="none"
                 fill="none"
               >
-                <motion.path
+                <m.path
                   d="M14 24 C 60 16, 140 30, 200 20 S 272 18, 286 22"
                   stroke="#FFD233"
                   strokeOpacity={0.6}
@@ -57,7 +57,7 @@ export function HighlightSwipe({ children, delay = 0.7, duration = 1.4 }: { chil
 export function ScribbleUnderline({ className, delay = 0.2 }: { className?: string; delay?: number }) {
   const calm = useReducedMotionConfig(); // reduced motion: already drawn
   return (
-    <motion.svg
+    <m.svg
       aria-hidden
       viewBox="0 0 220 14"
       fill="none"
@@ -68,7 +68,7 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
       viewport={VIEWPORT}
     >
       {["M3 9 C 50 3, 120 3, 217 7", "M30 12 C 80 8, 150 8, 200 11"].map((d, i) => (
-        <motion.path
+        <m.path
           key={d}
           d={d}
           stroke="currentColor"
@@ -80,6 +80,6 @@ export function ScribbleUnderline({ className, delay = 0.2 }: { className?: stri
           }}
         />
       ))}
-    </motion.svg>
+    </m.svg>
   );
 }

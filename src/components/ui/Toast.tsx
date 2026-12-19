@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check } from "lucide-react";
 import { SPRING } from "@/lib/motion";
 
@@ -27,7 +27,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-[80] flex justify-center px-4">
         <AnimatePresence>
           {message && (
-            <motion.div
+            <m.div
               key={message}
               initial={{ opacity: 0, y: 24, rotate: -2, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, rotate: -0.6, scale: 1 }}
@@ -39,7 +39,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <Check aria-hidden className="size-3.5" strokeWidth={2.5} />
               </span>
               {message}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

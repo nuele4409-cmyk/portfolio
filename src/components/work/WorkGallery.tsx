@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { workFilters, type Project, type ProjectCategory } from "@/data/portfolio";
 import { SPRING, EASE } from "@/lib/motion";
@@ -34,7 +34,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                   active ? "text-gold" : "text-ink-graphite hover:text-ink",
                 )}
               >
-                {active && <motion.span layoutId="filter-pill" transition={SPRING} className="absolute inset-0 rounded-[12px] bg-accent" aria-hidden />}
+                {active && <m.span layoutId="filter-pill" transition={SPRING} className="absolute inset-0 rounded-[12px] bg-accent" aria-hidden />}
                 <span className="relative">
                   {f.label} <span className={cn("font-mono text-[11px]", active ? "text-gold/70" : "text-ink-muted")}>{pad(count(f.id))}</span>
                 </span>
@@ -44,10 +44,10 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <motion.ul layout className="mt-10 grid gap-6 md:grid-cols-2" aria-live="polite">
+      <m.ul layout className="mt-10 grid gap-6 md:grid-cols-2" aria-live="polite">
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (
-            <motion.li
+            <m.li
               key={p.slug}
               layout
               initial={{ opacity: 0, scale: 0.97, y: 12 }}
@@ -75,10 +75,10 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
                   </div>
                 </article>
               </Link>
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
-      </motion.ul>
+      </m.ul>
     </LayoutGroup>
   );
 }

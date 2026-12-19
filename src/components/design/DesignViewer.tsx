@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { DesignPiece } from "@/data/portfolio";
 import { EASE } from "@/lib/motion";
@@ -68,7 +68,7 @@ export function DesignViewer({ pieces, index, onIndex, onClose }: { pieces: Desi
   return createPortal(
     <AnimatePresence>
       {piece && index !== null && (
-        <motion.div
+        <m.div
           ref={dialog}
           key="viewer"
           role="dialog"
@@ -101,7 +101,7 @@ export function DesignViewer({ pieces, index, onIndex, onClose }: { pieces: Desi
             }}
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={piece.id}
                 initial={{ opacity: 0, y: 14, rotate: (seeded(piece.id) - 0.5) * 3 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
@@ -120,7 +120,7 @@ export function DesignViewer({ pieces, index, onIndex, onClose }: { pieces: Desi
                   draggable={false}
                   className="h-auto max-h-full w-auto max-w-full select-none rounded-[6px] bg-paper-card object-contain p-2 shadow-lift sm:p-3"
                 />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
             <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous design" className={`${ROUND_BTN} absolute -left-16 top-1/2 hidden -translate-y-1/2 sm:grid`}>
               <ArrowLeft aria-hidden className="size-5" strokeWidth={2} />
@@ -150,7 +150,7 @@ export function DesignViewer({ pieces, index, onIndex, onClose }: { pieces: Desi
               <ArrowRight aria-hidden className="size-5" strokeWidth={2} />
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

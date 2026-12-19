@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ type Props = {
 export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
   const chars = Array.from(text);
   return (
-    <motion.p
+    <m.p
       className={cn(
         "flex flex-wrap items-center gap-x-2 font-sans text-[13px] font-bold uppercase tracking-[0.16em]",
         tone === "ink" ? "text-crimson" : "text-gold",
@@ -35,13 +35,13 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
           {index} —
         </span>
       )}
-      <motion.span
+      <m.span
         aria-hidden
         className="inline-flex flex-wrap"
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.02 } } }}
       >
         {chars.map((c, i) => (
-          <motion.span
+          <m.span
             key={i}
             data-reveal=""
             className="inline-block"
@@ -51,9 +51,9 @@ export function SplitEyebrow({ index, text, className, tone = "ink" }: Props) {
             }}
           >
             {c === " " ? "\u00A0" : c}
-          </motion.span>
+          </m.span>
         ))}
-      </motion.span>
-    </motion.p>
+      </m.span>
+    </m.p>
   );
 }

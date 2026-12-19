@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotionConfig } from "framer-motion";
+import { m, useInView, useReducedMotionConfig } from "framer-motion";
 import { useIntroReady } from "@/lib/intro";
 import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,7 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
   // reduced motion: the note and arrow are simply there, already drawn
   const calm = useReducedMotionConfig();
   return (
-    <motion.div
+    <m.div
       ref={ref}
       aria-hidden
       className={cn(
@@ -66,23 +66,23 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
       initial={calm ? "show" : "hidden"}
       animate={calm || (inView && ready) ? "show" : "hidden"}
     >
-      <motion.span
+      <m.span
         className="font-hand text-[24px] font-semibold leading-none sm:text-[26px]"
         style={{ rotate: -6 }}
         variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { delay: d, duration: 0.5, ease: EASE } } }}
       >
         {text}
-      </motion.span>
+      </m.span>
       {p && (
         <svg viewBox={p.box} className={cn(isHorizontal ? "h-8 w-16" : "h-14 w-[72px]")} fill="none">
-          <motion.path
+          <m.path
             d={p.d}
             stroke="currentColor"
             strokeWidth={2}
             strokeLinecap="round"
             variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { delay: d + 0.2, duration: 0.6, ease: EASE } } }}
           />
-          <motion.path
+          <m.path
             d={p.head}
             stroke="currentColor"
             strokeWidth={2}
@@ -92,6 +92,6 @@ export function Annotation({ text, className, arrow = "down-left", delay = 0.6, 
           />
         </svg>
       )}
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { m, useReducedMotionConfig } from "framer-motion";
 import { EASE, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +24,7 @@ export function HandCheck({ index = 0, delay = 0, className, style, box = "#3A43
   const calm = useReducedMotionConfig();
   const k = index % BOXES.length;
   return (
-    <motion.svg
+    <m.svg
       aria-hidden
       viewBox="0 0 34 32"
       fill="none"
@@ -35,7 +35,7 @@ export function HandCheck({ index = 0, delay = 0, className, style, box = "#3A43
       viewport={VIEWPORT}
     >
       <path d={BOXES[k]} stroke={box} strokeOpacity={0.75} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-      <motion.path
+      <m.path
         d={TICKS[k]}
         stroke={tick}
         strokeWidth={2.4}
@@ -46,6 +46,6 @@ export function HandCheck({ index = 0, delay = 0, className, style, box = "#3A43
           show: { pathLength: 1, opacity: 1, transition: { delay, duration: 0.55, ease: EASE } },
         }}
       />
-    </motion.svg>
+    </m.svg>
   );
 }

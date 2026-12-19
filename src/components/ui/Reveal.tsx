@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView, useMotionTemplate, useMotionValue, type HTMLMotionProps } from "framer-motion";
+import { cubicBezier, m, useInView, useMotionTemplate, useMotionValue, type HTMLMotionProps } from "framer-motion";
 import { EASE, REVEAL, VIEWPORT, revealDelay } from "@/lib/motion";
 
 type RevealProps = HTMLMotionProps<"div"> & {
@@ -16,7 +16,7 @@ type RevealProps = HTMLMotionProps<"div"> & {
  * is off or too slow to start. Wrap pieces of a tall section, never the whole section.
  */
 export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: RevealProps) {
-  const Comp = motion[as] as typeof motion.div;
+  const Comp = m[as] as typeof m.div;
   return (
     <Comp
       data-reveal=""
@@ -38,6 +38,9 @@ export function Reveal({ delay = 0, y = 16, as = "div", children, ...rest }: Rev
  * as a clip-path animation: a hardware-run clip-path hands the text back to normal rendering
  * when it ends, and on phones that re-draw shows as a twitch the instant the word is complete.
  */
+const WRITE_MS = 700;
+const WRITE_EASE = cubicBezier(0.4, 0.05, 0.35, 1);
+
 export function WriteOn({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   // Observe an unclipped wrapper: a fully clipped element never reports as intersecting.
   const ref = useRef<HTMLSpanElement>(null);
@@ -46,14 +49,24 @@ export function WriteOn({ children, className, delay = 0 }: { children: React.Re
   const clipPath = useMotionTemplate`inset(-25% ${right}% -35% 0%)`;
   useEffect(() => {
     if (!inView) return;
-    const run = animate(right, -4, { duration: 0.7, ease: [0.4, 0.05, 0.35, 1], delay: revealDelay(delay) });
-    return () => run.stop();
+    // A small frame-by-frame tween (Framer's `animate` would pull the whole animation engine into
+    // the first download; the rest of Framer arrives after the page has painted).
+    const from = right.get();
+    const start = performance.now() + revealDelay(delay) * 1000;
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / (WRITE_MS)));
+      right.set(from + (-4 - from) * WRITE_EASE(t));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [inView, delay, right]);
   return (
     <span ref={ref} className={className ?? "inline-block"}>
-      <motion.span data-reveal="" className="inline-block" style={{ clipPath }}>
+      <m.span data-reveal="" className="inline-block" style={{ clipPath }}>
         {children}
-      </motion.span>
+      </m.span>
     </span>
   );
 }
@@ -69,7 +82,7 @@ export function DropIn({ children, className, delay = 0 }: { children: React.Rea
   const d = revealDelay(delay);
   return (
     <div ref={ref} className={className}>
-      <motion.div
+      <m.div
         data-reveal=""
         initial={{ opacity: 0, y: -28 }}
         animate={inView ? { opacity: 1, y: [-28, 4, 0] } : undefined}
@@ -79,7 +92,7 @@ export function DropIn({ children, className, delay = 0 }: { children: React.Rea
         }}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

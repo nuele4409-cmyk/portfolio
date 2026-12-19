@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import type { nav } from "@/data/portfolio";
 
@@ -118,7 +118,7 @@ export function Navbar({ nav }: { nav: Links }) {
 
   return (
     <>
-      <motion.header
+      <m.header
         ref={headerRef}
         className={cn(
           // Transparent: the notebook's ruled lines run straight through behind it.
@@ -188,11 +188,11 @@ export function Navbar({ nav }: { nav: Links }) {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </m.header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
@@ -206,14 +206,14 @@ export function Navbar({ nav }: { nav: Links }) {
           >
             <span aria-hidden className="absolute inset-y-0 left-12 w-px bg-margin" />
             <span aria-hidden className="absolute inset-y-0 left-[52px] w-px bg-margin" />
-            <motion.ul
+            <m.ul
               className="relative px-5 pt-4"
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } }}
             >
               {nav.map((item, i) => (
-                <motion.li
+                <m.li
                   key={item.href}
                   variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } } }}
                 >
@@ -229,9 +229,9 @@ export function Navbar({ nav }: { nav: Links }) {
                       {active === item.href && <Squiggle className="absolute -bottom-2 left-0 h-3 w-full" />}
                     </span>
                   </Link>
-                </motion.li>
+                </m.li>
               ))}
-            </motion.ul>
+            </m.ul>
             <div className="relative px-5 pb-10 pl-[68px] pt-6">
               <a
                 href={mailHref(email)}
@@ -242,7 +242,7 @@ export function Navbar({ nav }: { nav: Links }) {
               </a>
               {email && <p className="mt-6 text-sm font-semibold text-ink-muted">{email}</p>}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

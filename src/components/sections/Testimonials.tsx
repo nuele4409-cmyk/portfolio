@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, type PanInfo } from "framer-motion";
+import { AnimatePresence, m, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonials, testimonialsSection } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -129,7 +129,7 @@ export function Testimonials() {
 
           <div className="relative grid">
             <AnimatePresence initial={false} custom={dir} mode="popLayout">
-              <motion.figure
+              <m.figure
                 key={index}
                 custom={dir}
                 variants={variants}
@@ -195,7 +195,7 @@ export function Testimonials() {
                     {t.tag}
                   </span>
                 </figcaption>
-              </motion.figure>
+              </m.figure>
             </AnimatePresence>
           </div>
         </div>
