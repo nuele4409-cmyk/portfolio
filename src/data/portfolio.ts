@@ -718,9 +718,7 @@ export const caseStudyExtras: Record<string, CaseStudyExtras> = {
   "utme-prepgrid": {
     statusBar: [
       { label: "Students", value: "9,000+" },
-      { label: "Status", value: "Web CBT live · app store release coming" },
-      // TODO(Nifemi): the live web CBT link (add it to the project's links in the admin, or here)
-      { label: "Live", value: "", todo: "live link to the web CBT" },
+      { label: "Status", value: "In development · store release coming" },
       { label: "Timeline", value: "6 months, over a few versions · 2026" },
       { label: "Stack", value: "Flutter · SQLite (Drift) · Supabase" },
     ],
@@ -805,7 +803,7 @@ export const proof: ProofItem[] = [
     stamp: "Founder",
     title: "Nexus Core",
     mark: "Nexus Core Innovations Limited \u00b7 RC 9980742 \u00b7 ",
-    // TODO(Nifemi): a concrete metric for the company (e.g. clients served, products shipped) to add here
+    // the big figure above this line is NEXUS_METRIC in src/config/site.ts
     detail: "My registered software company, home of INSIDE! and UTME PrepGrid.",
   },
   {
@@ -881,7 +879,7 @@ export const services: {
       "A fast, responsive front end in Next.js and React",
       "AI features and automations using LLM APIs",
       "A secure Supabase / PostgreSQL backend with logins",
-      "Paystack or Stripe payments, deployed on Vercel",
+      "Paystack or Monnify payments, deployed on Vercel",
     ],
     cta: "Start a web or AI project",
   },
@@ -957,10 +955,7 @@ export const toolkitSection = {
   also: ["PHP", "Solidity (Squared, on Monad Testnet)", "Prisma", "Upstash Redis", "OPay checkout"],
 };
 
-/**
- * Only tools with a shipped project behind them. TODO(Nifemi): confirm before adding any of
- * TanStack Query, Stripe, webhooks, CI/testing or Docker (none of the case studies mention them yet).
- */
+/** Only tools with a shipped project behind them. */
 export const toolkit = [
   {
     index: "01",

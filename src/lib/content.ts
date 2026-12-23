@@ -176,8 +176,8 @@ export function normalizeProject(p: Partial<Project> & { slug: string }): Projec
 }
 
 /**
- * These lead the list, in this order (the live products first: the 9,000+ student CBT platform,
- * then INSIDE!); everything else keeps the order set in the admin.
+ * These lead the list, in this order (the flagships first: UTME PrepGrid, from the CBT portals
+ * 9,000+ students used, then INSIDE!); everything else keeps the order set in the admin.
  */
 const LEAD_PROJECTS = ["utme-prepgrid", "inside"];
 const leadFirst = (list: Project[]) => {

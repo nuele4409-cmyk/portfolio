@@ -8,6 +8,7 @@ import { Tape } from "@/components/ui/Tape";
 import { cn } from "@/lib/utils";
 import { tornEdge } from "@/lib/torn";
 import { REVEAL, VIEWPORT } from "@/lib/motion";
+import { NEXUS_METRIC, SHOW_TODOS } from "@/config/site";
 
 const BOARD = "#1A2132";
 
@@ -110,6 +111,8 @@ function Seal({ item }: { item: ProofItem }) {
     return `${(120 + r * Math.cos(a)).toFixed(2)},${(120 + r * Math.sin(a)).toFixed(2)}`;
   }).join(" ");
   // the rim text once, stretched to the circle (2πr for r=77): repeating it clipped mid-word ("NEXUS NEXUS")
+  // the company figure: live once it's real (src/config/site.ts), on dev/preview while it's a stand-in
+  const metric = !NEXUS_METRIC.placeholder || SHOW_TODOS;
   const rim = (item.mark ?? "").trim().replace(/\s*·$/, "") + " · ";
   // only spin the rim while it's on screen (it repaints the SVG every frame)
   const ref = useRef<HTMLDivElement>(null);
@@ -193,7 +196,13 @@ function Seal({ item }: { item: ProofItem }) {
           </h3>
         </div>
       </div>
-      <p className="mt-14 max-w-[230px] text-[15px] font-semibold leading-relaxed text-[#F1F4FA]/85">
+      {metric && (
+        <p className="mt-14 flex items-baseline justify-center gap-2 text-gold">
+          <span className="font-display text-[34px] font-semibold leading-none tabular-nums">{NEXUS_METRIC.value}</span>
+          <span className="max-w-[140px] text-left text-[13px] font-bold leading-tight">{NEXUS_METRIC.label}</span>
+        </p>
+      )}
+      <p className={cn("max-w-[230px] text-[15px] font-semibold leading-relaxed text-[#F1F4FA]/85", metric ? "mt-3" : "mt-14")}>
         {item.detail}
       </p>
     </div>

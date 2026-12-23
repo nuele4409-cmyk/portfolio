@@ -19,24 +19,32 @@ export const BOOKING_URL = "https://cal.com/akangbe-oluwanifemi-ta2qvc/30min";
 
 /**
  * The one address every email button, the copy-email button and the footer use.
- * TODO(Nifemi): set this to your domain address once it exists, e.g. "hello@yourdomain.com".
  * Empty = the address saved in the admin (Photos & files → Contact & socials) is used.
+ * Once you have an address on your own domain, put it here, e.g. "hello@yourdomain.com".
  */
 export const SITE_EMAIL = "";
+
+/* ───────────────────────── Company number ───────────────────────── */
+
+/**
+ * The big figure under the Nexus Core seal (Margin notes).
+ * TODO(Nifemi): the value below is a stand-in. While `placeholder` is true it shows only on local
+ *   and preview builds, never on the live site. Put in your real number and label, then set
+ *   `placeholder: false` and it appears on the live site.
+ */
+export const NEXUS_METRIC = { value: "12+", label: "products and client builds shipped", placeholder: true };
 
 /* ─────────────────────────── Prices ─────────────────────────── */
 
 /**
  * Starting prices, whole amounts: `usd` in dollars, `ngn` in naira. The admin's
  * "Starting prices" (if saved) still wins over these. null = no price, "Custom quote" shows.
- * TODO(Nifemi): confirm these. They sit at the low end of the ranges you suggested
- *   (web $1,500–2,000 · mobile $2,500–3,500 · websites $500–800), with naira kept in proportion.
  */
 export const PRICES = {
   web: { usd: 1500, ngn: 1000000 },
   mobile: { usd: 2500, ngn: 1500000 },
   websites: { usd: 500, ngn: 350000 },
-  /** per month. TODO(Nifemi): confirm the monthly rate and give a naira figure (shown in USD only until then) */
+  /** per month. Shown in USD only while `ngn` is null: add a naira figure here to show both. */
   retainer: { usd: 1200, ngn: null as number | null },
   /** graphic & brand design add-on, per design */
   design: { usd: 40, ngn: 15000 },
