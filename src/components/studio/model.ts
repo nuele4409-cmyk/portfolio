@@ -32,7 +32,7 @@ export const SIZES: Record<SizeId, Size> = {
 
 export const SIZE_ORDER: SizeId[] = ["landscape", "square", "portrait", "story"];
 
-export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel" | "showcase";
+export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel" | "showcase" | "board";
 
 export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "now-building", label: "Now building", hint: "Work in progress: half sketch, half real" },
@@ -41,6 +41,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "before-after", label: "Before / after", hint: "Two screens, labelled by hand" },
   { id: "behind", label: "Behind the build", hint: "Code or a how-it-works note, screenshot pinned" },
   { id: "client", label: "Client project", hint: "What I built for a client, and the result" },
+  { id: "board", label: "Showcase · 6 screens", hint: "The same poster with up to six screens of one app in a grid" },
   { id: "showcase", label: "Showcase", hint: "Signature poster: what it is, the name, three big real screens, and your notebook cover along the bottom" },
   { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
 ];
@@ -125,6 +126,8 @@ export type Post = {
   /** Showcase: the category above the name ("Mobile app") and the line on the cover at the bottom */
   tag: string;
   credit: string;
+  /** Showcase · 6 screens, frameless: crop each screen from the top so all six show bigger */
+  boardCrop: boolean;
   /** Carousel */
   /** Short status under the cover title, e.g. "Coming soon to iPhone & Android" */
   status: string;

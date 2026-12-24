@@ -137,6 +137,8 @@ function contentFor(p: Project): Preset["content"] {
       credit: NEXUS_PRODUCTS.includes(p.slug) ? `Designed & built by Big NIFS · ${site.company.name}` : "Designed & built by Big NIFS",
     },
   };
+  // six screens: every screenshot the project has, frameless like a design board (web projects keep the browser)
+  base.board = { ...base.showcase, ...(p.visual.kind === "phone" ? { frame: "none" as Frame } : {}) };
   const extra = STUDIO_EXTRAS[p.slug] ?? {};
   for (const id of Object.keys(extra) as TemplateId[]) base[id] = { ...base[id], ...extra[id] };
   return base;
@@ -253,6 +255,7 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     result: "",
     tag: "",
     credit: "",
+    boardCrop: true,
     status: "",
     problem: "",
     pains: ["", ""],
@@ -285,6 +288,7 @@ export function normalise(post: Post): Post {
     features: pad(post.features ?? [], 4, { title: "", body: "" }),
     hiddenSlides: post.hiddenSlides ?? [],
     tag: post.tag ?? "",
+    boardCrop: post.boardCrop ?? true,
     credit: post.credit ?? "",
   };
 }

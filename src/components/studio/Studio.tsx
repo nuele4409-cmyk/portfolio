@@ -483,8 +483,8 @@ export function Studio({ projects }: { projects: Project[] }) {
 
           <Section title="Words">
             <Text label={t === "shipped" || t === "carousel" ? "Title (product name)" : "Title"} value={post.title} onChange={(v) => set("title", v)} max={MAX.title} placeholder="Wrap words in *stars* to highlight them" />
-            {t !== "showcase" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
-            {t === "showcase" && (
+            {t !== "showcase" && t !== "board" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
+            {(t === "showcase" || t === "board") && (
               <>
                 <Text label="Category (above the name)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />
                 <Text label="Line on the cover" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />
@@ -497,7 +497,7 @@ export function Studio({ projects }: { projects: Project[] }) {
                 ))}
               </div>
             )}
-            {(t === "now-building" || t === "spotlight" || t === "showcase") && (
+            {(t === "now-building" || t === "spotlight" || t === "showcase" || t === "board") && (
               <div className="flex flex-col gap-3">
                 {(t === "spotlight" ? post.notes : post.notes.slice(0, 1)).map((n, i) => (
                   <div key={i} className="rounded-[12px] border border-rule bg-paper px-3 py-3">
@@ -584,6 +584,8 @@ export function Studio({ projects }: { projects: Project[] }) {
           <Section title="Screenshots">
             <Choice label="Device frame" value={post.frame} onChange={(v) => set("frame", v)} options={FRAMES} />
             {t === "showcase" && <p className="text-[13px] font-semibold text-ink-muted">Up to three are used. The first one goes in the middle, bigger.</p>}
+            {t === "board" && <p className="text-[13px] font-semibold text-ink-muted">Up to six are used, in this order, left to right and top to bottom.</p>}
+            {t === "board" && post.frame === "none" && <Check label="Crop screens from the top so they show bigger (Top/bottom moves the crop)" checked={post.boardCrop} onChange={(v) => set("boardCrop", v)} />}
             <label
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
