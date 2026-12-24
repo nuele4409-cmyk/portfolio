@@ -60,7 +60,7 @@ goes into the file.
 | **Behind the build** | How it works | A notebook page with numbered steps (one per line) or a code snippet, and the screenshot pinned beside it as a taped print with its caption. |
 | **Client project** | Work for a client | What was built, proof lines and a result on the "Admit one" ticket stub. Stamp: CLIENT WORK. **The client is only named when the permission box is ticked.** Until then the post says "Client work" and the browser's address bar is left empty. |
 | **Showcase** | The signature poster | What it is as a section eyebrow (**Category**, from the project), the product's name in big type marked with the site's yellow highlighter (wrap words in `*stars*` to mark only those), up to three real screens as big as the page allows (the first one in the middle and in front, the other two lower and tucked behind it, all of them ending above the cover), one handwritten note, and along the bottom the notebook's navy cover: gold stitching, **BIG NIFS** pressed into the cloth, the **Line on the cover** in gold capitals, then the signature and **Hire me →**. |
-| **Showcase · 6 screens** | One app, many screens | The same eyebrow, name, note and navy cover, with up to six screenshots in a grid, in the order you list them. It tries every column count and keeps the one where the screens come out biggest, staggering the odd columns down a little as design boards do. Frameless screens are cropped from the top by default so six still read at feed size (untick **Crop screens** for whole screens; **Top/bottom** on a screenshot moves its crop). Web projects use browser frames in a plain grid. |
+| **Showcase · 6 screens** | One app, many screens, clearly | A clean design board: up to six **whole** screens (nothing cropped, nothing laid over them) in an even grid on a plain ground, in the order you list them. It tries every column count and keeps the one where the screens come out biggest (six on a 4:5 post: 3 across, 2 down). Frameless by default: each screen gets a clean status bar and rounded corners. One row underneath carries the **Category**, the name in the highlighter, the badge, your handle and **Hire me →**. Web projects use browser frames. |
 | **Carousel** | The whole project, told without opening the site | Cover (big screen, name, one-liner, status) → the problem (lead line and up to two pain points) → how it works (what it does and up to four steps) → **one slide per screen**, the phone as tall as the page with a big caption and one line on what that screen does → what it does (up to four features) → who built it (role, team, the stack as chips) → results on ticket stubs → call to action with the link. Usually 8–11 slides. |
 
 Every post carries the same signature in the same place, bottom left: the brush-stroke **Big NIFS! 𓃵**
@@ -163,7 +163,7 @@ One of every template at every size, made with real projects (in `docs/studio/`)
 ![Behind the build](studio/behind.jpg)
 ![Client project](studio/client.jpg)
 ![Showcase](studio/showcase.jpg)
-![Showcase · 6 screens (cropped, and whole)](studio/showcase-6.jpg)
+![Showcase · 6 screens](studio/showcase-6.jpg)
 ![Carousel 1080×1350](studio/carousel-1080x1350.jpg)
 ![Carousel 1080×1920](studio/carousel-1080x1920.jpg)
 ![Carousel 1080×1080](studio/carousel-1080x1080.jpg)

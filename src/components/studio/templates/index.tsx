@@ -9,6 +9,7 @@ import { allSlides, CarouselSlide, carouselSlides } from "./Carousel";
 import { Client } from "./Client";
 import { NowBuilding } from "./NowBuilding";
 import { Shipped } from "./Shipped";
+import { Board } from "./Board";
 import { Showcase } from "./Showcase";
 import { Spotlight } from "./Spotlight";
 
@@ -34,7 +35,7 @@ export function PostImage({ post, slide = 0, guide = false }: { post: Post; slid
         {post.template === "behind" && <Behind post={post} />}
         {post.template === "client" && <Client post={post} />}
         {post.template === "showcase" && <Showcase post={post} />}
-        {post.template === "board" && <Showcase post={post} six />}
+        {post.template === "board" && <Board post={post} />}
         {post.template === "carousel" && <CarouselSlide post={post} index={slide} />}
         {guide && <SafeGuide />}
         </ThemeProvider>

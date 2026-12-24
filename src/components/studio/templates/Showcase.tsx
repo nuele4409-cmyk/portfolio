@@ -16,7 +16,7 @@ const BARE_RATIO = 956 / 440;
  * site's highlighter, up to three real screens (the first one in the middle, raised), and the
  * notebook's navy cover along the bottom, BIG NIFS pressed into it, carrying the signature.
  */
-export function Showcase({ post, six = false }: { post: Post; six?: boolean }) {
+export function Showcase({ post }: { post: Post }) {
   const s = useSize();
   const k = s.k;
   const theme = useTheme();
@@ -30,7 +30,7 @@ export function Showcase({ post, six = false }: { post: Post; six?: boolean }) {
   const bandTop = s.h - s.safe.bottom - pillH - creditH - 64 * bk;
   const note = post.notes[0]?.text.trim() ?? "";
   // with a browser the screens fan out from the middle: the note sits with the words instead
-  const noteInHead = Boolean(note) && (row || six || post.frame === "browser");
+  const noteInHead = Boolean(note) && (row || post.frame === "browser");
   // the screens stop clear of the band's torn edge, never under it
   const box = { left: s.safe.left, top: s.safe.top, width: s.w - s.safe.left - s.safe.right, height: bandTop - s.safe.top - 30 * k };
   // screens are pictures, not words: they may use the page out to a thin edge, past the text margins
@@ -47,7 +47,7 @@ export function Showcase({ post, six = false }: { post: Post; six?: boolean }) {
           <FitTitle text={title.includes("*") ? title : `*${title}*`} max={titleMax} min={titleMax * 0.6} lines={2} className={cn("w-full", row ? "" : "text-center")} style={{ paddingInline: "0.2em", marginTop: (square ? 8 : 14) * k }} />
           {noteInHead && <HandNote text={note} size={row ? 34 : 40} rotate={-4} align={row ? "left" : "center"} style={{ marginTop: 30 * k, maxWidth: row ? "100%" : "70%", alignSelf: row ? "flex-start" : "center" }} />}
         </div>
-        <VisualBox className="min-h-0 min-w-0 flex-1">{(b) => (six ? <Grid post={post} box={b} bleed={bleed} /> : <Screens post={post} box={b} note={noteInHead ? "" : note} bleed={bleed} />)}</VisualBox>
+        <VisualBox className="min-h-0 min-w-0 flex-1">{(b) => <Screens post={post} box={b} note={noteInHead ? "" : note} bleed={bleed} />}</VisualBox>
       </div>
       <Band post={post} top={bandTop} bk={bk} rowH={pillH} dark={dark} />
     </PostCanvas>
@@ -128,56 +128,6 @@ function Screens({ post, box, note, bleed }: { post: Post; box: { w: number; h: 
   );
 }
 
-/** A cropped screen keeps the top of the app, a little taller than wide. */
-const CROP_RATIO = 1.42;
-
-/**
- * Up to six screens of one app, as big as they'll go: tries every column count, staggers the
- * odd columns down a little (as design boards do), and keeps the biggest that fits.
- */
-function Grid({ post, box, bleed }: { post: Post; box: { w: number; h: number }; bleed: { l: number; r: number } }) {
-  const { k } = useSize();
-  const shots = post.shots.slice(0, 6);
-  const n = shots.length;
-  if (!n) return null;
-  const X0 = -bleed.l;
-  const W = box.w + bleed.l + bleed.r;
-  const frame = post.frame;
-  const r = frame === "phone" ? frameRatio("phone") : frame === "browser" ? frameRatio("browser") : post.boardCrop ? CROP_RATIO : BARE_RATIO;
-  const g = frame === "browser" ? 0.06 : 0.1;
-  let best = { w: 0, cols: 1, rows: 1, st: 0 };
-  for (let cols = 1; cols <= n; cols++) {
-    const rows = Math.ceil(n / cols);
-    // browsers sit in a plain grid; phone screens stagger when there are 3+ columns
-    const st = frame !== "browser" && cols >= 3 ? 0.12 : 0;
-    const w = Math.min(W / (cols + (cols - 1) * g), box.h / (rows * r + (rows - 1) * g + st * r));
-    if (w > best.w + 0.5) best = { w, cols, rows, st };
-  }
-  const { w, cols, rows, st } = best;
-  const h = w * r;
-  const gw = w * g;
-  const totalH = rows * h + (rows - 1) * gw + st * h;
-  const y0 = (box.h - totalH) / 2;
-  const rects: Rect[] = shots.map((_, i) => {
-    const row = Math.floor(i / cols);
-    const inRow = Math.min(cols, n - row * cols);
-    const col = i % cols;
-    // a short last row is centred under the others
-    const x0 = X0 + (W - (inRow * w + (inRow - 1) * gw)) / 2;
-    return { x: x0 + col * (w + gw), y: y0 + row * (h + gw) + (col % 2 === 1 ? st * h : 0), w, h };
-  });
-  const stamp = 190;
-  const last = rects[Math.min(cols, n) - 1];
-  return (
-    <>
-      {rects.map((rect, i) =>
-        frame === "browser" ? <Device key={shots[i].id} frame="browser" rect={rect} shot={shots[i]} post={post} hideUrl={i > 0} /> : <Screen key={shots[i].id} post={post} shot={shots[i]} rect={rect} z={1} />,
-      )}
-      {post.stamp && <Stamp text={post.stamp} size={stamp} rotate={-10} className="z-[4]" style={{ left: Math.min(last.x + last.w - stamp * k * 0.6, X0 + W - stamp * k), top: Math.max(last.y - stamp * k * 0.35, 0) }} />}
-    </>
-  );
-}
-
 /** One screen: in the phone frame, or frameless with the phone's rounded corners. */
 function Screen({ post, shot, rect, z }: { post: Post; shot: Shot; rect: Rect; z: number }) {
   if (post.frame === "phone") return <Device frame="phone" rect={rect} shot={shot} post={post} className={z === 2 ? "z-[2]" : "z-[1]"} />;
@@ -218,9 +168,9 @@ function BrowserFan({ post, shots, box, X0, W }: { post: Post; shots: Shot[]; bo
 }
 
 /** What it is, as the site's section eyebrows say it: a dot, then small capitals. */
-function Eyebrow({ text, centred }: { text: string; centred: boolean }) {
+export function Eyebrow({ text, centred, scale = 1 }: { text: string; centred: boolean; scale?: number }) {
   const { k, id } = useSize();
-  const size = (id === "square" ? 25 : 29) * (id === "landscape" ? 0.72 : 1) * k;
+  const size = (id === "square" ? 25 : 29) * (id === "landscape" ? 0.72 : 1) * k * scale;
   const dark = useTheme() === "navy";
   return (
     <p className={cn("flex items-start font-sans font-bold uppercase", dark ? "text-gold" : "text-accent", centred ? "justify-center" : "")} style={{ fontSize: size, letterSpacing: "0.16em", gap: size * 0.55 }}>

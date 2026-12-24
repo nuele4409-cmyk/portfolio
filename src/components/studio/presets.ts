@@ -255,7 +255,6 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     result: "",
     tag: "",
     credit: "",
-    boardCrop: true,
     status: "",
     problem: "",
     pains: ["", ""],
@@ -288,7 +287,6 @@ export function normalise(post: Post): Post {
     features: pad(post.features ?? [], 4, { title: "", body: "" }),
     hiddenSlides: post.hiddenSlides ?? [],
     tag: post.tag ?? "",
-    boardCrop: post.boardCrop ?? true,
     credit: post.credit ?? "",
   };
 }
