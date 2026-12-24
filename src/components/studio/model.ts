@@ -41,7 +41,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "before-after", label: "Before / after", hint: "Two screens, labelled by hand" },
   { id: "behind", label: "Behind the build", hint: "Code or a how-it-works note, screenshot pinned" },
   { id: "client", label: "Client project", hint: "What I built for a client, and the result" },
-  { id: "showcase", label: "Showcase", hint: "Signature poster: the name, a torn label, three real screens and your signature band" },
+  { id: "showcase", label: "Showcase", hint: "Signature poster: what it is, the name, three big real screens, and your notebook cover along the bottom" },
   { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
 ];
 
@@ -122,7 +122,7 @@ export type Post = {
   clientName: string;
   clientPermission: boolean;
   result: string;
-  /** Showcase: the torn label under the name ("Mobile app") and the line in the signature band */
+  /** Showcase: the category above the name ("Mobile app") and the line on the cover at the bottom */
   tag: string;
   credit: string;
   /** Carousel */

@@ -486,8 +486,8 @@ export function Studio({ projects }: { projects: Project[] }) {
             {t !== "showcase" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
             {t === "showcase" && (
               <>
-                <Text label="Torn label (what it is)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />
-                <Text label="Line in the bottom band" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />
+                <Text label="Category (above the name)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />
+                <Text label="Line on the cover" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />
               </>
             )}
             {(t === "now-building" || t === "shipped" || t === "client") && (

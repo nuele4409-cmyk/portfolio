@@ -1,23 +1,20 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { site } from "@/data/portfolio";
 import { Logo } from "@/components/ui/Logo";
-import { tornEdge } from "@/lib/torn";
 import { cn } from "@/lib/utils";
 import { Device, FitTitle, Grain, HandNote, PostCanvas, ShotImage, Stamp, useSize, useTheme, VisualBox } from "../kit";
 import { frameRatio, type Rect } from "../geometry";
 import type { Post, Shot } from "../model";
 
-const GOLD = "#FFD233";
 const INK_CLOTH = "#1A2132";
 /** A frameless screen keeps the phone's own shape (a 440 × 956 screen). */
 const BARE_RATIO = 956 / 440;
 
 /**
- * Showcase: the signature poster. The product's name in the site's highlighter, a torn label
- * saying what it is, up to three real screens (the first one in the middle, raised), BIG NIFS
- * written faintly down the side, and a torn band at the bottom with the signature pill.
+ * Showcase: the signature poster. What it is as a section eyebrow, the product's name in the
+ * site's highlighter, up to three real screens (the first one in the middle, raised), and the
+ * notebook's navy cover along the bottom, BIG NIFS pressed into it, carrying the signature.
  */
 export function Showcase({ post }: { post: Post }) {
   const s = useSize();
@@ -28,10 +25,9 @@ export function Showcase({ post }: { post: Post }) {
   const square = s.id === "square";
   // landscape is seen smaller, but the band shouldn't take a third of the page
   const bk = row ? k * 0.7 : square ? k * 0.8 : k;
-  const pillH = 96 * bk;
-  // on the narrower sizes the credit gets its own line above the pill
-  const creditH = !row && post.credit.trim() ? 44 * bk : 0;
-  const bandTop = s.h - s.safe.bottom - pillH - creditH - 58 * bk;
+  const pillH = 72 * bk;
+  const creditH = post.credit.trim() ? 46 * bk : 0;
+  const bandTop = s.h - s.safe.bottom - pillH - creditH - 64 * bk;
   const note = post.notes[0]?.text.trim() ?? "";
   // with a browser the screens fan out from the middle: the note sits with the words instead
   const noteInHead = Boolean(note) && (row || post.frame === "browser");
@@ -45,16 +41,15 @@ export function Showcase({ post }: { post: Post }) {
   const title = post.title || post.name || " ";
   return (
     <PostCanvas>
-      <SideName dark={dark} />
       <div className="absolute z-10 flex" style={{ ...box, flexDirection: row ? "row" : "column", gap: (row ? 56 : square ? 18 : 26) * k }}>
         <div className={cn("flex shrink-0 flex-col", row ? "justify-center" : "items-center text-center")} style={row ? { width: box.width * 0.36, paddingBottom: 40 * k } : undefined}>
-          <FitTitle text={title.includes("*") ? title : `*${title}*`} max={titleMax} min={titleMax * 0.6} lines={2} className={cn("w-full", row ? "" : "text-center")} style={{ paddingInline: "0.2em" }} />
-          {post.tag.trim() && <TornTag text={post.tag} dark={dark} style={{ marginTop: (square ? 10 : 18) * k, alignSelf: row ? "flex-start" : "center" }} />}
+          {post.tag.trim() && <Eyebrow text={post.tag} centred={!row} />}
+          <FitTitle text={title.includes("*") ? title : `*${title}*`} max={titleMax} min={titleMax * 0.6} lines={2} className={cn("w-full", row ? "" : "text-center")} style={{ paddingInline: "0.2em", marginTop: (square ? 8 : 14) * k }} />
           {noteInHead && <HandNote text={note} size={row ? 34 : 40} rotate={-4} align={row ? "left" : "center"} style={{ marginTop: 30 * k, maxWidth: row ? "100%" : "70%", alignSelf: row ? "flex-start" : "center" }} />}
         </div>
         <VisualBox className="min-h-0 min-w-0 flex-1">{(b) => <Screens post={post} box={b} note={noteInHead ? "" : note} bleed={bleed} />}</VisualBox>
       </div>
-      <Band post={post} top={bandTop} bk={bk} pillH={pillH} stacked={!row} dark={dark} />
+      <Band post={post} top={bandTop} bk={bk} rowH={pillH} dark={dark} />
     </PostCanvas>
   );
 }
@@ -172,80 +167,77 @@ function BrowserFan({ post, shots, box, X0, W }: { post: Post; shots: Shot[]; bo
   );
 }
 
-/** What the product is, on a torn strip of navy paper (gold on the navy cover). */
-function TornTag({ text, dark, style }: { text: string; dark: boolean; style?: CSSProperties }) {
+/** What it is, as the site's section eyebrows say it: a dot, then small capitals. */
+function Eyebrow({ text, centred }: { text: string; centred: boolean }) {
   const { k, id } = useSize();
-  const size = (id === "square" ? 36 : 46) * (id === "landscape" ? 0.8 : 1) * k;
+  const size = (id === "square" ? 25 : 29) * (id === "landscape" ? 0.72 : 1) * k;
+  const dark = useTheme() === "navy";
   return (
-    <span className="relative block max-w-full [filter:drop-shadow(0_6px_8px_rgba(27,35,51,0.25))]" style={{ rotate: "-2deg", ...style }}>
-      <span
-        className={cn("relative block font-display font-semibold display-soft", dark ? "text-ink" : "text-paper-card")}
-        style={{ clipPath: tornEdge(26, 9 * k, 5, 5), background: dark ? GOLD : "var(--accent)", fontSize: size, lineHeight: 1.1, padding: `${size * 0.56}px ${size * 1.2}px` }}
-      >
-        <Grain tone={dark ? "dark" : "light"} opacity={dark ? 0.08 : 0.3} />
-        <span className="relative">{text}</span>
-      </span>
-    </span>
+    <p className={cn("flex items-start font-sans font-bold uppercase", dark ? "text-gold" : "text-accent", centred ? "justify-center" : "")} style={{ fontSize: size, letterSpacing: "0.16em", gap: size * 0.55 }}>
+      <span className="shrink-0 rounded-full bg-current" style={{ width: size * 0.45, height: size * 0.45, marginTop: size * 0.32 }} />
+      <span className="min-w-0">{text}</span>
+    </p>
   );
 }
 
-/** BIG NIFS, very faint, running down the left edge like a name on a spine. */
-function SideName({ dark }: { dark: boolean }) {
-  const s = useSize();
-  const name = "BIG NIFS";
-  // tall enough to run most of the page, never so wide it reaches the words
-  const size = Math.min(((s.h - s.safe.top) * 0.78) / (name.length * 0.7), 190 * s.k);
-  return (
-    <span
-      aria-hidden
-      className={cn("pointer-events-none absolute select-none font-display font-bold", dark ? "text-gold" : "text-ink")}
-      style={{ left: -size * 0.16, top: s.safe.top * 0.6, fontSize: size, lineHeight: 1, writingMode: "vertical-rl", letterSpacing: "0.02em", opacity: dark ? 0.08 : 0.055 }}
-    >
-      {name}
-    </span>
-  );
-}
-
-/** The torn band along the bottom: who made it on the left, the signature pill on the right. */
-function Band({ post, top, bk, pillH, stacked, dark }: { post: Post; top: number; bk: number; pillH: number; stacked: boolean; dark: boolean }) {
+/**
+ * The band along the bottom is the notebook's cover, as on the site's intro: navy cloth stitched in
+ * gold, with BIG NIFS pressed into it. On it, who made it, then the signature and Hire me.
+ */
+function Band({ post, top, bk, rowH, dark }: { post: Post; top: number; bk: number; rowH: number; dark: boolean }) {
   const s = useSize();
   const host = site.url.replace(/^https?:\/\//, "");
   const parts = post.signature === "handle" ? [site.handle] : post.signature === "url" ? [host] : [site.handle, host];
   const hire = post.hireMe !== false;
-  const logo = (pillH * 0.52) / 42;
+  const logo = (rowH * 0.66) / 42;
   const credit = post.credit.trim();
+  const press = Math.min((s.h - top) * 1.05, s.w / 4.4);
   return (
-    <div className="absolute inset-x-0 z-20 [filter:drop-shadow(0_-6px_14px_rgba(27,35,51,0.18))]" style={{ top, bottom: -30 * bk }}>
-      <div className="relative h-full w-full" style={{ clipPath: tornEdge(64, 16 * bk, 7), background: dark ? INK_CLOTH : "var(--accent)" }}>
-        <Grain tone="light" opacity={0.32} />
-        <div
-          className={cn("absolute flex", stacked ? "flex-col items-center justify-end" : "items-center justify-between")}
-          style={{ left: s.safe.left, right: s.safe.right, bottom: s.safe.bottom + 30 * bk, gap: (stacked ? 14 : 30) * bk }}
-        >
-          {credit && (
-            <p
-              className={cn("min-w-0 font-display font-semibold text-paper-card/90 display-soft", stacked ? "max-w-full truncate text-center" : "flex-1")}
-              style={{ fontSize: (stacked ? 25 : 26) * bk, lineHeight: stacked ? `${30 * bk}px` : 1.25 }}
-            >
-              {credit}
-            </p>
-          )}
-          <div className="flex shrink-0 items-center rounded-full bg-paper-card" style={{ height: pillH, paddingLeft: 24 * bk, paddingRight: hire ? 10 * bk : 34 * bk, gap: 20 * bk, boxShadow: `0 ${4 * bk}px 0 rgba(0,0,0,0.18)` }}>
+    <div
+      className="absolute inset-x-0 bottom-0 z-20 overflow-hidden"
+      style={{
+        top,
+        background: dark ? `radial-gradient(130% 120% at 30% 0%, #273049 0%, ${INK_CLOTH} 70%)` : "radial-gradient(130% 120% at 40% 0%, #2A4BA8 0%, var(--accent) 50%, #13255C 100%)",
+        boxShadow: `0 -${6 * bk}px ${18 * bk}px rgba(27,35,51,0.22)`,
+      }}
+    >
+      <Grain tone="light" opacity={0.3} />
+      {/* the name pressed into the cloth: darker than it, with a faint light lip under each letter */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute select-none whitespace-nowrap font-display font-bold"
+        style={{ right: -press * 0.06, bottom: -press * 0.2, fontSize: press, lineHeight: 1, letterSpacing: "-0.01em", color: "rgba(5,12,40,0.3)", textShadow: `0 ${2 * bk}px 0 rgba(255,255,255,0.09)` }}
+      >
+        BIG NIFS
+      </span>
+      {/* gold stitching along the top edge */}
+      <span aria-hidden className="absolute inset-x-0" style={{ top: 16 * bk, borderTop: `${2.5 * bk}px dashed rgba(255,210,51,0.5)` }} />
+      <div className="absolute flex flex-col" style={{ left: s.safe.left, right: s.safe.right, bottom: s.safe.bottom + 20 * bk, gap: 16 * bk }}>
+        {credit && (
+          <p className="truncate font-sans font-bold uppercase text-gold" style={{ fontSize: 19 * bk, letterSpacing: "0.14em", lineHeight: `${30 * bk}px` }}>
+            {credit}
+          </p>
+        )}
+        <div className="flex items-center justify-between" style={{ height: rowH, gap: 24 * bk }}>
+          <div className="flex min-w-0 items-center" style={{ gap: 20 * bk }}>
             {/* the logo is drawn at its site size; scaled as a whole so its stroke stays true */}
             <span className="relative block shrink-0" style={{ width: 150 * logo, height: 42 * logo }}>
-              <Logo className="absolute left-0 top-0 origin-top-left" style={{ scale: String(logo) }} />
+              <Logo tone="gold" className="absolute left-0 top-0 origin-top-left" style={{ scale: String(logo) }} />
             </span>
-            <span className="flex flex-col font-display font-semibold text-ink display-soft" style={{ fontSize: (parts.length > 1 ? 24 : 34) * bk, lineHeight: 1.12 }}>
+            <span className="flex min-w-0 flex-col font-sans font-bold text-[#F1F4FA]/90" style={{ fontSize: (parts.length > 1 ? 25 : 30) * bk, lineHeight: 1.15, letterSpacing: "0.02em" }}>
               {parts.map((p) => (
                 <span key={p}>{p}</span>
               ))}
             </span>
-            {hire && (
-              <span className="flex shrink-0 items-center rounded-full bg-ink font-display font-semibold text-paper-card display-soft" style={{ height: pillH - 20 * bk, paddingInline: 30 * bk, fontSize: 30 * bk, gap: 10 * bk }}>
-                Hire me <span aria-hidden>👋</span>
-              </span>
-            )}
           </div>
+          {hire && (
+            <span
+              className="flex shrink-0 items-center bg-gold font-display font-semibold text-accent-ink display-soft"
+              style={{ height: rowH * 0.92, paddingInline: 28 * bk, fontSize: 30 * bk, borderRadius: 16 * bk, gap: 10 * bk, boxShadow: `0 ${4 * bk}px 0 #D6A90F` }}
+            >
+              Hire me <span aria-hidden>→</span>
+            </span>
+          )}
         </div>
       </div>
     </div>
