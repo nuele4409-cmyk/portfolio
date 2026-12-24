@@ -570,6 +570,7 @@ export function Studio({ projects }: { projects: Project[] }) {
             {t !== "showcase" && t !== "board" && t !== "sketch-final" && t !== "carousel" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
             {t === "shipped" && <Text label="Label (before the name, above the title)" value={post.label} onChange={(v) => set("label", v)} max={MAX.label} placeholder="Coming soon" />}
             {(t === "showcase" || t === "board") && <Text label="Category (above the name)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />}
+            {t === "showcase" && <Check label="BIG NIFS pressed into the cover" checked={post.watermark} onChange={(v) => set("watermark", v)} />}
             {t === "showcase" && <Text label="Line on the cover" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />}
             {(t === "now-building" || t === "shipped" || t === "client") && (
               <div className="flex flex-col gap-2">

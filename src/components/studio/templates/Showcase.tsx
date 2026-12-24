@@ -24,9 +24,10 @@ export function Showcase({ post }: { post: Post }) {
   const square = s.id === "square";
   // landscape is seen smaller, but the band shouldn't take a third of the page
   const bk = row ? k * 0.7 : square ? k * 0.8 : k;
-  const pillH = 72 * bk;
-  const creditH = post.credit.trim() ? 46 * bk : 0;
-  const bandTop = s.h - s.safe.bottom - pillH - creditH - 64 * bk;
+  // a slim cover: one signature row, the credit line over it, a little cloth around them
+  const pillH = 60 * bk;
+  const creditH = post.credit.trim() ? 38 * bk : 0;
+  const bandTop = s.h - s.safe.bottom - pillH - creditH - 44 * bk;
   const note = post.notes[0]?.text.trim() ?? "";
   // with a browser the screens fan out from the middle: the note sits with the words instead
   const noteInHead = Boolean(note) && (row || post.frame === "browser");
@@ -44,6 +45,7 @@ export function Showcase({ post }: { post: Post }) {
         <div className={cn("flex shrink-0 flex-col", row ? "justify-center" : "items-center text-center")} style={row ? { width: box.width * 0.36, paddingBottom: 40 * k } : undefined}>
           {post.tag.trim() && <Eyebrow text={post.tag} centred={!row} />}
           <FitTitle text={title.includes("*") ? title : `*${title}*`} max={titleMax} min={titleMax * 0.6} lines={2} className={cn("w-full", row ? "" : "text-center")} style={{ paddingInline: "0.2em", marginTop: (square ? 8 : 14) * k }} />
+          {post.subhead.trim() && <FitTitle sub text={post.subhead} max={(row ? 30 : square ? 36 : 42) * k} min={(row ? 26 : 32) * k} lines={2} className={cn("w-full", row ? "" : "text-center")} style={{ marginTop: (square ? 6 : 10) * k }} />}
           {noteInHead && <HandNote text={note} size={row ? 34 : 40} rotate={-4} align={row ? "left" : "center"} style={{ marginTop: 30 * k, maxWidth: row ? "100%" : "70%", alignSelf: row ? "flex-start" : "center" }} />}
         </div>
         <VisualBox className="min-h-0 min-w-0 flex-1">{(b) => <Screens post={post} box={b} note={noteInHead ? "" : note} bleed={bleed} />}</VisualBox>
@@ -106,6 +108,11 @@ function Screens({ post, box, note, bleed }: { post: Post; box: { w: number; h: 
   const left = rects[1] ?? null;
   const stamp = 200;
   const noteX = left ? Math.max(X0, left.x - left.w * 0.4) : 0;
+  // its 4° tilt lifts the far end: keep a margin before the middle phone
+  const noteW = left ? Math.min(main.x, left.x + left.w) - 26 * k - noteX : 0;
+  const fit1 = note ? noteW / k / (note.length * 0.43) : 0;
+  const oneLine = fit1 >= 27;
+  const noteSize = oneLine ? Math.min(40, fit1) : 34;
   return (
     <>
       {/* sides first, so the middle screen sits on top where they overlap */}
@@ -113,8 +120,9 @@ function Screens({ post, box, note, bleed }: { post: Post; box: { w: number; h: 
         <Screen key={shots[i].id} post={post} shot={shots[i]} rect={rects[i]} z={i === 0 ? 2 : 1} />
       ))}
       {note && left && (
-        <div className="absolute z-[3] flex items-end" style={{ left: noteX, bottom: box.h - left.y + 10 * k, width: Math.min(main.x, left.x + left.w) - 14 * k - noteX }}>
-          <HandNote text={note} size={40} rotate={-5} />
+        // above the left phone and clear of the middle one; on one line when a smaller size allows it
+        <div className="absolute z-[3] flex items-end" style={{ left: noteX, bottom: box.h - left.y + 12 * k, width: noteW }}>
+          <HandNote text={note} size={noteSize} rotate={-4} className={oneLine ? "whitespace-nowrap" : undefined} />
         </div>
       )}
       {note && !left && (
@@ -190,7 +198,7 @@ function Band({ post, top, bk, rowH, dark }: { post: Post; top: number; bk: numb
   const hire = post.hireMe !== false;
   const logo = (rowH * 0.66) / 42;
   const credit = post.credit.trim();
-  const press = Math.min((s.h - top) * 1.05, s.w / 4.4);
+  const press = Math.min((s.h - top) * 1.15, s.w / 4.4);
   return (
     <div
       className="absolute inset-x-0 bottom-0 z-20 overflow-hidden"
@@ -202,16 +210,16 @@ function Band({ post, top, bk, rowH, dark }: { post: Post; top: number; bk: numb
     >
       <Grain tone="light" opacity={0.3} />
       {/* the name pressed into the cloth: darker than it, with a faint light lip under each letter */}
-      <span
+      {post.watermark !== false && <span
         aria-hidden
         className="pointer-events-none absolute select-none whitespace-nowrap font-display font-bold"
         style={{ right: -press * 0.06, bottom: -press * 0.2, fontSize: press, lineHeight: 1, letterSpacing: "-0.01em", color: "rgba(5,12,40,0.3)", textShadow: `0 ${2 * bk}px 0 rgba(255,255,255,0.09)` }}
       >
         BIG NIFS
-      </span>
+      </span>}
       {/* gold stitching along the top edge */}
       <span aria-hidden className="absolute inset-x-0" style={{ top: 16 * bk, borderTop: `${2.5 * bk}px dashed rgba(255,210,51,0.5)` }} />
-      <div className="absolute flex flex-col" style={{ left: s.safe.left, right: s.safe.right, bottom: s.safe.bottom + 20 * bk, gap: 16 * bk }}>
+      <div className="absolute flex flex-col" style={{ left: s.safe.left, right: s.safe.right, bottom: s.safe.bottom + 12 * bk, gap: 10 * bk }}>
         {credit && (
           <p className="truncate font-sans font-bold uppercase text-gold" style={{ fontSize: 19 * bk, letterSpacing: "0.14em", lineHeight: `${30 * bk}px` }}>
             {credit}
