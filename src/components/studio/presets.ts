@@ -82,7 +82,7 @@ const STUDIO_EXTRAS: Record<string, Partial<Record<TemplateId, Partial<Post> & {
 const SHOT_TEXT: Record<string, Record<string, { caption?: string; detail?: string }>> = {
   slipcard: {
     "/images/work/slipcard-home.jpg": { caption: "money in, money owed, at a glance", detail: "Collected this month, % paid, unpaid and overdue, for every currency." },
-    "/images/work/slipcard-receipt.jpg": { detail: "Line items with a quantity stepper, discounts, VAT and automatic numbering." },
+    "/images/work/slipcard-receipt.jpg": { detail: "Client, currency and line items with a quantity stepper, numbered automatically." },
     "/images/work/slipcard-share.jpg": { detail: "One tap shares it as a PDF or image, or saves it to Photos." },
     "/images/work/slipcard-pro-plan.jpg": { detail: "Slipcard Pro: five document themes, your logo, your signature and a Verified mark." },
   },

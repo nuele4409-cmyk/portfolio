@@ -342,7 +342,9 @@ export default async function CaseStudyPage({
               />
             </div>
             <p className="label-mono mt-4 text-center">
-              Drag to compare · wireframe → shipped
+              {/* "shipped" only once it's out; until launch the right-hand side is the final design */}
+              Drag to compare · wireframe →{" "}
+              {/coming|release|soon|waitlist/i.test(p.status ?? "") ? "final" : "shipped"}
             </p>
           </Reveal>
           )}
