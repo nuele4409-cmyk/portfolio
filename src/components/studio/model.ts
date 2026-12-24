@@ -32,7 +32,7 @@ export const SIZES: Record<SizeId, Size> = {
 
 export const SIZE_ORDER: SizeId[] = ["landscape", "square", "portrait", "story"];
 
-export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel";
+export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel" | "showcase";
 
 export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "now-building", label: "Now building", hint: "Work in progress: half sketch, half real" },
@@ -41,6 +41,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "before-after", label: "Before / after", hint: "Two screens, labelled by hand" },
   { id: "behind", label: "Behind the build", hint: "Code or a how-it-works note, screenshot pinned" },
   { id: "client", label: "Client project", hint: "What I built for a client, and the result" },
+  { id: "showcase", label: "Showcase", hint: "Signature poster: the name, a torn label, three real screens and your signature band" },
   { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
 ];
 
@@ -121,6 +122,9 @@ export type Post = {
   clientName: string;
   clientPermission: boolean;
   result: string;
+  /** Showcase: the torn label under the name ("Mobile app") and the line in the signature band */
+  tag: string;
+  credit: string;
   /** Carousel */
   /** Short status under the cover title, e.g. "Coming soon to iPhone & Android" */
   status: string;
@@ -142,4 +146,4 @@ export type Post = {
   hiddenSlides: string[];
 };
 
-export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120 } as const;
+export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80 } as const;

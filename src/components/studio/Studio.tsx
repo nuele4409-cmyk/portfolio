@@ -483,7 +483,13 @@ export function Studio({ projects }: { projects: Project[] }) {
 
           <Section title="Words">
             <Text label={t === "shipped" || t === "carousel" ? "Title (product name)" : "Title"} value={post.title} onChange={(v) => set("title", v)} max={MAX.title} placeholder="Wrap words in *stars* to highlight them" />
-            <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />
+            {t !== "showcase" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
+            {t === "showcase" && (
+              <>
+                <Text label="Torn label (what it is)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />
+                <Text label="Line in the bottom band" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />
+              </>
+            )}
             {(t === "now-building" || t === "shipped" || t === "client") && (
               <div className="flex flex-col gap-2">
                 {post.body.map((b, i) => (
@@ -491,7 +497,7 @@ export function Studio({ projects }: { projects: Project[] }) {
                 ))}
               </div>
             )}
-            {(t === "now-building" || t === "spotlight") && (
+            {(t === "now-building" || t === "spotlight" || t === "showcase") && (
               <div className="flex flex-col gap-3">
                 {(t === "spotlight" ? post.notes : post.notes.slice(0, 1)).map((n, i) => (
                   <div key={i} className="rounded-[12px] border border-rule bg-paper px-3 py-3">
@@ -577,6 +583,7 @@ export function Studio({ projects }: { projects: Project[] }) {
 
           <Section title="Screenshots">
             <Choice label="Device frame" value={post.frame} onChange={(v) => set("frame", v)} options={FRAMES} />
+            {t === "showcase" && <p className="text-[13px] font-semibold text-ink-muted">Up to three are used. The first one goes in the middle, bigger.</p>}
             <label
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {

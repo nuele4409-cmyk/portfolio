@@ -37,6 +37,7 @@ const STUDIO_EXTRAS: Record<string, Partial<Record<TemplateId, Partial<Post> & {
       frame: "none",
     },
     carousel: { shotOrder: ["/images/work/utme-prepgrid.jpg", "/images/work/utme-prepgrid-subjects.jpg", "/images/work/utme-prepgrid-question.jpg"] },
+    showcase: { shotOrder: ["/images/work/utme-prepgrid.jpg", "/images/work/utme-prepgrid-subjects.jpg", "/images/work/utme-prepgrid-question.jpg"] },
   },
   payproof: {
     behind: {
@@ -54,6 +55,7 @@ const STUDIO_EXTRAS: Record<string, Partial<Record<TemplateId, Partial<Post> & {
   },
   oscess: { shipped: { stamp: "LIVE" } },
   slipcard: {
+    showcase: { shotOrder: ["/images/work/slipcard-home.jpg", "/images/work/slipcard-receipt.jpg", "/images/work/slipcard-share.jpg"] },
     // "How it works" and the solution, as the Slipcard portfolio brief tells them
     carousel: {
       solution: "A professional invoice or receipt in about ten seconds, shared straight into a WhatsApp chat. No sign-up, works offline, and the data stays on the phone.",
@@ -83,6 +85,9 @@ const SHOT_TEXT: Record<string, Record<string, { caption?: string; detail?: stri
     "/images/work/slipcard-pro-plan.jpg": { detail: "Slipcard Pro: five document themes, your logo, your signature and a Verified mark." },
   },
 };
+
+/** The products the portfolio says are Nexus Core's own ("home of INSIDE! and UTME PrepGrid"). */
+const NEXUS_PRODUCTS = ["inside", "utme-prepgrid"];
 
 const stampFor = (p: Project): Stamp => (p.platforms.some((x) => x.kind === "web" && !/github\.com/.test(x.href)) ? "LIVE" : "SHIPPED");
 
@@ -121,6 +126,15 @@ function contentFor(p: Project): Preset["content"] {
       cta: "Read the full case study",
       url: `${site.url}/work/${p.slug}`,
       stamp: "",
+    },
+    // the signature poster: name, what it is, three screens; the line in the band says who made it
+    showcase: {
+      theme: "paper",
+      title: p.title,
+      tag: p.categoryLabel,
+      notes: [{ text: p.annotation ?? "", x: 0.5, y: 0.5 }],
+      stamp: "",
+      credit: NEXUS_PRODUCTS.includes(p.slug) ? `Designed & built by Big NIFS · ${site.company.name}` : "Designed & built by Big NIFS",
     },
   };
   const extra = STUDIO_EXTRAS[p.slug] ?? {};
@@ -237,6 +251,8 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     clientName: "",
     clientPermission: false,
     result: "",
+    tag: "",
+    credit: "",
     status: "",
     problem: "",
     pains: ["", ""],
@@ -268,5 +284,7 @@ export function normalise(post: Post): Post {
     steps: pad(post.steps ?? [], 4, ""),
     features: pad(post.features ?? [], 4, { title: "", body: "" }),
     hiddenSlides: post.hiddenSlides ?? [],
+    tag: post.tag ?? "",
+    credit: post.credit ?? "",
   };
 }
