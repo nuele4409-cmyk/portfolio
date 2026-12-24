@@ -7,7 +7,7 @@
 import { site, type Project } from "@/data/portfolio";
 import type { Frame, Note, Post, Shot, Stamp, TemplateId } from "./model";
 
-export type ProductFields = Pick<Post, "name" | "slug" | "url" | "screenBg" | "appStoreUrl" | "playStoreUrl" | "frame">;
+export type ProductFields = Pick<Post, "name" | "slug" | "url" | "screenBg" | "appStoreUrl" | "playStoreUrl" | "frame" | "entry">;
 
 export type Preset = ProductFields & {
   id: string;
@@ -84,6 +84,18 @@ const SHOT_TEXT: Record<string, Record<string, { caption?: string; detail?: stri
     "/images/work/slipcard-share.jpg": { detail: "One tap shares it as a PDF or image, or saves it to Photos." },
     "/images/work/slipcard-pro-plan.jpg": { detail: "Slipcard Pro: five document themes, your logo, your signature and a Verified mark." },
   },
+};
+
+/** Field Notes entry numbers: the order the projects are written up in. A new project gets its own in the studio. */
+const ENTRY: Record<string, string> = { "utme-prepgrid": "01", inside: "02", slipcard: "03", payproof: "04" };
+
+/** The line under the name: each project's tagline, said short enough for one line at feed size. */
+const SUBHEAD: Record<string, string> = {
+  inside: "One campus app for every university.",
+  "utme-prepgrid": "CBT exam practice that keeps working offline.",
+  slipcard: "Branded receipts, sent on WhatsApp in seconds.",
+  payproof: "Payments checked with the bank, not screenshots.",
+  oscess: "Crisis and peer support for students.",
 };
 
 /** The products the portfolio says are Nexus Core's own ("home of INSIDE! and UTME PrepGrid"). */
@@ -169,6 +181,17 @@ function contentFor(p: Project): Preset["content"] {
       credit: NEXUS_PRODUCTS.includes(p.slug) ? `Designed & built by Big NIFS · ${site.company.name}` : "Designed & built by Big NIFS",
     },
   };
+  // field notes: the cover screen, its sketch behind it, the project's own note pointing into it
+  base["sketch-final"] = {
+    theme: "paper",
+    title: p.title,
+    subhead: SUBHEAD[p.slug] ?? shortTagline(p, 60),
+    notes: [{ text: p.annotation ?? "", x: 0.5, y: 0.3 }],
+    noteSide: "left",
+    stamp: "",
+    ...(p.visual.image ? { shotOrder: [p.visual.image] } : {}),
+  };
+  base.showcase = { ...base.showcase, subhead: "" };
   // six screens: every screenshot the project has, frameless like a design board (web projects keep the browser)
   base.board = { ...base.showcase, ...(p.visual.kind === "phone" ? { frame: "none" as Frame } : {}) };
   const extra = STUDIO_EXTRAS[p.slug] ?? {};
@@ -193,6 +216,7 @@ export const presetsFrom = (projects: Project[]): Preset[] => projects.map((p) =
     appStoreUrl: p.appStoreUrl,
     playStoreUrl: p.playStoreUrl,
     frame: (p.visual.kind === "phone" ? "phone" : "browser") as Frame,
+    entry: ENTRY[p.slug] ?? "",
     shots: shots.filter((s) => (seen.has(s.src) ? false : (seen.add(s.src), true))).map((s) => ({ ...s, caption: caption(s.src), detail: text[s.src]?.detail ?? "" })),
     content: contentFor(p),
   };
@@ -203,12 +227,12 @@ export const presetsFrom = (projects: Project[]): Preset[] => projects.map((p) =
 const KEY = "post-studio:presets:v1";
 
 /** What's kept for your own presets: the product, not screenshots or words. */
-const stored = (p: Preset): ProductFields & { id: string } => ({ id: p.id, name: p.name, slug: p.slug, url: p.url, screenBg: p.screenBg, appStoreUrl: p.appStoreUrl, playStoreUrl: p.playStoreUrl, frame: p.frame });
+const stored = (p: Preset): ProductFields & { id: string } => ({ id: p.id, name: p.name, slug: p.slug, url: p.url, screenBg: p.screenBg, appStoreUrl: p.appStoreUrl, playStoreUrl: p.playStoreUrl, frame: p.frame, entry: p.entry ?? "" });
 
 export function loadUserPresets(): Preset[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]") as Preset[];
-    return Array.isArray(raw) ? raw.map((p) => ({ ...p, builtIn: false, shots: [], content: {} })) : [];
+    return Array.isArray(raw) ? raw.map((p) => ({ ...p, entry: p.entry ?? "", builtIn: false, shots: [], content: {} })) : [];
   } catch {
     return [];
   }
@@ -290,6 +314,12 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     tag: "",
     credit: "",
     label: "Shipped",
+    subhead: "",
+    noteSide: "left",
+    length: "full",
+    slideOrder: [],
+    resultsLabel: "Result",
+    watermark: true,
     status: "",
     problem: "",
     pains: ["", ""],
@@ -323,6 +353,13 @@ export function normalise(post: Post): Post {
     hiddenSlides: post.hiddenSlides ?? [],
     tag: post.tag ?? "",
     label: post.label ?? "Shipped",
+    entry: post.entry ?? "",
+    subhead: post.subhead ?? "",
+    noteSide: post.noteSide ?? "left",
+    length: post.length ?? "full",
+    slideOrder: post.slideOrder ?? [],
+    resultsLabel: post.resultsLabel ?? "Result",
+    watermark: post.watermark ?? true,
     credit: post.credit ?? "",
     network: post.network ?? "instagram",
     link: post.link ?? "site",

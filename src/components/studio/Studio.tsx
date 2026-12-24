@@ -216,11 +216,11 @@ const FRAMES: { id: Frame; label: string }[] = [
   { id: "none", label: "No frame" },
 ];
 
-const productOf = (p: Post): ProductFields => ({ name: p.name, slug: p.slug, url: p.url, screenBg: p.screenBg, appStoreUrl: p.appStoreUrl, playStoreUrl: p.playStoreUrl, frame: p.frame });
+const productOf = (p: Post): ProductFields => ({ name: p.name, slug: p.slug, url: p.url, screenBg: p.screenBg, appStoreUrl: p.appStoreUrl, playStoreUrl: p.playStoreUrl, frame: p.frame, entry: p.entry ?? "" });
 
 async function postFromPreset(preset: Preset, template: TemplateId, size: SizeId, keep?: { product?: ProductFields; shots?: Shot[] }): Promise<Post> {
   const { shotOrder, ...content } = preset.content[template] ?? {};
-  const product = keep?.product ?? { name: preset.name, slug: preset.slug, url: preset.url, screenBg: preset.screenBg, appStoreUrl: preset.appStoreUrl, playStoreUrl: preset.playStoreUrl, frame: preset.frame };
+  const product = keep?.product ?? { name: preset.name, slug: preset.slug, url: preset.url, screenBg: preset.screenBg, appStoreUrl: preset.appStoreUrl, playStoreUrl: preset.playStoreUrl, frame: preset.frame, entry: preset.entry ?? "" };
   let shots = keep?.shots;
   if (!shots) {
     const order = shotOrder ?? preset.shots.map((s) => s.src);
@@ -299,7 +299,7 @@ export function Studio({ projects }: { projects: Project[] }) {
     // your own presets carry the product, not words or screenshots: keep what's on the page
     const p = next.builtIn
       ? { ...(await postFromPreset(next, post.template, post.size)), ...signatureOf(post) }
-      : { ...post, name: next.name, slug: next.slug, url: next.url, screenBg: next.screenBg, appStoreUrl: next.appStoreUrl, playStoreUrl: next.playStoreUrl, frame: next.frame };
+      : { ...post, name: next.name, slug: next.slug, url: next.url, screenBg: next.screenBg, appStoreUrl: next.appStoreUrl, playStoreUrl: next.playStoreUrl, frame: next.frame, entry: next.entry ?? "" };
     setPost(p);
   };
 
@@ -454,7 +454,10 @@ export function Studio({ projects }: { projects: Project[] }) {
                 </span>
               </label>
             </div>
-            <Text label="Product URL" value={post.url} onChange={(v) => set("url", v)} placeholder="https://…" />
+            <div className="grid grid-cols-[1fr_120px] gap-3">
+              <Text label="Product URL" value={post.url} onChange={(v) => set("url", v)} placeholder="https://…" />
+              <Text label="Entry number" value={post.entry} onChange={(v) => set("entry", v)} max={MAX.entry} placeholder="05" />
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <Text label="App Store link" value={post.appStoreUrl} onChange={(v) => set("appStoreUrl", v)} placeholder="optional" />
               <Text label="Google Play link" value={post.playStoreUrl} onChange={(v) => set("playStoreUrl", v)} placeholder="optional" />
@@ -502,7 +505,10 @@ export function Studio({ projects }: { projects: Project[] }) {
 
           <Section title="Words">
             <Text label={t === "shipped" || t === "carousel" ? "Title (product name)" : "Title"} value={post.title} onChange={(v) => set("title", v)} max={MAX.title} placeholder="Wrap words in *stars* to highlight them" />
-            {t !== "showcase" && t !== "board" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
+            {(t === "sketch-final" || t === "showcase" || t === "carousel") && (
+              <Text label={t === "carousel" ? "Subhead on the cover (optional)" : t === "showcase" ? "Subhead under the name (optional)" : "Subhead (one line)"} value={post.subhead} onChange={(v) => set("subhead", v)} max={MAX.subhead} placeholder="Branded receipts, sent on WhatsApp in seconds." />
+            )}
+            {t !== "showcase" && t !== "board" && t !== "sketch-final" && t !== "carousel" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
             {t === "shipped" && <Text label="Label (before the name, above the title)" value={post.label} onChange={(v) => set("label", v)} max={MAX.label} placeholder="Coming soon" />}
             {(t === "showcase" || t === "board") && <Text label="Category (above the name)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />}
             {t === "showcase" && <Text label="Line on the cover" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />}
@@ -513,15 +519,29 @@ export function Studio({ projects }: { projects: Project[] }) {
                 ))}
               </div>
             )}
-            {(t === "now-building" || t === "spotlight" || t === "showcase") && (
+            {(t === "now-building" || t === "spotlight" || t === "showcase" || t === "sketch-final") && (
               <div className="flex flex-col gap-3">
                 {(t === "spotlight" ? post.notes : post.notes.slice(0, 1)).map((n, i) => (
                   <div key={i} className="rounded-[12px] border border-rule bg-paper px-3 py-3">
                     <Text label={`Handwritten note ${t === "spotlight" ? i + 1 : ""}`} value={n.text} max={MAX.note} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, text: v } : x)))} />
-                    {t === "spotlight" && (
+                    {(t === "spotlight" || t === "sketch-final") && (
                       <div className="mt-2 flex flex-col gap-1">
                         <Range label="Points at ↔" value={n.x} min={0} max={1} step={0.005} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, x: v } : x)))} />
                         <Range label="Points at ↕" value={n.y} min={0} max={1} step={0.005} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, y: v } : x)))} />
+                        {t === "sketch-final" && (
+                          <div className="mt-1 flex items-center gap-3 text-[13px] font-bold text-ink-graphite">
+                            <span className="w-[68px] shrink-0">Note side</span>
+                            <Choice
+                              label="Note side"
+                              value={post.noteSide}
+                              onChange={(v) => set("noteSide", v)}
+                              options={[
+                                { id: "left", label: "Left" },
+                                { id: "right", label: "Right" },
+                              ]}
+                            />
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

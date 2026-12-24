@@ -172,8 +172,9 @@ export function Eyebrow({ text, centred, scale = 1 }: { text: string; centred: b
   const size = (id === "square" ? 25 : 29) * (id === "landscape" ? 0.72 : 1) * k * scale;
   const dark = useTheme() === "navy";
   return (
-    <p className={cn("flex items-start font-sans font-bold uppercase", dark ? "text-gold" : "text-accent", centred ? "justify-center" : "")} style={{ fontSize: size, letterSpacing: "0.16em", gap: size * 0.55 }}>
-      <span className="shrink-0 rounded-full bg-current" style={{ width: size * 0.45, height: size * 0.45, marginTop: size * 0.32 }} />
+    <p className={cn("flex items-center font-sans font-bold uppercase", dark ? "text-gold" : "text-accent", centred ? "justify-center" : "")} style={{ fontSize: size, letterSpacing: "0.16em", lineHeight: 1.2, gap: size * 0.55 }}>
+      {/* centred on the capitals, not the line box: capitals sit a touch above the middle */}
+      <span className="shrink-0 rounded-full bg-current" style={{ width: size * 0.42, height: size * 0.42, marginTop: -size * 0.06 }} />
       <span className="min-w-0">{text}</span>
     </p>
   );

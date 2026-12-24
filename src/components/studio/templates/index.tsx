@@ -11,6 +11,7 @@ import { NowBuilding } from "./NowBuilding";
 import { Shipped } from "./Shipped";
 import { Board } from "./Board";
 import { Showcase } from "./Showcase";
+import { SketchFinal } from "./SketchFinal";
 import { Spotlight } from "./Spotlight";
 
 export { allSlides, carouselSlides };
@@ -36,6 +37,7 @@ export function PostImage({ post, slide = 0, guide = false }: { post: Post; slid
         {post.template === "client" && <Client post={post} />}
         {post.template === "showcase" && <Showcase post={post} />}
         {post.template === "board" && <Board post={post} />}
+        {post.template === "sketch-final" && <SketchFinal post={post} />}
         {post.template === "carousel" && <CarouselSlide post={post} index={slide} />}
         {guide && <SafeGuide />}
         </ThemeProvider>

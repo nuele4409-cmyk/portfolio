@@ -72,9 +72,9 @@ export function rich(text: string, dark = false) {
  * so a long title never runs off the canvas. Measured on layout sizes, so the preview's scale
  * doesn't change the result.
  */
-export function FitTitle({ text, max, min, lines, className, style }: { text: string; max: number; min: number; lines: number; className?: string; style?: CSSProperties }) {
+export function FitTitle({ text, max, min, lines, className, style, sub = false }: { text: string; max: number; min: number; lines: number; className?: string; style?: CSSProperties; /** A line of plain text (a subhead) sized the same way */ sub?: boolean }) {
   const dark = useDark();
-  const ref = useRef<HTMLHeadingElement>(null);
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const [size, setSize] = useState(max);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -113,6 +113,16 @@ export function FitTitle({ text, max, min, lines, className, style }: { text: st
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
   }, [text, max, min, lines]);
+  if (sub)
+    return (
+      <p
+        ref={ref}
+        className={cn("font-sans font-semibold", dark ? "text-[#F1F4FA]/85" : "text-ink-graphite", className)}
+        style={{ fontSize: size, lineHeight: 1.28, overflowWrap: "anywhere", ...style }}
+      >
+        {rich(text, dark)}
+      </p>
+    );
   return (
     <h1
       ref={ref}

@@ -32,7 +32,7 @@ export const SIZES: Record<SizeId, Size> = {
 
 export const SIZE_ORDER: SizeId[] = ["landscape", "square", "portrait", "story"];
 
-export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel" | "showcase" | "board";
+export type TemplateId = "now-building" | "shipped" | "spotlight" | "before-after" | "behind" | "client" | "carousel" | "showcase" | "board" | "sketch-final";
 
 export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "now-building", label: "Now building", hint: "Work in progress: half sketch, half real" },
@@ -41,6 +41,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "before-after", label: "Before / after", hint: "Two screens, labelled by hand" },
   { id: "behind", label: "Behind the build", hint: "Code or a how-it-works note, screenshot pinned" },
   { id: "client", label: "Client project", hint: "What I built for a client, and the result" },
+  { id: "sketch-final", label: "Sketch + final", hint: "Field notes: one big screen with its taped pencil sketch behind it, the name, a line, and one note with an arrow" },
   { id: "board", label: "Showcase · 6 screens", hint: "A clean board: up to six whole screens of one app, big, in a grid" },
   { id: "showcase", label: "Showcase", hint: "Signature poster: what it is, the name, three big real screens, and your notebook cover along the bottom" },
   { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
@@ -97,6 +98,8 @@ export type Post = {
   url: string;
   /** Background behind screenshots inside a frame (the product's own screen colour) */
   screenBg: string;
+  /** Field Notes entry number for this project ("03"), on Sketch + final and the carousel cover */
+  entry: string;
   appStoreUrl: string;
   playStoreUrl: string;
 
@@ -131,6 +134,10 @@ export type Post = {
   clientName: string;
   clientPermission: boolean;
   result: string;
+  /** A short line under the name (Sketch + final, Showcase, the carousel cover) */
+  subhead: string;
+  /** Sketch + final: which side the handwritten note sits on (the sketch peeks out the other side) */
+  noteSide: "left" | "right";
   /** Shipped: the word before the name in the small label above the title ("Coming soon · Slipcard") */
   label: string;
   /** Showcase: the category above the name ("Mobile app") and the line on the cover at the bottom */
@@ -155,9 +162,17 @@ export type Post = {
   cta: string;
   /** Carousel slides switched off (by slide id) */
   hiddenSlides: string[];
+  /** Carousel: the full story, or the short one (cover, problem, sketch to final, two screens, call to action) */
+  length: "full" | "short";
+  /** Carousel: your order of the slides (by slide id); slides not listed keep their place in the story */
+  slideOrder: string[];
+  /** Carousel: the label above each result ("RESULT", or "BUILT IN" for features) */
+  resultsLabel: string;
+  /** Showcase: BIG NIFS pressed into the cover along the bottom */
+  watermark: boolean;
 };
 
-export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80, label: 24 } as const;
+export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80, label: 24, subhead: 60, entry: 6, resultsLabel: 18 } as const;
 
 /** Fields longer than the studio allows (a preset can load one; the form won't let you type past it). */
 export function overLimit(post: Post): string[] {
@@ -175,6 +190,8 @@ export function overLimit(post: Post): string[] {
   check("Result line", post.result, MAX.result);
   check("Category", post.tag, MAX.tag);
   check("Label", post.label, MAX.label);
+  check("Subhead", post.subhead, MAX.subhead);
+  check("Entry number", post.entry, MAX.entry);
   check("Line on the cover", post.credit, MAX.credit);
   if (post.template === "carousel") {
     check("Status", post.status, MAX.status);
@@ -190,6 +207,7 @@ export function overLimit(post: Post): string[] {
     check("Team", post.team, MAX.team);
     check("Built with", post.tools, MAX.tools);
     check("Call to action", post.cta, MAX.cta);
+    check("Results label", post.resultsLabel, MAX.resultsLabel);
     post.shots.forEach((sh, i) => check(`Screen ${i + 1} line`, sh.detail, MAX.detail));
   }
   return out;
