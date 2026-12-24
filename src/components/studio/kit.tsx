@@ -100,8 +100,9 @@ export function FitTitle({ text, max, min, lines, className, style, sub = false 
         }
       }
       best = Math.floor(best);
-      // past the design floor, or still not fitting: the export warns about it
-      const over = best < min - 0.5 || !fits(best);
+      // still not fitting even at the smallest size: the export warns about it (a size a little under
+      // the design floor that shows every word is fine, not a warning)
+      const over = !fits(best);
       el.style.fontSize = `${best}px`;
       if (over) el.dataset.overfit = "";
       else delete el.dataset.overfit;
@@ -730,8 +731,9 @@ export function FitBox({ children, max, min, className, style, deps }: { childre
         }
       }
       best = Math.floor(best);
-      // past the design floor, or still not fitting: the export warns about it
-      const over = best < min - 0.5 || !fits(best);
+      // still not fitting even at the smallest size: the export warns about it (a size a little under
+      // the design floor that shows every word is fine, not a warning)
+      const over = !fits(best);
       el.style.fontSize = `${best}px`;
       if (over) el.dataset.overfit = "";
       else delete el.dataset.overfit;

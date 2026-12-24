@@ -19,6 +19,10 @@ Once you enter the password, a cookie keeps you signed in on that browser for 30
 holds a hash of the password, never the password itself, so changing the password signs every
 browser out. **Lock** (top left) signs out straight away.
 
+A wrong password only ever says "That password isn't right." After 5 wrong tries in 15 minutes from
+the same address, every try is refused for 15 minutes (the right password too), and each refusal
+waits a moment before answering.
+
 ## Making a post (about 2 minutes)
 
 1. **Project:** pick a preset (every project on the portfolio is one) or type a product name, URL
@@ -41,6 +45,16 @@ caption, they all do), in the order of the Screenshots list; under each screensh
 "what this screen does" line that goes under its caption. Instagram takes up to 20 slides, so
 the whole story fits in one post.
 
+- **Carousel length:** **Full story** (every slide) or **Short (6 slides)**: Cover, The problem,
+  Sketch to final, the first two screens, and the call to action.
+- **Slide order:** ↑ ↓ move a slide; **Back to story order** undoes it. The order is kept per post.
+- The **cover** is the Sketch + final layout: Field Notes entry, name, subhead, status, the big
+  screen with its taped sketch, and the handwritten note (its arrow is set with **Points at**).
+- **Sketch to final** (after The problem) puts the pencil sketch beside the first screenshot.
+  Change its two handwritten labels under "Sketch to final".
+- **Results:** **Label on each ticket** replaces "RESULT" (Slipcard's presets say "BUILT IN", since
+  27 currencies and 5 themes are features, not outcomes).
+
 **Your work is kept.** Everything on the page (project, template, size, words, screenshots and their
 crops) saves itself in this browser as you go, so it's still there when you come back, even after
 closing the tab. **Start over** (top left, next to Lock) clears it. It's this browser only: another
@@ -54,18 +68,23 @@ goes into the file.
 | Template | What it's for | What it shows |
 | --- | --- | --- |
 | **Now building** | Work in progress | The screen half pencil sketch ("sketch v0.1"), half real, torn across. A handwritten note points at the seam. Slide **Sketch** sets how much is still sketch. Stamp: IN PROGRESS. |
-| **Shipped** | A launch | Big device, product name, the problem it solves in one line, stamp (SHIPPED / LIVE), and the store badges once you add store links (otherwise the live address). |
+| **Shipped** | A launch | Big device, product name, the problem it solves in one line, stamp, and the store badges once you add store links (otherwise the live address). The **Label** (kicker) and stamp follow the project's real status: Coming soon, Public beta, Live, Built or Shipped. |
 | **Feature spotlight** | One feature, up close | One screen, cropped close (no frame by default), with up to 3 handwritten notes. Each note has **Points at ↔ / ↕** sliders: the spot on the screenshot its arrow circles. |
 | **Before / after** | Progress | Two screens, labelled by hand, with an arrow between them. With one screenshot, "before" is the pencil sketch it started as. With two, the first is before. |
 | **Behind the build** | How it works | A notebook page with numbered steps (one per line) or a code snippet, and the screenshot pinned beside it as a taped print with its caption. |
 | **Client project** | Work for a client | What was built, proof lines and a result on the "Admit one" ticket stub. Stamp: CLIENT WORK. **The client is only named when the permission box is ticked.** Until then the post says "Client work" and the browser's address bar is left empty. |
-| **Showcase** | The signature poster | What it is as a section eyebrow (**Category**, from the project), the product's name in big type marked with the site's yellow highlighter (wrap words in `*stars*` to mark only those), up to three real screens as big as the page allows (the first one in the middle and in front, the other two lower and tucked behind it, all of them ending above the cover), one handwritten note, and along the bottom the notebook's navy cover: gold stitching, **BIG NIFS** pressed into the cloth, the **Line on the cover** in gold capitals, then the signature and **Hire me →**. |
+| **Sketch + final** | A field-notes post | "Field Notes · Entry 03" (the **Entry number** under Project), the name in the highlighter, a one-line **Subhead**, one big screen with its taped "sketch v0.1" page rotated behind it, and one red handwritten note with an arrow (set where it points with **Points at ↔ / ↕**; **Note side** puts it left or right). A slim signature footer, about a tenth of the height. Works in every size and colour. |
+| **Showcase** | The signature poster | What it is as a section eyebrow (**Category**, from the project), the product's name in big type marked with the site's yellow highlighter (wrap words in `*stars*` to mark only those), up to three real screens as big as the page allows (the first one in the middle and in front, the other two lower and tucked behind it, all of them ending above the cover), one handwritten note, and along the bottom the notebook's navy cover: gold stitching, **BIG NIFS** pressed into the cloth, the **Line on the cover** in gold capitals, then the signature and **Hire me →**. An optional **Subhead** sits under the name. The note stays on one line above the left screen when it fits. **BIG NIFS pressed into the cover** can be turned off. |
 | **Showcase · 6 screens** | One app, many screens, clearly | A clean design board: up to six **whole** screens (nothing cropped, nothing laid over them) in an even grid on a plain ground, in the order you list them. It tries every column count and keeps the one where the screens come out biggest (six on a 4:5 post: 3 across, 2 down). Frameless by default: each screen gets a clean status bar and rounded corners. One row underneath carries the **Category**, the name in the highlighter, the badge, your handle and **Hire me →**. Web projects use browser frames. |
 | **Carousel** | The whole project, told without opening the site | Cover (big screen, name, one-liner, status) → the problem (lead line and up to two pain points) → how it works (what it does and up to four steps) → **one slide per screen**, the phone as tall as the page with a big caption and one line on what that screen does → what it does (up to four features) → who built it (role, team, the stack as chips) → results on ticket stubs → call to action with the link. Usually 8–11 slides. |
 
 Every post carries the same signature in the same place, bottom left: the brush-stroke **Big NIFS! 𓃵**
-mark, then **@big_nifs** and/or **bignifs.vercel.app** (choose under Signature). A **Hire me →**
-button sits at the bottom right (on by default; untick “Hire me” to hide it).
+mark, then the handle and/or the address (choose under Signature):
+
+- **Handle for:** Instagram shows **@_big_nifs_**, X shows **@big_nifs**.
+- **Address:** the site (bignifs.vercel.app) or the **Project link**, e.g.
+  bignifs.vercel.app/work/slipcard.
+- **Hire me →** at the bottom right is off by default; tick it to show it.
 
 ## Sizes
 
@@ -92,6 +111,9 @@ scale down rather than overflow.
   `utme-prepgrid-carousel-1080x1350.zip`.
 - Before drawing, the export waits for every font (Fraunces, Quicksand, Caveat and the 𓃵 glyph)
   and every image, then draws a full-size copy of the canvas. The file matches the preview.
+- **Warnings:** a red box above the preview lists any field over its limit and any text that
+  won't show whole (cut off, or too long to fit even at its smallest size). Exporting with a
+  warning asks first; Cancel stops the export.
 
 ## Presets
 
@@ -104,9 +126,10 @@ scale down rather than overflow.
   UTME PrepGrid spotlight points at the timer, calculator and read-aloud buttons, as its gallery
   caption says; Slipcard's "how it works" steps come from its portfolio brief). `SHOT_TEXT` in
   the same file holds extra captions and the "what this screen does" lines for a project's
-  screenshots (Slipcard's, from its brief).
-- **Saved in this browser:** **Save as preset** stores the product name, URL, screen colour, store
-  links and frame in this browser's localStorage. There's no database. Screenshots aren't saved;
+  screenshots (Slipcard's, from its brief). `ENTRY` holds the Field Notes entry numbers
+  (PrepGrid 01, INSIDE! 02, Slipcard 03, PayProof 04) and `SUBHEAD` the one-line subheads.
+- **Saved in this browser:** **Save as preset** stores the product name, URL, entry number, screen
+  colour, store links and frame in this browser's localStorage. There's no database. Screenshots aren't saved;
   drop them in again.
 
 ## Where everything comes from
