@@ -57,6 +57,10 @@ export type Frame = "phone" | "browser" | "none";
  * (gold stitching and highlights), or cool kraft card-stock with the graph grid.
  */
 export type Theme = "paper" | "navy" | "kraft";
+/** Your handle on each network: the signature shows the one the post is going to. */
+export type Network = "instagram" | "x";
+export const HANDLES: Record<Network, string> = { instagram: "@_big_nifs_", x: "@big_nifs" };
+
 export const THEMES: { id: Theme; label: string }[] = [
   { id: "paper", label: "Notebook" },
   { id: "navy", label: "Navy cover" },
@@ -107,7 +111,11 @@ export type Post = {
   shots: Shot[];
   /** Signature: handle and URL, or one of them */
   signature: "both" | "handle" | "url";
-  /** A "Hire me" button at the right of the signature row */
+  /** Which account the handle is: Instagram (@_big_nifs_) or X (@big_nifs) */
+  network: Network;
+  /** The address in the signature: the site, or this project's page on it */
+  link: "site" | "project";
+  /** A "Hire me" button at the right of the signature row (off unless switched on) */
   hireMe: boolean;
   /** Shipped: show the store badges / product URL */
   showLinks: boolean;

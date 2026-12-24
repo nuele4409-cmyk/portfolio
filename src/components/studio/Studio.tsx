@@ -7,7 +7,7 @@ import { SketchOutline } from "@/components/ui/SketchOutline";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/portfolio";
 import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
-import { MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
+import { HANDLES, MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
 import { allSlides, carouselSlides, PostImage, slideCount } from "./templates";
 import { clearDraft, loadDraft, saveDraft, type Draft } from "./draft";
@@ -224,6 +224,9 @@ async function postFromPreset(preset: Preset, template: TemplateId, size: SizeId
   return normalise({ ...emptyPost(product, template, size), ...content, url: content.url ?? product.url, frame: content.frame ?? preset.frame, shots });
 }
 
+/** How you sign posts stays put when you switch project or template. */
+const signatureOf = (p: Post): Pick<Post, "signature" | "network" | "link" | "hireMe"> => ({ signature: p.signature, network: p.network, link: p.link, hireMe: p.hireMe });
+
 /** `projects`: the portfolio's projects as the live site has them, admin additions included. */
 export function Studio({ projects }: { projects: Project[] }) {
   const builtIn = useMemo(() => presetsFrom(projects), [projects]);
@@ -286,7 +289,7 @@ export function Studio({ projects }: { projects: Project[] }) {
     setSlide(0);
     // your own presets carry the product, not words or screenshots: keep what's on the page
     const p = next.builtIn
-      ? await postFromPreset(next, post.template, post.size)
+      ? { ...(await postFromPreset(next, post.template, post.size)), ...signatureOf(post) }
       : { ...post, name: next.name, slug: next.slug, url: next.url, screenBg: next.screenBg, appStoreUrl: next.appStoreUrl, playStoreUrl: next.playStoreUrl, frame: next.frame };
     setPost(p);
   };
@@ -296,7 +299,7 @@ export function Studio({ projects }: { projects: Project[] }) {
     if (!preset.builtIn) return setPost({ ...post, template: t });
     // the sample words for this template; your product details and uploads stay
     const p = await postFromPreset(preset, t, post.size, { product: productOf(post), shots: shotsTouched ? post.shots : undefined });
-    setPost(p);
+    setPost({ ...p, ...signatureOf(post) });
   };
 
   const addFiles = async (files: FileList | File[]) => {
@@ -562,7 +565,7 @@ export function Studio({ projects }: { projects: Project[] }) {
             <Check label="“Hire me” button at the bottom" checked={post.hireMe} onChange={(v) => set("hireMe", v)} />
             <div>
               <span className="text-[13px] font-bold text-ink-graphite">Signature</span>
-              <div className="mt-1">
+              <div className="mt-1 grid gap-2">
                 <Choice
                   label="Signature"
                   value={post.signature}
@@ -573,6 +576,28 @@ export function Studio({ projects }: { projects: Project[] }) {
                     { id: "url", label: "URL" },
                   ]}
                 />
+                {post.signature !== "url" && (
+                  <Choice
+                    label="Handle for"
+                    value={post.network}
+                    onChange={(v) => set("network", v)}
+                    options={[
+                      { id: "instagram", label: `Instagram ${HANDLES.instagram}` },
+                      { id: "x", label: `X ${HANDLES.x}` },
+                    ]}
+                  />
+                )}
+                {post.signature !== "handle" && (
+                  <Choice
+                    label="Address"
+                    value={post.link}
+                    onChange={(v) => set("link", v)}
+                    options={[
+                      { id: "site", label: "Site" },
+                      { id: "project", label: `Project link · /work/${post.slug || "…"}` },
+                    ]}
+                  />
+                )}
               </div>
             </div>
           </Section>

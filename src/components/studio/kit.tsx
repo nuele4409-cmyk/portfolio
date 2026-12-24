@@ -19,7 +19,7 @@ import { isDarkHex } from "@/components/mockups/ProjectVisual";
 import { cn } from "@/lib/utils";
 import { tornEdge } from "@/lib/torn";
 import { screenRect, type Rect } from "./geometry";
-import type { Frame, Post, Shot, Size, Theme } from "./model";
+import { HANDLES, type Frame, type Post, type Shot, type Size, type Theme } from "./model";
 
 /* ───────────────────────── size context ───────────────────────── */
 
@@ -418,16 +418,25 @@ export function PageMarker({ n, className, style }: { n: number; className?: str
   );
 }
 
+export type SignaturePost = Pick<Post, "signature" | "hireMe" | "network" | "link" | "slug">;
+
+/** What the signature says after the name: the handle for the post's network, and/or the address. */
+export function signatureParts(post: SignaturePost) {
+  const handle = HANDLES[post.network ?? "instagram"];
+  const host = site.url.replace(/^https?:\/\//, "");
+  const address = post.link === "project" && post.slug ? `${host}/work/${post.slug}` : host;
+  return post.signature === "handle" ? [handle] : post.signature === "url" ? [address] : [handle, address];
+}
+
 /**
  * The signature on every post: the brush-stroke name, then handle and/or address, and (on by
- * default) a "Hire me" button at the far right, cut like the site's primary button.
+ * when switched on) a "Hire me" button at the far right, cut like the site's primary button.
  */
-export function Signature({ post }: { post: Pick<Post, "signature" | "hireMe"> }) {
+export function Signature({ post }: { post: SignaturePost }) {
   const s = useSize();
   const k = s.k;
   const dark = useDark();
-  const host = site.url.replace(/^https?:\/\//, "");
-  const parts = post.signature === "handle" ? [site.handle] : post.signature === "url" ? [host] : [site.handle, host];
+  const parts = signatureParts(post);
   // big enough to read at feed size (~375px wide): ~10px for the name and the handle
   const scale = 1.7 * k;
   const hire = post.hireMe !== false;

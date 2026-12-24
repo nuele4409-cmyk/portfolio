@@ -243,7 +243,9 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     shots: [],
     theme: "paper",
     signature: "both",
-    hireMe: true,
+    network: "instagram",
+    link: "site",
+    hireMe: false,
     showLinks: true,
     split: 46,
     beforeLabel: "before",
@@ -288,5 +290,7 @@ export function normalise(post: Post): Post {
     hiddenSlides: post.hiddenSlides ?? [],
     tag: post.tag ?? "",
     credit: post.credit ?? "",
+    network: post.network ?? "instagram",
+    link: post.link ?? "site",
   };
 }

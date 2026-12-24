@@ -2,10 +2,9 @@
 
 import { PhoneFrame } from "@/components/mockups/Frames";
 import { isDarkHex } from "@/components/mockups/ProjectVisual";
-import { site } from "@/data/portfolio";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
-import { Device, FitTitle, Grain, PostCanvas, ShotImage, useSize, useTheme, VisualBox } from "../kit";
+import { Device, FitTitle, Grain, PostCanvas, ShotImage, signatureParts, useSize, useTheme, VisualBox } from "../kit";
 import { frameRatio, type Rect } from "../geometry";
 import type { Post } from "../model";
 import { Eyebrow } from "./Showcase";
@@ -52,8 +51,7 @@ export function Board({ post }: { post: Post }) {
 /** One row under the screens: what it is and its name on the left, the signature on the right. */
 function Footer({ post, fk, style, dark }: { post: Post; fk: number; style: React.CSSProperties; dark: boolean }) {
   const title = post.title || post.name || " ";
-  const host = site.url.replace(/^https?:\/\//, "");
-  const parts = post.signature === "handle" ? [site.handle] : post.signature === "url" ? [host] : [site.handle, host];
+  const parts = signatureParts(post);
   const logo = 1.25 * fk;
   return (
     <div className="absolute z-20 flex items-end justify-between" style={{ ...style, gap: 28 * fk }}>

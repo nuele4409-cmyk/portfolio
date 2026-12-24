@@ -1,9 +1,8 @@
 "use client";
 
-import { site } from "@/data/portfolio";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
-import { Device, FitTitle, Grain, HandNote, PostCanvas, ShotImage, Stamp, useSize, useTheme, VisualBox } from "../kit";
+import { Device, FitTitle, Grain, HandNote, PostCanvas, ShotImage, signatureParts, Stamp, useSize, useTheme, VisualBox } from "../kit";
 import { frameRatio, type Rect } from "../geometry";
 import type { Post, Shot } from "../model";
 
@@ -186,8 +185,7 @@ export function Eyebrow({ text, centred, scale = 1 }: { text: string; centred: b
  */
 function Band({ post, top, bk, rowH, dark }: { post: Post; top: number; bk: number; rowH: number; dark: boolean }) {
   const s = useSize();
-  const host = site.url.replace(/^https?:\/\//, "");
-  const parts = post.signature === "handle" ? [site.handle] : post.signature === "url" ? [host] : [site.handle, host];
+  const parts = signatureParts(post);
   const hire = post.hireMe !== false;
   const logo = (rowH * 0.66) / 42;
   const credit = post.credit.trim();
