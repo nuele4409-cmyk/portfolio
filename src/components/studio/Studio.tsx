@@ -7,11 +7,12 @@ import { SketchOutline } from "@/components/ui/SketchOutline";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/portfolio";
 import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
-import { HANDLES, MAX, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
+import { HANDLES, MAX, overLimit, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
 import { allSlides, carouselSlides, PostImage, slideCount } from "./templates";
 import { clearDraft, loadDraft, saveDraft, type Draft } from "./draft";
 import { zip } from "./zip";
+import { findClipped } from "./kit";
 
 /* ───────────────────────── small form pieces ───────────────────────── */
 
@@ -177,10 +178,16 @@ function CarouselFields({ post, set }: { post: Post; set: SetField }) {
 /* ───────────────────────── preview ───────────────────────── */
 
 /** The post at its real size, scaled down to fit the panel (the export draws the real-size node). */
-function Preview({ post, slide, guide }: { post: Post; slide: number; guide: boolean }) {
+function Preview({ post, slide, guide, onClipped }: { post: Post; slide: number; guide: boolean; onClipped: (list: string[]) => void }) {
   const size = SIZES[post.size];
   const ref = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.4);
+  // after each change settles (headlines fitted, fonts in), look for text that won't show whole
+  useEffect(() => {
+    const t = setTimeout(() => canvas.current && onClipped(findClipped(canvas.current)), 500);
+    return () => clearTimeout(t);
+  }, [post, slide, onClipped]);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -193,7 +200,7 @@ function Preview({ post, slide, guide }: { post: Post; slide: number; guide: boo
   return (
     <div ref={ref} className="relative grid min-h-0 flex-1 place-items-center">
       <div className="shadow-lift" style={{ width: size.w * scale, height: size.h * scale }}>
-        <div className="relative origin-top-left" style={{ width: size.w, height: size.h, transform: `scale(${scale})` }}>
+        <div ref={canvas} className="relative origin-top-left" style={{ width: size.w, height: size.h, transform: `scale(${scale})` }}>
           <PostImage post={post} slide={slide} guide={guide} />
         </div>
       </div>
@@ -241,6 +248,8 @@ export function Studio({ projects }: { projects: Project[] }) {
   const [shotsTouched, setShotsTouched] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [format, setFormat] = useState<Format>("png");
+  const [clipped, setClipped] = useState<string[]>([]);
+  const onClipped = useCallback((list: string[]) => setClipped((prev) => (prev.join("\n") === list.join("\n") ? prev : list)), []);
   const stage = useRef<HTMLDivElement>(null);
   const preset = presets.find((p) => p.id === presetId) ?? presets[0];
 
@@ -333,8 +342,15 @@ export function Studio({ projects }: { projects: Project[] }) {
     try {
       // let the full-size copies mount and fit their headlines
       await new Promise((r) => setTimeout(r, 60));
+      await document.fonts?.ready;
       const nodes = Array.from(stage.current?.querySelectorAll<HTMLElement>("[data-export]") ?? []);
       const count = slideCount(post);
+      // too long or cut off: say so before anything is saved
+      const issues = [...overLimit(post), ...nodes.slice(0, count).flatMap((n, i) => findClipped(n).map((t) => (post.template === "carousel" ? `p. ${String(i + 1).padStart(2, "0")}: “${t}” is cut off` : `“${t}” is cut off`)))];
+      if (issues.length && !confirm(`Some text won't show whole:\n\n• ${issues.join("\n• ")}\n\nExport anyway?`)) {
+        setMessage("Export stopped: shorten the text marked in red, then try again.");
+        return;
+      }
       const urls: string[] = [];
       for (const node of nodes.slice(0, count)) urls.push(await renderImage(node, post, format));
       if (post.template !== "carousel") {
@@ -487,6 +503,7 @@ export function Studio({ projects }: { projects: Project[] }) {
           <Section title="Words">
             <Text label={t === "shipped" || t === "carousel" ? "Title (product name)" : "Title"} value={post.title} onChange={(v) => set("title", v)} max={MAX.title} placeholder="Wrap words in *stars* to highlight them" />
             {t !== "showcase" && t !== "board" && <Text label={t === "shipped" ? "The problem it solves, in one line" : "Subtitle"} value={post.subtitle} onChange={(v) => set("subtitle", v)} max={MAX.subtitle} area rows={2} />}
+            {t === "shipped" && <Text label="Label (before the name, above the title)" value={post.label} onChange={(v) => set("label", v)} max={MAX.label} placeholder="Coming soon" />}
             {(t === "showcase" || t === "board") && <Text label="Category (above the name)" value={post.tag} onChange={(v) => set("tag", v)} max={MAX.tag} placeholder="Mobile app" />}
             {t === "showcase" && <Text label="Line on the cover" value={post.credit} onChange={(v) => set("credit", v)} max={MAX.credit} placeholder="Designed & built by Big NIFS" />}
             {(t === "now-building" || t === "shipped" || t === "client") && (
@@ -710,7 +727,15 @@ export function Studio({ projects }: { projects: Project[] }) {
         {post.shots.length === 0 && (
           <p className="font-hand text-[22px] font-semibold text-crimson">no screenshots yet: drop one in on the left and the picture side fills in</p>
         )}
-        <Preview post={post} slide={t === "carousel" ? shown : 0} guide={guide} />
+        {(() => {
+          const issues = [...overLimit(post), ...clipped.map((c) => `“${c}” is cut off`)];
+          return issues.length ? (
+            <div role="status" className="rounded-[12px] border-[1.5px] border-crimson/40 bg-[#FBEDEA] px-4 py-2.5 text-[14px] font-bold text-crimson">
+              Some text won&rsquo;t show whole{t === "carousel" ? " on this slide" : ""}: {issues.join(" · ")}. Shorten it before you export.
+            </div>
+          ) : null;
+        })()}
+        <Preview post={post} slide={t === "carousel" ? shown : 0} guide={guide} onClipped={onClipped} />
         <p aria-live="polite" className="min-h-[24px] text-[14px] font-bold text-ink-muted">
           {busy ?? message}
         </p>

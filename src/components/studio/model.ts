@@ -46,7 +46,7 @@ export const TEMPLATES: { id: TemplateId; label: string; hint: string }[] = [
   { id: "carousel", label: "Carousel", hint: "The whole story: cover, problem, how it works, one big screen per slide, features, who built it, results, link" },
 ];
 
-export const STAMPS = ["IN PROGRESS", "SHIPPED", "LIVE", "CLIENT WORK"] as const;
+export const STAMPS = ["IN PROGRESS", "COMING SOON", "PUBLIC BETA", "LIVE", "BUILT", "SHIPPED", "CLIENT WORK"] as const;
 export type Stamp = (typeof STAMPS)[number] | "";
 
 export type Frame = "phone" | "browser" | "none";
@@ -131,6 +131,8 @@ export type Post = {
   clientName: string;
   clientPermission: boolean;
   result: string;
+  /** Shipped: the word before the name in the small label above the title ("Coming soon · Slipcard") */
+  label: string;
   /** Showcase: the category above the name ("Mobile app") and the line on the cover at the bottom */
   tag: string;
   credit: string;
@@ -155,4 +157,40 @@ export type Post = {
   hiddenSlides: string[];
 };
 
-export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80 } as const;
+export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80, label: 24 } as const;
+
+/** Fields longer than the studio allows (a preset can load one; the form won't let you type past it). */
+export function overLimit(post: Post): string[] {
+  const out: string[] = [];
+  const check = (label: string, value: string | undefined, max: number) => {
+    if (value && value.length > max) out.push(`${label} (${value.length}/${max})`);
+  };
+  check("Title", post.title, MAX.title);
+  check("Subtitle", post.subtitle, MAX.subtitle);
+  post.body.forEach((b, i) => check(`Proof line ${i + 1}`, b, MAX.body));
+  post.notes.forEach((n, i) => check(`Handwritten note ${i + 1}`, n.text, MAX.note));
+  check("Before label", post.beforeLabel, MAX.note);
+  check("After label", post.afterLabel, MAX.note);
+  check("Code / steps", post.code, MAX.code);
+  check("Result line", post.result, MAX.result);
+  check("Category", post.tag, MAX.tag);
+  check("Label", post.label, MAX.label);
+  check("Line on the cover", post.credit, MAX.credit);
+  if (post.template === "carousel") {
+    check("Status", post.status, MAX.status);
+    check("The problem", post.problem, MAX.problem);
+    post.pains.forEach((p, i) => check(`Pain point ${i + 1}`, p, MAX.pain));
+    check("What it does", post.solution, MAX.solution);
+    post.steps.forEach((p, i) => check(`Step ${i + 1}`, p, MAX.step));
+    post.features.forEach((f, i) => {
+      check(`Feature ${i + 1}`, f.title, MAX.featureTitle);
+      check(`Feature ${i + 1} line`, f.body, MAX.featureBody);
+    });
+    check("My role", post.role, MAX.role);
+    check("Team", post.team, MAX.team);
+    check("Built with", post.tools, MAX.tools);
+    check("Call to action", post.cta, MAX.cta);
+    post.shots.forEach((sh, i) => check(`Screen ${i + 1} line`, sh.detail, MAX.detail));
+  }
+  return out;
+}

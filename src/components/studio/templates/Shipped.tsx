@@ -15,7 +15,7 @@ export function Shipped({ post }: { post: Post }) {
     <Shell
       post={post}
       textRatio={0.42}
-      head={<Head kicker={`Shipped · ${post.name}`} title={post.title} sub={post.subtitle} lines={post.body} scale={1.08} after={links} />}
+      head={<Head kicker={`${post.label.trim() || "Shipped"} · ${post.name}`} title={post.title} sub={post.subtitle} lines={post.body} scale={1.08} after={links} />}
       visual={(box) => {
         if (!shot) return null;
         const f = fitFrame(post.frame, box, { shot, maxW: post.frame === "phone" ? box.w * 0.7 : undefined });

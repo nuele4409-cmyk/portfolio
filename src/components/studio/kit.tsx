@@ -100,7 +100,11 @@ export function FitTitle({ text, max, min, lines, className, style }: { text: st
         }
       }
       best = Math.floor(best);
+      // past the design floor, or still not fitting: the export warns about it
+      const over = best < min - 0.5 || !fits(best);
       el.style.fontSize = `${best}px`;
+      if (over) el.dataset.overfit = "";
+      else delete el.dataset.overfit;
       setSize(best);
     };
     fit();
@@ -472,6 +476,35 @@ export function Signature({ post }: { post: SignaturePost }) {
   );
 }
 
+/* ───────────────────────── checks before export ───────────────────────── */
+
+/**
+ * Text on a drawn post that won't show whole: a headline or text box squeezed below its smallest
+ * size, a one-line label cut with "…", or words running off the post. Returns the start of each.
+ */
+export function findClipped(root: HTMLElement): string[] {
+  const out = new Set<string>();
+  const say = (el: Element) => {
+    const t = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+    if (t) out.add(t.length > 40 ? `${t.slice(0, 38)}…` : t);
+  };
+  root.querySelectorAll("[data-overfit]").forEach(say);
+  root.querySelectorAll<HTMLElement>(".truncate").forEach((el) => el.scrollWidth > el.clientWidth + 1 && say(el));
+  const box = root.getBoundingClientRect();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    // the deboss watermark bleeds off the post on purpose; it's aria-hidden like other decoration
+    if (!n.textContent?.trim() || !el || el.closest(".sr-only, [aria-hidden]")) continue;
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (r.left < box.left - 2 || r.right > box.right + 2 || r.top < box.top - 2 || r.bottom > box.bottom + 2) say(el);
+  }
+  return [...out];
+}
+
 /* ───────────────────────── screenshots & frames ───────────────────────── */
 
 /** A screenshot filling its box: cropped (never stretched), focus and zoom from the controls. */
@@ -687,7 +720,11 @@ export function FitBox({ children, max, min, className, style, deps }: { childre
         }
       }
       best = Math.floor(best);
+      // past the design floor, or still not fitting: the export warns about it
+      const over = best < min - 0.5 || !fits(best);
       el.style.fontSize = `${best}px`;
+      if (over) el.dataset.overfit = "";
+      else delete el.dataset.overfit;
       setSize(best);
     };
     fit();

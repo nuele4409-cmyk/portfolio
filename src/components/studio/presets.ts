@@ -89,26 +89,58 @@ const SHOT_TEXT: Record<string, Record<string, { caption?: string; detail?: stri
 /** The products the portfolio says are Nexus Core's own ("home of INSIDE! and UTME PrepGrid"). */
 const NEXUS_PRODUCTS = ["inside", "utme-prepgrid"];
 
-const stampFor = (p: Project): Stamp => (p.platforms.some((x) => x.kind === "web" && !/github\.com/.test(x.href)) ? "LIVE" : "SHIPPED");
+/**
+ * Where a project really is, from its status on the site: the small label ("Coming soon · Slipcard")
+ * and the stamp. Nothing is called shipped before it is.
+ */
+export function statusOf(p: Project): { label: string; stamp: Stamp } {
+  const s = (p.status ?? "").toLowerCase();
+  const live = p.platforms.some((x) => x.kind === "web" && !/github\.com/.test(x.href));
+  if (/coming|release|soon|waitlist/.test(s)) return { label: "Coming soon", stamp: "COMING SOON" };
+  if (/beta/.test(s)) return { label: "Public beta", stamp: "PUBLIC BETA" };
+  if (/prototype/.test(s)) return { label: "Live prototype", stamp: "LIVE" };
+  if (live || /live/.test(s)) return { label: "Live", stamp: "LIVE" };
+  if (/github|code|built/.test(s)) return { label: "Built", stamp: "BUILT" };
+  return { label: "Shipped", stamp: "SHIPPED" };
+}
+
+/**
+ * A title that fits the studio's 72 characters. Most taglines already do; the longer ones get a
+ * shorter wording of the same line (nothing new is claimed), else they're cut at a natural break.
+ */
+const SHORT_TAGLINE: Record<string, string> = {
+  slipcard: "Branded invoices and receipts, sent on WhatsApp in seconds.",
+  payproof: "Escrow for WhatsApp sellers: payments checked with the bank.",
+};
+export function shortTagline(p: Project, max = 72): string {
+  const t = p.caseStudy.tagline;
+  if (t.length <= max) return t;
+  if (SHORT_TAGLINE[p.slug]) return SHORT_TAGLINE[p.slug];
+  const cut = t.slice(0, max);
+  const at = Math.max(cut.lastIndexOf(":"), cut.lastIndexOf(","), cut.lastIndexOf(" ·"));
+  return at > 24 ? `${cut.slice(0, at)}.` : `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
 
 function contentFor(p: Project): Preset["content"] {
   const cs = p.caseStudy;
   const first = cs.results[0];
   const resultLine = first ? `${first.value} · ${first.label}` : "";
+  const tagline = shortTagline(p);
+  const status = statusOf(p);
   const base: Preset["content"] = {
-    "now-building": { theme: "paper", title: cs.tagline, subtitle: "", body: p.metrics, notes: [{ text: p.annotation ?? "", x: 0.5, y: 0.5 }], stamp: "IN PROGRESS", split: 46 },
-    shipped: { theme: "navy", title: p.title, subtitle: cs.tagline, body: [], stamp: stampFor(p), showLinks: true },
-    spotlight: { theme: "kraft", title: cs.tagline, subtitle: "", notes: [] },
+    "now-building": { theme: "paper", title: tagline, subtitle: "", body: p.metrics, notes: [{ text: p.annotation ?? "", x: 0.5, y: 0.5 }], stamp: "IN PROGRESS", split: 46 },
+    shipped: { theme: "navy", title: p.title, subtitle: cs.tagline, body: [], stamp: status.stamp, label: status.label, showLinks: true },
+    spotlight: { theme: "kraft", title: tagline, subtitle: "", notes: [] },
     // one screenshot: "before" is the pencil sketch it started as
-    "before-after": { theme: "paper", title: cs.tagline, subtitle: "", beforeLabel: "the first sketch", afterLabel: "what I built", ...(p.visual.image ? { shotOrder: [p.visual.image] } : {}) },
+    "before-after": { theme: "paper", title: tagline, subtitle: "", beforeLabel: "the first sketch", afterLabel: "what I built", ...(p.visual.image ? { shotOrder: [p.visual.image] } : {}) },
     behind: {
       theme: "navy",
-      title: cs.decisions[0]?.title ?? cs.tagline,
+      title: cs.decisions[0]?.title ?? tagline,
       subtitle: cs.decisions[0]?.body ?? "",
       codeKind: "steps",
       code: cs.decisions.map((d) => d.title).join("\n"),
     },
-    client: { theme: "kraft", title: cs.tagline, subtitle: "", body: p.metrics, result: resultLine, clientName: p.title, clientPermission: false, stamp: "CLIENT WORK" },
+    client: { theme: "kraft", title: tagline, subtitle: "", body: p.metrics, result: resultLine, clientName: p.title, clientPermission: false, stamp: "CLIENT WORK" },
     carousel: {
       theme: "navy",
       title: p.title,
@@ -257,6 +289,7 @@ export function emptyPost(fields: ProductFields, template: TemplateId, size: Pos
     result: "",
     tag: "",
     credit: "",
+    label: "Shipped",
     status: "",
     problem: "",
     pains: ["", ""],
@@ -289,6 +322,7 @@ export function normalise(post: Post): Post {
     features: pad(post.features ?? [], 4, { title: "", body: "" }),
     hiddenSlides: post.hiddenSlides ?? [],
     tag: post.tag ?? "",
+    label: post.label ?? "Shipped",
     credit: post.credit ?? "",
     network: post.network ?? "instagram",
     link: post.link ?? "site",
