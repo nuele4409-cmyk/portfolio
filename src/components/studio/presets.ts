@@ -58,6 +58,8 @@ const STUDIO_EXTRAS: Record<string, Partial<Record<TemplateId, Partial<Post> & {
     showcase: { shotOrder: ["/images/work/slipcard-home.jpg", "/images/work/slipcard-receipt.jpg", "/images/work/slipcard-share.jpg"] },
     // "How it works" and the solution, as the Slipcard portfolio brief tells them
     carousel: {
+      // 27 currencies, 5 themes, no accounts: what's built in, not results
+      resultsLabel: "Built in",
       solution: "A professional invoice or receipt in about ten seconds, shared straight into a WhatsApp chat. No sign-up, works offline, and the data stays on the phone.",
       steps: [
         "Set up once: business name, logo and payout details",
@@ -96,6 +98,15 @@ const SUBHEAD: Record<string, string> = {
   slipcard: "Branded receipts, sent on WhatsApp in seconds.",
   payproof: "Payments checked with the bank, not screenshots.",
   oscess: "Crisis and peer support for students.",
+};
+
+/** The problem slide's pain points, each the case study's own point said in about 90 characters. */
+const PAINS: Record<string, string[]> = {
+  inside: ["Students miss academic updates and struggle to find past questions.", "Buying an event ticket or paying a student vendor takes too much effort."],
+  "utme-prepgrid": ["Without timed, realistic practice, strong students lose marks to poor timing."],
+  slipcard: ["A photo of a handwritten slip doesn't build trust, and it's easy to fake.", "Invoicing apps are built for accountants and desktops, not for a WhatsApp chat."],
+  payproof: ["Checking every transfer by hand is slow.", "Buyers have to trust the seller to deliver once they've paid."],
+  oscess: ["In a crisis, people need something calm and fast that doesn't make them search."],
 };
 
 /** The products the portfolio says are Nexus Core's own ("home of INSIDE! and UTME PrepGrid"). */
@@ -157,9 +168,14 @@ function contentFor(p: Project): Preset["content"] {
       theme: "navy",
       title: p.title,
       subtitle: cs.tagline,
+      subhead: SUBHEAD[p.slug] ?? shortTagline(p, 60),
+      notes: [{ text: p.annotation ?? "", x: 0.5, y: 0.3 }],
+      noteSide: "left",
+      beforeLabel: "the first sketch",
+      afterLabel: "the final screen",
       status: p.status ?? "",
       problem: cs.problem[0] ?? "",
-      pains: cs.problem.slice(1, 3),
+      pains: PAINS[p.slug] ?? cs.problem.slice(1, 3),
       solution: cs.exploration.intro,
       steps: [],
       features: cs.decisions.slice(0, 4).map((d) => ({ title: d.title, body: d.body })),

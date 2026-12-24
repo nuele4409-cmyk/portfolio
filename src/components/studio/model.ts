@@ -172,10 +172,12 @@ export type Post = {
   watermark: boolean;
 };
 
-export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 220, solution: 420, step: 90, featureTitle: 40, featureBody: 140, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80, label: 24, subhead: 60, entry: 6, resultsLabel: 18 } as const;
+export const MAX = { title: 72, subtitle: 120, body: 40, note: 32, code: 420, problem: 260, result: 70, cta: 60, status: 48, pain: 100, solution: 420, step: 90, featureTitle: 40, featureBody: 150, role: 70, team: 60, tools: 240, detail: 120, tag: 28, credit: 80, label: 24, subhead: 60, entry: 6, resultsLabel: 18 } as const;
 
 /** Fields longer than the studio allows (a preset can load one; the form won't let you type past it). */
-export function overLimit(post: Post): string[] {
+export function overLimit(post: Post, slides?: string[]): string[] {
+  // a carousel: only the slides that export (kinds), when known
+  const has = (kind: string) => !slides || slides.includes(kind);
   const out: string[] = [];
   const check = (label: string, value: string | undefined, max: number) => {
     if (value && value.length > max) out.push(`${label} (${value.length}/${max})`);
@@ -184,8 +186,10 @@ export function overLimit(post: Post): string[] {
   check("Subtitle", post.subtitle, MAX.subtitle);
   post.body.forEach((b, i) => check(`Proof line ${i + 1}`, b, MAX.body));
   post.notes.forEach((n, i) => check(`Handwritten note ${i + 1}`, n.text, MAX.note));
-  check("Before label", post.beforeLabel, MAX.note);
-  check("After label", post.afterLabel, MAX.note);
+  if (post.template === "before-after" || has("sketch")) {
+    check("Before label", post.beforeLabel, MAX.note);
+    check("After label", post.afterLabel, MAX.note);
+  }
   check("Code / steps", post.code, MAX.code);
   check("Result line", post.result, MAX.result);
   check("Category", post.tag, MAX.tag);
@@ -194,21 +198,28 @@ export function overLimit(post: Post): string[] {
   check("Entry number", post.entry, MAX.entry);
   check("Line on the cover", post.credit, MAX.credit);
   if (post.template === "carousel") {
-    check("Status", post.status, MAX.status);
-    check("The problem", post.problem, MAX.problem);
-    post.pains.forEach((p, i) => check(`Pain point ${i + 1}`, p, MAX.pain));
-    check("What it does", post.solution, MAX.solution);
-    post.steps.forEach((p, i) => check(`Step ${i + 1}`, p, MAX.step));
-    post.features.forEach((f, i) => {
-      check(`Feature ${i + 1}`, f.title, MAX.featureTitle);
-      check(`Feature ${i + 1} line`, f.body, MAX.featureBody);
-    });
-    check("My role", post.role, MAX.role);
-    check("Team", post.team, MAX.team);
-    check("Built with", post.tools, MAX.tools);
-    check("Call to action", post.cta, MAX.cta);
-    check("Results label", post.resultsLabel, MAX.resultsLabel);
-    post.shots.forEach((sh, i) => check(`Screen ${i + 1} line`, sh.detail, MAX.detail));
+    if (has("cover") || has("cta")) check("Status", post.status, MAX.status);
+    if (has("problem")) {
+      check("The problem", post.problem, MAX.problem);
+      post.pains.forEach((p, i) => check(`Pain point ${i + 1}`, p, MAX.pain));
+    }
+    if (has("how")) {
+      check("What it does", post.solution, MAX.solution);
+      post.steps.forEach((p, i) => check(`Step ${i + 1}`, p, MAX.step));
+    }
+    if (has("features"))
+      post.features.forEach((f, i) => {
+        check(`Feature ${i + 1}`, f.title, MAX.featureTitle);
+        check(`Feature ${i + 1} line`, f.body, MAX.featureBody);
+      });
+    if (has("built")) {
+      check("My role", post.role, MAX.role);
+      check("Team", post.team, MAX.team);
+      check("Built with", post.tools, MAX.tools);
+    }
+    if (has("cta")) check("Call to action", post.cta, MAX.cta);
+    if (has("results")) check("Results label", post.resultsLabel, MAX.resultsLabel);
+    if (has("screen")) post.shots.forEach((sh, i) => check(`Screen ${i + 1} line`, sh.detail, MAX.detail));
   }
   return out;
 }

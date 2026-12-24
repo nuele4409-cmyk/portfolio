@@ -25,8 +25,8 @@ export function FieldHead({ post, kicker, row = false, after }: { post: Post; ki
   const title = post.title || post.name || " ";
   return (
     <div className="flex flex-col items-start">
-      <Eyebrow text={kicker} centred={false} scale={row ? (post.frame === "browser" ? 0.8 : 1) : 1.05} />
-      <FitTitle text={title.includes("*") ? title : `*${title}*`} max={NAME.max * k} min={NAME.min * k} lines={row ? 2 : 1} className="w-full" style={{ marginTop: 14 * k, paddingInline: "0.2em", marginLeft: "-0.2em", overflowWrap: "normal" }} />
+      {kicker && <Eyebrow text={kicker} centred={false} scale={row ? (post.frame === "browser" ? 0.8 : 1) : 1.05} />}
+      <FitTitle text={title.includes("*") ? title : `*${title}*`} max={NAME.max * k} min={NAME.min * k} lines={row ? 2 : 1} className="w-full" style={{ marginTop: kicker ? 14 * k : 0, paddingInline: "0.2em", marginLeft: "-0.2em", overflowWrap: "normal" }} />
       {post.subhead.trim() && <FitTitle sub text={post.subhead} max={SUB.max * k} min={SUB.min * k} lines={row ? 3 : 2} className="w-full" style={{ marginTop: 14 * k }} />}
       {after}
     </div>
@@ -72,7 +72,8 @@ const ratioOf = (frame: Frame, shot: Shot) => (frame === "none" ? Math.min(shot.
  * (from VisualBox); `bleed` is how far past it the picture may reach.
  */
 export function SketchStage({ post, box, bleed = { l: 0, r: 0 }, shot = post.shots[0] }: { post: Post; box: { w: number; h: number }; bleed?: { l: number; r: number }; shot?: Shot }) {
-  const { k } = useSize();
+  const { k, flow } = useSize();
+  const row = flow === "row";
   const dark = useDark();
   if (!shot) return null;
   const X0 = -bleed.l;
@@ -82,7 +83,6 @@ export function SketchStage({ post, box, bleed = { l: 0, r: 0 }, shot = post.sho
   const note = post.notes[0] ?? { text: "", x: 0.5, y: 0.3 };
   const text = note.text.trim();
   const left = post.noteSide !== "right";
-  const row = useSize().flow === "row";
   const fs0 = (tall || !row ? 46 : 36) * k;
   let device: Rect;
   let sketch: Rect & { rotate: number };

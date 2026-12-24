@@ -381,13 +381,13 @@ export function NotebookPage({ children, className, style }: { children: ReactNo
 }
 
 /** "Admit one" ticket stub from the margin-notes board, for a result. */
-export function Ticket({ value, label, className, style }: { value?: string; label: string; className?: string; style?: CSSProperties }) {
+export function Ticket({ value, label, className, style, tag = "Result" }: { value?: string; label: string; className?: string; style?: CSSProperties; /** The word down the stub */ tag?: string }) {
   const { k, id } = useSize();
   return (
     <div className={cn("relative flex overflow-hidden bg-[#F6F8FC] text-ink shadow-[0_14px_22px_-12px_rgba(27,35,51,0.55)]", className)} style={{ borderRadius: 12 * k, ...style }}>
       <div className="flex shrink-0 items-center justify-center border-r-2 border-dashed border-[#1A2132]/25 bg-gold" style={{ width: 62 * k }}>
-        <span className="rotate-180 font-sans font-bold uppercase text-accent-ink [writing-mode:vertical-rl]" style={{ fontSize: 14 * k, letterSpacing: "0.3em" }}>
-          Result
+        <span className="rotate-180 font-sans font-bold uppercase text-accent-ink [writing-mode:vertical-rl]" style={{ fontSize: 14 * k, letterSpacing: "0.3em", whiteSpace: "nowrap" }}>
+          {tag.trim() || "Result"}
         </span>
       </div>
       <div className="min-w-0 flex-1" style={{ padding: `${18 * k}px ${24 * k}px ${20 * k}px` }}>

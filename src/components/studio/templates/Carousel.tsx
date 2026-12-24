@@ -8,10 +8,12 @@ import { ClothBoard, contentBox, Mat, ThemeProvider, useDark, useTheme, Device, 
 import { fitFrame } from "../geometry";
 import type { Post, Shot, Theme } from "../model";
 import { titleSpec } from "./parts";
+import { PairVisual } from "./BeforeAfter";
+import { FieldHead, fieldNotes, SketchStage } from "./SketchFinal";
 
 /* ───────────────────────── which slides ───────────────────────── */
 
-export type SlideKind = "cover" | "problem" | "how" | "screen" | "features" | "built" | "results" | "cta";
+export type SlideKind = "cover" | "problem" | "sketch" | "how" | "screen" | "features" | "built" | "results" | "cta";
 export type SlideDef = { id: string; kind: SlideKind; label: string; shot?: Shot };
 
 const filled = (s?: string) => Boolean(s?.trim());
@@ -26,6 +28,7 @@ export function carouselShots(post: Post) {
 export function allSlides(post: Post): SlideDef[] {
   const list: SlideDef[] = [{ id: "cover", kind: "cover", label: "Cover" }];
   if (filled(post.problem)) list.push({ id: "problem", kind: "problem", label: "Problem" });
+  if (post.shots[0]) list.push({ id: "sketch", kind: "sketch", label: "Sketch to final" });
   if (filled(post.solution) || post.steps?.some(filled)) list.push({ id: "how", kind: "how", label: "How it works" });
   carouselShots(post).forEach((shot, i) => list.push({ id: `screen:${shot.id}`, kind: "screen", label: `Screen ${i + 1}`, shot }));
   if (post.features?.some((f) => filled(f.title))) list.push({ id: "features", kind: "features", label: "Features" });
@@ -35,9 +38,32 @@ export function allSlides(post: Post): SlideDef[] {
   return list;
 }
 
-/** The slides that export: all of them minus the ones switched off (never none). */
+/** The short carousel: cover, problem, sketch to final, two screens, call to action. */
+const inShort = (list: SlideDef[]) => {
+  const screens = list.filter((s) => s.kind === "screen").slice(0, 2);
+  return list.filter((s) => ["cover", "problem", "sketch", "cta"].includes(s.kind) || screens.includes(s));
+};
+
+/**
+ * Every slide of this version (full or short), in your order: slides you've moved keep the place you
+ * gave them; one that's new since (a screenshot added) comes in after the slide it follows in the story.
+ */
+export function orderedSlides(post: Post): SlideDef[] {
+  const story = post.length === "short" ? inShort(allSlides(post)) : allSlides(post);
+  const order = post.slideOrder ?? [];
+  if (!order.length) return story;
+  const out = order.map((id) => story.find((s) => s.id === id)).filter((s): s is SlideDef => Boolean(s));
+  story.forEach((s, i) => {
+    if (out.includes(s)) return;
+    const before = story.slice(0, i).reverse().find((x) => out.includes(x));
+    out.splice(before ? out.indexOf(before) + 1 : 0, 0, s);
+  });
+  return out;
+}
+
+/** The slides that export: this version's, in your order, minus the ones switched off (never none). */
 export function carouselSlides(post: Post): SlideDef[] {
-  const all = allSlides(post);
+  const all = orderedSlides(post);
   const hidden = post.hiddenSlides ?? [];
   const on = all.filter((s) => !hidden.includes(s.id));
   return on.length ? on : all.slice(0, 1);
@@ -142,35 +168,45 @@ function StatusPill({ text }: { text: string }) {
 
 /* ───────────────────────── slides ───────────────────────── */
 
+/**
+ * The cover: the Sketch + final layout, as the carousel's first page. The Field Notes entry, the name
+ * and a line under it, then the final screen with its sketch behind and the project's note.
+ */
 function Cover({ post, n }: { post: Post; n: number }) {
   const s = useSize();
   const k = s.k;
-  const shot = post.shots[0];
-  const t = titleSpec(s, s.id === "landscape" ? 1.05 : 1.12);
+  const row = s.flow === "row";
   return (
-    <Page post={post} n={n} kicker={`Case study · ${post.name}`}>
-      {() => (
-        <WordsAndScreen
-          post={post}
-          shot={shot}
-          words={
-            <>
-              <FitTitle text={post.title || post.name || " "} {...t} />
-              {filled(post.subtitle) && (
-                <Sub className="mt-[0.55em]" size={s.id === "landscape" ? 26 : 34}>
-                  {post.subtitle}
-                </Sub>
-              )}
-              {filled(post.status) && (
-                <div style={{ marginTop: 28 * k }}>
-                  <StatusPill text={post.status} />
-                </div>
-              )}
-              <HandNote text="swipe →" size={46} rotate={-4} style={{ marginTop: 30 * k }} />
-            </>
-          }
-        />
+    <Page post={post} n={n} kicker={fieldNotes(post)}>
+      {(box) => (
+        <div className="flex h-full" style={{ flexDirection: row ? "row" : "column", gap: (row ? 52 : 30) * k }}>
+          <div className={cn("flex shrink-0 flex-col", row && "justify-center")} style={row ? { width: box.w * (post.frame === "browser" ? 0.36 : 0.44) } : undefined}>
+            <FieldHead
+              post={post}
+              kicker=""
+              row={row}
+              after={
+                filled(post.status) && (
+                  <div style={{ marginTop: (row ? 26 : 20) * k }}>
+                    <StatusPill text={post.status} />
+                  </div>
+                )
+              }
+            />
+          </div>
+          <VisualBox className="min-h-0 min-w-0 flex-1">{(b) => <SketchStage post={post} box={b} />}</VisualBox>
+        </div>
       )}
+    </Page>
+  );
+}
+
+/** Where it started and where it ended up: the pencil sketch beside the final screen. */
+function SketchSlide({ post, n }: { post: Post; n: number }) {
+  const shot = post.shots[0];
+  return (
+    <Page post={post} n={n} kicker="Sketch to final" theme={post.theme === "kraft" ? "kraft" : "paper"}>
+      {(box) => <PairVisual post={post} box={box} b={shot} beforeLabel={post.beforeLabel.trim() || "the first sketch"} afterLabel={post.afterLabel.trim() || "the final screen"} />}
     </Page>
   );
 }
@@ -362,8 +398,9 @@ function Results({ post, n }: { post: Post; n: number }) {
   const k = s.k;
   const items = post.results.filter((r) => filled(r.value) || filled(r.label)).slice(0, 3);
   const row = s.flow === "row";
+  const tag = post.resultsLabel?.trim() || "Result";
   return (
-    <Page post={post} n={n} kicker="The result" theme={post.theme === "navy" ? "navy" : "paper"}>
+    <Page post={post} n={n} kicker={tag.toLowerCase() === "result" ? "The result" : capital(tag.toLowerCase())} theme={post.theme === "navy" ? "navy" : "paper"}>
       {() => (
         <div className="flex h-full items-center justify-center" style={{ flexDirection: row ? "row" : "column", gap: (row ? 40 : 46) * k }}>
           {items.map((r, i) => (
@@ -371,6 +408,7 @@ function Results({ post, n }: { post: Post; n: number }) {
               key={i}
               value={r.value}
               label={r.label}
+              tag={tag}
               className={row ? "flex-1" : "w-full"}
               style={{ rotate: `${[-1.6, 1.2, -0.8][i]}deg`, maxWidth: row ? undefined : 780 * k, scale: s.id === "story" ? "1.12" : undefined }}
             />
@@ -421,6 +459,8 @@ export function CarouselSlide({ post, index }: { post: Post; index: number }) {
       return <Cover post={post} n={n} />;
     case "problem":
       return <Problem post={post} n={n} />;
+    case "sketch":
+      return <SketchSlide post={post} n={n} />;
     case "how":
       return <How post={post} n={n} />;
     case "screen":

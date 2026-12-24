@@ -9,7 +9,7 @@ import type { Project } from "@/data/portfolio";
 import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
 import { HANDLES, MAX, overLimit, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
-import { allSlides, carouselSlides, PostImage, slideCount } from "./templates";
+import { allSlides, carouselSlides, orderedSlides, PostImage, slideCount } from "./templates";
 import { clearDraft, loadDraft, saveDraft, type Draft } from "./draft";
 import { zip } from "./zip";
 import { findClipped } from "./kit";
@@ -121,6 +121,45 @@ function SlideGroup({ post, set, ids, title, children }: { post: Post; set: SetF
   );
 }
 
+/** The slides in order, each with ↑ ↓ to move it; your order is kept as you edit. */
+function SlideOrder({ post, set }: { post: Post; set: SetField }) {
+  const slides = orderedSlides(post);
+  const hidden = post.hiddenSlides ?? [];
+  const move = (i: number, d: number) => {
+    const ids = slides.map((s) => s.id);
+    const j = i + d;
+    if (j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    set("slideOrder", ids);
+  };
+  return (
+    <div className="rounded-[12px] border border-rule bg-paper px-3 py-3">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-accent">Slide order</span>
+        {post.slideOrder.length > 0 && (
+          <button type="button" onClick={() => set("slideOrder", [])} className="text-[12px] font-bold text-accent underline">
+            Back to story order
+          </button>
+        )}
+      </div>
+      <ol className="mt-2 flex flex-col gap-1">
+        {slides.map((sl, i) => (
+          <li key={sl.id} className={cn("flex items-center gap-2 rounded-[8px] bg-white px-2 py-1 text-[13px] font-bold", hidden.includes(sl.id) && "opacity-45")}>
+            <span className="w-6 tabular-nums text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+            <span className="flex-1 truncate">{sl.label}</span>
+            <button type="button" aria-label={`Move ${sl.label} up`} disabled={i === 0} onClick={() => move(i, -1)} className="h-7 w-7 rounded-[6px] border border-rule-strong disabled:opacity-30">
+              ↑
+            </button>
+            <button type="button" aria-label={`Move ${sl.label} down`} disabled={i === slides.length - 1} onClick={() => move(i, 1)} className="h-7 w-7 rounded-[6px] border border-rule-strong disabled:opacity-30">
+              ↓
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function CarouselFields({ post, set }: { post: Post; set: SetField }) {
   const all = allSlides(post);
   const ids = (kind: string) => all.filter((x) => x.kind === kind).map((x) => x.id);
@@ -128,9 +167,22 @@ function CarouselFields({ post, set }: { post: Post; set: SetField }) {
   const count = slideCount(post);
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Choice
+          label="Carousel length"
+          value={post.length}
+          onChange={(v) => set("length", v)}
+          options={[
+            { id: "full", label: "Full story" },
+            { id: "short", label: "Short (6 slides)", hint: "Cover, problem, sketch to final, two screens, call to action" },
+          ]}
+        />
+      </div>
       <p className="text-[13px] font-semibold text-ink-muted">
         {count} slides. Each part below is one slide; untick one to leave it out. Every screenshot with a caption gets its own big slide (captions and “what it does” are under Screenshots).
+        {post.length === "short" && " Short keeps the cover, the problem, sketch to final, the first two screens and the call to action."}
       </p>
+      <SlideOrder post={post} set={set} />
       <SlideGroup post={post} set={set} ids={ids("cover")} title="Cover">
         <Text label="Status (optional)" value={post.status} max={MAX.status} onChange={(v) => set("status", v)} placeholder="Live · Coming soon to iPhone & Android" />
       </SlideGroup>
@@ -139,6 +191,12 @@ function CarouselFields({ post, set }: { post: Post; set: SetField }) {
         {post.pains.map((p, i) => (
           <Text key={i} label={`Pain point ${i + 1} (optional)`} value={p} max={MAX.pain} onChange={(v) => set("pains", list(post.pains, i, v))} area rows={2} />
         ))}
+      </SlideGroup>
+      <SlideGroup post={post} set={set} ids={ids("sketch")} title="Sketch to final">
+        <div className="grid grid-cols-2 gap-2">
+          <Text label="Sketch label" value={post.beforeLabel} max={MAX.note} onChange={(v) => set("beforeLabel", v)} />
+          <Text label="Final label" value={post.afterLabel} max={MAX.note} onChange={(v) => set("afterLabel", v)} />
+        </div>
       </SlideGroup>
       <SlideGroup post={post} set={set} ids={ids("how")} title="How it works">
         <Text label="What it does" value={post.solution} max={MAX.solution} onChange={(v) => set("solution", v)} area rows={3} />
@@ -161,6 +219,7 @@ function CarouselFields({ post, set }: { post: Post; set: SetField }) {
         <Text label="Built with (separate with · or commas)" value={post.tools} max={MAX.tools} onChange={(v) => set("tools", v)} area rows={3} />
       </SlideGroup>
       <SlideGroup post={post} set={set} ids={ids("results")} title="Results">
+        <Text label="Label on each ticket" value={post.resultsLabel} max={MAX.resultsLabel} onChange={(v) => set("resultsLabel", v)} placeholder="Result · or Built in, for features" />
         {post.results.map((r, i) => (
           <div key={i} className="grid grid-cols-[90px_1fr] gap-2">
             <input aria-label={`Result ${i + 1} figure`} value={r.value} maxLength={10} placeholder="7,000+" onChange={(e) => set("results", list(post.results, i, { ...r, value: e.target.value }))} className={inputCls} />
@@ -346,7 +405,7 @@ export function Studio({ projects }: { projects: Project[] }) {
       const nodes = Array.from(stage.current?.querySelectorAll<HTMLElement>("[data-export]") ?? []);
       const count = slideCount(post);
       // too long or cut off: say so before anything is saved
-      const issues = [...overLimit(post), ...nodes.slice(0, count).flatMap((n, i) => findClipped(n).map((t) => (post.template === "carousel" ? `p. ${String(i + 1).padStart(2, "0")}: “${t}” is cut off` : `“${t}” is cut off`)))];
+      const issues = [...overLimit(post, post.template === "carousel" ? carouselSlides(post).map((x) => x.kind) : undefined), ...nodes.slice(0, count).flatMap((n, i) => findClipped(n).map((t) => (post.template === "carousel" ? `p. ${String(i + 1).padStart(2, "0")}: “${t}” is cut off` : `“${t}” is cut off`)))];
       if (issues.length && !confirm(`Some text won't show whole:\n\n• ${issues.join("\n• ")}\n\nExport anyway?`)) {
         setMessage("Export stopped: shorten the text marked in red, then try again.");
         return;
@@ -519,16 +578,16 @@ export function Studio({ projects }: { projects: Project[] }) {
                 ))}
               </div>
             )}
-            {(t === "now-building" || t === "spotlight" || t === "showcase" || t === "sketch-final") && (
+            {(t === "now-building" || t === "spotlight" || t === "showcase" || t === "sketch-final" || t === "carousel") && (
               <div className="flex flex-col gap-3">
                 {(t === "spotlight" ? post.notes : post.notes.slice(0, 1)).map((n, i) => (
                   <div key={i} className="rounded-[12px] border border-rule bg-paper px-3 py-3">
-                    <Text label={`Handwritten note ${t === "spotlight" ? i + 1 : ""}`} value={n.text} max={MAX.note} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, text: v } : x)))} />
-                    {(t === "spotlight" || t === "sketch-final") && (
+                    <Text label={t === "carousel" ? "Handwritten note on the cover" : `Handwritten note ${t === "spotlight" ? i + 1 : ""}`} value={n.text} max={MAX.note} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, text: v } : x)))} />
+                    {(t === "spotlight" || t === "sketch-final" || t === "carousel") && (
                       <div className="mt-2 flex flex-col gap-1">
                         <Range label="Points at ↔" value={n.x} min={0} max={1} step={0.005} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, x: v } : x)))} />
                         <Range label="Points at ↕" value={n.y} min={0} max={1} step={0.005} onChange={(v) => set("notes", post.notes.map((x, j) => (j === i ? { ...x, y: v } : x)))} />
-                        {t === "sketch-final" && (
+                        {(t === "sketch-final" || t === "carousel") && (
                           <div className="mt-1 flex items-center gap-3 text-[13px] font-bold text-ink-graphite">
                             <span className="w-[68px] shrink-0">Note side</span>
                             <Choice
@@ -748,7 +807,7 @@ export function Studio({ projects }: { projects: Project[] }) {
           <p className="font-hand text-[22px] font-semibold text-crimson">no screenshots yet: drop one in on the left and the picture side fills in</p>
         )}
         {(() => {
-          const issues = [...overLimit(post), ...clipped.map((c) => `“${c}” is cut off`)];
+          const issues = [...overLimit(post, post.template === "carousel" ? carouselSlides(post).map((x) => x.kind) : undefined), ...clipped.map((c) => `“${c}” is cut off`)];
           return issues.length ? (
             <div role="status" className="rounded-[12px] border-[1.5px] border-crimson/40 bg-[#FBEDEA] px-4 py-2.5 text-[14px] font-bold text-crimson">
               Some text won&rsquo;t show whole{t === "carousel" ? " on this slide" : ""}: {issues.join(" · ")}. Shorten it before you export.
