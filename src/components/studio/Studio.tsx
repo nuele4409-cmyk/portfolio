@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, useSyncExternalStore } from "react";
 import { lockStudio } from "@/app/studio/actions";
 import { Logo } from "@/components/ui/Logo";
 import { SketchOutline } from "@/components/ui/SketchOutline";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/data/portfolio";
-import { dataUrlBytes, download, fileName, renderImage, sizeOf, type Format } from "./export";
+import { canShareFiles, dataUrlBytes, download, fileName, onPhone, readyImages, watchPhone, renderImage, sizeOf, type Format, type ReadyImage } from "./export";
 import { HANDLES, MAX, overLimit, SIZE_ORDER, SIZES, STAMPS, TEMPLATES, THEMES, type Frame, type Post, type Shot, type SizeId, type Stamp, type TemplateId } from "./model";
 import { deleteUserPreset, presetsFrom, emptyPost, loadUserPresets, makeShot, normalise, saveUserPreset, slugify, type Preset, type ProductFields } from "./presets";
 import { allSlides, carouselSlides, orderedSlides, PostImage, slideCount } from "./templates";
@@ -308,6 +308,10 @@ export function Studio({ projects }: { projects: Project[] }) {
   const [exporting, setExporting] = useState(false);
   const [format, setFormat] = useState<Format>("png");
   const [clipped, setClipped] = useState<string[]>([]);
+  // on a phone the finished images wait here, so a fresh tap can share them into Photos / Gallery
+  const [ready, setReady] = useState<ReadyImage[] | null>(null);
+  // follows the device (a touch screen without hover); false while server-rendering
+  const phone = useSyncExternalStore(watchPhone, onPhone, () => false);
   const onClipped = useCallback((list: string[]) => setClipped((prev) => (prev.join("\n") === list.join("\n") ? prev : list)), []);
   const stage = useRef<HTMLDivElement>(null);
   const preset = presets.find((p) => p.id === presetId) ?? presets[0];
@@ -412,7 +416,12 @@ export function Studio({ projects }: { projects: Project[] }) {
       }
       const urls: string[] = [];
       for (const node of nodes.slice(0, count)) urls.push(await renderImage(node, post, format));
-      if (post.template !== "carousel") {
+      if (onPhone()) {
+        // a download would land in Files / Downloads; the sheet saves to the gallery instead
+        const names = post.template === "carousel" ? urls.map((_, i) => fileName(post, i, format)) : [fileName(post, undefined, format)];
+        setReady(readyImages(urls, names, format));
+        setMessage(`${urls.length === 1 ? "Your image is" : `${urls.length} slides are`} ready to save to your phone`);
+      } else if (post.template !== "carousel") {
         download(urls[0], fileName(post, undefined, format));
         setMessage(`Saved ${fileName(post, undefined, format)} · ${sizeOf(urls[0])}`);
       } else if (mode === "zip") {
@@ -780,7 +789,11 @@ export function Studio({ projects }: { projects: Project[] }) {
               ]}
             />
           </span>
-          {t === "carousel" ? (
+          {phone ? (
+            <ExportButton onClick={() => exportPost("png")} disabled={!!busy} seed="png">
+              Save to phone
+            </ExportButton>
+          ) : t === "carousel" ? (
             <>
               <ExportButton onClick={() => exportPost("zip")} disabled={!!busy} seed="zip">
                 Download ZIP
@@ -821,6 +834,16 @@ export function Studio({ projects }: { projects: Project[] }) {
         </p>
       </main>
 
+      {ready && (
+        <ReadySheet
+          items={ready}
+          onClose={() => {
+            ready.forEach((r) => URL.revokeObjectURL(r.url));
+            setReady(null);
+          }}
+        />
+      )}
+
       {/* full-size copies, drawn only while exporting */}
       {exporting && (
         <div ref={stage} aria-hidden className="pointer-events-none fixed left-[-30000px] top-0">
@@ -831,6 +854,66 @@ export function Studio({ projects }: { projects: Project[] }) {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Phone export: the finished images, a Save to Photos button (the share sheet: "Save Image" on
+ * iPhone, Photos / Gallery on Android; a carousel goes in one go, in order), and press-and-hold on
+ * any picture as the fallback. Download stays as a last option for when a file is what's wanted.
+ */
+function ReadySheet({ items, onClose }: { items: ReadyImage[]; onClose: () => void }) {
+  const files = items.map((i) => i.file);
+  const share = canShareFiles(files);
+  const [note, setNote] = useState("");
+  const save = async () => {
+    try {
+      await navigator.share({ files });
+      setNote("Done. If you don’t see them, check Photos / Gallery for the newest pictures.");
+    } catch (e) {
+      // closing the share menu isn't an error
+      if (e instanceof Error && e.name === "AbortError") return;
+      setNote("Your phone wouldn’t open the share menu. Press and hold a picture below and choose Save to Photos (or Download image).");
+    }
+  };
+  const many = items.length > 1;
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Save to your phone" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 sm:items-center" onClick={onClose}>
+      <div className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-t-[22px] bg-paper-card p-5 shadow-lift sm:rounded-[22px]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="font-display text-[22px] font-semibold">{many ? `${items.length} slides ready` : "Ready to save"}</p>
+            <p className="mt-1 text-[14px] font-semibold text-ink-muted">
+              {share
+                ? `Tap Save to Photos, then choose “Save ${many ? `${items.length} Images` : "Image"}” on iPhone, or Photos / Gallery on Android.`
+                : "Press and hold a picture, then choose Save to Photos (or Download image)."}
+            </p>
+          </div>
+          <button type="button" onClick={onClose} className="shrink-0 rounded-full bg-paper-deep px-3 py-1.5 text-[14px] font-bold">
+            Close
+          </button>
+        </div>
+        {share && (
+          <button type="button" onClick={save} className="mt-4 h-12 w-full rounded-[12px] bg-accent font-display text-[17px] font-semibold text-paper-card shadow-[0_3px_0_theme(colors.accent.ink)] active:translate-y-[2px]">
+            Save to Photos
+          </button>
+        )}
+        {note && <p role="status" className="mt-3 text-[14px] font-bold text-ink-graphite">{note}</p>}
+        <div className={cn("mt-4 grid gap-3", many ? "grid-cols-2" : "grid-cols-1")}>
+          {items.map((it, i) => (
+            <figure key={it.name}>
+              {/* a real <img> so press-and-hold offers "Save to Photos" */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={it.url} alt={many ? `Slide ${i + 1}` : "Your post"} className="w-full rounded-[10px] border border-rule" />
+              {many && <figcaption className="mt-1 text-[12px] font-bold text-ink-muted">p. {String(i + 1).padStart(2, "0")}</figcaption>}
+            </figure>
+          ))}
+        </div>
+        <button type="button" onClick={() => items.forEach((it) => download(it.url, it.name))} className="mt-4 text-[14px] font-bold text-ink-muted underline underline-offset-4">
+          Download as {many ? "files" : "a file"} instead
+        </button>
+      </div>
     </div>
   );
 }

@@ -111,6 +111,12 @@ scale down rather than overflow.
   `utme-prepgrid-carousel-1080x1350.zip`.
 - Before drawing, the export waits for every font (Fraunces, Quicksand, Caveat and the 𓃵 glyph)
   and every image, then draws a full-size copy of the canvas. The file matches the preview.
+- **On a phone or tablet** the button says **Save to phone**. A plain download would land in Files
+  (iPhone) or Downloads (Android), not the gallery, so the finished images open in a sheet instead:
+  **Save to Photos** opens the share menu (choose "Save Image" / "Save 6 Images" on iPhone, or
+  Photos / Gallery on Android; a carousel goes in one go, in order). Pressing and holding a picture
+  there also saves it. "Download as a file instead" is still at the bottom. PNG slides are large
+  (up to about 11 MB each); pick **JPG** if your phone is slow to save them.
 - **Warnings:** a red box above the preview lists any field over its limit and any text that
   won't show whole (cut off, or too long to fit even at its smallest size). Exporting with a
   warning asks first; Cancel stops the export.

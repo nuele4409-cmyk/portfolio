@@ -75,6 +75,31 @@ export function dataUrlBytes(url: string) {
   return out;
 }
 
+/** A finished image, kept as a file so a phone can share it straight into Photos / Gallery. */
+export type ReadyImage = { name: string; url: string; file: File };
+
+export function readyImages(urls: string[], names: string[], format: Format): ReadyImage[] {
+  const type = format === "jpg" ? "image/jpeg" : "image/png";
+  return urls.map((u, i) => {
+    const file = new File([dataUrlBytes(u)], names[i], { type });
+    return { name: names[i], url: URL.createObjectURL(file), file };
+  });
+}
+
+/**
+ * Phones and tablets: a download there lands in Files (iPhone) or Downloads (Android), not the
+ * gallery. Only the share sheet, or pressing and holding an image, puts it in Photos / Gallery.
+ */
+const PHONE = "(hover: none) and (pointer: coarse)";
+export const onPhone = () => typeof window !== "undefined" && window.matchMedia(PHONE).matches;
+export const watchPhone = (change: () => void) => {
+  const m = window.matchMedia(PHONE);
+  m.addEventListener("change", change);
+  return () => m.removeEventListener("change", change);
+};
+
+export const canShareFiles = (files: File[]) => typeof navigator !== "undefined" && typeof navigator.canShare === "function" && navigator.canShare({ files });
+
 export function download(href: string, name: string) {
   const a = document.createElement("a");
   a.href = href;
