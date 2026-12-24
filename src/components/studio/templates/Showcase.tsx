@@ -35,8 +35,8 @@ export function Showcase({ post }: { post: Post }) {
   const note = post.notes[0]?.text.trim() ?? "";
   // with a browser the screens fan out from the middle: the note sits with the words instead
   const noteInHead = Boolean(note) && (row || post.frame === "browser");
-  // the screens run down to the band and slip just under its torn edge
-  const box = { left: s.safe.left, top: s.safe.top, width: s.w - s.safe.left - s.safe.right, height: bandTop - s.safe.top };
+  // the screens stop clear of the band's torn edge, never under it
+  const box = { left: s.safe.left, top: s.safe.top, width: s.w - s.safe.left - s.safe.right, height: bandTop - s.safe.top - 30 * k };
   // screens are pictures, not words: they may use the page out to a thin edge, past the text margins
   const edge = 30 * k;
   const bleed = { l: row ? 0 : s.safe.left - edge, r: s.safe.right - edge };
@@ -59,9 +59,6 @@ export function Showcase({ post }: { post: Post }) {
   );
 }
 
-/** Share of the middle screen's height that slips under the band. */
-const TUCK = 0.035;
-
 /**
  * The screens, as big as the page allows: three (the middle one in front, the sides lower and
  * tucked behind it), two side by side, or one. `bleed` is how far past the box they may reach.
@@ -78,18 +75,19 @@ function Screens({ post, box, note, bleed }: { post: Post; box: { w: number; h: 
   const side = id === "story" ? 0.8 : 0.84;
   // sides sit lower than the middle one: more so when the note goes above the left one
   const drop = note ? 0.13 : 0.09;
-  // tallest the middle screen can be: down to the band, plus the bit tucked under it
-  const tallest = box.h / (1 - TUCK);
+  // tallest the middle screen can be: down to the band, never into it
+  const tallest = box.h;
   let rects: Rect[];
   if (shots.length === 1) {
     const w = Math.min(tallest / r, W * 0.56);
     const h = w * r;
-    rects = [{ x: cx - w / 2, y: (box.h - h * (1 - TUCK)) / 2, w, h }];
+    rects = [{ x: cx - w / 2, y: (box.h - h) / 2, w, h }];
   } else if (shots.length === 2) {
     const g = 0.08;
-    const w = Math.min(tallest / r, W / (2 + g), W * 0.44);
+    // the lower one ends at the bottom of the space
+    const w = Math.min(tallest / (r * (1 + drop)), W / (2 + g), W * 0.44);
     const h = w * r;
-    const y0 = (box.h - h * (1 - TUCK)) / 2;
+    const y0 = (box.h - h * (1 + drop)) / 2;
     // the first screen is the main one: on the right, at the top; the second lower on the left
     rects = [
       { x: cx + (w * g) / 2, y: y0, w, h },
@@ -102,7 +100,7 @@ function Screens({ post, box, note, bleed }: { post: Post; box: { w: number; h: 
     const sw = cw * side;
     // spaced with a small gap when there's room, otherwise out to the edges and tucked behind
     const d = Math.min(cw / 2 + 0.06 * cw + sw / 2, (W - sw) / 2);
-    const y0 = (box.h - ch * (1 - TUCK)) / 2;
+    const y0 = (box.h - ch) / 2;
     const sy = y0 + ch * drop;
     rects = [
       { x: cx - cw / 2, y: y0, w: cw, h: ch },
