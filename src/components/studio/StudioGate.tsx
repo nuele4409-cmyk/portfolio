@@ -17,11 +17,8 @@ export function StudioGate({ locked = false }: { locked?: boolean }) {
           <Logo />
           <h1 className="mt-8 text-[34px] font-semibold leading-tight">Post studio</h1>
           {locked ? (
-            <p className="mt-4 text-[17px] font-medium leading-8 text-ink-graphite">
-              The studio is locked until a password is set. Add <code className="font-bold text-ink">STUDIO_PASSWORD</code> to the
-              environment (Vercel → Settings → Environment Variables, or <code className="font-bold text-ink">.env.local</code> on your
-              computer), then reload this page.
-            </p>
+            // the setup steps live in docs/studio.md: this page is public, so it doesn't say how the lock works
+            <p className="mt-4 text-[17px] font-medium leading-8 text-ink-graphite">The studio isn&rsquo;t open yet.</p>
           ) : (
             <form action={action} className="mt-6">
               <label htmlFor="studio-password" className="label-mono">
@@ -50,12 +47,9 @@ export function StudioGate({ locked = false }: { locked?: boolean }) {
                 </button>
               </div>
               {state.error && (
-                <div role="alert" className="mt-3 text-[15px] font-bold text-crimson">
-                  <p>{state.error}</p>
-                  <p className="mt-1 font-semibold text-ink-graphite">
-                    It must match STUDIO_PASSWORD in Vercel exactly, capital letters included. Tap Show to check what you typed. Changed it in Vercel? Redeploy first.
-                  </p>
-                </div>
+                <p role="alert" className="mt-3 text-[15px] font-bold text-crimson">
+                  {state.error}
+                </p>
               )}
               <button
                 type="submit"
