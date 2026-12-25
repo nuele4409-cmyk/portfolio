@@ -6,7 +6,7 @@ import { Snowflake } from "lucide-react";
 import { HOLIDAY_DROP_ENABLED } from "./config";
 import { setMode, setSnow, track, useHoliday } from "./store";
 
-// Nothing below loads until someone opens the drop (or has Holiday Mode on from before).
+// Nothing below loads until someone opens the gift (or had it open before, for the snow).
 const HolidayModal = dynamic(() => import("./HolidayModal").then((m) => m.HolidayModal), { ssr: false });
 const Snowfall = dynamic(() => import("./Snowfall").then((m) => m.Snowfall), { ssr: false });
 
@@ -19,9 +19,9 @@ const watchCalm = (change: () => void) => {
 export const useCalm = () => useSyncExternalStore(watchCalm, () => window.matchMedia(CALM).matches, () => true);
 
 /**
- * Holiday Drop v12.25: the ribboned gift in the corner. It never opens by itself. The first
- * open turns on Holiday Mode for the site (snow + a twinkle on buttons and links), which the
- * visitor can switch off from the modal or the little snowflake beside the gift.
+ * The Christmas gift in the corner. It opens by itself only from a shared link (?giveaway=1).
+ * The first open turns on the snow and a twinkle on buttons, which the visitor can switch off
+ * from the window or the little snowflake beside the gift.
  */
 export function HolidayDrop() {
   if (!HOLIDAY_DROP_ENABLED) return null;
@@ -43,6 +43,13 @@ function Drop() {
     setOpen(false);
     requestAnimationFrame(() => trigger.current?.focus());
   }, []);
+
+  // a shared ticket link opens the giveaway straight away
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opening from the shared link on arrival
+    if (q.has("giveaway") || q.get("drop") === "ticket") show();
+  }, [show]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("holiday-mode", mode);
@@ -73,12 +80,12 @@ function Drop() {
           onClick={show}
           aria-haspopup="dialog"
           aria-expanded={open}
-          aria-label="Open the Holiday Drop: free Craft Pack and 3 Golden Tickets"
+          aria-label="Open your Christmas gift from Big NIFS"
           className="hd-gift group relative grid size-14 place-items-center rounded-[16px] bg-accent shadow-[0_3px_0_#14275E,0_10px_24px_-10px_rgba(20,39,94,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-[2px] sm:size-[60px]"
         >
           <GiftIcon />
           <span className="pointer-events-none absolute -top-2 right-[-6px] rounded-full bg-crimson px-1.5 py-[1px] font-display text-[11px] font-bold leading-[16px] text-paper-card shadow-sm">
-            12.25
+            Gift
           </span>
         </button>
       </div>

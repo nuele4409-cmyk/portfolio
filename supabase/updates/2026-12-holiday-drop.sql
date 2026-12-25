@@ -133,6 +133,20 @@ grant execute on function public.holiday_boost(text, uuid, integer) to anon, aut
 grant execute on function public.holiday_track(text, jsonb) to anon, authenticated;
 grant execute on function public.holiday_admin(text) to anon, authenticated;
 
+-- Simpler giveaway (Dec 25): the form only asks name, email and idea, and the gift-page visit is counted.
+alter table holiday.entries alter column app_title drop not null;
+alter table holiday.entries drop constraint if exists entries_app_title_check;
+alter table holiday.entries add constraint entries_app_title_check check (app_title is null or char_length(app_title) between 1 and 40);
+create or replace function public.holiday_track(p_name text, p_props jsonb default '{}') returns void
+language plpgsql security definer set search_path = public, holiday as $$
+begin
+  if p_name not in ('holiday_modal_opened', 'gift_opened', 'ticket_minted', 'ticket_png_downloaded', 'ticket_shared',
+                    'craft_pack_downloaded', 'snow_snippet_copied', 'snowflake_found') then
+    return;
+  end if;
+  insert into holiday.events (name, props) values (p_name, coalesce(p_props, '{}'::jsonb) - 'email' - 'name');
+end $$;
+
 -- Retiring the drop (once the draw is done and the CSV is saved):
 -- drop function public.holiday_mint(text, text, text, text, text, integer, text);
 -- drop function public.holiday_boost(text, uuid, integer);

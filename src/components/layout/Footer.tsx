@@ -5,7 +5,6 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Squiggle } from "@/components/ui/Squiggle";
 import { waHref } from "@/lib/contact";
 import type { Contact } from "@/lib/content";
-import { HiddenFlake } from "@/holiday/HiddenFlake"; // Holiday Drop
 
 /**
  * The last page of the notebook: no slab of colour, just ink on the same ruled paper as
@@ -80,7 +79,6 @@ export function Footer({ contact, nav }: { contact: Contact; nav: typeof Nav }) 
           </p>
           <p>
             Built in Ile-Ife
-            <HiddenFlake id="footer" className="mx-0.5 -translate-y-px" />
             {contact.email && (
               <>
                 {" · "}
