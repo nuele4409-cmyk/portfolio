@@ -147,6 +147,10 @@ begin
   insert into holiday.events (name, props) values (p_name, coalesce(p_props, '{}'::jsonb) - 'email' - 'name');
 end $$;
 
+-- Draw moved to Sun 27 Dec 2026: entries close Sat 26 Dec, 11:59 PM in Lagos.
+create or replace function public.holiday_deadline() returns timestamptz
+language sql immutable as $$ select timestamptz '2026-12-26 23:59:59+01' $$;
+
 -- Retiring the drop (once the draw is done and the CSV is saved):
 -- drop function public.holiday_mint(text, text, text, text, text, integer, text);
 -- drop function public.holiday_boost(text, uuid, integer);

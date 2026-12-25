@@ -1,13 +1,16 @@
 # Christmas giveaway
 
-A small gift button sits in the bottom-right corner of the site. Tapping it opens one window:
+A small gift button sits in the bottom-right corner of the site. Tapping it opens a window with a
+wrapped present. One tap unwraps it, and inside are two gifts, in the same place:
 
-1. **Your free gift**: "Open it" goes to `/gift`, where people unwrap a Christmas wallpaper.
+1. **A Christmas wallpaper** to save to their phone.
 2. **Win a free app for your business**: name, email and "What would you like me to build?".
-   After entering, people get a gold ticket (#XMAS-001, #XMAS-002, …) they can save or share.
+   After entering, people get an "Admit one" ticket (#XMAS-001, #XMAS-002, …) to save or share.
 
-Entries close **Tuesday, January 5, 2027 at 11:59 PM** (Lagos time). After that the form is replaced
-by a "closed" message; the gift link keeps working. **3 winners** are picked on **Friday, January 8**.
+The `/gift` page has the same two gifts: unwrap the present, then the entry form is under the wallpaper.
+
+Entries close **Saturday, December 26, 2026 at 11:59 PM** (Lagos time). After that the form is replaced
+by a "closed" message; the gift link keeps working. **3 winners** are picked on **Sunday, December 27**.
 
 ## Seeing who entered
 
@@ -43,7 +46,8 @@ in oau-app.
 | --- | --- |
 | Words, dates, on/off switch | `src/holiday/config.ts` |
 | Corner button and snow | `src/holiday/HolidayDrop.tsx`, `src/holiday/Snowfall.tsx` |
-| The window and the form | `src/holiday/HolidayModal.tsx` |
+| The window and the present | `src/holiday/HolidayModal.tsx` |
+| The entry form (window and /gift) | `src/holiday/Giveaway.tsx` |
 | The ticket, save and share | `src/holiday/Ticket.tsx` |
 | Saving entries | `src/app/api/holiday/route.ts`, `supabase/updates/2026-12-holiday-drop.sql` |
 | Entries list | `src/holiday/HolidayAdmin.tsx`, `src/app/admin/holiday/page.tsx` |

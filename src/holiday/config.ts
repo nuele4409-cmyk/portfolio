@@ -20,10 +20,10 @@ export const HOLIDAY_DB = {
 export const HOLIDAY_DROP_ENABLED = process.env.NEXT_PUBLIC_HOLIDAY_DROP_ENABLED ? process.env.NEXT_PUBLIC_HOLIDAY_DROP_ENABLED !== "false" : DEFAULT_ON;
 
 export const DROP_NAME = "Holiday Drop v12.25"; // internal name (admin, docs)
-/** Tue 5 Jan 2027, 11:59 PM in Lagos (WAT, UTC+1). The database checks the same moment. */
-export const DEADLINE = new Date("2027-01-05T23:59:59+01:00");
-export const DEADLINE_LABEL = "Tuesday, January 5";
-export const DRAW_LABEL = "Friday, January 8";
+/** Sat 26 Dec 2026, 11:59 PM in Lagos (WAT, UTC+1). The database checks the same moment. */
+export const DEADLINE = new Date("2026-12-26T23:59:59+01:00");
+export const DEADLINE_LABEL = "Saturday, December 26";
+export const DRAW_LABEL = "Sunday, December 27";
 
 export const SITE_URL = "https://bignifs.vercel.app";
 export const GIFT_PATH = "/gift";
@@ -34,10 +34,10 @@ export const LIMITS = { name: 80, idea: 280 } as const;
 
 /** "How it works", in plain words. */
 export const HOW_IT_WORKS: string[] = [
-  "On Friday, January 8, I’ll choose the most useful ideas and pick 3 winners from them. I’ll email you if you win.",
-  "Each winner gets a simple app made for them, free: I design it and build it, with one main feature and up to 5 screens.",
+  "On Sunday, December 27, I’ll choose the most useful ideas and pick 3 winners from them. I’ll email you if you win.",
+  "Each winner gets an app made for them, free: I design it and build it.",
   "Work starts in January and is done by early March.",
   "You only pay for outside costs you may need, like an app store account, a domain name or hosting.",
   "If you win, reply within 3 days, or the prize goes to the next person.",
-  "I may show the finished app on my website and social media.",
+  "I will show the finished app on my website and social media.",
 ];

@@ -1,45 +1,22 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import { m } from "framer-motion";
-import { ChevronDown, Snowflake, X } from "lucide-react";
+import { Snowflake, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DEADLINE, DEADLINE_LABEL, DRAW_LABEL, GIFT_PATH, HOW_IT_WORKS, LIMITS } from "./config";
-import { saveTicket, setSnow, track, useHoliday, type TicketSummary } from "./store";
-import { TicketActions, TicketCard } from "./Ticket";
+import { GiftBox } from "@/components/christmas/Ornaments";
+import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
+import { setSnow, setUnwrapped, track, useHoliday } from "./store";
+import { BTN, Giveaway } from "./Giveaway";
 import { Tape } from "@/components/ui/Tape";
 import { useCalm } from "./HolidayDrop";
 
-/** The site's primary button (navy, pressed-down shadow). */
-const BTN =
-  "group relative inline-flex select-none items-center justify-center gap-2.5 rounded-[14px] bg-accent font-display font-semibold text-paper-card shadow-[0_3px_0_#14275E] transition-[transform,background-color,box-shadow] duration-200 ease-editorial hover:bg-accent-ink active:translate-y-[2px] active:shadow-[0_1px_0_#14275E] focus-visible:outline-offset-4 disabled:opacity-50";
-
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
-
-function useClock() {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
-
-function timeLeft(ms: number) {
-  const days = Math.floor(ms / 86_400_000);
-  const hours = Math.floor(ms / 3_600_000) % 24;
-  if (days >= 2) return `${days} days`;
-  if (days === 1) return `1 day and ${hours} hour${hours === 1 ? "" : "s"}`;
-  const h = Math.floor(ms / 3_600_000);
-  return h >= 1 ? `${h} hour${h === 1 ? "" : "s"}` : "less than an hour";
-}
 
 /** The Christmas window: a gift to open, and a free app to win. */
 export function HolidayModal({ onClose }: { onClose: () => void }) {
   const calm = useCalm();
-  const now = useClock();
-  const closed = now >= DEADLINE.getTime();
   const dialog = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
@@ -92,8 +69,7 @@ export function HolidayModal({ onClose }: { onClose: () => void }) {
           {/* a ruled notebook page with its red margin line */}
           <div className="relative min-h-full pb-[max(1.75rem,env(safe-area-inset-bottom))] pl-9 pr-5 pt-7 sm:pb-8 sm:pl-14 sm:pr-8">
             <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-margin sm:left-7" />
-            <GiftCard />
-            <Giveaway closed={closed} left={DEADLINE.getTime() - now} />
+            <Present />
           </div>
         </div>
       </m.div>
@@ -137,177 +113,100 @@ function Header({ titleId, onClose, calm }: { titleId: string; onClose: () => vo
 
 /* ───────────── 1 · the gift ───────────── */
 
-function GiftCard() {
-  return (
-    <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-5 pt-6 shadow-paper">
-      <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
-      <p className="text-label font-bold uppercase text-crimson">01 · Your free gift</p>
-      <div className="mt-2 flex items-center gap-4">
-        <svg viewBox="0 0 40 40" width="48" height="48" aria-hidden className="shrink-0">
-          <rect x="7" y="17" width="26" height="17" rx="2.5" fill="#B8322A" />
-          <rect x="18" y="17" width="4" height="17" fill="#FFD233" />
-          <rect x="5" y="12" width="30" height="6" rx="2" fill="#D9473E" />
-          <rect x="18" y="12" width="4" height="6" fill="#FFD233" />
-          <path d="M20 12c-3.5-5.5-9-5-8.5-1.5.4 2.6 5 2.2 8.5 1.5Zm0 0c3.5-5.5 9-5 8.5-1.5-.4 2.6-5 2.2-8.5 1.5Z" fill="#FFD233" stroke="#E0B21E" strokeWidth=".8" />
-        </svg>
-        <h3 id="hd-gift" className="font-display text-[19px] font-semibold leading-snug text-ink">Unwrap a Christmas wallpaper for your phone</h3>
-      </div>
-      <Link href={GIFT_PATH} onClick={() => track("gift_opened")} className={cn(BTN, "mt-4 h-12 w-full text-[17px]")}>
-        Open my gift
-      </Link>
-    </section>
-  );
-}
+/** Confetti flying out of the box: fixed numbers, so it's the same burst every time. */
+const BITS = Array.from({ length: 22 }, (_, i) => {
+  const a = (i / 22) * Math.PI * 2;
+  const d = 90 + ((i * 37) % 70);
+  return { x: Math.cos(a) * d, y: Math.sin(a) * d - 90, r: (i * 47) % 360, c: ["#FFD233", "#C8373C", "#7BD389", "#FBFAF6", "#7FB2FF"][i % 5], delay: (i % 6) * 0.03 };
+});
 
-/* ───────────── 2 · the giveaway ───────────── */
+const KEYFRAMES = `
+@keyframes hd-wiggle-box { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-4deg); } 93% { transform: rotate(4deg); } 96% { transform: rotate(-2deg); } }
+@keyframes hd-bit { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 50px)) rotate(var(--r)); opacity: 0; } }
+@keyframes hd-rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hd-anim { animation: none !important; } }
+`;
 
-function Giveaway({ closed, left }: { closed: boolean; left: number }) {
-  const { ticket } = useHoliday();
-  const card = useRef<HTMLDivElement>(null);
-  return (
-    <section aria-labelledby="hd-win" className="mt-9">
-      {ticket ? (
-        <>
-          <p className="text-label font-bold uppercase text-crimson">02 · Win a free app</p>
-          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">You’re in the draw! 🎉</h3>
-          <p className="mt-1 text-[15.5px] font-medium leading-relaxed text-ink-graphite">
-            Winners are picked on {DRAW_LABEL}. I’ll email you if you win. Good luck!
-          </p>
-          <div className="mt-4">
-            <TicketCard t={ticket} cardRef={card} />
-            <TicketActions t={ticket} card={card} />
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="text-label font-bold uppercase text-crimson">02 · Win a free app</p>
-          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">Win a free app for your business</h3>
-          {closed ? (
-            <p className="mt-3 rounded-2xl border border-rule bg-paper-card px-4 py-4 text-[16px] font-semibold leading-relaxed text-ink shadow-paper">
-              The giveaway has closed. Winners are picked on {DRAW_LABEL}. Thank you to everyone who entered!
-            </p>
-          ) : (
-            <>
-              <p className="mt-2 text-[16px] font-medium leading-relaxed text-ink-graphite">
-                I’m making a simple app for 3 people, for free. Tell me what you’d like, and you’re in the draw.
-              </p>
-              <p className="mt-2 text-[15.5px] font-bold text-ink">
-                <span className="highlight-mark">Closes in {timeLeft(left)}</span> · {DEADLINE_LABEL}
-              </p>
-              <EntryForm />
-            </>
-          )}
-        </>
-      )}
-      <HowItWorks />
-    </section>
-  );
-}
+/**
+ * The present. Tap it and the lid comes off: inside are two gifts, a Christmas wallpaper and the
+ * chance to win an app. Once unwrapped (or entered) it stays open on later visits.
+ */
+function Present() {
+  const calm = useCalm();
+  const { unwrapped, ticket } = useHoliday();
+  const [opening, setOpening] = useState(false);
+  const [burst, setBurst] = useState(false);
+  const [note, setNote] = useState("");
+  const isOpen = unwrapped || Boolean(ticket);
 
-type Form = { name: string; email: string; idea: string; website: string };
-type Errors = Partial<Record<keyof Form, string>>;
-const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-
-function EntryForm() {
-  const [f, setF] = useState<Form>({ name: "", email: "", idea: "", website: "" });
-  const [errors, setErrors] = useState<Errors>({});
-  const [msg, setMsg] = useState("");
-  const [busy, setBusy] = useState(false);
-  const ids = useId();
-  const set = (k: keyof Form, v: string) => {
-    setF((p) => ({ ...p, [k]: v }));
-    if (errors[k]) setErrors((p) => ({ ...p, [k]: undefined }));
+  const unwrap = () => {
+    if (opening) return;
+    setOpening(true);
+    track("gift_opened");
+    if (calm) return setUnwrapped();
+    setBurst(true);
+    setTimeout(setUnwrapped, 700);
+    setTimeout(() => setBurst(false), 1500);
   };
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const errs: Errors = {};
-    if (!f.name.trim()) errs.name = "Please add your name.";
-    if (!EMAIL.test(f.email.trim())) errs.email = "Please check your email address.";
-    if (!f.idea.trim()) errs.idea = "Please tell me what you’d like built.";
-    setErrors(errs);
-    setMsg("");
-    if (Object.keys(errs).length) {
-      document.getElementById(`${ids}-${Object.keys(errs)[0]}`)?.focus();
-      return;
-    }
-    setBusy(true);
-    try {
-      const res = await fetch("/api/holiday", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "enter", ...f }) });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (out.errors) setErrors(out.errors);
-        setMsg(out.error || "Something went wrong. Please try again.");
-        return;
-      }
-      const t = out.ticket as TicketSummary;
-      saveTicket({ serial: t.serial, name: t.name });
-      if (out.status === "minted") track("ticket_minted");
-    } catch {
-      setMsg("You seem to be offline. Please try again when you’re connected.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const input = (bad?: string) =>
-    cn("mt-2 block w-full rounded-[14px] border-[1.5px] bg-paper-card px-4 text-[16px] text-ink placeholder:text-ink-pencil focus:border-accent focus:outline-none", bad ? "border-crimson" : "border-rule-strong");
-  const err = (k: keyof Form) => errors[k] && <p id={`${ids}-${k}-err`} className="mt-1 text-[14px] font-bold text-crimson">{errors[k]}</p>;
-  const a11y = (k: keyof Form) => ({ id: `${ids}-${k}`, "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${ids}-${k}-err` : undefined });
-  const label = "block font-display text-[17px] font-semibold text-ink";
-
   return (
-    <form noValidate onSubmit={submit} className="mt-5 space-y-5">
-      {/* hidden from people and screen readers; bots fill it in */}
-      <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label>
-          Website
-          <input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set("website", e.target.value)} name="website" />
-        </label>
-      </div>
-      <div>
-        <label htmlFor={`${ids}-name`} className={label}>Your name</label>
-        <input {...a11y("name")} maxLength={LIMITS.name} autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} className={cn(input(errors.name), "h-12")} />
-        {err("name")}
-      </div>
-      <div>
-        <label htmlFor={`${ids}-email`} className={label}>Your email</label>
-        <input {...a11y("email")} type="email" inputMode="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} className={cn(input(errors.email), "h-12")} />
-        {err("email")}
-      </div>
-      <div>
-        <div className="flex items-baseline justify-between gap-3">
-          <label htmlFor={`${ids}-idea`} className={label}>What would you like me to build?</label>
-          <span className={cn("text-[13px] font-bold tabular-nums", f.idea.length > LIMITS.idea - 20 ? "text-crimson" : "text-ink-muted")}>
-            {f.idea.length}/{LIMITS.idea}
-          </span>
+    <div className="relative">
+      <style>{KEYFRAMES}</style>
+      {burst && (
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-[150px] z-10">
+          {BITS.map((b, i) => (
+            <span
+              key={i}
+              className="hd-anim absolute block rounded-[2px]"
+              style={{ width: 9, height: 14, background: b.c, ["--x" as string]: `${b.x}px`, ["--y" as string]: `${b.y}px`, ["--r" as string]: `${b.r}deg`, animation: `hd-bit 1.3s ${b.delay}s cubic-bezier(.15,.7,.3,1) forwards` }}
+            />
+          ))}
         </div>
-        <textarea {...a11y("idea")} rows={3} maxLength={LIMITS.idea} value={f.idea} onChange={(e) => set("idea", e.target.value)} placeholder="e.g. An app where my customers can book an appointment and pay." className={cn(input(errors.idea), "resize-none py-3 leading-relaxed")} />
-        {err("idea")}
-      </div>
-      <button type="submit" disabled={busy} className={cn(BTN, "h-14 w-full text-[18px]")}>
-        {busy ? "One moment…" : "Enter the giveaway"}
-      </button>
-      <p role="alert" className="min-h-[20px] text-center text-[14px] font-bold text-crimson">{msg}</p>
-    </form>
-  );
-}
+      )}
 
-function HowItWorks() {
-  return (
-    <details className="group mt-3 rounded-2xl border border-rule bg-paper-card shadow-paper">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[17px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-        How it works
-        <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" strokeWidth={2} />
-      </summary>
-      <ul className="space-y-2 px-4 pb-4">
-        {HOW_IT_WORKS.map((line) => (
-          <li key={line} className="flex gap-2.5 text-[14.5px] font-medium leading-relaxed text-ink-graphite">
-            <span aria-hidden className="mt-[9px] size-1.5 shrink-0 rounded-full bg-crimson" />
-            {line}
-          </li>
-        ))}
-      </ul>
-    </details>
+      {!isOpen ? (
+        <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-6 pt-7 text-center shadow-paper">
+          <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
+          <p className="text-label font-bold uppercase text-crimson">2 gifts inside</p>
+          <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">Tap the present to open it</h3>
+          <button
+            type="button"
+            onClick={unwrap}
+            aria-label="Open the present"
+            className="mx-auto mt-3 block w-[min(58vw,220px)] cursor-pointer rounded-[20px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <div className="hd-anim relative aspect-square" style={{ animation: opening ? undefined : "hd-wiggle-box 3.2s ease-in-out infinite" }}>
+              <GiftBox x={0} y={0} w={0} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} tag="for you" lidLift={opening ? 110 : 0} lidTilt={opening ? -18 : 0} />
+            </div>
+          </button>
+        </section>
+      ) : (
+        <div className="hd-anim" style={{ animation: calm ? undefined : "hd-rise 0.5s ease-out both" }}>
+          <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-5 pt-7 text-center shadow-paper">
+            <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
+            <p className="text-label font-bold uppercase text-crimson">Gift 1 · For your phone</p>
+            <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">A Christmas wallpaper, drawn by me</h3>
+            {/* the wallpaper in a phone, so it reads as one; press and hold also saves it */}
+            <div className="mx-auto mt-4 w-[min(46vw,170px)] rounded-[28px] bg-[#0B1430] p-[7px] shadow-[0_18px_40px_-14px_rgba(11,20,48,0.6)]">
+              <Image src={WALLPAPER} alt={WALLPAPER_ALT} width={1170} height={2532} sizes="170px" className="block h-auto w-full rounded-[22px]" />
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                const msg = await saveWallpaper();
+                if (msg) setNote(msg);
+              }}
+              className={cn(BTN, "mt-5 h-12 w-full text-[17px]")}
+            >
+              Save wallpaper
+            </button>
+            <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
+          </section>
+          <div className="mt-9">
+            <Giveaway label="Gift 2 · Win a free app" />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

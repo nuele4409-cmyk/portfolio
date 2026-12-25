@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { GiftBox, Holly, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
+import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
+import { HOLIDAY_DROP_ENABLED } from "@/holiday/config";
+import { Giveaway } from "@/holiday/Giveaway";
 
-const WALLPAPER = "/gift/big-nifs-christmas-wallpaper.jpg";
-const WALLPAPER_NAME = "big-nifs-christmas-wallpaper.jpg";
 
 /** Confetti pieces flying out of the box: fixed numbers, so it's the same burst every time. */
 const BITS = Array.from({ length: 26 }, (_, i) => {
@@ -31,25 +32,8 @@ export function GiftClient() {
   };
 
   const save = async () => {
-    try {
-      const blob = await (await fetch(WALLPAPER)).blob();
-      const file = new File([blob], WALLPAPER_NAME, { type: "image/jpeg" });
-      const phone = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-      if (phone && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file] });
-        setNote("Saved? Open Photos, pick it and choose “Use as Wallpaper”.");
-        return;
-      }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = WALLPAPER_NAME;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-      setNote("Downloaded. Set it as your wallpaper from your photos.");
-    } catch (e) {
-      if (e instanceof Error && e.name === "AbortError") return;
-      setNote("Press and hold the picture and choose Save to Photos.");
-    }
+    const msg = await saveWallpaper();
+    if (msg) setNote(msg);
   };
 
   const pass = async () => {
@@ -143,7 +127,7 @@ export function GiftClient() {
             {/* the wallpaper in a phone, so it reads as one; press and hold also saves it */}
             <div className="relative mt-7 w-[min(62vw,250px)] rounded-[38px] bg-[#0B1430] p-[9px] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={WALLPAPER} alt="Christmas wallpaper: Merry Christmas, a wrapped present and the Big NIFS logo in a Santa hat" className="block w-full rounded-[30px]" />
+              <img src={WALLPAPER} alt={WALLPAPER_ALT} className="block w-full rounded-[30px]" />
               <Holly x={-46} y={-26} w={96} rotate={-18} />
             </div>
 
@@ -163,6 +147,14 @@ export function GiftClient() {
                 See what I build →
               </Link>
             </div>
+
+            {/* the second gift in the box: the same giveaway as the window on the site */}
+            {HOLIDAY_DROP_ENABLED && (
+              <div className="ruled-page relative mt-12 w-full rounded-[22px] border border-rule-strong pb-6 pl-9 pr-5 pt-7 text-left text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:pl-14 sm:pr-8">
+                <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-margin sm:left-7" />
+                <Giveaway label="One more gift · Win a free app" />
+              </div>
+            )}
           </div>
         )}
 
