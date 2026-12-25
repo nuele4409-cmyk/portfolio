@@ -35,7 +35,7 @@ export const LIMITS = { name: 80, idea: 280 } as const;
 /** "How it works", in plain words. */
 export const HOW_IT_WORKS: string[] = [
   "On Sunday, December 27, I’ll choose the most useful ideas and pick 3 winners from them. I’ll email you if you win.",
-  "Each winner gets an app made for them, free: I design it and build it.",
+  "Each winner gets an app or website made for them, free: I design it and build it.",
   "Work starts in January and is done by early March.",
   "You only pay for outside costs you may need, like an app store account, a domain name or hosting.",
   "If you win, reply within 3 days, or the prize goes to the next person.",

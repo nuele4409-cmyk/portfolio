@@ -9,12 +9,13 @@ import { GiftBox } from "@/components/christmas/Ornaments";
 import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
 import { setSnow, setUnwrapped, track, useHoliday } from "./store";
 import { BTN, Giveaway } from "./Giveaway";
+import { sendGift } from "./share";
 import { Tape } from "@/components/ui/Tape";
 import { useCalm } from "./HolidayDrop";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-/** The Christmas window: a gift to open, and a free app to win. */
+/** The Christmas window: a present to open, with two gifts inside. */
 export function HolidayModal({ onClose }: { onClose: () => void }) {
   const calm = useCalm();
   const dialog = useRef<HTMLDivElement>(null);
@@ -129,7 +130,7 @@ const KEYFRAMES = `
 
 /**
  * The present. Tap it and the lid comes off: inside are two gifts, a Christmas wallpaper and the
- * chance to win an app. Once unwrapped (or entered) it stays open on later visits.
+ * chance to win an app or website. Once unwrapped (or entered) it stays open on later visits.
  */
 function Present() {
   const calm = useCalm();
@@ -200,10 +201,17 @@ function Present() {
             >
               Save wallpaper
             </button>
+            <button
+              type="button"
+              onClick={async () => setNote(await sendGift())}
+              className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-[14px] border-[1.5px] border-accent bg-paper-card font-display text-[17px] font-semibold text-accent shadow-[0_3px_0_rgba(31,58,138,0.85)] transition-[transform,box-shadow] duration-200 ease-editorial hover:bg-accent/[0.06] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(31,58,138,0.85)]"
+            >
+              Send this gift to a friend 🎁
+            </button>
             <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
           </section>
           <div className="mt-9">
-            <Giveaway label="Gift 2 · Win a free app" />
+            <Giveaway label="Gift 2 · Win a free app or website" />
           </div>
         </div>
       )}

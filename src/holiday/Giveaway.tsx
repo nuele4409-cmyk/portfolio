@@ -30,7 +30,7 @@ function timeLeft(ms: number) {
 }
 
 /**
- * "Win a free app": the entry form, then the ticket once entered. Used in the gift window and
+ * "Win a free app or website": the entry form, then the ticket once entered. Used in the gift window and
  * on /gift, so it's the same wherever someone unwraps the present.
  */
 export function Giveaway({ label }: { label: string }) {
@@ -56,7 +56,7 @@ export function Giveaway({ label }: { label: string }) {
       ) : (
         <>
           <p className="text-label font-bold uppercase text-crimson">{label}</p>
-          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">Win a free app for your business</h3>
+          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">Win a free app or website for your business</h3>
           {closed ? (
             <p className="mt-3 rounded-2xl border border-rule bg-paper-card px-4 py-4 text-[16px] font-semibold leading-relaxed text-ink shadow-paper">
               The giveaway has closed. Winners are picked on {DRAW_LABEL}. Thank you to everyone who entered!
@@ -64,7 +64,7 @@ export function Giveaway({ label }: { label: string }) {
           ) : (
             <>
               <p className="mt-2 text-[16px] font-medium leading-relaxed text-ink-graphite">
-                I’m building an app for 3 people, for free. Tell me what you’d like, and you’re in the draw.
+                I’m building an app or website for 3 people, for free. Tell me what you’d like, and you’re in the draw.
               </p>
               <p className="mt-2 text-[15.5px] font-bold text-ink">
                 <span className="highlight-mark">Closes in {timeLeft(left)}</span> · {DEADLINE_LABEL}
@@ -157,7 +157,7 @@ function EntryForm() {
             {f.idea.length}/{LIMITS.idea}
           </span>
         </div>
-        <textarea {...a11y("idea")} rows={3} maxLength={LIMITS.idea} value={f.idea} onChange={(e) => set("idea", e.target.value)} placeholder="e.g. An app where my customers can book an appointment and pay." className={cn(input(errors.idea), "resize-none py-3 leading-relaxed")} />
+        <textarea {...a11y("idea")} rows={3} maxLength={LIMITS.idea} value={f.idea} onChange={(e) => set("idea", e.target.value)} placeholder="e.g. A website where my customers can book an appointment and pay." className={cn(input(errors.idea), "resize-none py-3 leading-relaxed")} />
         {err("idea")}
       </div>
       <button type="submit" disabled={busy} className={cn(BTN, "h-14 w-full text-[18px]")}>

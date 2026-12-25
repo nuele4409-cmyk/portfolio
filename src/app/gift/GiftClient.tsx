@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { GiftBox, Holly, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
 import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
-import { HOLIDAY_DROP_ENABLED } from "@/holiday/config";
+import { HOLIDAY_DROP_ENABLED, SITE_URL } from "@/holiday/config";
 import { Giveaway } from "@/holiday/Giveaway";
+import { GIFT_TEXT, sendGift } from "@/holiday/share";
 
 
 /** Confetti pieces flying out of the box: fixed numbers, so it's the same burst every time. */
@@ -37,15 +38,8 @@ export function GiftClient() {
   };
 
   const pass = async () => {
-    const url = window.location.href;
-    const text = "Big NIFS left a gift for you 🎁 Unwrap it:";
-    try {
-      if (navigator.share) return await navigator.share({ title: "A gift for you", text, url });
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      setNote("Link copied. Paste it to a friend.");
-    } catch {
-      /* closed the share sheet */
-    }
+    const msg = await sendGift(GIFT_TEXT, `${SITE_URL}/gift?utm_source=giveaway&utm_medium=gift`, "gift-page");
+    if (msg) setNote(msg);
   };
 
   return (
@@ -152,7 +146,7 @@ export function GiftClient() {
             {HOLIDAY_DROP_ENABLED && (
               <div className="ruled-page relative mt-12 w-full rounded-[22px] border border-rule-strong pb-6 pl-9 pr-5 pt-7 text-left text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:pl-14 sm:pr-8">
                 <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-margin sm:left-7" />
-                <Giveaway label="One more gift · Win a free app" />
+                <Giveaway label="One more gift · Win a free app or website" />
               </div>
             )}
           </div>

@@ -114,7 +114,7 @@ async function drawPng(t: TicketSummary): Promise<string> {
 export function TicketActions({ t, card }: { t: TicketSummary; card: React.RefObject<HTMLDivElement | null> }) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
-  const text = `I just entered Big NIFS’s Christmas giveaway to win a free app 🎁 You can enter too, it takes a minute:`;
+  const text = "I left you a Christmas gift on Big NIFS’s portfolio 🎁 Unwrap it, and you could win a free app or website too:";
 
   const save = async () => {
     setBusy(true);
