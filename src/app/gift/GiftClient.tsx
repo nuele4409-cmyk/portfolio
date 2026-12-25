@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Volume2, VolumeX } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { GiftBox, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
 import { HOLIDAY_DROP_ENABLED, SITE_URL } from "@/holiday/config";
@@ -15,6 +16,24 @@ const BITS = Array.from({ length: 26 }, (_, i) => {
   return { x: Math.cos(a) * d, y: Math.sin(a) * d - 120, r: (i * 47) % 360, c: [XMAS.gold, XMAS.red, "#7BD389", XMAS.cream, "#7FB2FF"][i % 5], delay: (i % 6) * 0.03 };
 });
 
+/** The page's sound: the lid pop and a sparkle, then Jingle Bells (made for this page; the tune is from 1857). Plays once. */
+const SOUND = "/gift/christmas-sound.mp3";
+const MUSIC_FROM = 0.9; // playing again skips the lid pop
+const SOUND_KEY = "hd-sound"; // "off" once someone turns the music off
+
+function soundWanted() {
+  try {
+    return localStorage.getItem(SOUND_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+function rememberSound(on: boolean) {
+  try {
+    localStorage.setItem(SOUND_KEY, on ? "on" : "off");
+  } catch {}
+}
+
 /**
  * Tap the present, the lid comes off, and inside are the same gifts as the present on the site:
  * a card to make for someone, a 2027 calendar and wallpapers, and the giveaway.
@@ -22,9 +41,50 @@ const BITS = Array.from({ length: 26 }, (_, i) => {
 export function GiftClient({ from = "" }: { from?: string }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  // load the sound early, so the pop lands with the tap; pause it when they leave the page (e.g. to send the card)
+  useEffect(() => {
+    const a = new Audio(SOUND);
+    a.preload = "auto";
+    const on = () => setPlaying(true);
+    const off = () => setPlaying(false);
+    a.addEventListener("play", on);
+    a.addEventListener("pause", off);
+    a.addEventListener("ended", off);
+    audio.current = a;
+    const away = () => document.hidden && a.pause();
+    document.addEventListener("visibilitychange", away);
+    return () => {
+      document.removeEventListener("visibilitychange", away);
+      a.pause();
+      a.removeAttribute("src");
+      audio.current = null;
+    };
+  }, []);
+
+  // browsers only allow sound after a tap: the gift tap starts it, this button stops or replays it
+  const toggleSound = () => {
+    const a = audio.current;
+    if (!a) return;
+    if (!a.paused) {
+      a.pause();
+      rememberSound(false);
+      return;
+    }
+    if (a.ended || a.currentTime < MUSIC_FROM) a.currentTime = MUSIC_FROM;
+    a.play().catch(() => {});
+    rememberSound(true);
+  };
 
   const unwrap = () => {
     if (open) return;
+    const a = audio.current;
+    if (a && a.paused && soundWanted()) {
+      a.currentTime = 0;
+      a.play().catch(() => {});
+    }
     setOpen(true);
     setTimeout(() => setShown(true), 650);
   };
@@ -64,6 +124,17 @@ export function GiftClient({ from = "" }: { from?: string }) {
           <Lights x={0} y={-6} w={1400} sag={28} pins={6} bulb={16} seed={9} />
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={playing ? "Turn the music off" : "Play the music"}
+        title={playing ? "Music off" : "Play music"}
+        className="fixed right-3 top-3 z-30 grid size-11 place-items-center rounded-full border-2 shadow-[0_6px_18px_rgba(0,0,0,0.35)] backdrop-blur-sm focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        style={{ background: "rgba(14,26,66,0.85)", borderColor: XMAS.gold, color: XMAS.gold }}
+      >
+        {playing ? <Volume2 aria-hidden className="size-5" strokeWidth={2.2} /> : <VolumeX aria-hidden className="size-5" strokeWidth={2.2} />}
+      </button>
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-[560px] flex-col items-center px-5 pb-10 pt-20">
         <p className="font-sans text-[13px] font-bold uppercase tracking-[0.22em]" style={{ color: XMAS.gold }}>

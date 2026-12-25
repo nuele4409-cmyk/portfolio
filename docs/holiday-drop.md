@@ -64,3 +64,9 @@ To redraw a wallpaper after changing `Calendar2027.tsx` or the `wallpaper` size 
 
 **Spam trap:** the entry form has a hidden field named `hd_extra` (off-screen, skipped by screen readers
 and Tab, never autofilled). Bots fill it in; the server then answers as if it worked and saves nothing.
+
+## Sound on /gift
+
+- Tapping the gift plays `public/gift/christmas-sound.mp3` once (35 s): the lid pop and a sparkle, then the Jingle Bells chorus (tune from 1857, public domain; every sound was generated for this page, no samples). Browsers only allow sound after a tap, so nothing plays before it.
+- The round button in the top-right corner stops it or plays it again (from the music, skipping the pop). Turning it off is remembered (`hd-sound` in localStorage), so the next visit stays quiet.
+- The music pauses when the visitor leaves the page (for example to send the card on WhatsApp).
