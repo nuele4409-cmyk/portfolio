@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Hand, RotateCcw, Search, Share2 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
-import { CardModal, Stamp, inkFor, type CardFor } from "./Card";
+import { Stamp, inkFor, type CardFor } from "./Card";
 import { PAGE_URL, WRAPPED } from "./content";
 import { matchScore } from "./search";
 import { SoundButton } from "./Story";
@@ -20,9 +20,8 @@ const ENTRIES: Entry[] = [
 ];
 const tilt = (id: string) => (([...id].reduce((h, c) => h + c.charCodeAt(0), 0) % 7) - 3) * 0.8;
 
-export function People({ playing, onSound, play, onReplay }: { playing: boolean; onSound: () => void; play: (k: Fx) => void; onReplay: () => void }) {
+export function People({ playing, onSound, play, onReplay, onCard, cardOpen }: { playing: boolean; onSound: () => void; play: (k: Fx) => void; onReplay: () => void; onCard: (p: CardFor) => void; cardOpen: boolean }) {
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState<CardFor | null>(null);
   const [found, setFound] = useState("");
   const [demo, setDemo] = useState(false);
   const [onWall, setOnWall] = useState(false);
@@ -60,7 +59,7 @@ export function People({ playing, onSound, play, onReplay }: { playing: boolean;
 
   const openCard = (p: CardFor) => {
     play("open");
-    setOpen(p);
+    onCard(p);
   };
   const jump = (e: Entry) => {
     setQ("");
@@ -137,8 +136,7 @@ export function People({ playing, onSound, play, onReplay }: { playing: boolean;
                 <span aria-hidden className="tape" style={{ top: -9, left: "50%", width: 64, height: 18, transform: "translateX(-50%) rotate(-3deg)" }} />
                 <Stamp name={e.name} doodle={e.doodle} size={56} />
                 <span className="mt-4 font-display text-[21px] font-semibold leading-tight sm:text-[24px]">{e.name}</span>
-                <span className={cn("mt-2 font-hand text-[21px] leading-[1.15]", e.note ? "text-ink" : "text-ink-pencil")}>{e.note || `(your note for ${e.name} goes here)`}</span>
-                <span className="mt-auto pt-4 font-sans text-[12.5px] font-bold text-accent">Tap for your card →</span>
+                <span className="mt-auto pt-3 font-sans text-[12.5px] font-bold text-accent">Tap for your card →</span>
               </button>
             </li>
           ))}
@@ -192,11 +190,10 @@ export function People({ playing, onSound, play, onReplay }: { playing: boolean;
       </main>
 
       {/* the reminder that stays while the wall is on screen */}
-      <p aria-hidden className={cn("pointer-events-none fixed inset-x-0 bottom-4 z-20 mx-auto w-max max-w-[92vw] rounded-full bg-ink px-4 py-2.5 text-center font-sans text-[14.5px] font-bold text-paper-card shadow-lift transition-all duration-300", onWall && !open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
+      <p aria-hidden className={cn("pointer-events-none fixed inset-x-0 bottom-4 z-20 mx-auto w-max max-w-[92vw] rounded-full bg-ink px-4 py-2.5 text-center font-sans text-[14.5px] font-bold text-paper-card shadow-lift transition-all duration-300", onWall && !cardOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
         Tap your name to save your card ❤️
       </p>
 
-      {open && <CardModal p={open} onClose={() => setOpen(null)} play={play} />}
     </div>
   );
 }

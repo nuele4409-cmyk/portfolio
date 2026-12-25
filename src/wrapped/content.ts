@@ -2,11 +2,22 @@
  * Everything on /wrapped. Edit this file to fill the page: empty spots show a faded
  * "goes here" note in the page, so nothing is ever made up.
  *
- * - people: the ones who carried you. Each gets a card. `aka` = other names they might search.
+ * - people: the ones who carried you. Each gets a screen in the story and a card. `aka` = other names they might search.
  * - wall: everyone else who showed up. Each name can be tapped for a small card.
  */
 export type Doodle = "heart" | "star" | "sun" | "book" | "laptop" | "music" | "coffee" | "trophy" | "flower" | "smile";
-export type Person = { name: string; aka?: string[]; note: string; doodle?: Doodle };
+/** One of the ones who carried you: they get their own screen in the story, and a card. */
+export type Person = {
+  name: string;
+  aka?: string[];
+  /** How they helped you. */
+  helped: string;
+  /** What they did that stood out. */
+  did: string;
+  /** Your note to them (also on the card they save). */
+  note: string;
+  doodle?: Doodle;
+};
 export type WallName = { name: string; aka?: string[] };
 
 export const WRAPPED = {
@@ -31,9 +42,9 @@ export const WRAPPED = {
 
   /** The ones who carried you through 2026. Swap in their real names. */
   people: [
-    { name: "Mum", aka: ["Mummy", "Mom", "Mother", "Mama"], note: "", doodle: "heart" },
-    { name: "My sister", aka: ["Sis", "Sister"], note: "", doodle: "flower" },
-    { name: "My brother", aka: ["Bro", "Brother"], note: "", doodle: "star" },
+    { name: "Mum", aka: ["Mummy", "Mom", "Mother", "Mama"], helped: "", did: "", note: "", doodle: "heart" },
+    { name: "My sister", aka: ["Sis", "Sister"], helped: "", did: "", note: "", doodle: "flower" },
+    { name: "My brother", aka: ["Bro", "Brother"], helped: "", did: "", note: "", doodle: "star" },
   ] as Person[],
 
   /** Everyone who showed up. For this preview it holds the same three, so you can try tapping a name. */

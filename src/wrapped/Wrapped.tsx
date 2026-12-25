@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CardModal, type CardFor } from "./Card";
 import { People } from "./People";
 import { Story } from "./Story";
 import { useWrappedSound } from "./sound";
@@ -10,6 +11,11 @@ export function Wrapped() {
   const sound = useWrappedSound();
   const [mode, setMode] = useState<"story" | "people">("story");
   const [at, setAt] = useState(0);
+  const [card, setCard] = useState<CardFor | null>(null);
+  const openCard = (p: CardFor) => {
+    sound.play("open");
+    setCard(p);
+  };
 
   const toPeople = () => {
     sound.start(); // "Find your name" on the cover is a tap too: the music can start there
@@ -49,6 +55,8 @@ export function Wrapped() {
           playing={sound.playing}
           onSound={sound.toggle}
           tap={() => sound.play("tap")}
+          onCard={openCard}
+          cardOpen={!!card}
         />
       ) : (
         <People
@@ -59,8 +67,11 @@ export function Wrapped() {
             setAt(1);
             setMode("story");
           }}
+          onCard={setCard}
+          cardOpen={!!card}
         />
       )}
+      {card && <CardModal p={card} onClose={() => setCard(null)} play={sound.play} />}
     </>
   );
 }

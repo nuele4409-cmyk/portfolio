@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { WRAPPED } from "./content";
+import { Stamp, type CardFor } from "./Card";
+import { WRAPPED, type Person } from "./content";
 
-type Slide = { key: string; label: string; title?: string; word?: string; items?: string[]; empty: string; numbered?: boolean; bridge?: boolean };
+type Slide = { key: string; label: string; title?: string; word?: string; items?: string[]; empty: string; numbered?: boolean; bridge?: boolean; person?: Person; n?: number; more?: boolean };
 
 /** The story screens, built from content.ts. Empty ones say what goes there. */
 export const SLIDES: Slide[] = [
@@ -16,7 +17,20 @@ export const SLIDES: Slide[] = [
   { key: "lessons", label: `What ${WRAPPED.year} taught me`, items: WRAPPED.lessons, numbered: true, empty: "Your lessons go here" },
   { key: "next", label: String(WRAPPED.year + 1), title: "What’s next", items: WRAPPED.next, empty: `Your plans for ${WRAPPED.year + 1} go here` },
   { key: "bridge", label: "", bridge: true, empty: "" },
+  // one screen for each of the ones who carried you
+  ...WRAPPED.people.map((p, i) => ({ key: `p${i}`, label: "The ones who carried me", person: p, n: i + 1, empty: "" })),
+  { key: "more", label: "", more: true, empty: "" },
 ];
+
+/** A part of a person's screen: a small label, then your words (or what goes there). */
+function Part({ label, text, empty }: { label: string; text: string; empty: string }) {
+  return (
+    <div className="mt-5">
+      <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">{label}</p>
+      <p className={cn("mt-1 font-hand leading-[1.15]", text.length > 140 ? "text-[21px]" : "text-[25px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
+    </div>
+  );
+}
 
 function SoundButton({ playing, onToggle, dark }: { playing: boolean; onToggle: () => void; dark?: boolean }) {
   return (
@@ -33,7 +47,7 @@ function SoundButton({ playing, onToggle, dark }: { playing: boolean; onToggle: 
 export { SoundButton };
 
 /** The cover, then one screen at a time: tap the right side for the next, the left side to go back. */
-export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: { at: number; setAt: (i: number) => void; onStart: () => void; onPeople: () => void; playing: boolean; onSound: () => void; tap: () => void }) {
+export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onCard, cardOpen }: { at: number; setAt: (i: number) => void; onStart: () => void; onPeople: () => void; playing: boolean; onSound: () => void; tap: () => void; onCard: (p: CardFor) => void; cardOpen: boolean }) {
   const [hint, setHint] = useState(true);
   const last = SLIDES.length; // screens are 1..last; 0 is the cover
   const go = (i: number) => {
@@ -45,7 +59,7 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: {
   };
 
   useEffect(() => {
-    if (at === 0) return;
+    if (at === 0 || cardOpen) return; // the card window has its own keys
     const key = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
@@ -81,6 +95,11 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: {
 
   const s = SLIDES[at - 1];
   const list = s.items ?? [];
+  const tapAt = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    go(e.clientX - r.left < r.width * 0.3 ? at - 1 : at + 1);
+  };
   return (
     <section aria-roledescription="story" aria-label={`Screen ${at} of ${last}`} className="cloth fixed inset-0 z-40 flex justify-center bg-accent sm:py-6">
       <div className="ruled-page relative flex h-full w-full max-w-[480px] flex-col overflow-hidden sm:rounded-[26px] sm:shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
@@ -105,9 +124,11 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: {
 
         {/* tap zones: left goes back, right goes on */}
         <button type="button" aria-label="Back" onClick={() => go(at - 1)} className="absolute inset-y-0 left-0 z-10 w-[30%] cursor-w-resize focus:outline-none" />
-        <button type="button" aria-label={at === last ? "Meet the people" : "Next"} onClick={() => go(at + 1)} className="absolute inset-y-0 right-0 z-10 w-[70%] cursor-e-resize focus:outline-none" />
+        <button type="button" aria-label={at === last ? "Find your name" : "Next"} onClick={() => go(at + 1)} className="absolute inset-y-0 right-0 z-10 w-[70%] cursor-e-resize focus:outline-none" />
 
-        <div key={s.key} aria-live="polite" className="wr-in pointer-events-none relative z-[15] flex flex-1 flex-col justify-center pb-16 pl-12 pr-7">
+        {/* long words scroll; a tap (not a scroll) still goes back or on, by which side it lands */}
+        <div key={s.key} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
+        <div className="flex min-h-full flex-col justify-center pb-16 pl-12 pr-7 pt-4">
           {s.bridge ? (
             <>
               <p className="display-soft font-display text-[44px] font-semibold leading-[1.05] text-ink">And none of this happened alone…</p>
@@ -115,6 +136,34 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: {
               <span className="pointer-events-auto relative mt-10 self-start">
                 <button type="button" onClick={() => go(at + 1)} className="flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-sans text-[16.5px] font-extrabold text-paper-card shadow-paper">
                   Meet them <ArrowRight aria-hidden className="size-[18px]" />
+                </button>
+              </span>
+            </>
+          ) : s.person ? (
+            <>
+              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-crimson">
+                {s.label} · {s.n} of {WRAPPED.people.length}
+              </p>
+              <div className="mt-4 flex items-center gap-4">
+                <Stamp name={s.person.name} doodle={s.person.doodle} size={64} />
+                <h2 className="display-soft font-display text-[36px] font-semibold leading-[1.05] text-ink">{s.person.name}</h2>
+              </div>
+              <Part label="How you helped me" text={s.person.helped} empty={`how ${s.person.name} helped you goes here`} />
+              <Part label="What you did" text={s.person.did} empty={`what ${s.person.name} did goes here`} />
+              <Part label="My note to you" text={s.person.note} empty={`your note for ${s.person.name} goes here`} />
+              <span className="pointer-events-auto relative mt-7 self-start">
+                <button type="button" onClick={() => onCard({ name: s.person!.name, note: s.person!.note, doodle: s.person!.doodle, wall: false })} className="flex h-12 items-center gap-2 rounded-full bg-gold px-6 font-sans text-[16px] font-extrabold text-ink shadow-paper">
+                  Is this you? Save your card
+                </button>
+              </span>
+            </>
+          ) : s.more ? (
+            <>
+              <p className="display-soft font-display text-[42px] font-semibold leading-[1.05] text-ink">And so many more who showed up ❤️</p>
+              <p className="mt-6 font-hand text-[30px] leading-tight text-accent">Find your name, tap it, and get your card.</p>
+              <span className="pointer-events-auto relative mt-10 self-start">
+                <button type="button" onClick={onPeople} className="flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-sans text-[16.5px] font-extrabold text-paper-card shadow-paper">
+                  Find your name <ArrowRight aria-hidden className="size-[18px]" />
                 </button>
               </span>
             </>
@@ -140,6 +189,7 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap }: {
               )}
             </>
           )}
+        </div>
         </div>
         {hint && at === 1 && <p className="wr-hint pointer-events-none absolute inset-x-0 bottom-6 z-0 text-center font-sans text-[14px] font-bold text-ink-muted">Tap to continue →</p>}
       </div>
