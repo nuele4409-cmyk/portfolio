@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { GiftClient } from "./GiftClient";
 
 const title = "Big NIFS left a gift for you 🎁";
@@ -15,5 +16,11 @@ export const metadata: Metadata = {
 export default async function GiftPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   const { from } = await searchParams;
   const name = (typeof from === "string" ? from : "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 22);
-  return <GiftClient from={name} />;
+  // counted in the portfolio's visitors too (/admin), like every other page
+  return (
+    <>
+      <GiftClient from={name} />
+      <VisitTracker />
+    </>
+  );
 }
