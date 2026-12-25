@@ -5,7 +5,7 @@
  */
 import type { ReactNode } from "react";
 import { Logo } from "@/components/ui/Logo";
-import { Bauble, CandyCane, GiftBox, Holly, Lights, SantaHat, Snow, Star, XMAS } from "./Ornaments";
+import { Bauble, CandyCane, GiftBox, Holly, Lights, SantaHat, Snow, Star, Tree, XMAS } from "./Ornaments";
 
 export const CARD_SIZES = {
   portrait: { w: 1080, h: 1350 },
@@ -130,25 +130,32 @@ export function XmasCard({ size }: { size: CardSize }) {
   }
 
   if (size === "wallpaper") {
-    // the top third stays clear: that's where the lock screen puts the time
+    // the lock screen puts the date and time in the top third (about 180–760 px), so that stays calm:
+    // the baubles hang at the edges. The greeting sits under the clock, then the tree and the gifts.
     return (
       <Cover w={w} h={h} stitch={false}>
-        <Snow w={w} h={h} count={140} size={11} seed={21} opacity={0.6} />
+        <Snow w={w} h={h} count={150} size={11} seed={21} opacity={0.6} />
         <Lights x={-30} y={-10} w={w + 60} sag={50} pins={3} bulb={26} seed={8} />
-        <Bauble x={150} y={210} w={110} drop={210} color="red" />
-        <Bauble x={900} y={150} w={130} drop={150} color="gold" mark="BN" />
-        <Bauble x={760} y={290} w={80} drop={290} color="green" />
-        <div className="absolute inset-x-0 text-center" style={{ top: 1120 }}>
-          <Title size={176} />
+        <Bauble x={40} y={330} w={104} drop={330} color="red" />
+        <Bauble x={150} y={170} w={70} drop={170} color="cream" />
+        <Bauble x={1010} y={250} w={120} drop={250} color="gold" mark="BN" />
+        <Bauble x={930} y={420} w={74} drop={420} color="green" />
+        <div className="absolute inset-x-0 flex flex-col items-center" style={{ top: 820 }}>
+          <Title size={150} oneLine={false} />
+          <p className="font-hand font-semibold" style={{ marginTop: 18, fontSize: 64, color: XMAS.gold, transform: "rotate(-2deg)" }}>
+            and a happy new year!
+          </p>
         </div>
-        <Star x={200} y={1600} w={70} rotate={-12} />
-        <Star x={930} y={1560} w={52} rotate={10} />
-        <Drift w={w} h={h} top={2080} />
-        <Holly x={170} y={2010} w={200} rotate={-8} />
-        <CandyCane x={860} y={1960} w={130} rotate={12} />
-        <GiftBox x={(w - 600) / 2} y={1560} w={600} tag="for you" />
-        <div className="absolute inset-x-0 flex justify-center" style={{ top: 2270 }}>
-          <Signature scale={1.3} line="Merry Christmas" />
+        <Star x={110} y={1330} w={60} rotate={-12} />
+        <Star x={1010} y={1440} w={46} rotate={10} />
+        <Star x={150} y={1700} w={36} rotate={8} />
+        <Tree x={(w - 680) / 2 - 40} y={1290} w={680} />
+        <Drift w={w} h={h} top={2110} />
+        <GiftBox x={760} y={1830} w={300} tag="for you" />
+        <Holly x={60} y={2040} w={190} rotate={-8} />
+        <CandyCane x={1040} y={2040} w={86} rotate={14} />
+        <div className="absolute inset-x-0 flex justify-center" style={{ top: 2300 }}>
+          <Signature scale={1.2} line="bignifs.vercel.app" />
         </div>
       </Cover>
     );

@@ -272,3 +272,78 @@ export function GiftBox({ tag, lidLift = 0, lidTilt = 0, ...box }: Box & { tag?:
     </svg>
   );
 }
+
+/**
+ * A decorated Christmas tree: three tiers of green, a gold garland, baubles, little lights and a
+ * star on top, with two small presents (gold and green) at its feet. viewBox 600×760.
+ */
+export function Tree(props: Box) {
+  const tiers = [
+    { top: 90, base: 300, half: 170 },
+    { top: 210, base: 470, half: 230 },
+    { top: 350, base: 640, half: 285 },
+  ];
+  const scallop = (base: number, half: number) => {
+    const n = 5, step = (half * 2) / n;
+    let d = "";
+    for (let i = 0; i < n; i++) d += ` Q ${300 + half - step * i - step / 2} ${base + 26} ${300 + half - step * (i + 1)} ${base}`;
+    return d;
+  };
+  const baubles: [number, number, string][] = [
+    [250, 250, XMAS.red], [355, 280, XMAS.gold], [195, 420, XMAS.gold], [320, 440, XMAS.red], [430, 405, "#FBFAF6"],
+    [140, 600, XMAS.red], [260, 610, "#FBFAF6"], [385, 595, XMAS.gold], [490, 590, XMAS.red], [300, 200, "#FBFAF6"],
+  ];
+  const lights: [number, number, string][] = [
+    [285, 150, "#FFE68A"], [215, 330, "#8FD3FF"], [400, 340, "#FF9AA0"], [250, 520, "#FFE68A"], [370, 520, "#9BE7B5"],
+    [455, 500, "#8FD3FF"], [165, 515, "#FF9AA0"], [205, 650, "#9BE7B5"], [330, 660, "#FFE68A"], [440, 650, "#8FD3FF"],
+  ];
+  return (
+    <svg aria-hidden viewBox="0 0 600 760" className={props.className} style={{ ...place(props, 760 / 600), overflow: "visible" }}>
+      <ellipse cx="300" cy="742" rx="250" ry="16" fill="#000" opacity="0.2" />
+      <rect x="270" y="640" width="60" height="80" rx="6" fill="#7A4A2A" />
+      <rect x="270" y="640" width="18" height="80" fill="#5E3820" />
+      {[...tiers].reverse().map((t, i) => (
+        <g key={i}>
+          <path d={`M 300 ${t.top} L ${300 + t.half} ${t.base}${scallop(t.base, t.half)} Z`} fill={XMAS.green} />
+          <path d={`M 300 ${t.top} L ${300 - t.half} ${t.base} Q ${300 - t.half * 0.6} ${t.base + 26} ${300 - t.half * 0.4} ${t.base} Z`} fill={XMAS.greenDark} opacity="0.55" />
+          <path d={`M 300 ${t.top} L ${300 + t.half} ${t.base}${scallop(t.base, t.half)} Z`} fill="none" stroke={XMAS.greenDark} strokeWidth="4" strokeLinejoin="round" />
+        </g>
+      ))}
+      {/* garland */}
+      {[
+        "M 215 245 Q 300 300 395 255",
+        "M 150 395 Q 300 475 470 395",
+        "M 85 560 Q 300 660 525 560",
+      ].map((d) => (
+        <path key={d} d={d} stroke={XMAS.gold} strokeWidth="9" fill="none" strokeLinecap="round" strokeDasharray="2 14" />
+      ))}
+      {lights.map(([x, y, c], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="13" fill={c} opacity="0.3" />
+          <circle cx={x} cy={y} r="6" fill={c} />
+        </g>
+      ))}
+      {baubles.map(([x, y, c], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="17" fill={c} stroke="rgba(0,0,0,0.18)" strokeWidth="2" />
+          <circle cx={x - 6} cy={y - 6} r="5" fill="#fff" opacity="0.55" />
+        </g>
+      ))}
+      {/* star */}
+      <path d="M300 22 L314 62 L356 63 L322 88 L335 129 L300 104 L265 129 L278 88 L244 63 L286 62 Z" fill={XMAS.gold} stroke={XMAS.goldDark} strokeWidth="4" strokeLinejoin="round" />
+      {/* two little presents */}
+      <g>
+        <rect x="70" y="650" width="130" height="92" rx="6" fill={XMAS.gold} />
+        <rect x="70" y="650" width="130" height="24" rx="4" fill={XMAS.goldDark} />
+        <rect x="126" y="650" width="18" height="92" fill={XMAS.red} />
+        <path d="M135 650 C 110 620, 96 640, 135 650 C 174 640, 160 620, 135 650" fill="none" stroke={XMAS.red} strokeWidth="8" strokeLinecap="round" />
+      </g>
+      <g>
+        <rect x="410" y="672" width="112" height="70" rx="6" fill={XMAS.green} />
+        <rect x="410" y="672" width="112" height="20" rx="4" fill={XMAS.greenDark} />
+        <rect x="458" y="672" width="16" height="70" fill="#FBFAF6" />
+        <path d="M466 672 C 444 646, 432 664, 466 672 C 500 664, 488 646, 466 672" fill="none" stroke="#FBFAF6" strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}

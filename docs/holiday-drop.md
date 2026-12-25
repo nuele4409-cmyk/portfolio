@@ -4,7 +4,7 @@ A small gift button sits in the bottom-right corner of the site. Tapping it open
 wrapped present. One tap unwraps it, and inside are three gifts, in the same place:
 
 1. **A Christmas card with a name on it**: type "To" and "From", see the card, then send or save it.
-2. **A 2027 calendar and a Christmas wallpaper**: phone wallpapers (the calendar is on a white notebook page), plus a printable A4 calendar (PDF).
+2. **A 2027 calendar and a Christmas wallpaper**: phone wallpapers (the calendar on a white notebook page with big dates; the Christmas one with a decorated tree; tap either to see it big), plus a printable A4 calendar (PDF).
 3. **Win a free app or website for your business**: name, email and "What would you like me to build?".
    After entering, people get an "Admit one" ticket (#XMAS-001, #XMAS-002, …) to save or share.
 
@@ -59,3 +59,5 @@ in oau-app.
 | The ticket, save and share | `src/holiday/Ticket.tsx` |
 | Saving entries | `src/app/api/holiday/route.ts`, `supabase/updates/2026-12-holiday-drop.sql` |
 | Entries list | `src/holiday/HolidayAdmin.tsx`, `src/app/admin/holiday/page.tsx` |
+
+To redraw a wallpaper after changing `Calendar2027.tsx` or the `wallpaper` size in `XmasCard.tsx`: render it on a temporary page at 1170×2532, screenshot it with Playwright into `public/gift/`, then delete the page.

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Download, Printer, Send } from "lucide-react";
+import { Download, Expand, Printer, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tape } from "@/components/ui/Tape";
 import { PersonalCard } from "@/components/christmas/XmasCard";
@@ -145,9 +146,17 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
 
 /* ───────────── Gift 2 · wallpapers and a 2027 calendar ───────────── */
 
+type Phone = { src: string; alt: string; label: string; name: string; event: string };
+
 function Downloads() {
   const [note, setNote] = useState("");
-  const phones = [
+  const [big, setBig] = useState<Phone | null>(null);
+  const save = async (p: Phone) => {
+    const msg = await saveWallpaper(p.src, p.name);
+    if (msg) setNote(msg);
+    track("wallpaper_saved", { which: p.event });
+  };
+  const phones: Phone[] = [
     { src: CALENDAR_WALLPAPER, alt: CALENDAR_ALT, label: "2027 calendar", name: "big-nifs-2027-calendar-wallpaper.jpg", event: "calendar_wallpaper" },
     { src: WALLPAPER, alt: WALLPAPER_ALT, label: "Christmas", name: "big-nifs-christmas-wallpaper.jpg", event: "christmas_wallpaper" },
   ];
@@ -159,16 +168,21 @@ function Downloads() {
       <div className="mt-4 grid grid-cols-2 gap-4">
         {phones.map((p) => (
           <div key={p.src} className="flex flex-col items-center">
-            <div className="w-full max-w-[150px] rounded-[24px] bg-[#0B1430] p-[6px] shadow-[0_14px_30px_-12px_rgba(11,20,48,0.6)]">
-              <Image src={p.src} alt={p.alt} width={1170} height={2532} sizes="150px" className="block h-auto w-full rounded-[19px]" />
-            </div>
             <button
               type="button"
-              onClick={async () => {
-                const msg = await saveWallpaper(p.src, p.name);
-                if (msg) setNote(msg);
-                track("wallpaper_saved", { which: p.event });
-              }}
+              onClick={() => setBig(p)}
+              aria-label={`See the ${p.label.toLowerCase()} wallpaper big`}
+              className="group relative w-full max-w-[150px] rounded-[24px] bg-[#0B1430] p-[6px] shadow-[0_14px_30px_-12px_rgba(11,20,48,0.6)] transition-transform hover:-translate-y-0.5"
+            >
+              <Image src={p.src} alt={p.alt} width={1170} height={2532} sizes="150px" className="block h-auto w-full rounded-[19px]" />
+              <span className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-ink/80 px-2.5 py-1 text-[12px] font-bold text-paper">
+                <Expand aria-hidden className="size-3" strokeWidth={2.4} />
+                See it big
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => save(p)}
               className={cn(BTN_LINE, "mt-3 h-11 w-full max-w-[160px] text-[15px]")}
             >
               <Download aria-hidden className="size-4" strokeWidth={2} />
@@ -182,6 +196,51 @@ function Downloads() {
         Printable 2027 calendar (PDF)
       </a>
       <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
+      {big && <BigView phone={big} onSave={() => save(big)} onClose={() => setBig(null)} />}
     </section>
+  );
+}
+
+/** The wallpaper at full phone size, on top of the gift window. Esc, the button or a tap outside closes it. */
+function BigView({ phone, onSave, onClose }: { phone: Phone; onSave: () => void; onClose: () => void }) {
+  const close = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    close.current?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", key, true);
+    return () => {
+      window.removeEventListener("keydown", key, true);
+      back?.focus();
+    };
+  }, [onClose]);
+  // on the page itself, so the gift window's animation can't box it in
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${phone.label} wallpaper`}
+      data-lenis-prevent
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }} className="fixed inset-0 z-[90] flex flex-col items-center overflow-y-auto bg-[#0B1430]/90 px-4 py-5 backdrop-blur-sm">
+      <div className="flex w-full max-w-[420px] items-center justify-between gap-3" onClick={(e) => e.stopPropagation()}>
+        <button type="button" onClick={onSave} className={cn(BTN, "h-11 px-5 text-[15.5px]")}>
+          <Download aria-hidden className="size-4" strokeWidth={2} />
+          Save this wallpaper
+        </button>
+        <button ref={close} type="button" onClick={onClose} aria-label="Close" className="grid size-11 place-items-center rounded-full bg-white/15 text-paper hover:bg-white/25">
+          <X aria-hidden className="size-5" strokeWidth={2.2} />
+        </button>
+      </div>
+      <Image src={phone.src} alt={phone.alt} width={1170} height={2532} sizes="420px" priority onClick={(e) => e.stopPropagation()} className="mt-4 h-auto w-full max-w-[420px] rounded-[28px] shadow-[0_30px_80px_rgba(0,0,0,0.5)]" />
+    </div>,
+    document.body,
   );
 }

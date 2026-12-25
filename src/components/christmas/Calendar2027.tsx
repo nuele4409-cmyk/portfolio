@@ -19,7 +19,7 @@ function weeks(m: number): (number | null)[][] {
   return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
 }
 
-function Month({ m, s }: { m: number; s: number }) {
+function Month({ m, s, row = 23 * s }: { m: number; s: number; row?: number }) {
   return (
     <div style={{ background: "#FFFEFC", border: `${1.5 * s}px solid #C9D4E5`, borderRadius: 14 * s, padding: `${11 * s}px ${12 * s}px ${9 * s}px`, boxShadow: `0 ${2 * s}px 0 rgba(27,35,51,0.08)` }}>
       <p className="font-display font-bold" style={{ fontSize: 22 * s, lineHeight: 1.1, color: "#1F3A8A", marginBottom: 6 * s }}>
@@ -32,7 +32,7 @@ function Month({ m, s }: { m: number; s: number }) {
           </span>
         ))}
         {weeks(m).flat().map((d, i) => (
-          <span key={i} className="font-bold tabular-nums" style={{ fontSize: 14 * s, lineHeight: `${23 * s}px`, color: i % 7 === 0 ? "#B8322A" : "#1B2333" }}>
+          <span key={i} className="font-bold tabular-nums" style={{ fontSize: 14 * s, lineHeight: `${row}px`, color: i % 7 === 0 ? "#B8322A" : "#1B2333" }}>
             {d ?? ""}
           </span>
         ))}
@@ -57,32 +57,26 @@ const ruled = (gap: number) => ({ ...PAPER, backgroundImage: `repeating-linear-g
 
 export function Calendar2027({ variant }: { variant: "print" | "wallpaper" }) {
   if (variant === "wallpaper") {
-    // white notebook page; the navy band sits behind the lock-screen clock so it stays readable
-    const w = 1170, h = 2532, s = 1.5;
+    // white notebook page; the navy band sits behind the lock-screen clock so it stays readable.
+    // Dates are as big as 3 months a row allows, so they read on the phone itself.
+    const w = 1170, h = 2532, s = 2;
     return (
       <div className="relative overflow-hidden" style={{ width: w, height: h, ...ruled(48) }}>
-        <span aria-hidden className="absolute inset-y-0" style={{ left: 34, width: 2, background: "rgba(184,50,42,0.35)" }} />
-        <Band style={{ left: 0, right: 0, top: 0, height: 930 }} radius={0} inset={18}>
-          <Snow w={w} h={930} count={40} size={9} seed={27} opacity={0.35} />
-          <div className="absolute inset-x-0 text-center" style={{ top: 640 }}>
-            <p className="font-sans font-extrabold uppercase" style={{ fontSize: 26, letterSpacing: "0.22em", color: XMAS.gold }}>Year planner</p>
-            <p className="font-display font-bold" style={{ fontSize: 168, lineHeight: 1, letterSpacing: "-0.03em", color: XMAS.cream }}>2027</p>
+        <Band style={{ left: 0, right: 0, top: 0, height: 770 }} radius={0} inset={18}>
+          <Snow w={w} h={770} count={36} size={9} seed={27} opacity={0.35} />
+          <div className="absolute inset-x-0 flex items-baseline justify-center" style={{ top: 640, gap: 26 }}>
+            <p className="font-display font-bold" style={{ fontSize: 96, lineHeight: 1, letterSpacing: "-0.03em", color: XMAS.gold }}>2027</p>
+            <p className="font-hand font-bold" style={{ fontSize: 54, lineHeight: 1, color: XMAS.cream, transform: "rotate(-2deg)" }}>Make it a good one!</p>
           </div>
         </Band>
-        <p className="absolute inset-x-0 text-center font-hand font-bold" style={{ top: 945, fontSize: 64, color: "#B8322A", transform: "rotate(-2deg)" }}>
-          Make it a good one!
-        </p>
-        <div className="absolute grid grid-cols-3" style={{ left: 62, right: 40, top: 1050, columnGap: 22, rowGap: 22 }}>
+        <div className="absolute grid grid-cols-3" style={{ left: 40, right: 40, top: 800, columnGap: 18, rowGap: 16 }}>
           {MONTHS.map((_, m) => (
-            <Month key={m} m={m} s={s} />
+            <Month key={m} m={m} s={s} row={38} />
           ))}
         </div>
-        <div className="absolute inset-x-0 flex items-center justify-center" style={{ top: 2420, gap: 40 }}>
-          <span className="relative inline-block origin-center scale-[1.5]">
-            <Logo />
-          </span>
-          <span className="font-sans font-extrabold" style={{ fontSize: 28, color: "#3A4356" }}>bignifs.vercel.app</span>
-        </div>
+        <p className="absolute inset-x-0 text-center font-sans font-extrabold" style={{ top: 2400, fontSize: 30, color: "#3A4356" }}>
+          Big NIFS · bignifs.vercel.app
+        </p>
       </div>
     );
   }
