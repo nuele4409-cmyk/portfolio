@@ -41,11 +41,9 @@ export const WRAPPED = {
   lessons: [] as string[],
   next: [] as string[],
 
-  /** The ones who carried you through 2026. Swap in their real names. */
+  /** The ones who carried you through 2026. More to come. */
   people: [
     { name: "Mum", aka: ["Mummy", "Mom", "Mother", "Mama"], showedUp: "In every way possible. Financially, emotionally, spiritually, you were there. Your advice guided me, your support held me up, and you never stopped pushing me to become more.", note: "Mum, I love you more than words can hold. Everything good in my 2026 has your hands on it. I see every sacrifice, every prayer, every push. And I promise you this: I’m going all out for you. You deserve the world, and I’m coming to give it to you ❤️", doodle: "heart" },
-    { name: "My sister", aka: ["Sis", "Sister"], showedUp: "", note: "", doodle: "flower" },
-    { name: "My brother", aka: ["Bro", "Brother"], showedUp: "", note: "", doodle: "star" },
   ] as Person[],
 
   /** Everyone else who showed up for you. Empty for now: add their names here. */
