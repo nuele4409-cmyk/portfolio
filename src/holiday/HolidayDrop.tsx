@@ -81,7 +81,7 @@ function Drop() {
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-label="Open your Christmas gift from Big NIFS"
-          className="hd-gift group relative grid size-14 place-items-center rounded-[16px] bg-accent shadow-[0_3px_0_#14275E,0_10px_24px_-10px_rgba(20,39,94,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-[2px] sm:size-[60px]"
+          className="hd-gift cloth group relative grid size-14 place-items-center rounded-[16px] bg-accent after:hidden shadow-[0_3px_0_#14275E,0_10px_24px_-10px_rgba(20,39,94,0.6)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-[2px] sm:size-[60px]"
         >
           <GiftIcon />
           <span className="pointer-events-none absolute -top-2 right-[-6px] rounded-full bg-crimson px-1.5 py-[1px] font-display text-[11px] font-bold leading-[16px] text-paper-card shadow-sm">
