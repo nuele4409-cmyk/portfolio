@@ -69,7 +69,7 @@ function ShareCard({ p, cardRef, scale }: { p: CardFor; cardRef: React.Ref<HTMLD
           {/* Christmas and New Year touches, drawn still so the saved picture is sharp */}
           <Lights still className="absolute" count={11} style={{ top: 0, left: 0, right: 0 }} />
           <Snow still edges count={12} scale={3} />
-          <Holly size={190} className="absolute" style={{ right: 40, bottom: 200, transform: "rotate(-12deg)" }} />
+          <Holly size={170} className="absolute" style={{ right: 36, top: 360, transform: "rotate(14deg)" }} />
           <Sparkle size={56} className="absolute" style={{ left: 120, top: 520 }} />
           <Sparkle size={40} className="absolute" style={{ right: 150, top: 610 }} />
           <span aria-hidden className="tape" style={{ top: -26, left: "50%", width: 260, height: 64, transform: "translateX(-50%) rotate(-3deg)" }} />

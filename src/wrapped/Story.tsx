@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { ArrowRight, Lightbulb, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Stamp, type CardFor } from "./Card";
 import { WRAPPED, type Person } from "./content";
 import { CalendarTab, Confetti, Fireworks, Hearts, Holly, Lights, Ribbon, Snow, Sparkles, SunCloud, Underline } from "./Decor";
 
-type Kind = "word" | "month" | "list" | "bridge" | "person" | "more";
+type Kind = "word" | "month" | "list" | "bridge" | "person" | "letter" | "more";
 type Slide = {
   key: string;
   kind: Kind;
@@ -152,21 +152,38 @@ export const SLIDES: Slide[] = [
     ),
     next: "someone special… is it you? 👀",
   },
-  ...people.map(
-    (p, i): Slide => ({
-      key: `p${i}`,
-      kind: "person",
-      person: p,
-      tint: ["#FFFDF7", "#FCF1EE", "#F1F5FC", "#FDF6EA"][i % 4],
-      decor: (
-        <>
-          <Snow count={8} />
-          <Holly className="absolute right-4 top-[80px]" style={{ transform: "rotate(12deg)" }} />
-        </>
-      ),
-      next: i < people.length - 1 ? "someone else who carried me 👀" : "everyone who showed up for me ❤️",
-    }),
-  ),
+  // each of the ones who carried me gets two screens: how they showed up, then my note to them
+  ...people.flatMap((p, i): Slide[] => {
+    const tint = ["#FFFDF7", "#FCF1EE", "#F1F5FC", "#FDF6EA"][i % 4];
+    return [
+      {
+        key: `p${i}`,
+        kind: "person",
+        person: p,
+        tint,
+        decor: (
+          <>
+            <Snow count={8} />
+            <Holly className="absolute right-4 top-[80px]" style={{ transform: "rotate(12deg)" }} />
+          </>
+        ),
+        next: `a note for ${p.name} ❤️`,
+      },
+      {
+        key: `l${i}`,
+        kind: "letter",
+        person: p,
+        tint,
+        decor: (
+          <>
+            <Hearts count={5} />
+            <Holly className="absolute bottom-24 right-4" style={{ transform: "rotate(-14deg)" }} />
+          </>
+        ),
+        next: i < people.length - 1 ? "someone else who carried me 👀" : "everyone who showed up for me ❤️",
+      },
+    ];
+  }),
   {
     key: "more",
     kind: "more",
@@ -185,7 +202,7 @@ function Part({ label, text, empty }: { label: string; text: string; empty: stri
   return (
     <div className="mt-6 [@media(max-height:740px)]:mt-3">
       <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">{label}</p>
-      <p className={cn("mt-1.5 font-hand leading-[1.18]", text.length > 160 ? "text-[22px]" : "text-[26px] [@media(max-height:740px)]:text-[23px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
+      <p className={cn("mt-1.5 font-hand leading-[1.18]", "text-[26px] [@media(max-height:740px)]:text-[23px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
     </div>
   );
 }
@@ -206,6 +223,25 @@ export { SoundButton };
 
 /** The cover, then one screen at a time: tap the right side for the next, the left side to go back. */
 export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onCard, cardOpen }: { at: number; setAt: (i: number) => void; onStart: () => void; onPeople: () => void; playing: boolean; onSound: () => void; tap: () => void; onCard: (p: CardFor) => void; cardOpen: boolean }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  // if a screen's words are longer than the screen, make them a little smaller (never below 72%)
+  useLayoutEffect(() => {
+    const fit = () => {
+      const sc = scroller.current;
+      const el = body.current;
+      if (!sc || !el) return;
+      el.style.zoom = "1";
+      const pad = sc.firstElementChild ? parseFloat(getComputedStyle(sc.firstElementChild).paddingTop) + parseFloat(getComputedStyle(sc.firstElementChild).paddingBottom) : 0;
+      const room = sc.clientHeight - pad;
+      const need = el.offsetHeight;
+      if (need > room) el.style.zoom = String(Math.max(0.72, Math.floor((room / need) * 100) / 100));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [at]);
   const last = SLIDES.length; // screens are 1..last; 0 is the cover
   const go = (i: number) => {
     if (i > last) return onPeople();
@@ -300,8 +336,9 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
         <button type="button" aria-label={at === last ? "See the people" : "Next"} onClick={() => go(at + 1)} className="absolute inset-y-0 right-0 z-10 w-[70%] cursor-e-resize focus:outline-none" />
 
         {/* long words scroll; a tap (not a scroll) still goes back or on, by which side it lands */}
-        <div key={s.key} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
-          <div className="flex min-h-full flex-col justify-center pb-20 pl-12 pr-7 pt-14 [@media(max-height:740px)]:pb-16 [@media(max-height:740px)]:pt-4">
+        <div key={s.key} ref={scroller} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
+          <div className="flex min-h-full flex-col justify-center pb-20 pl-12 pr-7 pt-14 [@media(max-height:740px)]:pt-4">
+            <div ref={body} className="flex flex-col">
             {s.kind === "bridge" ? (
               <>
                 <p className={cn(big, "text-[42px] [@media(max-height:740px)]:text-[34px]")}>I didn’t get through this year alone…</p>
@@ -320,11 +357,18 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
                   <h2 className={cn(big, "text-[38px] [@media(max-height:740px)]:text-[31px]")}>{s.person.name}</h2>
                 </div>
                 <Part label="How you showed up for me" text={s.person.showedUp} empty={`how ${s.person.name} showed up for you goes here`} />
+              </>
+            ) : s.kind === "letter" && s.person ? (
+              <>
+                <div className="flex items-center gap-3">
+                  <Stamp name={s.person.name} doodle={s.person.doodle} size={46} />
+                  <p className={kicker}>A note for {s.person.name}</p>
+                </div>
                 {/* the note reads like a little letter, taped in */}
-                <div className="relative mt-7 rounded-[6px] px-5 pb-5 pt-6 shadow-paper [@media(max-height:740px)]:mt-4 [@media(max-height:740px)]:pb-4 [@media(max-height:740px)]:pt-5" style={{ background: "#FFF4C2", transform: "rotate(-1.2deg)" }}>
+                <div className="relative mt-6 rounded-[6px] px-5 pb-5 pt-6 shadow-paper [@media(max-height:740px)]:mt-4 [@media(max-height:740px)]:pb-4 [@media(max-height:740px)]:pt-5" style={{ background: "#FFF4C2", transform: "rotate(-1.2deg)" }}>
                   <span aria-hidden className="tape tape-clear" style={{ top: -9, left: "50%", width: 70, height: 20, transform: "translateX(-50%) rotate(3deg)" }} />
                   <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#8A6400]">What I want you to know</p>
-                  <p className={cn("mt-1.5 font-hand leading-[1.18]", s.person.note.length > 160 ? "text-[22px]" : "text-[26px] [@media(max-height:740px)]:text-[23px]", s.person.note ? "text-ink" : "text-ink-pencil")}>
+                  <p className={cn("mt-1.5 font-hand leading-[1.18]", "text-[25px] [@media(max-height:740px)]:text-[22px]", s.person.note ? "text-ink" : "text-ink-pencil")}>
                     {s.person.note || `(what you want ${s.person.name} to know goes here)`}
                   </p>
                 </div>
@@ -367,6 +411,7 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
                 )}
               </>
             )}
+            </div>
           </div>
         </div>
 
