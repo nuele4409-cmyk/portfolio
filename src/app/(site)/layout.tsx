@@ -6,6 +6,7 @@ import { NotebookIntro } from "@/components/layout/NotebookIntro";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { ContactProvider } from "@/components/layout/ContactContext";
 import { getContact, getNav } from "@/lib/content";
+import { HolidayDrop } from "@/holiday/HolidayDrop"; // Holiday Drop
 
 /** The public notebook: cover intro, navbar, footer, smooth scrolling and the visit counter. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -30,6 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </main>
           <Footer contact={contact} nav={links} />
         </div>
+        <HolidayDrop />
         </ContactProvider>
       </Providers>
       <VisitTracker />

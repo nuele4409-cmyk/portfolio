@@ -20,6 +20,7 @@ import { CbtSimulator } from "@/components/work/demos/CbtSimulator";
 import { ReceiptSandbox } from "@/components/work/demos/ReceiptSandbox";
 import { caseStudyExtras } from "@/data/portfolio";
 import { SHOW_TODOS } from "@/config/site";
+import { HiddenFlake } from "@/holiday/HiddenFlake"; // Holiday Drop
 
 type Params = { slug: string };
 
@@ -155,7 +156,10 @@ export default async function CaseStudyPage({
             <h1 className="mt-5 text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.95] tracking-[-0.02em]">
               {p.title}
             </h1>
-            <StatusChip status={p.status} className="mt-5" />
+            <div className="mt-5 flex items-center gap-3">
+              <StatusChip status={p.status} />
+              <HiddenFlake id="case-study" />
+            </div>
             <p className="mt-5 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-tight text-ink-graphite">
               {cs.tagline}
             </p>

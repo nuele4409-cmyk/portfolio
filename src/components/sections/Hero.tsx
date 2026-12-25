@@ -1,5 +1,6 @@
 "use client";
 
+import { HiddenFlake } from "@/holiday/HiddenFlake"; // Holiday Drop
 import { Fragment } from "react";
 import Image from "next/image";
 import { m } from "framer-motion";
@@ -64,6 +65,7 @@ export function Hero({ portrait = site.portrait, resumeUrl = hero.secondaryCta.h
             </div>
             <figcaption className="absolute inset-x-5 bottom-6 font-hand text-[28px] leading-none text-ink sm:inset-x-7 sm:bottom-8">
               {site.nickname}, {new Date().getFullYear()}
+              <HiddenFlake id="hero" className="ml-1.5 -translate-y-1" />
             </figcaption>
           </figure>
           <Annotation
