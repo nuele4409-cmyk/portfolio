@@ -102,13 +102,13 @@ export function People({ playing, onSound, play, onReplay, onCard, cardOpen }: {
           <Lights className="mx-auto max-w-xl" count={11} />
           <p className="relative mt-5 font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-crimson">The people</p>
           <h1 className="display-soft relative mx-auto mt-3 max-w-[19ch] font-display text-[34px] font-semibold leading-[1.08] sm:text-[46px]">The people who carried me through, and showed up for me</h1>
-          <p className="relative mx-auto mt-4 max-w-[30ch] font-hand text-[25px] leading-tight text-accent">Find your name and tap it. There’s a card waiting for you ❤️</p>
+          <p className="relative mx-auto mt-4 max-w-[30ch] font-hand text-[25px] leading-tight text-accent">Every name here is someone I’m grateful for. Tap yours, I made you a card ❤️</p>
 
           {/* one search box for every name */}
           <div className="relative z-20 mx-auto mt-6 max-w-md text-left">
-            <label htmlFor="wr-find" className="sr-only">Find your name</label>
+            <label htmlFor="wr-find" className="sr-only">Look for your name</label>
             <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
-            <input id="wr-find" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find your name" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === "Enter" && results[0] && jump(results[0])} className="h-13 w-full rounded-full border-2 border-rule-strong bg-paper-card py-3.5 pl-12 pr-4 font-sans text-[17px] font-semibold shadow-paper outline-none focus:border-accent" />
+            <input id="wr-find" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Looking for your name?" autoComplete="off" enterKeyHint="search" onKeyDown={(e) => e.key === "Enter" && results[0] && jump(results[0])} className="h-13 w-full rounded-full border-2 border-rule-strong bg-paper-card py-3.5 pl-12 pr-4 font-sans text-[17px] font-semibold shadow-paper outline-none focus:border-accent" />
             {q.trim() && (
               <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-[18px] border border-rule bg-paper-card shadow-lift">
                 {results.length ? (
@@ -132,7 +132,7 @@ export function People({ playing, onSound, play, onReplay, onCard, cardOpen }: {
         {/* every name, in one place */}
         <section ref={listRef} aria-label="Everyone who carried me and showed up for me" className="mt-9">
           <p className="mx-auto flex w-fit items-center gap-2 rounded-full bg-gold/40 px-4 py-2 font-sans text-[15px] font-bold">
-            <Hand aria-hidden className="size-[18px]" /> Found your name? Tap it to get your card
+            <Hand aria-hidden className="size-[18px]" /> Tap your name to open your card
           </p>
           <div className="ruled-page relative mt-5 rounded-[22px] border border-rule px-2.5 pb-10 pt-10 shadow-paper sm:px-8">
             <span aria-hidden className="tape" style={{ top: -10, left: 28, width: 90, height: 24, transform: "rotate(-6deg)" }} />

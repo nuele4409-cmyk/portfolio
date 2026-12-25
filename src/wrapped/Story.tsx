@@ -164,7 +164,7 @@ export const SLIDES: Slide[] = [
           <Holly className="absolute right-4 top-[80px]" style={{ transform: "rotate(12deg)" }} />
         </>
       ),
-      next: i < people.length - 1 ? "someone else who carried me 👀" : "everyone else who showed up ❤️",
+      next: i < people.length - 1 ? "someone else who carried me 👀" : "everyone who showed up for me ❤️",
     }),
   ),
   {
@@ -246,7 +246,7 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
         </button>
         <p className="relative mt-3 font-sans text-[13.5px] font-semibold text-paper-card/70">Best with sound on 🔊</p>
         <button type="button" onClick={onPeople} className="relative mt-10 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-[15.5px] font-bold text-paper-card underline underline-offset-4">
-          Find your name and get your card <ArrowRight aria-hidden className="size-4" />
+          See the people who made my year <ArrowRight aria-hidden className="size-4" />
         </button>
       </section>
     );
@@ -297,7 +297,7 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
 
         {/* tap zones: left goes back, right goes on */}
         <button type="button" aria-label="Back" onClick={() => go(at - 1)} className="absolute inset-y-0 left-0 z-10 w-[30%] cursor-w-resize focus:outline-none" />
-        <button type="button" aria-label={at === last ? "Find your name" : "Next"} onClick={() => go(at + 1)} className="absolute inset-y-0 right-0 z-10 w-[70%] cursor-e-resize focus:outline-none" />
+        <button type="button" aria-label={at === last ? "See the people" : "Next"} onClick={() => go(at + 1)} className="absolute inset-y-0 right-0 z-10 w-[70%] cursor-e-resize focus:outline-none" />
 
         {/* long words scroll; a tap (not a scroll) still goes back or on, by which side it lands */}
         <div key={s.key} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
@@ -336,11 +336,11 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
               </>
             ) : s.kind === "more" ? (
               <>
-                <p className={cn(big, "text-[40px]")}>And to everyone else who showed up for me…</p>
-                <p className={cn(hand, "mt-6 text-[29px]")}>Your name is in here too. Find it, tap it, and keep your card ❤️</p>
+                <p className={cn(big, "text-[38px]")}>And to everyone who showed up for me, in big ways and small…</p>
+                <p className={cn(hand, "mt-6 text-[29px]")}>I didn’t forget you. You’re part of this story too, and I made a card just for you ❤️</p>
                 <span className="relative mt-10 self-start">
                   <button type="button" onClick={onPeople} className={cn(cta, "bg-accent text-paper-card")}>
-                    Find my name <ArrowRight aria-hidden className="size-[18px]" />
+                    This part is for you ❤️
                   </button>
                 </span>
               </>

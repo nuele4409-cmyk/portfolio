@@ -10,5 +10,5 @@ A story people tap through (like a status), then the people: cards for the ones 
 - **Look:** each story screen has its own paper colour and Christmas / New Year touches (fairy lights, snow, holly, confetti, fireworks on the 2027 screen) in `src/wrapped/Decor.tsx`. Each screen ends with a small "Up next: …" to keep people tapping. Motion stops for anyone who has reduced motion turned on.
 - **Search** forgives part of a name, small spelling slips, any order, capitals and accents (`src/wrapped/search.ts`).
 - **Save my card** makes a 1080 × 1920 picture for status (share sheet on phones, download on computers).
-- **Sound:** `public/wrapped/music.mp3` ("Carried": an original, calm piano-and-strings piece made for this page, about 2 minutes, loops and fades in) starts on "Tap to start"; short sounds for taps, opening a card and saving. The sound button turns it off, and that is remembered.
+- **Sound:** `public/wrapped/music.mp3` ("Still": an original, solemn ambient piece made for this page: slow held chords, single soft piano notes, a long dark reverb, kept quiet. About 2 minutes, loops, fades in slowly) starts on "Tap to start"; short sounds for taps, opening a card and saving. The sound button turns it off, and that is remembered.
 - Visits count in the portfolio's visitors (/admin) like other pages.

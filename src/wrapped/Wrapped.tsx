@@ -18,7 +18,7 @@ export function Wrapped() {
   };
 
   const toPeople = () => {
-    sound.start(); // "Find your name" on the cover is a tap too: the music can start there
+    sound.start(); // the cover link to the people is a tap too: the music can start there
     setMode("people");
     window.scrollTo(0, 0);
   };
