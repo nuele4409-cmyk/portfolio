@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
-import { DEADLINE, HOLIDAY_DROP_ENABLED, LIMITS } from "@/holiday/config";
+import { DEADLINE, HOLIDAY_DB, HOLIDAY_DROP_ENABLED, LIMITS } from "@/holiday/config";
 
 /**
  * Holiday Drop: mint a Golden Ticket, add the 2x Wildcard stamp, count an event.
@@ -9,9 +8,9 @@ import { DEADLINE, HOLIDAY_DROP_ENABLED, LIMITS } from "@/holiday/config";
  * and how often one address may try.
  */
 const rpc = (fn: string, args: Record<string, unknown>) =>
-  fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+  fetch(`${HOLIDAY_DB.url}/rest/v1/rpc/${fn}`, {
     method: "POST",
-    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    headers: { apikey: HOLIDAY_DB.key, "Content-Type": "application/json" },
     body: JSON.stringify(args),
     cache: "no-store",
   });

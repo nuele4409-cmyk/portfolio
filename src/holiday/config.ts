@@ -1,13 +1,22 @@
 /**
  * Holiday Drop v12.25. Everything for the giveaway lives in src/holiday/, plus:
  *   src/app/api/holiday/route.ts, src/app/admin/holiday/page.tsx,
- *   supabase/updates/2026-12-holiday-drop.sql, public/holiday/,
+ *   supabase/updates/2026-12-holiday-drop.sql (applied to the oau-app project), public/holiday/,
  *   and the mount lines marked "Holiday Drop" in (site)/layout.tsx, Hero.tsx, Footer.tsx and the
  *   case study page.
  * Turn it off: set NEXT_PUBLIC_HOLIDAY_DROP_ENABLED=false on Vercel (or flip DEFAULT_ON below) and
  * redeploy. Remove it: delete those files and the marked lines.
  */
 export const DEFAULT_ON = true;
+
+/**
+ * Where entries are saved: the drop's own "holiday" schema in the oau-app Supabase project
+ * (public URL + publishable key; visitors can only call the holiday_* functions).
+ */
+export const HOLIDAY_DB = {
+  url: "https://cyduoaukbwcrvoldfsrt.supabase.co",
+  key: "sb_publishable_6pd6OFMxOm_Sh2sNNyIKUw_cNLfIJwE",
+};
 export const HOLIDAY_DROP_ENABLED = process.env.NEXT_PUBLIC_HOLIDAY_DROP_ENABLED ? process.env.NEXT_PUBLIC_HOLIDAY_DROP_ENABLED !== "false" : DEFAULT_ON;
 
 export const DROP_NAME = "Holiday Drop v12.25";

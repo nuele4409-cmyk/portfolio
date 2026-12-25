@@ -4,11 +4,11 @@ A Christmas giveaway that sits on top of the site: the ribboned gift in the bott
 modal with a free **Craft Pack** (no email) and **3 Golden Tickets** (an entry form that mints a
 collectible ticket). Entries close **Tue 5 Jan 2027, 11:59 PM WAT**; the live draw is **Fri 8 Jan 2027**.
 
-## Turning it on
+## Where the entries are saved
 
-1. Supabase → SQL Editor → run `supabase/updates/2026-12-holiday-drop.sql` once (it's safe to run again).
-   Until then the Craft Pack works but minting a ticket says "can't be minted right now".
-2. That's it: it's on by default.
+In the **oau-app** Supabase project (the "OAU" organization), in a separate `holiday` section that the
+app never uses. It's already set up. Visitors can only add entries through the giveaway's own functions;
+nobody can read them without your **giveaway key**.
 
 ## Turning it off / removing it
 
@@ -16,11 +16,11 @@ collectible ticket). Entries close **Tue 5 Jan 2027, 11:59 PM WAT**; the live dr
   in `src/holiday/config.ts`). The gift, snowflakes, snow and API all disappear.
 - **Remove:** delete `src/holiday/`, `src/app/api/holiday/`, `src/app/admin/holiday/`, `public/holiday/`,
   and every line marked `// Holiday Drop` (site layout, Hero, Footer, case study page, admin nav).
-  The SQL file ends with the `drop` statements for the tables, once you've saved the CSV.
+  The SQL file ends with the `drop` statements (run them in oau-app) once you've saved the CSV.
 
 ## The draw
 
-`/admin/holiday` lists every entry and has **Download CSV** (serial, name, email, app, idea, track,
+`/admin/holiday` asks for your giveaway key once, then lists every entry and has **Download CSV** (serial, name, email, app, idea, track,
 snowflakes, wildcard, time). Counts of opens, Craft Pack downloads and shares are on the same page.
 
 - **Gold, The Builder's Pick:** shortlist for clarity and feasibility, then draw at random.
