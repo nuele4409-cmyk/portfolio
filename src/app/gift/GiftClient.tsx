@@ -3,11 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { GiftBox, Holly, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
-import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
+import { GiftBox, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
 import { HOLIDAY_DROP_ENABLED, SITE_URL } from "@/holiday/config";
-import { Giveaway } from "@/holiday/Giveaway";
-import { GIFT_TEXT, sendGift } from "@/holiday/share";
+import { GiftsInside } from "@/holiday/Gifts";
 
 
 /** Confetti pieces flying out of the box: fixed numbers, so it's the same burst every time. */
@@ -18,28 +16,17 @@ const BITS = Array.from({ length: 26 }, (_, i) => {
 });
 
 /**
- * Tap the present, the lid comes off, and the gift is a Christmas wallpaper. On a phone, "Save
- * wallpaper" opens the share sheet (Save Image / Photos); elsewhere it downloads.
+ * Tap the present, the lid comes off, and inside are the same gifts as the present on the site:
+ * a card to make for someone, a 2027 calendar and wallpapers, and the giveaway.
  */
 export function GiftClient() {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
-  const [note, setNote] = useState("");
 
   const unwrap = () => {
     if (open) return;
     setOpen(true);
     setTimeout(() => setShown(true), 650);
-  };
-
-  const save = async () => {
-    const msg = await saveWallpaper();
-    if (msg) setNote(msg);
-  };
-
-  const pass = async () => {
-    const msg = await sendGift(GIFT_TEXT, `${SITE_URL}/gift?utm_source=giveaway&utm_medium=gift`, "gift-page");
-    if (msg) setNote(msg);
   };
 
   return (
@@ -114,41 +101,18 @@ export function GiftClient() {
                 <span className="relative">Christmas!</span>
               </span>
             </h2>
-            <p className="mt-4 max-w-[30ch] font-sans text-[17px] font-semibold leading-relaxed" style={{ color: "rgba(251,250,246,0.88)" }}>
-              Thank you for using, testing and sharing what I build this year. Your gift: a Christmas wallpaper for your phone, drawn by me.
+            <p className="mt-4 max-w-[32ch] font-sans text-[17px] font-semibold leading-relaxed" style={{ color: "rgba(251,250,246,0.88)" }}>
+              Thank you for using, testing and sharing what I build this year. Here are 3 gifts for you.
             </p>
 
-            {/* the wallpaper in a phone, so it reads as one; press and hold also saves it */}
-            <div className="relative mt-7 w-[min(62vw,250px)] rounded-[38px] bg-[#0B1430] p-[9px] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={WALLPAPER} alt={WALLPAPER_ALT} className="block w-full rounded-[30px]" />
-              <Holly x={-46} y={-26} w={96} rotate={-18} />
+            {/* the same gifts as the present in the site's window, on a notebook page */}
+            <div className="ruled-page relative mt-9 w-full rounded-[22px] border border-rule-strong pb-6 pl-9 pr-5 pt-8 text-left text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:pl-14 sm:pr-8">
+              <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-margin sm:left-7" />
+              <GiftsInside shareUrl={`${SITE_URL}/gift?utm_source=giveaway&utm_medium=gift`} giveaway={HOLIDAY_DROP_ENABLED} />
             </div>
-
-            <button type="button" onClick={save} className="mt-7 h-12 w-full max-w-[320px] rounded-[14px] font-display text-[18px] font-semibold shadow-[0_3px_0_#D9A21B] active:translate-y-[2px]" style={{ background: XMAS.gold, color: XMAS.navyDark }}>
-              Save wallpaper
-            </button>
-            {note && (
-              <p role="status" className="mt-3 text-[14px] font-bold" style={{ color: XMAS.gold }}>
-                {note}
-              </p>
-            )}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[15px] font-bold">
-              <button type="button" onClick={pass} className="rounded-full border-[1.5px] px-4 py-2" style={{ borderColor: "rgba(251,250,246,0.5)" }}>
-                Send a gift to a friend 🎁
-              </button>
-              <Link href="/" className="rounded-full px-4 py-2 underline underline-offset-4">
-                See what I build →
-              </Link>
-            </div>
-
-            {/* the second gift in the box: the same giveaway as the window on the site */}
-            {HOLIDAY_DROP_ENABLED && (
-              <div className="ruled-page relative mt-12 w-full rounded-[22px] border border-rule-strong pb-6 pl-9 pr-5 pt-7 text-left text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:pl-14 sm:pr-8">
-                <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-margin sm:left-7" />
-                <Giveaway label="One more gift · Win a free app or website" />
-              </div>
-            )}
+            <Link href="/" className="mt-6 rounded-full px-4 py-2 text-[15px] font-bold underline underline-offset-4">
+              See what I build →
+            </Link>
           </div>
         )}
 

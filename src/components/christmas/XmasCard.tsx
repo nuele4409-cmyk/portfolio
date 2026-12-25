@@ -193,3 +193,56 @@ export function XmasCard({ size }: { size: CardSize }) {
     </Cover>
   );
 }
+
+/** Fit a handwritten name on one line: long names get a smaller pen. */
+const nameSize = (text: string, max: number, width: number) => Math.min(max, width / Math.max(1, text.length * 0.43));
+
+/**
+ * The personal card (1080×1350) people make inside the present: "Dear Ada," on the cover,
+ * Merry Christmas, a wish, and who it's from. Either name can be left out.
+ */
+export function PersonalCard({ to, from }: { to: string; from: string }) {
+  const w = 1080, h = 1350;
+  const dear = to.trim() ? `Dear ${to.trim()},` : "";
+  const sign = from.trim() ? `with love, ${from.trim()}` : "";
+  return (
+    <Cover w={w} h={h}>
+      <Snow w={w} h={h} count={90} size={10} seed={31} opacity={0.65} />
+      <Lights x={-20} y={-8} w={w + 40} sag={46} pins={4} bulb={22} seed={4} />
+      <Bauble x={86} y={120} w={84} drop={120} color="red" />
+      <Bauble x={880} y={90} w={108} drop={90} color="gold" mark="BN" />
+      <Bauble x={770} y={180} w={66} drop={180} color="green" />
+      <Bauble x={230} y={70} w={58} drop={70} color="cream" />
+
+      <div className="absolute inset-x-0 flex flex-col items-center text-center" style={{ top: 280, padding: "0 90px" }}>
+        <Kicker size={28}>Season’s greetings · 2026</Kicker>
+        {dear && (
+          <p className="whitespace-nowrap font-hand font-semibold" style={{ marginTop: 34, fontSize: nameSize(dear, 92, 860), lineHeight: 1.05, color: XMAS.gold, transform: "rotate(-2deg)" }}>
+            {dear}
+          </p>
+        )}
+        <div style={{ marginTop: dear ? 26 : 48 }}>
+          <Title size={118} oneLine />
+        </div>
+        <p className="font-hand font-semibold" style={{ marginTop: 34, fontSize: 56, lineHeight: 1.15, color: XMAS.cream }}>
+          Wishing you joy, rest and a great 2027
+        </p>
+        {sign && (
+          <p className="whitespace-nowrap font-hand font-semibold" style={{ marginTop: 18, fontSize: nameSize(sign, 60, 820), lineHeight: 1.1, color: XMAS.gold, transform: "rotate(-2deg)" }}>
+            {sign}
+          </p>
+        )}
+      </div>
+
+      <Star x={130} y={930} w={58} rotate={-12} />
+      <Star x={w - 190} y={900} w={44} rotate={14} />
+      <Drift w={w} h={h} top={1150} />
+      <Holly x={250} y={1080} w={170} rotate={-6} />
+      <CandyCane x={740} y={1010} w={100} rotate={14} />
+      <GiftBox x={(w - 330) / 2} y={850} w={330} tag="for you" />
+      <div className="absolute inset-x-0 flex justify-center" style={{ top: 1218 }}>
+        <Signature scale={1} line="Made at bignifs.vercel.app/gift" />
+      </div>
+    </Cover>
+  );
+}

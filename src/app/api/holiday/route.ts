@@ -27,7 +27,7 @@ function tooFast(who: string, max = 8, windowMs = 60_000) {
 }
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-const EVENTS = new Set(["holiday_modal_opened", "gift_opened", "ticket_minted", "ticket_png_downloaded", "ticket_shared"]);
+const EVENTS = new Set(["holiday_modal_opened", "gift_opened", "ticket_minted", "ticket_png_downloaded", "ticket_shared", "card_made", "wallpaper_saved", "calendar_printed"]);
 const say = (status: number, body: Record<string, unknown>) => NextResponse.json(body, { status });
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 

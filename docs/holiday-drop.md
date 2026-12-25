@@ -1,13 +1,15 @@
 # Christmas giveaway
 
 A small gift button sits in the bottom-right corner of the site. Tapping it opens a window with a
-wrapped present. One tap unwraps it, and inside are two gifts, in the same place:
+wrapped present. One tap unwraps it, and inside are three gifts, in the same place:
 
-1. **A Christmas wallpaper** to save to their phone.
-2. **Win a free app for your business**: name, email and "What would you like me to build?".
+1. **A Christmas card with a name on it**: type "To" and "From", see the card, then send or save it.
+2. **A 2027 calendar and a Christmas wallpaper**: phone wallpapers, plus a printable A4 calendar (PDF).
+3. **Win a free app or website for your business**: name, email and "What would you like me to build?".
    After entering, people get an "Admit one" ticket (#XMAS-001, #XMAS-002, …) to save or share.
 
-The `/gift` page has the same two gifts: unwrap the present, then the entry form is under the wallpaper.
+The `/gift` page has the same three gifts after unwrapping. Passing it on says
+"I left you a Christmas gift on Big NIFS’s portfolio 🎁".
 
 Entries close **Saturday, December 26, 2026 at 11:59 PM** (Lagos time). After that the form is replaced
 by a "closed" message; the gift link keeps working. **3 winners** are picked on **Sunday, December 27**.
@@ -47,7 +49,10 @@ in oau-app.
 | Words, dates, on/off switch | `src/holiday/config.ts` |
 | Corner button and snow | `src/holiday/HolidayDrop.tsx`, `src/holiday/Snowfall.tsx` |
 | The window and the present | `src/holiday/HolidayModal.tsx` |
-| The entry form (window and /gift) | `src/holiday/Giveaway.tsx` |
+| The three gifts (window and /gift) | `src/holiday/Gifts.tsx` |
+| The entry form | `src/holiday/Giveaway.tsx` |
+| The personal card | `PersonalCard` in `src/components/christmas/XmasCard.tsx` |
+| The 2027 calendar | `src/components/christmas/Calendar2027.tsx`, drawn into `public/gift/big-nifs-2027-calendar*.{jpg,pdf}` |
 | The ticket, save and share | `src/holiday/Ticket.tsx` |
 | Saving entries | `src/app/api/holiday/route.ts`, `supabase/updates/2026-12-holiday-drop.sql` |
 | Entries list | `src/holiday/HolidayAdmin.tsx`, `src/app/admin/holiday/page.tsx` |

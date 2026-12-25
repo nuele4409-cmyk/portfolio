@@ -1,21 +1,18 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
 import { m } from "framer-motion";
 import { Snowflake, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GiftBox } from "@/components/christmas/Ornaments";
-import { WALLPAPER, WALLPAPER_ALT, saveWallpaper } from "@/components/christmas/wallpaper";
 import { setSnow, setUnwrapped, track, useHoliday } from "./store";
-import { BTN, Giveaway } from "./Giveaway";
-import { sendGift } from "./share";
+import { GiftsInside } from "./Gifts";
 import { Tape } from "@/components/ui/Tape";
 import { useCalm } from "./HolidayDrop";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-/** The Christmas window: a present to open, with two gifts inside. */
+/** The Christmas window: a present to open, with three gifts inside. */
 export function HolidayModal({ onClose }: { onClose: () => void }) {
   const calm = useCalm();
   const dialog = useRef<HTMLDivElement>(null);
@@ -129,15 +126,14 @@ const KEYFRAMES = `
 `;
 
 /**
- * The present. Tap it and the lid comes off: inside are two gifts, a Christmas wallpaper and the
- * chance to win an app or website. Once unwrapped (or entered) it stays open on later visits.
+ * The present. Tap it and the lid comes off: inside are a card to make for someone, a 2027 calendar
+ * and wallpapers, and the chance to win an app or website. Once unwrapped (or entered) it stays open on later visits.
  */
 function Present() {
   const calm = useCalm();
   const { unwrapped, ticket } = useHoliday();
   const [opening, setOpening] = useState(false);
   const [burst, setBurst] = useState(false);
-  const [note, setNote] = useState("");
   const isOpen = unwrapped || Boolean(ticket);
 
   const unwrap = () => {
@@ -168,7 +164,7 @@ function Present() {
       {!isOpen ? (
         <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-6 pt-7 text-center shadow-paper">
           <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
-          <p className="text-label font-bold uppercase text-crimson">2 gifts inside</p>
+          <p className="text-label font-bold uppercase text-crimson">3 gifts inside</p>
           <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">Tap the present to open it</h3>
           <button
             type="button"
@@ -183,36 +179,7 @@ function Present() {
         </section>
       ) : (
         <div className="hd-anim" style={{ animation: calm ? undefined : "hd-rise 0.5s ease-out both" }}>
-          <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-5 pt-7 text-center shadow-paper">
-            <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
-            <p className="text-label font-bold uppercase text-crimson">Gift 1 · For your phone</p>
-            <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">A Christmas wallpaper, drawn by me</h3>
-            {/* the wallpaper in a phone, so it reads as one; press and hold also saves it */}
-            <div className="mx-auto mt-4 w-[min(46vw,170px)] rounded-[28px] bg-[#0B1430] p-[7px] shadow-[0_18px_40px_-14px_rgba(11,20,48,0.6)]">
-              <Image src={WALLPAPER} alt={WALLPAPER_ALT} width={1170} height={2532} sizes="170px" className="block h-auto w-full rounded-[22px]" />
-            </div>
-            <button
-              type="button"
-              onClick={async () => {
-                const msg = await saveWallpaper();
-                if (msg) setNote(msg);
-              }}
-              className={cn(BTN, "mt-5 h-12 w-full text-[17px]")}
-            >
-              Save wallpaper
-            </button>
-            <button
-              type="button"
-              onClick={async () => setNote(await sendGift())}
-              className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-[14px] border-[1.5px] border-accent bg-paper-card font-display text-[17px] font-semibold text-accent shadow-[0_3px_0_rgba(31,58,138,0.85)] transition-[transform,box-shadow] duration-200 ease-editorial hover:bg-accent/[0.06] active:translate-y-[2px] active:shadow-[0_1px_0_rgba(31,58,138,0.85)]"
-            >
-              Send this gift to a friend 🎁
-            </button>
-            <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
-          </section>
-          <div className="mt-9">
-            <Giveaway label="Gift 2 · Win a free app or website" />
-          </div>
+          <GiftsInside />
         </div>
       )}
     </div>
