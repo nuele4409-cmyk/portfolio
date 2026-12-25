@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DEADLINE, DEADLINE_LABEL, DRAW_LABEL, HOW_IT_WORKS, LIMITS } from "./config";
+import { DEADLINE, DEADLINE_LABEL, DRAW_LABEL, GIVEAWAY_INTRO, HOW_IT_WORKS, LIMITS, OUTSIDE_COSTS } from "./config";
 import { saveTicket, track, useHoliday, type TicketSummary } from "./store";
 import { TicketActions, TicketCard } from "./Ticket";
 
@@ -40,13 +40,13 @@ export function Giveaway({ label }: { label: string }) {
   const { ticket } = useHoliday();
   const card = useRef<HTMLDivElement>(null);
   return (
-    <section aria-labelledby="hd-win">
+    <section id="gift-3" aria-labelledby="hd-win">
       {ticket ? (
         <>
           <p className="text-label font-bold uppercase text-crimson">{label}</p>
-          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">You’re in the draw! 🎉</h3>
+          <h3 id="hd-win" tabIndex={-1} className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink focus:outline-none">You’re in! 🎉</h3>
           <p className="mt-1 text-[15.5px] font-medium leading-relaxed text-ink-graphite">
-            Winners are picked on {DRAW_LABEL}. I’ll email you if you win. Good luck!
+            On {DRAW_LABEL}, I’ll pick the 3 most useful ideas. I’ll email you if yours is one of them.
           </p>
           <div className="mt-4">
             <TicketCard t={ticket} cardRef={card} />
@@ -56,16 +56,15 @@ export function Giveaway({ label }: { label: string }) {
       ) : (
         <>
           <p className="text-label font-bold uppercase text-crimson">{label}</p>
-          <h3 id="hd-win" className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink">Win a free app or website for your business</h3>
+          <h3 id="hd-win" tabIndex={-1} className="mt-2 font-display text-[24px] font-semibold leading-tight text-ink focus:outline-none">Win a free app or website for your business</h3>
           {closed ? (
             <p className="mt-3 rounded-2xl border border-rule bg-paper-card px-4 py-4 text-[16px] font-semibold leading-relaxed text-ink shadow-paper">
-              The giveaway has closed. Winners are picked on {DRAW_LABEL}. Thank you to everyone who entered!
+              The giveaway has closed. I’ll pick the 3 most useful ideas on {DRAW_LABEL}. Thank you to everyone who entered!
             </p>
           ) : (
             <>
-              <p className="mt-2 text-[16px] font-medium leading-relaxed text-ink-graphite">
-                I’m building an app or website for 3 people, for free. Tell me what you’d like, and you’re in the draw.
-              </p>
+              <p className="mt-2 text-[16px] font-medium leading-relaxed text-ink-graphite">{GIVEAWAY_INTRO}</p>
+              <p className="mt-1.5 text-[14px] font-semibold leading-snug text-ink-muted">{OUTSIDE_COSTS}</p>
               <p className="mt-2 text-[15.5px] font-bold text-ink">
                 <span className="highlight-mark">Closes in {timeLeft(left)}</span> · {DEADLINE_LABEL}
               </p>
@@ -79,12 +78,12 @@ export function Giveaway({ label }: { label: string }) {
   );
 }
 
-type Form = { name: string; email: string; idea: string; website: string };
+type Form = { name: string; email: string; idea: string; hd_extra: string };
 type Errors = Partial<Record<keyof Form, string>>;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
 function EntryForm() {
-  const [f, setF] = useState<Form>({ name: "", email: "", idea: "", website: "" });
+  const [f, setF] = useState<Form>({ name: "", email: "", idea: "", hd_extra: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -133,11 +132,12 @@ function EntryForm() {
 
   return (
     <form noValidate onSubmit={submit} className="mt-5 space-y-5">
-      {/* hidden from people and screen readers; bots fill it in */}
-      <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
+      {/* spam trap: off-screen, skipped by screen readers and Tab, never autofilled. Bots fill it in;
+          the server then answers as if it worked and saves nothing. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label>
-          Website
-          <input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set("website", e.target.value)} name="website" />
+          Leave this empty
+          <input type="text" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" value={f.hd_extra} onChange={(e) => set("hd_extra", e.target.value)} name="hd_extra" />
         </label>
       </div>
       <div>

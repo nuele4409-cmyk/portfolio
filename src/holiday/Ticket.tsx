@@ -35,7 +35,7 @@ export function TicketCard({ t, cardRef }: { t: TicketSummary; cardRef?: React.R
           </div>
         </div>
       </div>
-      <RubberStamp text="In the draw" className="absolute -right-1 top-0 size-[72px] rotate-[10deg]" />
+      <RubberStamp text="Idea entered" className="absolute -right-1 top-0 size-[72px] rotate-[10deg]" />
     </div>
   );
 }

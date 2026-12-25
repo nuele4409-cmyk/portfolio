@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEADLINE, HOLIDAY_DB, HOLIDAY_DROP_ENABLED, LIMITS } from "@/holiday/config";
 
 /**
- * Christmas giveaway: enter the draw (name, email, idea) and count a few events.
+ * Christmas giveaway: enter an idea (name, email, idea) and count a few events.
  * Checked here and again in the database: lengths, email, a hidden field bots fill in,
  * the closing date, and how often one address may try.
  */
@@ -54,8 +54,8 @@ export async function POST(req: NextRequest) {
   if (Date.now() > DEADLINE.getTime()) return say(410, { error: "The giveaway has closed.", closed: true });
   if (tooFast(`m|${ipHash}`)) return say(429, { error: "Too many tries. Please wait a minute and try again." });
 
-  // people never see this field; bots fill it in. Act normal, save nothing.
-  if (str(body.website)) return say(200, { status: "minted", ticket: { serial: "XMAS-000", name: str(body.name).slice(0, 80) } });
+  // spam trap: people never see the hd_extra field; bots fill it in. Act normal, save nothing.
+  if (str(body.hd_extra)) return say(200, { status: "minted", ticket: { serial: "XMAS-000", name: str(body.name).slice(0, 80) } });
 
   const name = str(body.name);
   const email = str(body.email).toLowerCase();
@@ -71,6 +71,6 @@ export async function POST(req: NextRequest) {
   const out = (await res.json()) as Record<string, unknown>;
   if (out.status === "closed") return say(410, { error: "The giveaway has closed.", closed: true });
   if (out.status === "slow") return say(429, { error: "Too many entries from this connection. Please try again later." });
-  if (out.status === "taken") return say(409, { error: "This email is already in the draw. Use the same name you entered with to see your ticket." });
+  if (out.status === "taken") return say(409, { error: "This email has already entered. Use the same name you entered with to see your ticket." });
   return say(200, { status: out.status, ticket: { serial: out.serial, name: out.name } });
 }

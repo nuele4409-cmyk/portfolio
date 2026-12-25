@@ -29,6 +29,17 @@ export function GiftClient({ from = "" }: { from?: string }) {
     setTimeout(() => setShown(true), 650);
   };
 
+  // smooth for most people, instant with reduced motion; focus moves to the heading for keyboard users
+  const toGiveaway = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("gift-3");
+    if (!target) return;
+    e.preventDefault();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // a set gap above Gift 3 (the site's header offset doesn't apply here: this page has no header)
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 24, behavior: calm ? "instant" : "smooth" });
+    document.getElementById("hd-win")?.focus({ preventScroll: true });
+  };
+
   return (
     <main className="relative min-h-[100svh] overflow-hidden text-center" style={{ background: `radial-gradient(120% 70% at 50% 0%, #2A4BA8 0%, ${XMAS.navy} 45%, ${XMAS.navyDark} 100%)`, color: XMAS.cream }}>
       <style>{`
@@ -104,6 +115,11 @@ export function GiftClient({ from = "" }: { from?: string }) {
             <p className="mt-4 max-w-[32ch] font-sans text-[17px] font-semibold leading-relaxed" style={{ color: "rgba(251,250,246,0.88)" }}>
               Thank you for using, testing and sharing what I build this year. Here are 3 gifts for you.
             </p>
+            {HOLIDAY_DROP_ENABLED && (
+              <a href="#gift-3" onClick={toGiveaway} className="mt-2 rounded-full px-4 py-2 text-[15px] font-bold underline underline-offset-4">
+                Win a free app or website ↓
+              </a>
+            )}
 
             {/* the same gifts as the present in the site's window, on a notebook page */}
             <div className="ruled-page relative mt-9 w-full rounded-[22px] border border-rule-strong pb-6 pl-9 pr-5 pt-8 text-left text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:pl-14 sm:pr-8">

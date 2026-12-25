@@ -32,10 +32,14 @@ export const SHARE_URL = `${SITE_URL}/?giveaway=1&utm_source=giveaway&utm_medium
 
 export const LIMITS = { name: 80, idea: 280 } as const;
 
+/** The giveaway's intro, and the outside-costs line shown right under it. */
+export const GIVEAWAY_INTRO = "I’m building an app or website for 3 people, for free. Tell me what you’d like, and I’ll pick the 3 most useful ideas.";
+export const OUTSIDE_COSTS = "My work is free. You only pay for outside costs you may need, like a domain, hosting or an app store account.";
+
 /** "How it works", in plain words. */
 export const HOW_IT_WORKS: string[] = [
   "On Sunday, December 27, I’ll choose the most useful ideas and pick 3 winners from them. I’ll email you if you win.",
-  "Each winner gets an app or website made for them, free: I design it and build it.",
+  "Each winner gets a simple first version of their app or website, free: I design it and build it. We agree on the features before I start.",
   "Work starts in January and is done by early March.",
   "You only pay for outside costs you may need, like an app store account, a domain name or hosting.",
   "If you win, reply within 3 days, or the prize goes to the next person.",

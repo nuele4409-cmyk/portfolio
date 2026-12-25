@@ -21,7 +21,7 @@ async function load(key: string): Promise<Data> {
   return res.json();
 }
 
-/** /admin/holiday: the entries for the live draw (CSV), and how the drop is doing. Needs the giveaway key. */
+/** /admin/holiday: the giveaway entries (CSV), and how the drop is doing. Needs the giveaway key. */
 export function HolidayAdmin() {
   const [key, setKey] = useState("");
   const [data, setData] = useState<Data | null>(null);

@@ -61,3 +61,6 @@ in oau-app.
 | Entries list | `src/holiday/HolidayAdmin.tsx`, `src/app/admin/holiday/page.tsx` |
 
 To redraw a wallpaper after changing `Calendar2027.tsx` or the `wallpaper` size in `XmasCard.tsx`: render it on a temporary page at 1170×2532, screenshot it with Playwright into `public/gift/`, then delete the page.
+
+**Spam trap:** the entry form has a hidden field named `hd_extra` (off-screen, skipped by screen readers
+and Tab, never autofilled). Bots fill it in; the server then answers as if it worked and saves nothing.
