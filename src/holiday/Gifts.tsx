@@ -205,7 +205,7 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
           Preview: a navy Christmas card{to.trim() ? ` for ${to.trim()}` : ""}{from.trim() ? `, from ${from.trim()}` : ""}.
         </p>
       </div>
-      <div className="mt-4 grid grid-cols-[1.4fr_1fr] gap-2.5">
+      <div className="mt-4 grid gap-2.5">
         <button type="button" onClick={send} disabled={busy} className={cn(BTN, "h-12 text-[16.5px]")}>
           <Send aria-hidden className="size-[17px]" strokeWidth={2} />
           {again === "send" ? "Tap to send" : "Send all 3 gifts"}
@@ -265,17 +265,18 @@ function Downloads() {
             <button
               type="button"
               onClick={() => save(p)}
-              className={cn(BTN_LINE, "mt-3 h-11 w-full max-w-[160px] text-[15px]")}
+              aria-label={`Save the ${p.label} wallpaper`}
+              className={cn(BTN_LINE, "mt-3 h-11 w-full max-w-[160px] whitespace-nowrap text-[15px]")}
             >
               <Download aria-hidden className="size-4" strokeWidth={2} />
-              {p.label}
+              Save
             </button>
           </div>
         ))}
       </div>
-      <a href={CALENDAR_PDF} download onClick={() => track("calendar_printed")} className={cn(BTN, "mt-4 h-12 w-full text-[16.5px]")}>
+      <a href={CALENDAR_PDF} download onClick={() => track("calendar_printed")} aria-label="Download the printable 2027 calendar (PDF)" className={cn(BTN, "mt-4 h-12 w-full whitespace-nowrap text-[16.5px]")}>
         <Printer aria-hidden className="size-[18px]" strokeWidth={2} />
-        Printable 2027 calendar (PDF)
+        Printable PDF
       </a>
       <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
       {big && <BigView phone={big} onSave={() => save(big)} onClose={() => setBig(null)} />}
