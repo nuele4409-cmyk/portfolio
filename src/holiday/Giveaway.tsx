@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DEADLINE, DEADLINE_LABEL, DRAW_LABEL, GIVEAWAY_INTRO, HOW_IT_WORKS, LIMITS, OUTSIDE_COSTS } from "./config";
-import { saveTicket, track, useHoliday, type TicketSummary } from "./store";
+import { saveTicket, useHoliday, visitorTag, type TicketSummary } from "./store";
 import { TicketActions, TicketCard } from "./Ticket";
 
 /** The site's primary button (navy, pressed-down shadow). */
@@ -107,7 +107,7 @@ function EntryForm() {
     }
     setBusy(true);
     try {
-      const res = await fetch("/api/holiday", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "enter", ...f }) });
+      const res = await fetch("/api/holiday", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "enter", ...f, ...visitorTag() }) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (out.errors) setErrors(out.errors);
@@ -116,7 +116,6 @@ function EntryForm() {
       }
       const t = out.ticket as TicketSummary;
       saveTicket({ serial: t.serial, name: t.name });
-      if (out.status === "minted") track("ticket_minted");
     } catch {
       setMsg("You seem to be offline. Please try again when you’re connected.");
     } finally {

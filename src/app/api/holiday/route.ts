@@ -27,9 +27,14 @@ function tooFast(who: string, max = 8, windowMs = 60_000) {
 }
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-const EVENTS = new Set(["holiday_modal_opened", "gift_opened", "ticket_minted", "ticket_png_downloaded", "ticket_shared", "card_made", "wallpaper_saved", "calendar_printed"]);
+const EVENTS = new Set(["gift_page_viewed", "holiday_modal_opened", "gift_opened", "ticket_minted", "ticket_png_downloaded", "ticket_shared", "card_made", "wallpaper_saved", "calendar_printed"]);
 const say = (status: number, body: Record<string, unknown>) => NextResponse.json(body, { status });
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+// the anonymous visitor id and where they came from (checked again in the database)
+const who = (body: Record<string, unknown>) => ({
+  p_visitor: /^[a-z0-9]{10,16}$/.test(str(body.visitor)) ? str(body.visitor) : null,
+  p_source: str(body.source).slice(0, 40) || null,
+});
 
 export async function POST(req: NextRequest) {
   if (!HOLIDAY_DROP_ENABLED) return say(404, { error: "The giveaway is over." });
@@ -46,7 +51,7 @@ export async function POST(req: NextRequest) {
     const name = str(body.name);
     if (!EVENTS.has(name) || tooFast(`t|${ipHash}`, 60)) return new NextResponse(null, { status: 204 });
     const props = body.props && typeof body.props === "object" ? Object.fromEntries(Object.entries(body.props as Record<string, unknown>).slice(0, 6).filter(([, v]) => ["string", "number", "boolean"].includes(typeof v))) : {};
-    await rpc("holiday_track", { p_name: name, p_props: props }).catch(() => null);
+    await rpc("holiday_track", { p_name: name, p_props: props, ...who(body) }).catch(() => null);
     return new NextResponse(null, { status: 204 });
   }
 
@@ -72,5 +77,7 @@ export async function POST(req: NextRequest) {
   if (out.status === "closed") return say(410, { error: "The giveaway has closed.", closed: true });
   if (out.status === "slow") return say(429, { error: "Too many entries from this connection. Please try again later." });
   if (out.status === "taken") return say(409, { error: "This email has already entered. Use the same name you entered with to see your ticket." });
+  // the entry step is counted here, not in the browser, so it is never lost; the ticket number links it to the entry
+  if (out.status === "minted") await rpc("holiday_track", { p_name: "ticket_minted", p_props: { serial: String(out.serial) }, ...who(body) }).catch(() => null);
   return say(200, { status: out.status, ticket: { serial: out.serial, name: out.name } });
 }

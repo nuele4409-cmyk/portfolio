@@ -70,3 +70,10 @@ and Tab, never autofilled). Bots fill it in; the server then answers as if it wo
 - Tapping the gift plays `public/gift/christmas-sound.mp3` once (35 s): the lid pop and a sparkle, then the Jingle Bells chorus (tune from 1857, public domain; every sound was generated for this page, no samples). Browsers only allow sound after a tap, so nothing plays before it.
 - The round button in the top-right corner stops it or plays it again (from the music, skipping the pop). Turning it off is remembered (`hd-sound` in localStorage), so the next visit stays quiet.
 - The music pauses when the visitor leaves the page (for example to send the card on WhatsApp).
+
+## Tracking people (anonymous)
+
+- Each browser gets a random id (`hd-vid` in localStorage, no name or email) and the place it first came from (`hd-src`): a `?via=` tag on the link, a friend's gift (`?from=`/`?to=`), a shared gift or ticket link, or the site that sent it (X, Instagram, Google…). WhatsApp doesn't say it sent someone, so tag WhatsApp links: `/gift?via=wa-group`, `?via=wa-channel`, `?via=wa-status`.
+- Steps recorded: came to the gift (`gift_page_viewed` or `holiday_modal_opened`), opened it (`gift_opened`), made a card (`card_made`; sent when `how` starts with `send`), saved a wallpaper or the PDF, entered the giveaway (`ticket_minted`, recorded by the server with the ticket number, so the entry's name shows next to that person).
+- `/admin/holiday` shows the step counts, how far people got, where they came from, a by-day table, and a People list with filters and a CSV. It refreshes every minute.
+- Events before this was added have no visitor id; they show as totals in "Before people were tracked".

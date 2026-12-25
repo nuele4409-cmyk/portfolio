@@ -146,7 +146,7 @@ function Present() {
   const unwrap = () => {
     if (opening) return;
     setOpening(true);
-    track("gift_opened");
+    track("gift_opened", { where: "window" });
     const done = () => {
       setOpened(true);
       setUnwrapped();

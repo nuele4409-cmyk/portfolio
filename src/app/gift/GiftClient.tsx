@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { GiftBox, Lights, SantaHat, Snow, XMAS } from "@/components/christmas/Ornaments";
 import { HOLIDAY_DROP_ENABLED, SITE_URL } from "@/holiday/config";
 import { GiftsInside } from "@/holiday/Gifts";
+import { track } from "@/holiday/store";
 
 
 /** Confetti pieces flying out of the box: fixed numbers, so it's the same burst every time. */
@@ -43,6 +44,9 @@ export function GiftClient({ from = "" }: { from?: string }) {
   const [shown, setShown] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
+
+  // one step for /admin/holiday: they reached the gift page
+  useEffect(() => track("gift_page_viewed", { sent: !!from }), [from]);
 
   // load the sound early, so the pop lands with the tap; pause it when they leave the page (e.g. to send the card)
   useEffect(() => {
@@ -86,6 +90,7 @@ export function GiftClient({ from = "" }: { from?: string }) {
       a.play().catch(() => {});
     }
     setOpen(true);
+    track("gift_opened", { where: "page" });
     setTimeout(() => setShown(true), 650);
   };
 
