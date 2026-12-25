@@ -5,7 +5,51 @@
  * Weeks start on Sunday; Sundays are in the margin-pen red.
  */
 import { Logo } from "@/components/ui/Logo";
-import { SantaHat, Snow, XMAS } from "./Ornaments";
+import { Lights, SantaHat, Snow, XMAS, seeded } from "./Ornaments";
+
+/** A firework: rays and sparks around a point. */
+function Burst({ x, y, r, color }: { x: number; y: number; r: number; color: string }) {
+  const rays = 14;
+  return (
+    <svg aria-hidden className="absolute overflow-visible" style={{ left: x - r, top: y - r, width: r * 2, height: r * 2 }} viewBox="-100 -100 200 200">
+      {Array.from({ length: rays }, (_, i) => {
+        const a = (i / rays) * Math.PI * 2;
+        const c = Math.cos(a), s = Math.sin(a);
+        return (
+          <g key={i}>
+            <line x1={c * 30} y1={s * 30} x2={c * 78} y2={s * 78} stroke={color} strokeWidth="6" strokeLinecap="round" opacity="0.9" />
+            <circle cx={c * 94} cy={s * 94} r={i % 2 ? 5 : 7} fill={color} />
+          </g>
+        );
+      })}
+      <circle r="10" fill={color} />
+    </svg>
+  );
+}
+
+/** Little paper confetti in the site's colours, kept to the sides of the band. */
+function Confetti({ w, h }: { w: number; h: number }) {
+  const rnd = seeded(2027);
+  const colours = [XMAS.gold, "#FF9AA0", "#8FD3FF", XMAS.cream, "#9BE7B5"];
+  return (
+    <>
+      {Array.from({ length: 46 }, (_, i) => {
+        const left = rnd() < 0.5;
+        const x = left ? 40 + rnd() * 260 : w - 300 + rnd() * 260;
+        const y = 90 + rnd() * (h - 160);
+        const round = rnd() < 0.35;
+        return (
+          <span
+            key={i}
+            aria-hidden
+            className="absolute"
+            style={{ left: x, top: y, width: round ? 12 : 22, height: round ? 12 : 9, borderRadius: round ? 99 : 2, background: colours[i % colours.length], transform: `rotate(${rnd() * 180}deg)`, opacity: 0.85 }}
+          />
+        );
+      })}
+    </>
+  );
+}
 
 const YEAR = 2027;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -63,10 +107,24 @@ export function Calendar2027({ variant }: { variant: "print" | "wallpaper" }) {
     return (
       <div className="relative overflow-hidden" style={{ width: w, height: h, ...ruled(48) }}>
         <Band style={{ left: 0, right: 0, top: 0, height: 770 }} radius={0} inset={18}>
-          <Snow w={w} h={770} count={36} size={9} seed={27} opacity={0.35} />
-          <div className="absolute inset-x-0 flex items-baseline justify-center" style={{ top: 640, gap: 26 }}>
-            <p className="font-display font-bold" style={{ fontSize: 96, lineHeight: 1, letterSpacing: "-0.03em", color: XMAS.gold }}>2027</p>
-            <p className="font-hand font-bold" style={{ fontSize: 54, lineHeight: 1, color: XMAS.cream, transform: "rotate(-2deg)" }}>Make it a good one!</p>
+          <Snow w={w} h={770} count={30} size={8} seed={27} opacity={0.3} />
+          {/* new-year fireworks and confetti at the sides; the middle is where the phone's clock goes */}
+          <Confetti w={w} h={770} />
+          <Burst x={150} y={250} r={120} color={XMAS.gold} />
+          <Burst x={1040} y={180} r={95} color="#FF9AA0" />
+          <Burst x={1000} y={470} r={70} color={XMAS.cream} />
+          <Burst x={90} y={520} r={60} color="#8FD3FF" />
+          <Lights x={-30} y={-10} w={w + 60} sag={44} pins={3} bulb={24} seed={12} />
+          <div className="absolute inset-x-0 flex items-center justify-center" style={{ top: 555, gap: 30 }}>
+            <p className="relative font-display font-bold" style={{ fontSize: 170, lineHeight: 0.9, letterSpacing: "-0.04em", color: XMAS.gold }}>
+              2027
+              <SantaHat x={-34} y={-40} w={92} rotate={-18} />
+            </p>
+            <div style={{ transform: "rotate(-3deg)" }}>
+              <p className="font-sans font-extrabold uppercase" style={{ fontSize: 24, letterSpacing: "0.24em", color: "rgba(251,250,246,0.8)" }}>Year planner</p>
+              <p className="font-hand font-bold" style={{ fontSize: 66, lineHeight: 1, color: XMAS.cream }}>Make it a</p>
+              <p className="font-hand font-bold" style={{ fontSize: 66, lineHeight: 1, color: XMAS.cream }}>good one!</p>
+            </div>
           </div>
         </Band>
         <div className="absolute grid grid-cols-3" style={{ left: 40, right: 40, top: 800, columnGap: 18, rowGap: 16 }}>

@@ -58,46 +58,124 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
     return () => ro.disconnect();
   }, []);
 
-  const picture = async () => {
-    const { domToJpeg } = await import("modern-screenshot");
-    await document.fonts.ready;
-    const url = await domToJpeg(card.current!, { width: CARD_W, height: CARD_H, scale: 1, quality: 0.92, style: { transform: "none" } });
-    return (await fetch(url)).blob();
-  };
   const fileName = `christmas-card${to.trim() ? `-for-${to.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}.jpg`;
+  const link = presentLink(shareUrl, to, from); // opens the whole gift for them, with this card already inside
+  const message = `I sent you a Christmas gift on Big NIFS’s portfolio 🎁 Here’s your card, and 2 more gifts are waiting for you: ${link}`;
 
-  const save = async () => {
-    setBusy(true);
+  // Phones only open the share menu straight after a tap, so the picture is drawn ahead of time,
+  // a moment after the names stop changing. Tapping then shares at once.
+  const ready = useRef<{ key: string; file: File } | null>(null);
+  const drawing = useRef<{ key: string; job: Promise<File | null> } | null>(null);
+  const [again, setAgain] = useState<"" | "send" | "save">("");
+  const key = `${to.trim()}|${from.trim()}`;
+
+  const draw = (k: string): Promise<File | null> => {
+    if (ready.current?.key === k) return Promise.resolve(ready.current.file);
+    if (drawing.current?.key === k) return drawing.current.job;
+    const job = (async () => {
+      try {
+        const { domToJpeg } = await import("modern-screenshot");
+        await document.fonts.ready;
+        const node = card.current;
+        if (!node) return null;
+        const opts = { width: CARD_W, height: CARD_H, scale: 1, quality: 0.92, style: { transform: "none" } };
+        // Safari sometimes paints fonts on the second pass only: warm up once, keep the second
+        if (/Safari/.test(navigator.userAgent) && !/Chrome|Android/.test(navigator.userAgent)) await domToJpeg(node, opts);
+        const blob = await (await fetch(await domToJpeg(node, opts))).blob();
+        const file = new File([blob], fileName, { type: "image/jpeg" });
+        if (`${to.trim()}|${from.trim()}` === k) ready.current = { key: k, file };
+        return file;
+      } catch {
+        return null;
+      }
+    })();
+    drawing.current = { key: k, job };
+    return job;
+  };
+
+  useEffect(() => {
+    const t = setTimeout(() => void draw(key), 700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- redraw only when the names change
+  }, [key]);
+
+  const cancelled = (e: unknown) => e instanceof Error && e.name === "AbortError";
+  const blocked = (e: unknown) => e instanceof Error && e.name === "NotAllowedError";
+
+  /** No share menu at all (some in-app browsers): open WhatsApp with the message; the link carries the card. */
+  const whatsapp = () => {
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    setNote("WhatsApp opened with your message. Their card is in the link.");
+  };
+
+  const send = async () => {
     setNote("");
+    setAgain("");
+    const file = ready.current?.key === key ? ready.current.file : null;
+    if (!file) setBusy(true);
     try {
-      const msg = await saveImage(await picture(), fileName);
-      if (msg) setNote(msg.replace("“Use as Wallpaper”", "share it"));
-      track("card_made", { how: "save" });
-    } catch {
-      setNote("That didn’t work. You can take a screenshot instead.");
+      const pic = file ?? (await draw(key));
+      setBusy(false);
+      if (pic && navigator.canShare?.({ files: [pic] })) {
+        try {
+          await navigator.share({ files: [pic], text: message });
+          track("card_made", { how: "send" });
+          return;
+        } catch (e) {
+          if (cancelled(e)) return;
+          // the picture took too long and the phone wants a fresh tap: it's ready now
+          if (blocked(e)) return setAgain("send");
+          // this phone can't send pictures here: send the link, which shows their card
+        }
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: message });
+          track("card_made", { how: "send-link" });
+          return;
+        } catch (e) {
+          if (cancelled(e)) return;
+          if (blocked(e)) return setAgain("send");
+        }
+      }
+      if (pic && !window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+        // computer: download the card and copy the message to paste anywhere
+        await saveImage(pic, fileName);
+        const copied = await navigator.clipboard?.writeText(message).then(() => true, () => false);
+        setNote(copied ? "Card downloaded and message copied. Send both to them on WhatsApp or anywhere." : "Card downloaded. Send it to them with this link: " + link);
+      } else {
+        whatsapp();
+      }
+      track("card_made", { how: "send-fallback" });
     } finally {
       setBusy(false);
     }
   };
 
-  const send = async () => {
-    setBusy(true);
+  const save = async () => {
     setNote("");
+    setAgain("");
+    const file = ready.current?.key === key ? ready.current.file : null;
+    if (!file) setBusy(true);
     try {
-      const file = new File([await picture()], fileName, { type: "image/jpeg" });
-      // the link opens the whole present for them, with this card already inside
-      const link = presentLink(shareUrl, to, from);
-      const text = `I sent you a Christmas gift on Big NIFS’s portfolio 🎁 Here’s your card, and 2 more gifts are waiting for you:`;
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `${text} ${link}` });
+      const pic = file ?? (await draw(key));
+      setBusy(false);
+      if (!pic) return setNote("Take a screenshot of the card above to keep it.");
+      const phone = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+      if (phone && navigator.canShare?.({ files: [pic] })) {
+        try {
+          await navigator.share({ files: [pic] });
+          setNote("Choose “Save Image” to keep it in your photos.");
+        } catch (e) {
+          if (cancelled(e)) return;
+          if (blocked(e)) return setAgain("save");
+          await saveImage(pic, fileName);
+        }
       } else {
-        await saveImage(file, fileName);
-        await navigator.clipboard?.writeText(`${text} ${link}`).catch(() => {});
-        setNote("Card downloaded and message copied. Send both to them on WhatsApp or anywhere.");
+        const msg = await saveImage(pic, fileName);
+        if (msg) setNote(msg.replace(" Open Photos, pick it and choose “Use as Wallpaper”.", ""));
       }
-      track("card_made", { how: "send" });
-    } catch (e) {
-      if (!(e instanceof Error && e.name === "AbortError")) setNote("That didn’t work. You can take a screenshot instead.");
+      track("card_made", { how: "save" });
     } finally {
       setBusy(false);
     }
@@ -112,11 +190,11 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <label className="block font-display text-[16px] font-semibold text-ink">
           To
-          <input value={to} onChange={(e) => setTo(e.target.value)} maxLength={22} autoComplete="off" placeholder="Their name" className={input} />
+          <input value={to} onChange={(e) => (setTo(e.target.value), setAgain(""))} maxLength={22} autoComplete="off" placeholder="Their name" className={input} />
         </label>
         <label className="block font-display text-[16px] font-semibold text-ink">
           From
-          <input value={from} onChange={(e) => setFrom(e.target.value)} maxLength={22} autoComplete="given-name" placeholder="Your name" className={input} />
+          <input value={from} onChange={(e) => (setFrom(e.target.value), setAgain(""))} maxLength={22} autoComplete="given-name" placeholder="Your name" className={input} />
         </label>
       </div>
       <div ref={frame} className="relative mt-4 overflow-hidden rounded-[12px] shadow-[0_14px_30px_-14px_rgba(11,20,48,0.55)]" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }}>
@@ -130,15 +208,19 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
       <div className="mt-4 grid grid-cols-[1.4fr_1fr] gap-2.5">
         <button type="button" onClick={send} disabled={busy} className={cn(BTN, "h-12 text-[16.5px]")}>
           <Send aria-hidden className="size-[17px]" strokeWidth={2} />
-          Send all 3 gifts
+          {again === "send" ? "Tap to send" : "Send all 3 gifts"}
         </button>
         <button type="button" onClick={save} disabled={busy} className={cn(BTN_LINE, "h-12 text-[16.5px]")}>
           <Download aria-hidden className="size-[17px]" strokeWidth={2} />
-          Save
+          {again === "save" ? "Tap to save" : "Save"}
         </button>
       </div>
       <p aria-live="polite" className="mt-2 min-h-[20px] text-center text-[14px] font-semibold text-ink-muted">
-        {busy ? "Making your card…" : note || "They get this card, and a link that opens the calendar and the giveaway for them."}
+        {busy
+          ? "Getting your card ready…"
+          : again
+            ? "Your card is ready. Tap the button again."
+            : note || "They get this card, and a link that opens the calendar and the giveaway for them."}
       </p>
     </section>
   );
