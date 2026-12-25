@@ -9,7 +9,7 @@ wrapped present. One tap unwraps it, and inside are three gifts, in the same pla
    After entering, people get an "Admit one" ticket (#XMAS-001, #XMAS-002, …) to save or share.
 
 **"Send all 3 gifts"** shares the card with a link like `/?giveaway=1&to=Mummy&from=Nifemi`. That link opens
-the present for them, still wrapped ("Nifemi sent you a present!"), with their card already made inside.
+the gift for them, still wrapped (the window says "Nifemi sent you a gift"), with their card already made inside.
 
 The `/gift` page has the same three gifts after unwrapping. Passing it on says
 "I left you a Christmas gift on Big NIFS’s portfolio 🎁".

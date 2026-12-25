@@ -86,7 +86,7 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
       const file = new File([await picture()], fileName, { type: "image/jpeg" });
       // the link opens the whole present for them, with this card already inside
       const link = presentLink(shareUrl, to, from);
-      const text = `I left you a Christmas present on Big NIFS’s portfolio 🎁 Here’s your card, and 2 more gifts are waiting for you:`;
+      const text = `I sent you a Christmas gift on Big NIFS’s portfolio 🎁 Here’s your card, and 2 more gifts are waiting for you:`;
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], text: `${text} ${link}` });
       } else {

@@ -262,7 +262,8 @@ export function GiftBox({ tag, lidLift = 0, lidTilt = 0, ...box }: Box & { tag?:
             <path d="M-46 -20 C -20 -16, -6 -8, 0 0" stroke={XMAS.cream} strokeWidth="2" fill="none" />
             <path d="M0 -14 L 74 -14 L 74 22 L 0 22 L -12 4 Z" fill={XMAS.cream} stroke="#D8D3C4" strokeWidth="2" />
             <circle cx="-2" cy="4" r="3.5" fill="#D8D3C4" />
-            <text x="36" y="11" textAnchor="middle" fontFamily="var(--font-hand)" fontWeight="600" fontSize="22" fill={XMAS.red}>
+            {/* longer tags ("for Mummy") shrink so they stay on the tag */}
+            <text x="36" y="11" textAnchor="middle" fontFamily="var(--font-hand)" fontWeight="600" fontSize={tag.length > 7 ? Math.max(15, 150 / tag.length) : 22} textLength={tag.length > 7 ? 64 : undefined} lengthAdjust="spacingAndGlyphs" fill={XMAS.red}>
               {tag}
             </text>
           </g>

@@ -67,7 +67,7 @@ export function GiftClient({ from = "" }: { from?: string }) {
             <button
               type="button"
               onClick={unwrap}
-              aria-label="Unwrap the present"
+              aria-label="Open the gift"
               className="relative mt-10 block w-[min(78vw,340px)] cursor-pointer rounded-[24px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <div className="gift-anim relative aspect-square" style={{ animation: open ? undefined : "gift-wiggle 3.2s ease-in-out infinite" }}>
@@ -86,7 +86,7 @@ export function GiftClient({ from = "" }: { from?: string }) {
               )}
             </button>
             <p className="mt-6 font-sans text-[17px] font-bold" style={{ color: XMAS.cream }}>
-              Tap the present to unwrap it
+              Tap the gift to open it
             </p>
           </>
         ) : (

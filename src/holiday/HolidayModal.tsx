@@ -77,6 +77,8 @@ export function HolidayModal({ onClose }: { onClose: () => void }) {
 }
 
 function Header({ titleId, onClose, calm }: { titleId: string; onClose: () => void; calm: boolean }) {
+  // sent by a friend: the window says who it's from
+  const [{ from }] = useState(readGiftNames);
   const { snow } = useHoliday();
   return (
     // the notebook's navy cloth cover, gold stitching round the edge
@@ -104,7 +106,7 @@ function Header({ titleId, onClose, calm }: { titleId: string; onClose: () => vo
         </div>
       </div>
       <h2 id={titleId} className="relative mt-2.5 font-display text-[27px] font-semibold leading-[1.08] tracking-[-0.02em] sm:mt-3 sm:text-[34px]" style={{ color: "#FBFAF6" }}>
-        Big NIFS has a gift for you
+        {from ? `${from} sent you a gift` : "Big NIFS has a gift for you"}
       </h2>
     </div>
   );
@@ -175,16 +177,16 @@ function Present() {
           <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
           <p className="text-label font-bold uppercase text-crimson">3 gifts inside</p>
           <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">
-            {sent.from ? `${sent.from} sent you a present! Tap it to open` : "Tap the present to open it"}
+            Tap the gift to open it
           </h3>
           <button
             type="button"
             onClick={unwrap}
-            aria-label="Open the present"
+            aria-label="Open the gift"
             className="mx-auto mt-3 block w-[min(58vw,220px)] cursor-pointer rounded-[20px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             <div className="hd-anim relative aspect-square" style={{ animation: opening ? undefined : "hd-wiggle-box 3.2s ease-in-out infinite" }}>
-              <GiftBox x={0} y={0} w={0} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} tag={sent.to && sent.to.length <= 10 ? `for ${sent.to}` : "for you"} lidLift={opening ? 110 : 0} lidTilt={opening ? -18 : 0} />
+              <GiftBox x={0} y={0} w={0} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} tag={sent.to && sent.to.length <= 8 ? `for ${sent.to}` : "for you"} lidLift={opening ? 110 : 0} lidTilt={opening ? -18 : 0} />
             </div>
           </button>
         </section>

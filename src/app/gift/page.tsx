@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GiftClient } from "./GiftClient";
 
 const title = "Big NIFS left a gift for you 🎁";
-const description = "Merry Christmas! Tap the present to unwrap it: a Christmas wallpaper for your phone.";
+const description = "Merry Christmas! Tap the gift to open it: a Christmas card to send, a 2027 calendar, and a chance to win a free app or website.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
