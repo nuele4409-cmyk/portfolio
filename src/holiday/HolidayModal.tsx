@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { GiftBox } from "@/components/christmas/Ornaments";
 import { setSnow, setUnwrapped, track, useHoliday } from "./store";
 import { GiftsInside } from "./Gifts";
+import { readGiftNames } from "./share";
 import { Tape } from "@/components/ui/Tape";
 import { useCalm } from "./HolidayDrop";
 
@@ -133,16 +134,24 @@ function Present() {
   const calm = useCalm();
   const { unwrapped, ticket } = useHoliday();
   const [opening, setOpening] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [burst, setBurst] = useState(false);
-  const isOpen = unwrapped || Boolean(ticket);
+  // a present someone sent always arrives wrapped, even if this browser opened one before
+  const [sent] = useState(readGiftNames);
+  const gifted = Boolean(sent.to || sent.from);
+  const isOpen = opened || (!gifted && (unwrapped || Boolean(ticket)));
 
   const unwrap = () => {
     if (opening) return;
     setOpening(true);
     track("gift_opened");
-    if (calm) return setUnwrapped();
+    const done = () => {
+      setOpened(true);
+      setUnwrapped();
+    };
+    if (calm) return done();
     setBurst(true);
-    setTimeout(setUnwrapped, 700);
+    setTimeout(done, 700);
     setTimeout(() => setBurst(false), 1500);
   };
 
@@ -165,7 +174,9 @@ function Present() {
         <section aria-labelledby="hd-gift" className="relative rounded-2xl border border-rule bg-paper-card px-5 pb-6 pt-7 text-center shadow-paper">
           <Tape className="-top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[3deg]" />
           <p className="text-label font-bold uppercase text-crimson">3 gifts inside</p>
-          <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">Tap the present to open it</h3>
+          <h3 id="hd-gift" className="mt-2 font-display text-[22px] font-semibold leading-tight text-ink">
+            {sent.from ? `${sent.from} sent you a present! Tap it to open` : "Tap the present to open it"}
+          </h3>
           <button
             type="button"
             onClick={unwrap}
@@ -173,7 +184,7 @@ function Present() {
             className="mx-auto mt-3 block w-[min(58vw,220px)] cursor-pointer rounded-[20px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             <div className="hd-anim relative aspect-square" style={{ animation: opening ? undefined : "hd-wiggle-box 3.2s ease-in-out infinite" }}>
-              <GiftBox x={0} y={0} w={0} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} tag="for you" lidLift={opening ? 110 : 0} lidTilt={opening ? -18 : 0} />
+              <GiftBox x={0} y={0} w={0} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} tag={sent.to && sent.to.length <= 10 ? `for ${sent.to}` : "for you"} lidLift={opening ? 110 : 0} lidTilt={opening ? -18 : 0} />
             </div>
           </button>
         </section>

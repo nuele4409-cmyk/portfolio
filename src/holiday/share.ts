@@ -24,3 +24,20 @@ export async function sendGift(text = GIFT_TEXT, url = SHARE_URL, from = "gift")
     return "";
   }
 }
+
+const clean = (v: string | null) => (v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 22);
+
+/** A present sent by someone: who it's to and from, read from the link (?to=&from=). */
+export function readGiftNames(): { to: string; from: string } {
+  if (typeof window === "undefined") return { to: "", from: "" };
+  const q = new URLSearchParams(window.location.search);
+  return { to: clean(q.get("to")), from: clean(q.get("from")) };
+}
+
+/** The link that opens the present for one person, with their card already made. */
+export function presentLink(base: string, to: string, from: string) {
+  const url = new URL(base);
+  if (to.trim()) url.searchParams.set("to", to.trim());
+  if (from.trim()) url.searchParams.set("from", from.trim());
+  return url.toString();
+}

@@ -39,5 +39,5 @@ export const HOW_IT_WORKS: string[] = [
   "Work starts in January and is done by early March.",
   "You only pay for outside costs you may need, like an app store account, a domain name or hosting.",
   "If you win, reply within 3 days, or the prize goes to the next person.",
-  "I will show the finished app on my website and social media.",
+  "I will show your finished app or website in my portfolio and on social media.",
 ];

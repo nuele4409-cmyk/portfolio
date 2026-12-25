@@ -19,7 +19,7 @@ const BITS = Array.from({ length: 26 }, (_, i) => {
  * Tap the present, the lid comes off, and inside are the same gifts as the present on the site:
  * a card to make for someone, a 2027 calendar and wallpapers, and the giveaway.
  */
-export function GiftClient() {
+export function GiftClient({ from = "" }: { from?: string }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
 
@@ -59,7 +59,7 @@ export function GiftClient() {
           Season’s greetings · 2026
         </p>
         <h1 className="mt-3 font-hand text-[44px] font-semibold leading-[1.05] sm:text-[54px]" style={{ color: XMAS.gold, transform: "rotate(-2deg)" }}>
-          Big NIFS left a gift for you
+          {from ? `${from} left you a gift` : "Big NIFS left a gift for you"}
         </h1>
 
         {!shown ? (

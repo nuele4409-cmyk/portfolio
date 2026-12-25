@@ -8,7 +8,7 @@ import { Tape } from "@/components/ui/Tape";
 import { PersonalCard } from "@/components/christmas/XmasCard";
 import { CALENDAR_ALT, CALENDAR_PDF, CALENDAR_WALLPAPER, WALLPAPER, WALLPAPER_ALT, saveImage, saveWallpaper } from "@/components/christmas/wallpaper";
 import { BTN, Giveaway } from "./Giveaway";
-import { GIFT_TEXT, sendGift } from "./share";
+import { presentLink, readGiftNames } from "./share";
 import { SHARE_URL } from "./config";
 import { track } from "./store";
 
@@ -22,17 +22,10 @@ const TITLE = "mt-2 font-display text-[22px] font-semibold leading-tight text-in
 
 /** Everything inside the present: a card with your name, wallpapers + a 2027 calendar, and the giveaway. */
 export function GiftsInside({ shareUrl = SHARE_URL, giveaway = true }: { shareUrl?: string; giveaway?: boolean }) {
-  const [note, setNote] = useState("");
   return (
     <div className="space-y-9">
       <CardMaker shareUrl={shareUrl} />
       <Downloads />
-      <div className="text-center">
-        <button type="button" onClick={async () => setNote(await sendGift(GIFT_TEXT, shareUrl))} className={cn(BTN_LINE, "h-12 w-full text-[17px]")}>
-          Send this present to a friend 🎁
-        </button>
-        <p aria-live="polite" className="mt-2 min-h-[20px] text-[14px] font-semibold text-ink-muted">{note}</p>
-      </div>
       {giveaway && <Giveaway label="Gift 3 · Win a free app or website" />}
     </div>
   );
@@ -44,8 +37,9 @@ const CARD_W = 1080;
 const CARD_H = 1350;
 
 function CardMaker({ shareUrl }: { shareUrl: string }) {
-  const [to, setTo] = useState("");
-  const [from, setFrom] = useState("");
+  // a present someone sent: their card arrives already made
+  const [to, setTo] = useState(() => readGiftNames().to);
+  const [from, setFrom] = useState(() => readGiftNames().from);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const frame = useRef<HTMLDivElement>(null);
@@ -90,13 +84,15 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
     setNote("");
     try {
       const file = new File([await picture()], fileName, { type: "image/jpeg" });
-      const text = `I made you a Christmas card on Big NIFS’s portfolio 🎁 There are more gifts for you here:`;
+      // the link opens the whole present for them, with this card already inside
+      const link = presentLink(shareUrl, to, from);
+      const text = `I left you a Christmas present on Big NIFS’s portfolio 🎁 Here’s your card, and 2 more gifts are waiting for you:`;
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `${text} ${shareUrl}` });
+        await navigator.share({ files: [file], text: `${text} ${link}` });
       } else {
         await saveImage(file, fileName);
-        await navigator.clipboard?.writeText(`${text} ${shareUrl}`).catch(() => {});
-        setNote("Card downloaded and message copied. Send both to your friend.");
+        await navigator.clipboard?.writeText(`${text} ${link}`).catch(() => {});
+        setNote("Card downloaded and message copied. Send both to them on WhatsApp or anywhere.");
       }
       track("card_made", { how: "send" });
     } catch (e) {
@@ -130,17 +126,19 @@ function CardMaker({ shareUrl }: { shareUrl: string }) {
           Preview: a navy Christmas card{to.trim() ? ` for ${to.trim()}` : ""}{from.trim() ? `, from ${from.trim()}` : ""}.
         </p>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
+      <div className="mt-4 grid grid-cols-[1.4fr_1fr] gap-2.5">
         <button type="button" onClick={send} disabled={busy} className={cn(BTN, "h-12 text-[16.5px]")}>
           <Send aria-hidden className="size-[17px]" strokeWidth={2} />
-          Send it
+          Send all 3 gifts
         </button>
         <button type="button" onClick={save} disabled={busy} className={cn(BTN_LINE, "h-12 text-[16.5px]")}>
           <Download aria-hidden className="size-[17px]" strokeWidth={2} />
           Save
         </button>
       </div>
-      <p aria-live="polite" className="mt-2 min-h-[20px] text-center text-[14px] font-semibold text-ink-muted">{busy ? "Making your card…" : note}</p>
+      <p aria-live="polite" className="mt-2 min-h-[20px] text-center text-[14px] font-semibold text-ink-muted">
+        {busy ? "Making your card…" : note || "They get this card, and a link that opens the calendar and the giveaway for them."}
+      </p>
     </section>
   );
 }

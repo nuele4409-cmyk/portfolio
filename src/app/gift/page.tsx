@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/gift/og.jpg"] },
 };
 
-export default function GiftPage() {
-  return <GiftClient />;
+export default async function GiftPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
+  const { from } = await searchParams;
+  const name = (typeof from === "string" ? from : "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 22);
+  return <GiftClient from={name} />;
 }

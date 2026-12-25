@@ -4,9 +4,12 @@ A small gift button sits in the bottom-right corner of the site. Tapping it open
 wrapped present. One tap unwraps it, and inside are three gifts, in the same place:
 
 1. **A Christmas card with a name on it**: type "To" and "From", see the card, then send or save it.
-2. **A 2027 calendar and a Christmas wallpaper**: phone wallpapers, plus a printable A4 calendar (PDF).
+2. **A 2027 calendar and a Christmas wallpaper**: phone wallpapers (the calendar is on a white notebook page), plus a printable A4 calendar (PDF).
 3. **Win a free app or website for your business**: name, email and "What would you like me to build?".
    After entering, people get an "Admit one" ticket (#XMAS-001, #XMAS-002, …) to save or share.
+
+**"Send all 3 gifts"** shares the card with a link like `/?giveaway=1&to=Mummy&from=Nifemi`. That link opens
+the present for them, still wrapped ("Nifemi sent you a present!"), with their card already made inside.
 
 The `/gift` page has the same three gifts after unwrapping. Passing it on says
 "I left you a Christmas gift on Big NIFS’s portfolio 🎁".
