@@ -40,7 +40,7 @@ export function useWrappedSound() {
     for (const k of ["tap", "open", "save"] as const) {
       const s = new Audio(SRC[k]);
       s.preload = "auto";
-      s.volume = k === "tap" ? 0.5 : 0.65;
+      s.volume = k === "tap" ? 0.6 : 0.4; // all well under the music
       fx.current[k] = s;
     }
     return a;

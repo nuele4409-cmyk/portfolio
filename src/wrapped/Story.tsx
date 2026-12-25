@@ -183,9 +183,9 @@ export const SLIDES: Slide[] = [
 /** A part of a person's screen: a small label, then your words (or what goes there). */
 function Part({ label, text, empty }: { label: string; text: string; empty: string }) {
   return (
-    <div className="mt-6">
+    <div className="mt-6 [@media(max-height:740px)]:mt-3">
       <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">{label}</p>
-      <p className={cn("mt-1.5 font-hand leading-[1.18]", text.length > 160 ? "text-[22px]" : "text-[26px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
+      <p className={cn("mt-1.5 font-hand leading-[1.18]", text.length > 160 ? "text-[22px]" : "text-[26px] [@media(max-height:740px)]:text-[23px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
     </div>
   );
 }
@@ -301,12 +301,12 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
 
         {/* long words scroll; a tap (not a scroll) still goes back or on, by which side it lands */}
         <div key={s.key} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
-          <div className="flex min-h-full flex-col justify-center pb-20 pl-12 pr-7 pt-14">
+          <div className="flex min-h-full flex-col justify-center pb-20 pl-12 pr-7 pt-14 [@media(max-height:740px)]:pb-16 [@media(max-height:740px)]:pt-4">
             {s.kind === "bridge" ? (
               <>
-                <p className={cn(big, "text-[42px]")}>I didn’t get through this year alone…</p>
-                <p className={cn(hand, "mt-6 text-[29px]")}>Some people carried me. Some simply showed up. Every one of them mattered ❤️</p>
-                <span className="relative mt-10 self-start">
+                <p className={cn(big, "text-[42px] [@media(max-height:740px)]:text-[34px]")}>I didn’t get through this year alone…</p>
+                <p className={cn(hand, "mt-6 text-[29px] [@media(max-height:740px)]:mt-4 [@media(max-height:740px)]:text-[24px]")}>Some people carried me. Some simply showed up. Every one of them mattered ❤️</p>
+                <span className="relative mt-10 self-start [@media(max-height:740px)]:mt-6">
                   <button type="button" onClick={() => go(at + 1)} className={cn(cta, "bg-accent text-paper-card")}>
                     Meet them <ArrowRight aria-hidden className="size-[18px]" />
                   </button>
@@ -315,20 +315,20 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
             ) : s.kind === "person" && s.person ? (
               <>
                 <p className={kicker}>Someone who carried me</p>
-                <div className="mt-4 flex items-center gap-4">
+                <div className="mt-4 flex items-center gap-4 [@media(max-height:740px)]:mt-3">
                   <Stamp name={s.person.name} doodle={s.person.doodle} size={70} />
-                  <h2 className={cn(big, "text-[38px]")}>{s.person.name}</h2>
+                  <h2 className={cn(big, "text-[38px] [@media(max-height:740px)]:text-[31px]")}>{s.person.name}</h2>
                 </div>
                 <Part label="How you showed up for me" text={s.person.showedUp} empty={`how ${s.person.name} showed up for you goes here`} />
                 {/* the note reads like a little letter, taped in */}
-                <div className="relative mt-7 rounded-[6px] px-5 pb-5 pt-6 shadow-paper" style={{ background: "#FFF4C2", transform: "rotate(-1.2deg)" }}>
+                <div className="relative mt-7 rounded-[6px] px-5 pb-5 pt-6 shadow-paper [@media(max-height:740px)]:mt-4 [@media(max-height:740px)]:pb-4 [@media(max-height:740px)]:pt-5" style={{ background: "#FFF4C2", transform: "rotate(-1.2deg)" }}>
                   <span aria-hidden className="tape tape-clear" style={{ top: -9, left: "50%", width: 70, height: 20, transform: "translateX(-50%) rotate(3deg)" }} />
                   <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#8A6400]">What I want you to know</p>
-                  <p className={cn("mt-1.5 font-hand leading-[1.18]", s.person.note.length > 160 ? "text-[22px]" : "text-[26px]", s.person.note ? "text-ink" : "text-ink-pencil")}>
+                  <p className={cn("mt-1.5 font-hand leading-[1.18]", s.person.note.length > 160 ? "text-[22px]" : "text-[26px] [@media(max-height:740px)]:text-[23px]", s.person.note ? "text-ink" : "text-ink-pencil")}>
                     {s.person.note || `(what you want ${s.person.name} to know goes here)`}
                   </p>
                 </div>
-                <span className="relative mt-7 self-start">
+                <span className="relative mt-7 self-start [@media(max-height:740px)]:mt-4">
                   <button type="button" onClick={() => onCard({ name: s.person!.name, note: s.person!.note, doodle: s.person!.doodle, wall: false })} className={cn(cta, "bg-gold text-[16px] text-ink")}>
                     Is this you? Save your card
                   </button>
@@ -336,9 +336,9 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
               </>
             ) : s.kind === "more" ? (
               <>
-                <p className={cn(big, "text-[38px]")}>And to everyone who showed up for me, in big ways and small…</p>
-                <p className={cn(hand, "mt-6 text-[29px]")}>I didn’t forget you. You’re part of this story too, and I made a card just for you ❤️</p>
-                <span className="relative mt-10 self-start">
+                <p className={cn(big, "text-[38px] [@media(max-height:740px)]:text-[31px]")}>And to everyone who showed up for me, in big ways and small…</p>
+                <p className={cn(hand, "mt-6 text-[29px] [@media(max-height:740px)]:mt-4 [@media(max-height:740px)]:text-[24px]")}>I didn’t forget you. You’re part of this story too, and I made a card just for you ❤️</p>
+                <span className="relative mt-10 self-start [@media(max-height:740px)]:mt-6">
                   <button type="button" onClick={onPeople} className={cn(cta, "bg-accent text-paper-card")}>
                     This part is for you ❤️
                   </button>
