@@ -81,7 +81,7 @@ export function People({ playing, onSound, play, onReplay }: { playing: boolean;
   };
 
   // sits on top of the found card or name, never past the screen edge
-  const bubble = <span className="wr-pop pointer-events-none absolute -top-4 left-1/2 z-10 w-max max-w-[calc(100%+8px)] -translate-x-1/2 rounded-full bg-ink px-3 py-1.5 text-center font-sans text-[12.5px] font-bold leading-tight text-paper-card shadow-paper">That’s you! Tap it 👆</span>;
+  const bubble = <span className="wr-pop pointer-events-none absolute inset-x-0 -top-4 z-10 mx-auto w-fit max-w-[calc(100%+8px)] rounded-full bg-ink px-3 py-1.5 text-center font-sans text-[12.5px] font-bold leading-tight text-paper-card shadow-paper">That’s you! Tap it 👆</span>;
 
   return (
     <div className="min-h-[100svh] bg-paper text-ink">
