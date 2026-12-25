@@ -1,33 +1,191 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowRight, Lightbulb, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Stamp, type CardFor } from "./Card";
 import { WRAPPED, type Person } from "./content";
+import { CalendarTab, Confetti, Fireworks, Hearts, Holly, Lights, Ribbon, Snow, Sparkles, SunCloud, Underline } from "./Decor";
 
-type Slide = { key: string; label: string; title?: string; word?: string; items?: string[]; empty: string; numbered?: boolean; bridge?: boolean; person?: Person; n?: number; more?: boolean };
+type Kind = "word" | "month" | "list" | "bridge" | "person" | "more";
+type Slide = {
+  key: string;
+  kind: Kind;
+  label?: string;
+  title?: string;
+  items?: string[];
+  empty?: string;
+  numbered?: boolean;
+  person?: Person;
+  /** paper colour for this screen */
+  tint: string;
+  /** dark night sky instead of paper */
+  night?: boolean;
+  decor: React.ReactNode;
+  /** the small line at the bottom that makes you want to see the next one */
+  next?: string;
+};
+
+const MONTH_TITLES = ["How it all started", "Halfway there", "The second half", "How it ended"];
+const MONTH_TABS = ["Jan · Feb · Mar", "Apr · May · Jun", "Jul · Aug · Sep", "Oct · Nov · Dec"];
+const MONTH_DECOR = [
+  <Sparkles key="d" count={5} />,
+  <Sparkles key="d" count={4} color="#E58A2B" />,
+  <SunCloud key="d" className="absolute bottom-24 right-5 opacity-80" />,
+  <>
+    <Lights className="absolute inset-x-0 top-[68px]" />
+    <Snow count={9} />
+    <Holly className="absolute bottom-24 right-5" />
+  </>,
+];
+const people = WRAPPED.people;
 
 /** The story screens, built from content.ts. Empty ones say what goes there. */
 export const SLIDES: Slide[] = [
-  { key: "word", label: `${WRAPPED.year} in one word`, word: WRAPPED.word, empty: `Your word for ${WRAPPED.year} goes here` },
-  ...WRAPPED.months.map((m, i) => ({ key: `m${i}`, label: m.label, title: "The big moments", items: m.moments, empty: `Your big moments from ${m.label.toLowerCase()} go here` })),
-  { key: "wins", label: "Wins and firsts", title: "What went right", items: WRAPPED.wins, empty: "Your wins and firsts go here" },
-  { key: "hard", label: "The hard parts", title: "What was tough", items: WRAPPED.hard, empty: "The hard parts of your year go here" },
-  { key: "lessons", label: `What ${WRAPPED.year} taught me`, items: WRAPPED.lessons, numbered: true, empty: "Your lessons go here" },
-  { key: "next", label: String(WRAPPED.year + 1), title: "What’s next", items: WRAPPED.next, empty: `Your plans for ${WRAPPED.year + 1} go here` },
-  { key: "bridge", label: "", bridge: true, empty: "" },
-  // one screen for each of the ones who carried you
-  ...WRAPPED.people.map((p, i) => ({ key: `p${i}`, label: "The ones who carried me", person: p, n: i + 1, empty: "" })),
-  { key: "more", label: "", more: true, empty: "" },
+  {
+    key: "word",
+    kind: "word",
+    label: `${WRAPPED.year} in one word`,
+    title: "If this year were one word…",
+    empty: `Your word for ${WRAPPED.year} goes here`,
+    tint: "#FFFDF7",
+    decor: (
+      <>
+        <Lights className="absolute inset-x-0 top-[68px]" />
+        <Snow />
+      </>
+    ),
+    next: "how the year really went",
+  },
+  ...WRAPPED.months.map(
+    (m, i): Slide => ({
+      key: `m${i}`,
+      kind: "month",
+      label: m.label,
+      title: MONTH_TITLES[i],
+      items: m.moments,
+      empty: `Your moments from ${m.label.toLowerCase()} go here`,
+      tint: ["#FDF6EA", "#F1F5FC", "#F0F7F2", "#FCF1EE"][i],
+      decor: (
+        <>
+          {MONTH_DECOR[i]}
+          <CalendarTab text={MONTH_TABS[i]} className={cn("absolute right-5", i === 3 ? "top-[136px]" : "top-[84px]")} />
+        </>
+      ),
+      next: i < 3 ? WRAPPED.months[i + 1].label : "the wins 🏆",
+    }),
+  ),
+  {
+    key: "wins",
+    kind: "list",
+    label: "Wins and firsts",
+    title: "The moments I’m proud of",
+    items: WRAPPED.wins,
+    empty: "Your wins and firsts go here",
+    tint: "#FFF9E6",
+    decor: (
+      <>
+        <Sparkles count={9} />
+        <span className="absolute right-5 top-[84px] grid size-16 rotate-6 place-items-center rounded-full border-2 border-dashed border-[#E0A800] bg-gold/40 text-[#8A6400]">
+          <Trophy aria-hidden className="size-8" strokeWidth={2} />
+        </span>
+      </>
+    ),
+    next: "the hard parts",
+  },
+  {
+    key: "hard",
+    kind: "list",
+    label: "The hard parts",
+    title: "It wasn’t all easy",
+    items: WRAPPED.hard,
+    empty: "The hard parts of your year go here",
+    tint: "#F1F5FC",
+    decor: <SunCloud className="absolute right-5 top-[84px]" />,
+    next: "what it taught me",
+  },
+  {
+    key: "lessons",
+    kind: "list",
+    label: `What ${WRAPPED.year} taught me`,
+    title: "Lessons I’m keeping",
+    items: WRAPPED.lessons,
+    numbered: true,
+    empty: "Your lessons go here",
+    tint: "#F0F7F2",
+    decor: (
+      <>
+        <Ribbon className="absolute right-[124px] top-0" />
+        <span className="absolute bottom-24 right-6 grid size-14 -rotate-6 place-items-center rounded-full border-2 border-dashed border-[#2F7D5B] bg-[#D9EEE4] text-[#2F7D5B]">
+          <Lightbulb aria-hidden className="size-7" strokeWidth={2} />
+        </span>
+      </>
+    ),
+    next: `${WRAPPED.year + 1} ✨`,
+  },
+  {
+    key: "next",
+    kind: "list",
+    label: `Hello, ${WRAPPED.year + 1}`,
+    title: `What I’m taking into ${WRAPPED.year + 1}`,
+    items: WRAPPED.next,
+    empty: `Your hopes for ${WRAPPED.year + 1} go here`,
+    tint: "#14275E",
+    night: true,
+    decor: (
+      <>
+        <Fireworks />
+        <Confetti count={18} />
+      </>
+    ),
+    next: "the people 👀",
+  },
+  {
+    key: "bridge",
+    kind: "bridge",
+    tint: "#FCF1EE",
+    decor: (
+      <>
+        <Lights className="absolute inset-x-0 top-[68px]" />
+        <Hearts />
+      </>
+    ),
+    next: "someone special… is it you? 👀",
+  },
+  ...people.map(
+    (p, i): Slide => ({
+      key: `p${i}`,
+      kind: "person",
+      person: p,
+      tint: ["#FFFDF7", "#FCF1EE", "#F1F5FC", "#FDF6EA"][i % 4],
+      decor: (
+        <>
+          <Snow count={8} />
+          <Holly className="absolute right-4 top-[80px]" style={{ transform: "rotate(12deg)" }} />
+        </>
+      ),
+      next: i < people.length - 1 ? "someone else who carried me 👀" : "everyone else who showed up ❤️",
+    }),
+  ),
+  {
+    key: "more",
+    kind: "more",
+    tint: "#FFF9E6",
+    decor: (
+      <>
+        <Lights className="absolute inset-x-0 top-[68px]" />
+        <Confetti count={16} />
+      </>
+    ),
+  },
 ];
 
 /** A part of a person's screen: a small label, then your words (or what goes there). */
 function Part({ label, text, empty }: { label: string; text: string; empty: string }) {
   return (
-    <div className="mt-5">
+    <div className="mt-6">
       <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">{label}</p>
-      <p className={cn("mt-1 font-hand leading-[1.15]", text.length > 140 ? "text-[21px]" : "text-[25px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
+      <p className={cn("mt-1.5 font-hand leading-[1.18]", text.length > 160 ? "text-[22px]" : "text-[26px]", text ? "text-ink" : "text-ink-pencil")}>{text || `(${empty})`}</p>
     </div>
   );
 }
@@ -48,13 +206,11 @@ export { SoundButton };
 
 /** The cover, then one screen at a time: tap the right side for the next, the left side to go back. */
 export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onCard, cardOpen }: { at: number; setAt: (i: number) => void; onStart: () => void; onPeople: () => void; playing: boolean; onSound: () => void; tap: () => void; onCard: (p: CardFor) => void; cardOpen: boolean }) {
-  const [hint, setHint] = useState(true);
   const last = SLIDES.length; // screens are 1..last; 0 is the cover
   const go = (i: number) => {
     if (i > last) return onPeople();
     if (i < 1) return;
     tap();
-    setHint(false);
     setAt(i);
   };
 
@@ -73,21 +229,23 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
 
   if (at === 0)
     return (
-      <section className="cloth fixed inset-0 z-40 flex flex-col items-center justify-center bg-accent px-7 text-center">
-        <div className="absolute right-4 top-4">
+      <section className="cloth fixed inset-0 z-40 flex flex-col items-center justify-center overflow-hidden bg-accent px-7 text-center">
+        <Lights className="absolute inset-x-0 top-0 max-w-none" count={13} />
+        <Snow count={16} color="#DCE5F7" />
+        <div className="absolute right-4 top-16 z-10">
           <SoundButton playing={playing} onToggle={onSound} dark />
         </div>
-        <p className="font-sans text-[13px] font-bold uppercase tracking-[0.24em] text-gold">Big NIFS</p>
-        <h1 className="mt-4 font-display text-[64px] font-semibold leading-[0.95] text-paper-card sm:text-[84px]">
+        <p className="relative font-sans text-[13px] font-bold uppercase tracking-[0.24em] text-gold">Big NIFS</p>
+        <h1 className="relative mt-4 font-display text-[64px] font-semibold leading-[0.95] text-paper-card sm:text-[84px]">
           My {WRAPPED.year},
           <span className="mt-1 block font-hand text-[60px] font-semibold text-gold sm:text-[76px]" style={{ transform: "rotate(-3deg)" }}>wrapped</span>
         </h1>
-        <p className="mt-6 max-w-[30ch] font-sans text-[16.5px] font-semibold leading-relaxed text-paper-card/85">The moments, the lessons and the people who made my year.</p>
-        <button type="button" onClick={onStart} className="wr-breathe mt-10 h-14 rounded-full bg-gold px-10 font-sans text-[18px] font-extrabold text-ink shadow-[0_10px_30px_rgba(0,0,0,0.3)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-paper-card">
+        <p className="relative mt-6 max-w-[30ch] font-sans text-[16.5px] font-semibold leading-relaxed text-paper-card/85">The moments, the lessons, and the people who held me through it all.</p>
+        <button type="button" onClick={onStart} className="wr-breathe relative mt-10 h-14 rounded-full bg-gold px-10 font-sans text-[18px] font-extrabold text-ink shadow-[0_10px_30px_rgba(0,0,0,0.3)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-paper-card">
           Tap to start
         </button>
-        <p className="mt-3 font-sans text-[13.5px] font-semibold text-paper-card/70">Best with sound on 🔊</p>
-        <button type="button" onClick={onPeople} className="mt-10 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-[15.5px] font-bold text-paper-card underline underline-offset-4">
+        <p className="relative mt-3 font-sans text-[13.5px] font-semibold text-paper-card/70">Best with sound on 🔊</p>
+        <button type="button" onClick={onPeople} className="relative mt-10 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-[15.5px] font-bold text-paper-card underline underline-offset-4">
           Find your name and get your card <ArrowRight aria-hidden className="size-4" />
         </button>
       </section>
@@ -95,28 +253,43 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
 
   const s = SLIDES[at - 1];
   const list = s.items ?? [];
+  const night = !!s.night;
   const tapAt = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("button, a")) return;
     const r = e.currentTarget.getBoundingClientRect();
     go(e.clientX - r.left < r.width * 0.3 ? at - 1 : at + 1);
   };
+  const ink = night ? "text-paper-card" : "text-ink";
+  const kicker = cn("font-sans text-[13px] font-bold uppercase tracking-[0.2em]", night ? "text-gold" : "text-crimson");
+  const big = cn("display-soft font-display font-semibold leading-[1.05]", ink);
+  const hand = cn("font-hand leading-tight", night ? "text-gold" : "text-accent");
+  const cta = "flex h-12 items-center gap-2 rounded-full px-6 font-sans text-[16.5px] font-extrabold shadow-paper";
+
   return (
     <section aria-roledescription="story" aria-label={`Screen ${at} of ${last}`} className="cloth fixed inset-0 z-40 flex justify-center bg-accent sm:py-6">
-      <div className="ruled-page relative flex h-full w-full max-w-[480px] flex-col overflow-hidden sm:rounded-[26px] sm:shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
-        <span aria-hidden className="absolute inset-y-0 left-7 w-px bg-margin" />
+      <div
+        className={cn("relative flex h-full w-full max-w-[480px] flex-col overflow-hidden transition-colors duration-500 sm:rounded-[26px] sm:shadow-[0_24px_60px_rgba(0,0,0,0.35)]", night ? "cloth" : "ruled-page")}
+        style={{ backgroundColor: s.tint }}
+      >
+        {!night && <span aria-hidden className="absolute inset-y-0 left-7 w-px bg-margin" />}
+        {/* the decorations for this screen */}
+        <div key={`d-${s.key}`} aria-hidden className="wr-fade pointer-events-none absolute inset-0 z-[5]">
+          {s.decor}
+        </div>
+
         {/* the bars, like a status */}
         <div className="relative z-20 flex gap-1 px-3 pt-3">
           {SLIDES.map((x, i) => (
-            <span key={x.key} className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/15">
-              <span className={cn("block h-full rounded-full bg-accent", i < at ? "w-full" : "w-0")} />
+            <span key={x.key} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", night ? "bg-white/20" : "bg-ink/15")}>
+              <span className={cn("block h-full rounded-full", night ? "bg-gold" : "bg-accent", i < at ? "w-full" : "w-0")} />
             </span>
           ))}
         </div>
         <div className="relative z-20 flex items-center justify-between px-3 pt-2">
-          <p className="pl-6 font-sans text-[12.5px] font-bold uppercase tracking-[0.18em] text-ink-muted">My {WRAPPED.year}</p>
+          <p className={cn("pl-6 font-sans text-[12.5px] font-bold uppercase tracking-[0.18em]", night ? "text-paper-card/70" : "text-ink-muted")}>My {WRAPPED.year}</p>
           <div className="flex gap-2">
-            <SoundButton playing={playing} onToggle={onSound} />
-            <button type="button" onClick={onPeople} aria-label="Skip to the people" className="grid size-11 place-items-center rounded-full border-2 border-rule-strong bg-paper-card text-ink">
+            <SoundButton playing={playing} onToggle={onSound} dark={night} />
+            <button type="button" onClick={onPeople} aria-label="Skip to the people" className={cn("grid size-11 place-items-center rounded-full border-2", night ? "border-gold/80 bg-accent-ink/70 text-gold" : "border-rule-strong bg-paper-card text-ink")}>
               <X aria-hidden className="size-5" />
             </button>
           </div>
@@ -128,70 +301,84 @@ export function Story({ at, setAt, onStart, onPeople, playing, onSound, tap, onC
 
         {/* long words scroll; a tap (not a scroll) still goes back or on, by which side it lands */}
         <div key={s.key} aria-live="polite" onClick={tapAt} className="wr-in relative z-[15] min-h-0 flex-1 cursor-pointer overflow-y-auto overscroll-contain">
-        <div className="flex min-h-full flex-col justify-center pb-16 pl-12 pr-7 pt-4">
-          {s.bridge ? (
-            <>
-              <p className="display-soft font-display text-[44px] font-semibold leading-[1.05] text-ink">And none of this happened alone…</p>
-              <p className="mt-6 font-hand text-[30px] leading-tight text-accent">These are the people who made my {WRAPPED.year} ❤️</p>
-              <span className="pointer-events-auto relative mt-10 self-start">
-                <button type="button" onClick={() => go(at + 1)} className="flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-sans text-[16.5px] font-extrabold text-paper-card shadow-paper">
-                  Meet them <ArrowRight aria-hidden className="size-[18px]" />
-                </button>
-              </span>
-            </>
-          ) : s.person ? (
-            <>
-              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-crimson">
-                {s.label} · {s.n} of {WRAPPED.people.length}
-              </p>
-              <div className="mt-4 flex items-center gap-4">
-                <Stamp name={s.person.name} doodle={s.person.doodle} size={64} />
-                <h2 className="display-soft font-display text-[36px] font-semibold leading-[1.05] text-ink">{s.person.name}</h2>
-              </div>
-              <Part label="How you helped me" text={s.person.helped} empty={`how ${s.person.name} helped you goes here`} />
-              <Part label="What you did" text={s.person.did} empty={`what ${s.person.name} did goes here`} />
-              <Part label="My note to you" text={s.person.note} empty={`your note for ${s.person.name} goes here`} />
-              <span className="pointer-events-auto relative mt-7 self-start">
-                <button type="button" onClick={() => onCard({ name: s.person!.name, note: s.person!.note, doodle: s.person!.doodle, wall: false })} className="flex h-12 items-center gap-2 rounded-full bg-gold px-6 font-sans text-[16px] font-extrabold text-ink shadow-paper">
-                  Is this you? Save your card
-                </button>
-              </span>
-            </>
-          ) : s.more ? (
-            <>
-              <p className="display-soft font-display text-[42px] font-semibold leading-[1.05] text-ink">And so many more who showed up ❤️</p>
-              <p className="mt-6 font-hand text-[30px] leading-tight text-accent">Find your name, tap it, and get your card.</p>
-              <span className="pointer-events-auto relative mt-10 self-start">
-                <button type="button" onClick={onPeople} className="flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-sans text-[16.5px] font-extrabold text-paper-card shadow-paper">
-                  Find your name <ArrowRight aria-hidden className="size-[18px]" />
-                </button>
-              </span>
-            </>
-          ) : (
-            <>
-              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-crimson">{s.label}</p>
-              {s.title && <h2 className="display-soft mt-3 font-display text-[38px] font-semibold leading-[1.05] text-ink">{s.title}</h2>}
-              {"word" in s ? (
-                <p className={cn("mt-8 font-display text-[64px] font-semibold leading-none", s.word ? "text-ink" : "font-hand text-[34px] font-normal leading-tight text-ink-pencil")}>
-                  {s.word ? <span className="highlight-mark">{s.word}</span> : `(${s.empty})`}
-                </p>
-              ) : list.length ? (
-                <ol className="mt-6 space-y-3">
-                  {list.map((t, i) => (
-                    <li key={i} className="flex gap-3 font-hand text-[28px] leading-[1.15] text-ink">
-                      <span aria-hidden className="shrink-0 text-accent">{s.numbered ? `${i + 1}.` : "✓"}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="mt-6 font-hand text-[30px] leading-tight text-ink-pencil">({s.empty})</p>
-              )}
-            </>
-          )}
+          <div className="flex min-h-full flex-col justify-center pb-20 pl-12 pr-7 pt-14">
+            {s.kind === "bridge" ? (
+              <>
+                <p className={cn(big, "text-[42px]")}>I didn’t get through this year alone…</p>
+                <p className={cn(hand, "mt-6 text-[29px]")}>Some people carried me. Some simply showed up. Every one of them mattered ❤️</p>
+                <span className="relative mt-10 self-start">
+                  <button type="button" onClick={() => go(at + 1)} className={cn(cta, "bg-accent text-paper-card")}>
+                    Meet them <ArrowRight aria-hidden className="size-[18px]" />
+                  </button>
+                </span>
+              </>
+            ) : s.kind === "person" && s.person ? (
+              <>
+                <p className={kicker}>Someone who carried me</p>
+                <div className="mt-4 flex items-center gap-4">
+                  <Stamp name={s.person.name} doodle={s.person.doodle} size={70} />
+                  <h2 className={cn(big, "text-[38px]")}>{s.person.name}</h2>
+                </div>
+                <Part label="How you showed up for me" text={s.person.showedUp} empty={`how ${s.person.name} showed up for you goes here`} />
+                {/* the note reads like a little letter, taped in */}
+                <div className="relative mt-7 rounded-[6px] px-5 pb-5 pt-6 shadow-paper" style={{ background: "#FFF4C2", transform: "rotate(-1.2deg)" }}>
+                  <span aria-hidden className="tape tape-clear" style={{ top: -9, left: "50%", width: 70, height: 20, transform: "translateX(-50%) rotate(3deg)" }} />
+                  <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#8A6400]">What I want you to know</p>
+                  <p className={cn("mt-1.5 font-hand leading-[1.18]", s.person.note.length > 160 ? "text-[22px]" : "text-[26px]", s.person.note ? "text-ink" : "text-ink-pencil")}>
+                    {s.person.note || `(what you want ${s.person.name} to know goes here)`}
+                  </p>
+                </div>
+                <span className="relative mt-7 self-start">
+                  <button type="button" onClick={() => onCard({ name: s.person!.name, note: s.person!.note, doodle: s.person!.doodle, wall: false })} className={cn(cta, "bg-gold text-[16px] text-ink")}>
+                    Is this you? Save your card
+                  </button>
+                </span>
+              </>
+            ) : s.kind === "more" ? (
+              <>
+                <p className={cn(big, "text-[40px]")}>And to everyone else who showed up for me…</p>
+                <p className={cn(hand, "mt-6 text-[29px]")}>Your name is in here too. Find it, tap it, and keep your card ❤️</p>
+                <span className="relative mt-10 self-start">
+                  <button type="button" onClick={onPeople} className={cn(cta, "bg-accent text-paper-card")}>
+                    Find my name <ArrowRight aria-hidden className="size-[18px]" />
+                  </button>
+                </span>
+              </>
+            ) : (
+              <>
+                <p className={kicker}>{s.label}</p>
+                {s.title && <h2 className={cn(big, "mt-3 max-w-[14ch] text-[38px]")}>{s.title}</h2>}
+                <Underline color={night ? "#FFD233" : s.kind === "word" ? "#FFD233" : "#F29A8F"} className="mt-2" />
+                {s.kind === "word" ? (
+                  <p className={cn("mt-8 font-display text-[64px] font-semibold leading-none", WRAPPED.word ? ink : "font-hand text-[34px] font-normal leading-tight text-ink-pencil")}>
+                    {WRAPPED.word ? <span className="highlight-mark">{WRAPPED.word}</span> : `(${s.empty})`}
+                  </p>
+                ) : list.length ? (
+                  <ol className="mt-6 space-y-3">
+                    {list.map((t, i) => (
+                      <li key={i} className={cn("flex gap-3 font-hand text-[28px] leading-[1.15]", ink)}>
+                        <span aria-hidden className={cn("shrink-0", night ? "text-gold" : "text-accent")}>{s.numbered ? `${i + 1}.` : night ? "✦" : "✓"}</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className={cn("mt-6 font-hand text-[30px] leading-tight", night ? "text-paper-card/55" : "text-ink-pencil")}>({s.empty})</p>
+                )}
+              </>
+            )}
+          </div>
         </div>
-        </div>
-        {hint && at === 1 && <p className="wr-hint pointer-events-none absolute inset-x-0 bottom-6 z-0 text-center font-sans text-[14px] font-bold text-ink-muted">Tap to continue →</p>}
+
+        {/* what's next, so you want to keep going */}
+        {s.next && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] pb-5 pl-12 pr-6 pt-8" style={{ background: night ? "linear-gradient(to top, rgba(20,39,94,.95), rgba(20,39,94,0))" : `linear-gradient(to top, ${s.tint}, ${s.tint}00)` }}>
+            {at === 1 && <p className={cn("font-sans text-[12.5px] font-bold uppercase tracking-[0.14em]", night ? "text-paper-card/60" : "text-ink-muted")}>Tap to continue</p>}
+            <p className={cn("font-hand text-[23px] leading-tight", night ? "text-gold" : "text-accent")}>
+              Up next: {s.next} <ArrowRight aria-hidden className="wr-nudge inline size-[18px] align-[-2px]" />
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

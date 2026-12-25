@@ -6,6 +6,7 @@ import { BookOpen, Coffee, Download, Flower2, Heart, Laptop, Music, Smile, Star,
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 import { PAGE_URL, WRAPPED, type Doodle } from "./content";
+import { Holly, Lights, Snow, Sparkle } from "./Decor";
 import type { Fx } from "./sound";
 
 const ORDER: Doodle[] = ["heart", "star", "sun", "book", "laptop", "music", "coffee", "trophy", "flower", "smile"];
@@ -65,23 +66,30 @@ function ShareCard({ p, cardRef, scale }: { p: CardFor; cardRef: React.Ref<HTMLD
       <div ref={cardRef} className="cloth relative bg-accent" style={{ width: CARD_W, height: CARD_H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
         <div className="ruled-page absolute flex flex-col items-center text-center text-ink" style={{ inset: 70, borderRadius: 36, padding: "150px 90px 120px" }}>
           <span aria-hidden className="absolute inset-y-0 bg-margin" style={{ left: 64, width: 3 }} />
+          {/* Christmas and New Year touches, drawn still so the saved picture is sharp */}
+          <Lights still className="absolute" count={11} style={{ top: 0, left: 0, right: 0 }} />
+          <Snow still edges count={12} scale={3} />
+          <Holly size={190} className="absolute" style={{ right: 40, bottom: 200, transform: "rotate(-12deg)" }} />
+          <Sparkle size={56} className="absolute" style={{ left: 120, top: 520 }} />
+          <Sparkle size={40} className="absolute" style={{ right: 150, top: 610 }} />
           <span aria-hidden className="tape" style={{ top: -26, left: "50%", width: 260, height: 64, transform: "translateX(-50%) rotate(-3deg)" }} />
-          <p className="font-sans font-bold uppercase text-crimson" style={{ fontSize: 30, letterSpacing: "0.2em" }}>Big NIFS · My {WRAPPED.year}, wrapped</p>
-          <div className="flex flex-1 flex-col items-center justify-center">
+          <p className="relative font-sans font-bold uppercase text-crimson" style={{ fontSize: 30, letterSpacing: "0.2em", marginTop: 90 }}>Big NIFS · My {WRAPPED.year}, wrapped</p>
+          <div className="relative flex flex-1 flex-col items-center justify-center">
           <div>
             <Stamp name={p.name} doodle={p.doodle} size={300} />
           </div>
           <p className="font-hand" style={{ marginTop: 90, fontSize: 60, lineHeight: 1.1, color: ink }}>
-            {p.wall ? `You were part of my ${WRAPPED.year} ❤️` : `One of the ones who carried me through ${WRAPPED.year}`}
+            {p.wall ? `You showed up for me in ${WRAPPED.year} ❤️` : `You carried me through ${WRAPPED.year} ❤️`}
           </p>
           <p className="display-soft font-display font-semibold" style={{ marginTop: 40, fontSize: p.name.length > 14 ? 100 : 130, lineHeight: 1 }}>{p.name}</p>
           {!p.wall && (
             <p className={cn("font-hand", !p.note && "opacity-45")} style={{ marginTop: 60, fontSize: 52, lineHeight: 1.25, maxWidth: 780 }}>
-              {p.note || `(your note for ${p.name} goes here)`}
+              {p.note || `(what you want ${p.name} to know goes here)`}
             </p>
           )}
+          <p className="font-hand text-crimson" style={{ marginTop: 70, fontSize: 46 }}>Merry Christmas & a happy {WRAPPED.year + 1} ✨</p>
           </div>
-          <div className="flex items-center" style={{ gap: 24 }}>
+          <div className="relative flex items-center" style={{ gap: 24 }}>
             <Logo style={{ transform: "scale(1.7)", transformOrigin: "right center", marginRight: 70 }} />
             <span className="font-sans font-extrabold text-ink" style={{ fontSize: 34 }}>{PAGE_URL}</span>
           </div>

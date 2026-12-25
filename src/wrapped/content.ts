@@ -2,19 +2,20 @@
  * Everything on /wrapped. Edit this file to fill the page: empty spots show a faded
  * "goes here" note in the page, so nothing is ever made up.
  *
- * - people: the ones who carried you. Each gets a screen in the story and a card. `aka` = other names they might search.
- * - wall: everyone else who showed up. Each name can be tapped for a small card.
+ * - people: the ones who carried you. Each gets their own screen in the story, comes first
+ *   in the list of names (with a gold star), and gets a card with your note. `aka` = other
+ *   names they might search.
+ * - wall: everyone else who showed up. They come after, in the same list, and each name can
+ *   be tapped for a card too.
  */
 export type Doodle = "heart" | "star" | "sun" | "book" | "laptop" | "music" | "coffee" | "trophy" | "flower" | "smile";
 /** One of the ones who carried you: they get their own screen in the story, and a card. */
 export type Person = {
   name: string;
   aka?: string[];
-  /** How they helped you. */
-  helped: string;
-  /** What they did that stood out. */
-  did: string;
-  /** Your note to them (also on the card they save). */
+  /** How they showed up for you: what they did, how they helped, in your own words. */
+  showedUp: string;
+  /** What you want them to know (also goes on the card they save). */
   note: string;
   doodle?: Doodle;
 };
@@ -42,13 +43,13 @@ export const WRAPPED = {
 
   /** The ones who carried you through 2026. Swap in their real names. */
   people: [
-    { name: "Mum", aka: ["Mummy", "Mom", "Mother", "Mama"], helped: "", did: "", note: "", doodle: "heart" },
-    { name: "My sister", aka: ["Sis", "Sister"], helped: "", did: "", note: "", doodle: "flower" },
-    { name: "My brother", aka: ["Bro", "Brother"], helped: "", did: "", note: "", doodle: "star" },
+    { name: "Mum", aka: ["Mummy", "Mom", "Mother", "Mama"], showedUp: "", note: "", doodle: "heart" },
+    { name: "My sister", aka: ["Sis", "Sister"], showedUp: "", note: "", doodle: "flower" },
+    { name: "My brother", aka: ["Bro", "Brother"], showedUp: "", note: "", doodle: "star" },
   ] as Person[],
 
-  /** Everyone who showed up. For this preview it holds the same three, so you can try tapping a name. */
-  wall: [{ name: "Mum" }, { name: "My sister" }, { name: "My brother" }] as WallName[],
+  /** Everyone else who showed up for you. Empty for now: add their names here. */
+  wall: [] as WallName[],
 };
 
 export const PAGE_URL = "bignifs.vercel.app/wrapped";

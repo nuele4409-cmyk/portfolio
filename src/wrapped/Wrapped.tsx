@@ -40,7 +40,24 @@ export function Wrapped() {
         .wr-demo { animation: wr-demo 1.4s ease-in-out .3s 1 both; }
         .wr-finger { animation: wr-finger 2.2s ease-out both; }
         .wr-demo-card { animation: wr-card 2.4s ease-out both; translate: -50% 0; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .wr-in, .wr-pop, .wr-breathe, .wr-hint, .wr-demo, .wr-finger, .wr-demo-card { animation: none !important; } }
+        @keyframes wr-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes wr-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .75; } }
+        @keyframes wr-snow { from { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(14px, 55svh, 0) rotate(90deg); } to { transform: translate3d(-6px, 112svh, 0) rotate(180deg); } }
+        @keyframes wr-confetti { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(20px, 112svh, 0) rotate(540deg); } }
+        @keyframes wr-burst { 0% { opacity: 0; scale: .3; } 18% { opacity: 1; } 60% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 1.08; } }
+        @keyframes wr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+        @keyframes wr-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 5px 0; } }
+        .wr-fade { animation: wr-fade .6s ease-out both; }
+        .wr-twinkle { animation: wr-twinkle 2.4s ease-in-out infinite; }
+        .wr-snow { animation-name: wr-snow; animation-timing-function: linear; animation-iteration-count: infinite; }
+        .wr-confetti { animation-name: wr-confetti; animation-timing-function: linear; animation-iteration-count: infinite; }
+        .wr-burst { animation: wr-burst 3.2s ease-out infinite; transform-box: fill-box; }
+        .wr-float { animation-name: wr-float; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+        .wr-nudge { animation: wr-nudge 1.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .wr-in, .wr-pop, .wr-breathe, .wr-hint, .wr-demo, .wr-finger, .wr-demo-card, .wr-fade, .wr-twinkle, .wr-burst, .wr-float, .wr-nudge { animation: none !important; }
+          .wr-snow, .wr-confetti { display: none !important; }
+        }
       `}</style>
       {mode === "story" ? (
         <Story

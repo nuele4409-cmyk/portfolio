@@ -33,14 +33,14 @@ export function useWrappedSound() {
     const a = new Audio(SRC.music);
     a.loop = true;
     a.preload = "auto";
-    a.volume = 0.85;
+    a.volume = 0.8;
     a.addEventListener("play", () => setPlaying(true));
     a.addEventListener("pause", () => setPlaying(false));
     music.current = a;
     for (const k of ["tap", "open", "save"] as const) {
       const s = new Audio(SRC[k]);
       s.preload = "auto";
-      s.volume = k === "tap" ? 0.45 : 0.7;
+      s.volume = k === "tap" ? 0.35 : 0.6;
       fx.current[k] = s;
     }
     return a;
@@ -66,11 +66,22 @@ export function useWrappedSound() {
     };
   }, []);
 
+  // the music comes in slowly, never all at once
+  const fadeIn = (a: HTMLAudioElement) => {
+    a.volume = 0;
+    const t0 = performance.now();
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / 2500);
+      a.volume = 0.8 * k * k;
+      if (k < 1 && !a.paused) requestAnimationFrame(step);
+    };
+    a.play().then(() => requestAnimationFrame(step)).catch(() => {});
+  };
   const start = () => {
     const a = make();
     if (!wanted() || !a.paused) return;
     on.current = true;
-    a.play().catch(() => {});
+    fadeIn(a);
   };
   const toggle = () => {
     const a = make();
@@ -82,7 +93,7 @@ export function useWrappedSound() {
     }
     on.current = true;
     remember(true);
-    a.play().catch(() => {});
+    fadeIn(a);
   };
   const play = (k: Fx) => {
     const s = fx.current[k];
