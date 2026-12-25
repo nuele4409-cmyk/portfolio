@@ -1,0 +1,66 @@
+"use client";
+
+import { useState } from "react";
+import { People } from "./People";
+import { Story } from "./Story";
+import { useWrappedSound } from "./sound";
+
+/** /wrapped: the cover, the story (tap through), then the people (scroll). */
+export function Wrapped() {
+  const sound = useWrappedSound();
+  const [mode, setMode] = useState<"story" | "people">("story");
+  const [at, setAt] = useState(0);
+
+  const toPeople = () => {
+    sound.start(); // "Find your name" on the cover is a tap too: the music can start there
+    setMode("people");
+    window.scrollTo(0, 0);
+  };
+
+  return (
+    <>
+      <style>{`
+        @keyframes wr-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        @keyframes wr-pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+        @keyframes wr-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes wr-hint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+        @keyframes wr-demo { 0%, 100% { scale: 1; } 30% { scale: 1.12; } 45% { scale: .96; } 60% { scale: 1.06; } }
+        @keyframes wr-finger { 0% { opacity: 0; translate: 10px 14px; } 25% { opacity: 1; translate: 0 0; } 40% { translate: 0 -4px; } 55%, 80% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+        @keyframes wr-card { 0%, 25% { opacity: 0; translate: -50% 10px; } 40%, 85% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; } }
+        .wr-in { animation: wr-in .45s ease-out both; }
+        .wr-pop { animation: wr-pop .3s ease-out both; }
+        .wr-breathe { animation: wr-breathe 2.4s ease-in-out infinite; }
+        .wr-hint { animation: wr-hint 1.8s ease-in-out infinite; }
+        .wr-demo { animation: wr-demo 1.4s ease-in-out .3s 1 both; }
+        .wr-finger { animation: wr-finger 2.2s ease-out both; }
+        .wr-demo-card { animation: wr-card 2.4s ease-out both; translate: -50% 0; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .wr-in, .wr-pop, .wr-breathe, .wr-hint, .wr-demo, .wr-finger, .wr-demo-card { animation: none !important; } }
+      `}</style>
+      {mode === "story" ? (
+        <Story
+          at={at}
+          setAt={setAt}
+          onStart={() => {
+            sound.start();
+            sound.play("tap");
+            setAt(1);
+          }}
+          onPeople={toPeople}
+          playing={sound.playing}
+          onSound={sound.toggle}
+          tap={() => sound.play("tap")}
+        />
+      ) : (
+        <People
+          playing={sound.playing}
+          onSound={sound.toggle}
+          play={sound.play}
+          onReplay={() => {
+            setAt(1);
+            setMode("story");
+          }}
+        />
+      )}
+    </>
+  );
+}
